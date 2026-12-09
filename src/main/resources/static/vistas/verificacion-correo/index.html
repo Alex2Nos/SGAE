@@ -1,0 +1,36 @@
+
+
+
+<!-- SGCC V20.22 | ID DE LOS CONTROLES DEL HTML «verificacion-correo»: send, msg.
+     Si renombras uno, buscar ese literal en los .js y en los .css de esta vista.
+     La navegación se define en (sin menú lateral) y la forma visual en /compartido/css/panel.css. -->
+
+<!doctype html>
+<!--
+  GUÍA SGCC UI13.39 | Documento HTML de Verificación de correo: SGCC · Verificar correo. Contiene el marco y los recursos que necesita el navegador para iniciar esta vista.
+  Archivo: src/main/resources/static/vistas/verificacion-correo/index.html
+  head contiene metadatos y estilos; body contiene la interfaz. id conecta un elemento con JS; class conecta con CSS; name identifica un dato del formulario.
+  No escribas registros de alumnos, cupos o actividades directamente en el HTML. Los datos llegan desde Java/SQL.
+  Identificadores de ejemplo: send, msg.
+  Recursos de ejemplo: /vistas/verificacion-correo/css/estilos-locales.css, /compartido/css/responsivo.css, /vistas/verificacion-correo/js/inicializacion.js, /compartido/js/trazabilidad-codigo.js.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+
+
+<!--
+  SGCC | Vista verificacion-correo (rutas y dependencias verificadas por el inventario).
+  HTML físico: src/main/resources/static/vistas/verificacion-correo/index.html.
+  Controllers Java (verificar permisos en backend):
+    src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
+  Scripts cargados:
+    /vistas/verificacion-correo/js/inicializacion.js
+  CSS cargados:
+    /vistas/verificacion-correo/css/estilos-locales.css
+  Mapas y documentación: comentarios junto al código relacionado, comentarios junto al código relacionado
+-->
+
+
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SGCC · Verificar correo</title><link rel="stylesheet" href="/vistas/verificacion-correo/css/estilos-locales.css"><link rel="stylesheet" href="/compartido/css/responsivo.css?v=ui13.38"><body class="sgcc-cuenta-simple"><main><h1>Verificar correo de recuperación</h1><p>Confirma que tienes acceso a este correo para habilitar la recuperación autónoma.</p><!-- SGCC | Control #send: button de verificacion-correo; JS asociado: vistas/verificacion-correo/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button id="send">Verificar mi correo</button><p id="msg" role="status"></p><a href="/">Volver al inicio</a></main><script src="/vistas/verificacion-correo/js/inicializacion.js?v=ui13.38"></script><!-- Localizador V20.19: solo añade atributos data-sgcc-* para DevTools. No toca SQL ni sesión. -->
+<script src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" defer></script>
+</body></html>

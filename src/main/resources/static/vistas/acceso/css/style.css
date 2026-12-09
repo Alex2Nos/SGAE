@@ -1,0 +1,2499 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Acceso e Invitados: style. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/acceso/css/style.css
+ * Ejemplos de selectores reales: :root, *, body, button, input, select, textarea, a.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+
+/* SGCC V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/acceso/css/style.css
+ * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
+ * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
+ * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
+ * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
+ * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
+ * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
+ */
+
+
+
+
+/* ==========================================================================
+   SGCC - Hoja de estilos
+   Diseño simple y fácil de usar con los colores del Design System:
+     Pantone           #1b396a  → color principal (barra, botones, enlaces)
+     Pantone Cool Gray #807e82  → bordes, iconos y elementos secundarios
+     Black             #000000  → títulos y texto principal
+
+   Organización:
+     1. Tokens (variables)        6. Tablas y badges
+     2. Base                      7. Tarjetas y KPIs
+     3. Pantallas de acceso       8. Modales y avisos
+     4. Estructura del sistema    9. Componentes de módulos
+     5. Formularios y botones    10. Constancia e impresión
+                                 11. Adaptación a celular
+   ========================================================================== */
+
+/* ==========================================================================
+   1. TOKENS
+   ========================================================================== */
+
+/* Selector: :root | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+:root {
+    /* Colores del Design System */
+    --brand: #1b396a;          /* Pantone */
+    --gray: #807e82;           /* Pantone Cool Gray */
+    --black: #000000;          /* Black */
+    --white: #ffffff;
+
+    /* Tonos derivados (mismo matiz, distinta luminosidad) */
+    --brand-dark: #132a4f;     /* hover de botones */
+    --brand-light: #e4eaf3;    /* fondos suaves, menú activo */
+    --brand-50: #f2f5f9;
+    --gray-dark: #58565a;      /* texto secundario: el gris del sistema oscurecido para leerse bien (7:1) */
+    --gray-light: #e3e2e4;     /* bordes */
+    --gray-50: #f6f6f7;        /* fondo de la página */
+
+    /* Colores de estado (solo para avisos y etiquetas) */
+    --success: #1d6b40;
+    --success-bg: #e3f1e8;
+    --warning: #8a5300;
+    --warning-bg: #fbefd9;
+    --danger: #b3261e;
+    --danger-bg: #fbe7e5;
+
+    /* Medidas */
+    --radius: 8px;
+    --radius-sm: 6px;
+    --sidebar-width: 232px;
+    --topbar-height: 60px;
+
+    /* Compatibilidad: nombres usados por script.js en estilos en línea */
+    --primary-900: var(--brand-dark);
+    --primary-800: var(--brand-dark);
+    --primary-700: var(--brand-dark);
+    --primary-600: var(--brand);
+    --primary-500: var(--brand);
+    --primary-100: var(--brand-light);
+    --primary-50: var(--brand-50);
+    --slate-900: var(--black);
+    --slate-800: #1c1c1e;
+    --slate-700: #37363a;
+    --slate-600: var(--gray-dark);
+    --slate-500: var(--gray-dark);
+    --slate-400: var(--gray);
+    --slate-300: #c9c8cb;
+    --slate-200: var(--gray-light);
+    --slate-100: var(--gray-50);
+    --slate-50: #fafafa;
+    --success-600: var(--success);
+    --success-100: var(--success-bg);
+    --warning-600: var(--warning);
+    --warning-100: var(--warning-bg);
+    --danger-600: var(--danger);
+    --danger-100: var(--danger-bg);
+}
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+
+/* Selector: * | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Selector: body | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+body {
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--black);
+    background-color: var(--gray-50);
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* Selector: button, input, select, textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+}
+
+
+/* Selector: a | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+a { color: var(--brand); }
+
+
+/* Selector: .hidden | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.hidden { display: none !important; }
+
+/* Selector: .text-center, .data-table th.text-center | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.text-center, .data-table th.text-center { text-align: center; }
+
+/* Selector: .muted | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.muted { color: var(--gray-dark); font-size: 0.875rem; }
+
+
+/* Selector: .link | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.link {
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* Selector: .link:hover | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.link:hover { text-decoration: underline; }
+
+
+/* Selector: :focus-visible | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+:focus-visible {
+    outline: 3px solid rgba(27, 57, 106, 0.35);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   3. PANTALLAS DE ACCESO (inicio de sesión y registro)
+   ========================================================================== */
+
+/* Selector: .auth-screen | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.auth-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background-color: var(--gray-50);
+}
+
+
+/* Selector: .auth-card | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-top: 4px solid var(--brand);
+    border-radius: var(--radius);
+    padding: 2rem;
+}
+
+
+/* Selector: .auth-card-wide | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.auth-card-wide { max-width: 720px; }
+
+
+/* Selector: .auth-brand | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+}
+
+/* Espacio del logo oficial: muestra la imagen img/logo-oficial.png;
+   si aún no existe, aparece un recuadro punteado con la palabra "Logo". */
+
+/* Selector: .logo-slot | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.logo-slot {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+}
+
+
+/* Selector: .logo-slot img | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.logo-slot img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* Selector: .logo-slot-text | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.logo-slot-text { display: none; font-size: 0.75rem; font-weight: 600; color: var(--gray-dark); }
+
+/* Selector: .logo-slot.is-empty | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.logo-slot.is-empty { border: 2px dashed var(--gray); }
+
+/* Selector: .logo-slot.is-empty .logo-slot-text | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.logo-slot.is-empty .logo-slot-text { display: block; }
+
+
+/* Selector: .logo-slot-sm | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.logo-slot-sm { width: 40px; height: 40px; }
+
+/* Selector: .logo-slot-sm.is-empty | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.logo-slot-sm.is-empty { border-color: rgba(255, 255, 255, 0.7); }
+
+/* Selector: .logo-slot-sm .logo-slot-text | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.logo-slot-sm .logo-slot-text { color: var(--white); font-size: 0.6875rem; }
+
+
+/* Selector: .auth-brand-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.auth-brand-title { font-weight: 700; font-size: 1rem; }
+
+/* Selector: .auth-brand-subtitle | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.auth-brand-subtitle { font-size: 0.8125rem; color: var(--gray-dark); }
+
+
+/* Selector: .auth-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.auth-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.25rem; }
+
+/* Selector: .auth-text | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.auth-text { color: var(--gray-dark); font-size: 0.9375rem; margin-bottom: 1.5rem; }
+
+
+/* Selector: .auth-divider | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+    color: var(--gray-dark);
+    font-size: 0.8125rem;
+}
+
+
+/* Selector: .auth-divider::before,
+.auth-divider::after | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--gray-light);
+}
+
+
+/* Selector: .auth-footer | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.auth-footer {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--gray-dark);
+    margin-top: 1rem;
+}
+
+/* ==========================================================================
+   4. ESTRUCTURA DEL SISTEMA
+   ========================================================================== */
+
+/* Selector: .topbar | Cabecera y marca del portal. Archivo: acceso. */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--topbar-height);
+    background-color: var(--brand);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.25rem;
+    gap: 1rem;
+}
+
+
+/* Selector: .topbar-brand | Cabecera y marca del portal. Archivo: acceso. */
+.topbar-brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+
+/* Selector: .topbar-title | Cabecera y marca del portal. Archivo: acceso. */
+.topbar-title { font-weight: 700; font-size: 1rem; }
+
+/* Selector: .topbar-subtitle | Cabecera y marca del portal. Archivo: acceso. */
+.topbar-subtitle { font-size: 0.75rem; opacity: 0.85; }
+
+
+/* Selector: .topbar-user | Cabecera y marca del portal. Archivo: acceso. */
+.topbar-user { display: flex; align-items: center; gap: 1rem; }
+
+/* Selector: .topbar-user-text | Cabecera y marca del portal. Archivo: acceso. */
+.topbar-user-text { text-align: right; }
+
+/* Selector: .topbar-user-name | Cabecera y marca del portal. Archivo: acceso. */
+.topbar-user-name { font-weight: 600; font-size: 0.875rem; }
+
+/* Selector: .topbar-user-role | Cabecera y marca del portal. Archivo: acceso. */
+.topbar-user-role { font-size: 0.75rem; opacity: 0.85; }
+
+
+/* Selector: .app-layout | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.app-layout {
+    display: flex;
+    min-height: calc(100vh - var(--topbar-height));
+}
+
+
+/* Selector: .sidebar | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: acceso. */
+.sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    background-color: var(--white);
+    border-right: 1px solid var(--gray-light);
+    padding: 1rem 0.75rem;
+}
+
+
+/* Selector: .nav-group-title | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: acceso. */
+.nav-group-title {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray-dark);
+    padding: 0.75rem 0.75rem 0.375rem;
+}
+
+
+/* Selector: .nav-item | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: acceso. */
+.nav-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.5625rem 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--black);
+    cursor: pointer;
+}
+
+
+/* Selector: .nav-item:hover | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: acceso. */
+.nav-item:hover { background-color: var(--gray-50); }
+
+
+/* Selector: .nav-item.active | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: acceso. */
+.nav-item.active {
+    background-color: var(--brand-light);
+    color: var(--brand);
+    font-weight: 600;
+}
+
+
+/* Selector: .content | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.content {
+    flex: 1;
+    min-width: 0;
+    padding: 1.75rem 2rem 3rem;
+    max-width: 1200px;
+}
+
+
+/* Selector: .page-header | Cabecera y marca del portal. Archivo: acceso. */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+
+/* Selector: .page-header h1 | Cabecera y marca del portal. Archivo: acceso. */
+.page-header h1 { font-size: 1.375rem; font-weight: 700; }
+
+/* Selector: .page-header p | Cabecera y marca del portal. Archivo: acceso. */
+.page-header p { color: var(--gray-dark); font-size: 0.9375rem; }
+
+
+/* Selector: .page-actions | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.page-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* Barra con el selector de grupo del maestro */
+
+/* Selector: .context-bar | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.context-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius);
+    padding: 0.625rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+
+/* Selector: .context-bar label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.context-bar label { font-weight: 600; font-size: 0.875rem; }
+
+/* Selector: .context-bar .form-control | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.context-bar .form-control { max-width: 320px; }
+
+/* ==========================================================================
+   5. FORMULARIOS Y BOTONES
+   ========================================================================== */
+
+/* Selector: .field | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.field { margin-bottom: 1rem; }
+
+/* Selector: .field-full | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.field-full { grid-column: 1 / -1; }
+
+
+/* Selector: .field label | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.field label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.375rem;
+}
+
+
+/* Selector: .form-control | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.form-control {
+    width: 100%;
+    height: 42px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--gray);
+    border-radius: var(--radius-sm);
+    background-color: var(--white);
+    font-size: 0.9375rem;
+}
+
+
+/* Selector: textarea.form-control | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+textarea.form-control { height: auto; padding: 0.625rem 0.75rem; resize: vertical; }
+
+
+/* Selector: .form-control::placeholder | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.form-control::placeholder { color: var(--gray); }
+
+
+/* Selector: .form-control:focus | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.form-control:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(27, 57, 106, 0.18);
+}
+
+
+/* Selector: .form-control:disabled | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.form-control:disabled { background-color: var(--gray-50); color: var(--gray-dark); }
+
+
+/* Selector: .form-control.is-invalid | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.form-control.is-invalid { border-color: var(--danger); }
+
+/* Selector: .form-control.is-valid | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.form-control.is-valid { border-color: var(--success); }
+
+
+/* Selector: .field-error | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.field-error {
+    display: block;
+    color: var(--danger);
+    font-size: 0.8125rem;
+    margin-top: 0.25rem;
+    min-height: 0;
+}
+
+
+/* Selector: .field-error:empty | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.field-error:empty { display: none; }
+
+
+/* Selector: .field-hint | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.field-hint {
+    display: block;
+    color: var(--gray-dark);
+    font-size: 0.8125rem;
+    margin-top: 0.25rem;
+}
+
+
+/* Selector: .field-row-end | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.field-row-end { display: flex; justify-content: flex-end; margin: -0.25rem 0 1rem; font-size: 0.875rem; }
+
+
+/* Selector: .form-grid | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+}
+
+
+/* Selector: .form-section-title | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.form-section-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 0.5rem 0 0.875rem;
+    padding-bottom: 0.375rem;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+
+/* Selector: .form-actions | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+
+/* Selector: .form-narrow | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.form-narrow { max-width: 760px; }
+
+
+/* Selector: .checkbox | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.checkbox {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    font-size: 0.875rem;
+    cursor: pointer;
+    margin-top: 0.25rem;
+}
+
+
+/* Selector: .checkbox input | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.checkbox input { margin-top: 0.2rem; width: 16px; height: 16px; accent-color: var(--brand); }
+
+/* Campo con botón dentro (mostrar contraseña) */
+
+/* Selector: .input-with-action | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.input-with-action { position: relative; }
+
+/* Selector: .input-with-action .form-control | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.input-with-action .form-control { padding-right: 5.5rem; }
+
+
+/* Selector: .input-action | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.input-action {
+    position: absolute;
+    right: 0.375rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--brand);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.375rem 0.5rem;
+    cursor: pointer;
+}
+
+/* Lista de requisitos de contraseña */
+
+/* Selector: .password-rules | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.password-rules {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.125rem 0.75rem;
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--gray-dark);
+}
+
+
+/* Selector: .password-rules li::before | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.password-rules li::before { content: "○ "; }
+
+/* Selector: .password-rules li.ok | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.password-rules li.ok { color: var(--success); }
+
+/* Selector: .password-rules li.ok::before | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.password-rules li.ok::before { content: "✓ "; }
+
+/* Botones */
+
+/* Selector: .btn | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    height: 42px;
+    padding: 0 1.125rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+
+/* Selector: .btn-primary | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn-primary { background-color: var(--brand); color: var(--white); }
+
+/* Selector: .btn-primary:hover | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn-primary:hover { background-color: var(--brand-dark); }
+
+
+/* Selector: .btn-secondary | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn-secondary { background-color: var(--white); color: var(--black); border-color: var(--gray); }
+
+/* Selector: .btn-secondary:hover | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn-secondary:hover { background-color: var(--gray-50); }
+
+
+/* Selector: .btn-success | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn-success { background-color: var(--success); color: var(--white); }
+
+/* Selector: .btn-success:hover | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn-success:hover { filter: brightness(0.9); }
+
+
+/* Selector: .btn-danger | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn-danger { background-color: var(--danger); color: var(--white); }
+
+/* Selector: .btn-danger:hover | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn-danger:hover { filter: brightness(0.9); }
+
+
+/* Selector: .btn-on-dark | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn-on-dark { background-color: transparent; color: var(--white); border-color: rgba(255, 255, 255, 0.6); }
+
+/* Selector: .btn-on-dark:hover | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn-on-dark:hover { background-color: rgba(255, 255, 255, 0.12); }
+
+
+/* Selector: .btn-sm | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn-sm { height: 32px; padding: 0 0.75rem; font-size: 0.8125rem; }
+
+/* Selector: .btn-block | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn-block { width: 100%; }
+
+
+/* Selector: .btn:disabled | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn:disabled { cursor: not-allowed; opacity: 0.55; }
+
+/* Filtros sobre listas y tablas */
+
+/* Selector: .filters | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.filters {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+
+/* Selector: .filters .form-control:first-child | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.filters .form-control:first-child { flex: 1; min-width: 220px; }
+
+/* Selector: .filters select.form-control | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.filters select.form-control { width: auto; min-width: 180px; }
+
+
+/* Selector: .inline-form | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.inline-form {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr auto;
+    gap: 1rem;
+    align-items: end;
+}
+
+
+/* Selector: .inline-form .field | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.inline-form .field { margin-bottom: 0; }
+
+/* ==========================================================================
+   6. TABLAS Y BADGES
+   ========================================================================== */
+
+/* Selector: .table-wrapper | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+}
+
+
+/* Selector: .data-table | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+
+/* Selector: .data-table th | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.data-table th {
+    background-color: var(--gray-50);
+    color: var(--gray-dark);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-align: left;
+    padding: 0.625rem 0.875rem;
+    border-bottom: 1px solid var(--gray-light);
+    white-space: nowrap;
+}
+
+
+/* Selector: .data-table td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.data-table td {
+    padding: 0.75rem 0.875rem;
+    border-bottom: 1px solid var(--gray-light);
+    vertical-align: middle;
+}
+
+
+/* Selector: .data-table tr:last-child td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.data-table tr:last-child td { border-bottom: none; }
+
+/* Selector: .data-table td .btn + .btn | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.data-table td .btn + .btn { margin-left: 0.25rem; }
+
+/* Selector: .data-table td:last-child | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.data-table td:last-child { white-space: nowrap; }
+
+
+/* Selector: .badge | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.badge {
+    display: inline-block;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* Selector: .badge-success | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.badge-success { background-color: var(--success-bg); color: var(--success); }
+
+/* Selector: .badge-warning | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.badge-warning { background-color: var(--warning-bg); color: var(--warning); }
+
+/* Selector: .badge-danger | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.badge-danger { background-color: var(--danger-bg); color: var(--danger); }
+
+/* Selector: .badge-info | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.badge-info { background-color: var(--brand-light); color: var(--brand); }
+
+/* Selector: .badge-neutral | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.badge-neutral { background-color: var(--gray-light); color: var(--slate-700); }
+
+
+/* Selector: .empty-state | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.empty-state {
+    text-align: center;
+    color: var(--gray-dark);
+    padding: 2rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   7. TARJETAS Y KPIs
+   ========================================================================== */
+
+/* Selector: .card, .panel | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.card, .panel {
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+
+/* Selector: .card-header | Cabecera y marca del portal. Archivo: acceso. */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+
+/* Selector: .card-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.card-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.875rem; }
+
+/* Selector: .card-header .card-title | Cabecera y marca del portal. Archivo: acceso. */
+.card-header .card-title { margin-bottom: 0.125rem; }
+
+
+/* Selector: .kpi-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+
+/* Selector: .kpi-card | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.kpi-card {
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius);
+    padding: 1rem 1.125rem;
+}
+
+
+/* Selector: .kpi-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.kpi-title { font-size: 0.8125rem; color: var(--gray-dark); font-weight: 600; }
+
+/* Selector: .kpi-value | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.kpi-value { font-size: 1.75rem; font-weight: 700; color: var(--brand); line-height: 1.3; }
+
+
+/* Selector: .cards-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 1rem;
+}
+
+
+/* Selector: .activity-card | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-card {
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius);
+    padding: 1.125rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+
+/* Selector: .activity-card-header | Cabecera y marca del portal. Archivo: acceso. */
+.activity-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.625rem;
+}
+
+
+/* Selector: .activity-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-title { font-size: 1.0625rem; font-weight: 700; margin-bottom: 0.375rem; }
+
+
+/* Selector: .activity-meta | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--gray-dark);
+    margin-bottom: 0.75rem;
+}
+
+
+/* Selector: .progress-bar-bg | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background-color: var(--gray-light);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 0.375rem;
+}
+
+
+/* Selector: .progress-bar-fill | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.progress-bar-fill {
+    height: 100%;
+    background-color: var(--brand);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+}
+
+/* Bienvenida del alumno */
+
+/* Selector: .welcome-banner | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.welcome-banner {
+    background-color: var(--brand);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+
+/* Selector: .welcome-banner h1 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.welcome-banner h1 { font-size: 1.375rem; }
+
+/* Selector: .welcome-banner p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.welcome-banner p { opacity: 0.9; font-size: 0.875rem; }
+
+
+/* Selector: .welcome-stat | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.welcome-stat {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+    padding: 0.625rem 1rem;
+    text-align: center;
+}
+
+
+/* Selector: .welcome-stat span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.welcome-stat span { display: block; font-size: 0.75rem; opacity: 0.9; }
+
+/* Selector: .welcome-stat strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.welcome-stat strong { font-size: 1.375rem; }
+
+/* Título de cada categoría dentro del catálogo (ocupa toda la fila) */
+
+/* Selector: .catalog-section-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.catalog-section-title {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 2px solid var(--brand);
+    padding-bottom: 0.375rem;
+    margin-top: 0.5rem;
+}
+
+/* Selector: .catalog-section-title h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.catalog-section-title h2 { font-size: 1.125rem; font-weight: 700; color: var(--brand); }
+
+/* Selector: .catalog-section-title:first-child | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.catalog-section-title:first-child { margin-top: 0; }
+
+/* Encabezado de cada tabla de reporte: título + botones Excel / PDF */
+
+/* Selector: .report-card-head | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.report-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+}
+
+/* Selector: .report-card-head .card-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.report-card-head .card-title { margin-bottom: 0.125rem; }
+
+/* Selector: .report-card-head .btn-group | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.report-card-head .btn-group { display: flex; gap: 0.5rem; }
+
+/* ==========================================================================
+   8. MODALES Y AVISOS
+   ========================================================================== */
+
+/* Selector: .modal-overlay | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: acceso. */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 1rem;
+}
+
+
+/* Selector: .modal-body | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: acceso. */
+.modal-body {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 1.5rem;
+}
+
+
+/* Selector: .modal-body.modal-lg | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: acceso. */
+.modal-body.modal-lg { max-width: 900px; }
+
+
+/* Selector: .modal-header | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: acceso. */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+
+/* Selector: .modal-title | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: acceso. */
+.modal-title { font-size: 1.125rem; font-weight: 700; }
+
+
+/* Selector: .modal-close | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: acceso. */
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.125rem;
+    color: var(--gray-dark);
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+}
+
+
+/* Selector: .modal-close:hover | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: acceso. */
+.modal-close:hover { background-color: var(--gray-50); }
+
+
+/* Selector: .alert | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.alert {
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+
+/* Selector: .alert ul | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.alert ul { margin: 0.375rem 0 0 1.125rem; }
+
+/* Selector: .alert-error | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.alert-error { background-color: var(--danger-bg); color: var(--danger); }
+
+/* Selector: .alert-success | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.alert-success { background-color: var(--success-bg); color: var(--success); }
+
+/* Selector: .alert-warning | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.alert-warning { background-color: var(--warning-bg); color: var(--warning); }
+
+/* Aviso breve en la esquina (reemplaza a los alert del navegador) */
+
+/* Selector: .toast | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.toast {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 300;
+    max-width: 380px;
+    background-color: var(--black);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 0.875rem 1.125rem;
+    font-size: 0.875rem;
+    white-space: pre-line;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Selector: .toast.toast-error | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.toast.toast-error { background-color: var(--danger); }
+
+/* ==========================================================================
+   9. COMPONENTES DE MÓDULOS
+   ========================================================================== */
+
+/* Pestañas del tablero de eventos (futuros / presentes / pasados) */
+
+/* Selector: .tabs-nav | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.tabs-nav {
+    display: inline-flex;
+    gap: 0.25rem;
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius);
+    padding: 0.25rem;
+    margin-bottom: 1rem;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+
+/* Selector: .tab-btn | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.tab-btn {
+    background: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gray-dark);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+
+/* Selector: .tab-btn:hover | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.tab-btn:hover { color: var(--black); }
+
+/* Selector: .tab-btn.active | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.tab-btn.active { background-color: var(--brand); color: var(--white); }
+
+
+/* Selector: .tab-count | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.tab-count {
+    display: inline-block;
+    margin-left: 0.375rem;
+    padding: 0 0.4375rem;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    background-color: var(--gray-light);
+    color: var(--black);
+}
+
+
+/* Selector: .tab-btn.active .tab-count | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.tab-btn.active .tab-count { background-color: rgba(255, 255, 255, 0.25); color: var(--white); }
+
+/* Total de la rúbrica */
+
+/* Selector: .rubric-total | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.rubric-total { margin-top: 1rem; }
+
+/* Selector: .rubric-total-text | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.rubric-total-text { display: flex; justify-content: space-between; font-size: 0.875rem; color: var(--gray-dark); }
+
+/* Mi cuenta */
+
+/* Selector: .account-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.account-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+
+/* Selector: .info-list | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.info-list {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 0.625rem 1rem;
+    font-size: 0.9375rem;
+}
+
+
+/* Selector: .info-list dt | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.info-list dt { color: var(--gray-dark); font-weight: 500; }
+
+/* Selector: .info-list dd | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.info-list dd { font-weight: 600; word-break: break-word; }
+
+
+/* Selector: .permission-list | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.permission-list { list-style: none; font-size: 0.875rem; }
+
+/* Selector: .permission-list li | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.permission-list li { padding: 0.375rem 0; border-bottom: 1px solid var(--gray-light); }
+
+/* Selector: .permission-list li:last-child | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.permission-list li:last-child { border-bottom: none; }
+
+/* Selector: .permission-list li::before | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.permission-list li::before { content: "✓ "; color: var(--success); font-weight: 700; }
+
+/* Roles y permisos: tarjetas de rol + matriz */
+
+/* Selector: .role-cards | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.role-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+
+/* Selector: .role-card | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.role-card {
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius);
+    padding: 0.875rem 1rem;
+}
+
+
+/* Selector: .role-card.is-current | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.role-card.is-current { border: 2px solid var(--brand); }
+
+/* Selector: .role-card-name | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.role-card-name { font-weight: 700; color: var(--brand); }
+
+/* Selector: .role-card-desc | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.role-card-desc { font-size: 0.8125rem; color: var(--gray-dark); margin-top: 0.25rem; }
+
+/* Selector: .role-card-count | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.role-card-count { font-size: 0.75rem; font-weight: 600; margin-top: 0.5rem; }
+
+
+/* Selector: .matrix-table th.role-col,
+.matrix-table td.role-col | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.matrix-table th.role-col,
+.matrix-table td.role-col { text-align: center; width: 104px; }
+
+
+/* Selector: .matrix-table th.is-current,
+.matrix-table td.is-current | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.matrix-table th.is-current,
+.matrix-table td.is-current { background-color: var(--brand-light); }
+
+
+/* Selector: .matrix-table .module-row td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.matrix-table .module-row td {
+    background-color: var(--gray-50);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    color: var(--brand);
+}
+
+
+/* Selector: .mark-yes | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.mark-yes { color: var(--success); font-weight: 700; font-size: 1rem; }
+
+/* Selector: .mark-no | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.mark-no { color: var(--gray); }
+
+/* ==========================================================================
+   10. CONSTANCIA E IMPRESIÓN
+   ========================================================================== */
+
+/* Selector: .certificate-sheet | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.certificate-sheet {
+    background-color: var(--white);
+    border: 6px double var(--brand);
+    padding: 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+
+/* Selector: .certificate-header | Cabecera y marca del portal. Archivo: acceso. */
+.certificate-header {
+    border-bottom: 2px solid var(--brand);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+
+/* Selector: .certificate-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.certificate-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--brand);
+}
+
+
+/* Selector: .certificate-body | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.certificate-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 3rem;
+}
+
+
+/* Selector: .certificate-student | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.certificate-student {
+    display: block;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--brand);
+    text-decoration: underline;
+    margin: 1rem 0;
+}
+
+
+/* Selector: .certificate-signatures | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.certificate-signatures {
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+    margin-top: 4rem;
+}
+
+
+/* Selector: .signature-line | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.signature-line {
+    border-top: 1px solid var(--gray);
+    width: 220px;
+    padding-top: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* La impresión usa #print-root (ver printDocument en script.js) */
+
+
+/* ==========================================================================
+   11. ADAPTACIÓN A CELULAR
+   ========================================================================== */
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media (max-width: 860px) {
+    .content { padding: 1.25rem 1rem 2.5rem; }
+    .topbar-subtitle, .topbar-user-role { display: none; }
+    /* El menú lateral se vuelve un panel desplegable: ver sección 16 */
+}
+
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media (max-width: 640px) {
+    .form-grid, .inline-form, .password-rules { grid-template-columns: 1fr; }
+    .auth-card { padding: 1.5rem 1.25rem; }
+    .info-list { grid-template-columns: 1fr; gap: 0.125rem; }
+    .info-list dd { margin-bottom: 0.5rem; }
+    .topbar-title { font-size: 0.875rem; }
+    .topbar-user-text { display: none; }
+    .certificate-sheet { padding: 1.5rem; }
+}
+
+/* ==========================================================================
+   12. CATÁLOGO, LOGOS Y GALERÍA
+   ========================================================================== */
+
+/* Selector: .activity-card-top | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-card-top { display: flex; gap: 0.875rem; align-items: center; }
+
+/* Selector: .activity-card-top .activity-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-card-top .activity-title { margin: 0.25rem 0 0; }
+
+/* Logo de cada actividad (o espacio reservado con iniciales) */
+
+/* Selector: .activity-logo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-logo {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: var(--radius);
+    object-fit: contain;
+    background-color: var(--white);
+}
+
+
+/* Selector: .activity-logo.is-empty | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-logo.is-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--gray);
+    color: var(--gray-dark);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    background-color: var(--gray-50);
+}
+
+
+/* Selector: .activity-logo.sm | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-logo.sm { width: 32px; height: 32px; font-size: 0.6875rem; border-width: 1px; }
+
+/* Si existe la imagen cubre las iniciales; si no existe, se quita y quedan ellas */
+
+/* Selector: .activity-logo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-logo { position: relative; overflow: hidden; }
+
+/* Selector: .activity-logo img | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-logo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: var(--white);
+}
+
+/* Selector: .activity-logo.lg | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-logo.lg { width: 96px; height: 96px; font-size: 1.375rem; }
+
+
+/* Selector: .table-activity | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.table-activity { display: flex; align-items: center; gap: 0.625rem; }
+
+/* Grupos dentro de la tarjeta de actividad */
+
+/* Selector: .group-list | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.group-list { list-style: none; border-top: 1px solid var(--gray-light); }
+
+
+/* Selector: .group-row | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.group-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px solid var(--gray-light);
+    font-size: 0.875rem;
+}
+
+
+/* Selector: .group-row-side | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.group-row-side { flex-shrink: 0; }
+
+/* Selector: .group-row-side | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.group-row-side { display: flex; align-items: center; gap: 0.625rem; }
+
+/* Selector: .group-seats | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.group-seats { font-size: 0.75rem; font-weight: 600; color: var(--gray-dark); }
+
+/* Selector: .group-seats.is-full | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.group-seats.is-full { color: var(--danger); }
+
+/* Galería */
+
+/* Selector: .gallery-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+
+/* Selector: .gallery-item | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.gallery-item {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: var(--gray-50);
+    position: relative;
+}
+
+
+/* Selector: .gallery-item img | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+
+/* Selector: .gallery-item figcaption | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.gallery-item figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 0.375rem 0.625rem;
+    font-size: 0.75rem;
+    color: var(--white);
+    background: rgba(0, 0, 0, 0.55);
+}
+
+
+/* Selector: .gallery-item.is-empty | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.gallery-item.is-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--gray);
+    color: var(--gray-dark);
+    font-size: 0.8125rem;
+}
+
+/* Formulario de logo y galería */
+
+/* Selector: .media-logo-row | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.media-logo-row { display: flex; gap: 1rem; align-items: flex-start; }
+
+/* Selector: .file-control | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.file-control { height: auto; padding: 0.5rem; }
+
+
+/* Selector: .link-button | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   13. CÓMO LLEGAR (MAPA)
+   ========================================================================== */
+
+/* Selector: .map-layout | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+
+/* Selector: .map-card | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-card { padding: 0.75rem; }
+
+/* Pestañas para cambiar entre el plantel y la Unidad Deportiva */
+
+/* Selector: .map-tabs | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+
+/* Selector: .map-tab | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--gray-light);
+    border-radius: 999px;
+    background-color: var(--white);
+    color: var(--brand);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Selector: .map-tab:hover | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-tab:hover { background-color: var(--brand-50); }
+
+/* Selector: .map-tab.active | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-tab.active { background-color: var(--brand); border-color: var(--brand); color: var(--white); }
+
+/* Selector: .map-tab-count | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-tab-count {
+    min-width: 1.5rem;
+    padding: 0 0.375rem;
+    border-radius: 999px;
+    background-color: var(--brand-light);
+    color: var(--brand);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+/* Selector: .map-tab.active .map-tab-count | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-tab.active .map-tab-count { background-color: var(--white); }
+
+/* Selector: .map-beta | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-beta {
+    display: inline-block;
+    padding: 0 0.375rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--warning-bg);
+    color: var(--warning);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* Lienzo del mapa: imagen + capa de ruta (SVG) + pines (HTML).
+   Todo se posiciona en % para adaptarse a cualquier pantalla. */
+
+/* Selector: .map-canvas | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-canvas {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: var(--brand-50);
+    cursor: default;
+}
+
+
+/* Selector: .map-image | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-image { display: block; width: 100%; height: auto; user-select: none; }
+
+/* Sin imagen todavía: cuadrícula de prueba con proporción 4:3 */
+
+/* Selector: .map-canvas.is-empty | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-canvas.is-empty {
+    aspect-ratio: 4 / 3;
+    border: 2px dashed var(--gray);
+    background-image:
+        linear-gradient(var(--gray-light) 1px, transparent 1px),
+        linear-gradient(90deg, var(--gray-light) 1px, transparent 1px);
+    background-size: 5% 6.6667%;
+}
+
+
+/* Selector: .map-canvas.is-empty::before | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-canvas.is-empty::before {
+    content: "Aquí va la imagen del mapa (img/mapa-campus.png)";
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gray-dark);
+    background-color: var(--white);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+
+/* Selector: .map-overlay | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: acceso. */
+.map-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Línea de la ruta: contorno blanco para que se vea sobre cualquier imagen */
+
+/* Selector: .map-route-casing | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-route-casing { fill: none; stroke: var(--white); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+
+
+/* Selector: .map-route | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-route {
+    fill: none;
+    stroke: var(--brand);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 2 12;
+    animation: route-flow 1.2s linear infinite;
+}
+
+
+/* Bloque @keyframes: Animación; cambios deben respetar preferencia de movimiento. Respetar cascada y precedencia. */
+@keyframes route-flow { to { stroke-dashoffset: -14; } }
+
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media (prefers-reduced-motion: reduce) {
+    .map-route { animation: none; }
+}
+
+/* Pines numerados */
+
+/* Selector: .map-pin | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid var(--white);
+    background-color: var(--brand);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+
+/* Selector: .map-pin:hover | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-pin:hover { transform: translate(-50%, -50%) scale(1.12); }
+
+/* Selector: .map-pin.is-dimmed | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-pin.is-dimmed { opacity: 0.45; }
+
+/* Pin del destino: más grande, con forma de gota */
+
+/* Selector: .map-pin.is-selected | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.map-pin.is-selected {
+    width: 38px;
+    height: 38px;
+    font-size: 0.875rem;
+    border-radius: 50% 50% 50% 0;
+    transform: translate(-50%, -100%) rotate(-45deg);
+    z-index: 2;
+}
+
+
+/* Selector: .map-pin.is-selected:hover | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.map-pin.is-selected:hover { transform: translate(-50%, -100%) rotate(-45deg) scale(1.08); }
+
+/* Marca de la entrada */
+
+/* Selector: .map-entrance | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-entrance {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background-color: var(--black);
+    color: var(--white);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+
+/* Selector: .map-caption | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 0.25rem 0.25rem;
+    font-size: 0.875rem;
+}
+
+
+/* Selector: .map-legend | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-legend { display: flex; gap: 0.875rem; font-size: 0.75rem; color: var(--gray-dark); }
+
+/* Selector: .map-legend span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-legend span { display: inline-flex; align-items: center; gap: 0.375rem; }
+
+/* Selector: .legend-dot | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+/* Selector: .legend-entrance | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.legend-entrance { background-color: var(--black); }
+
+/* Selector: .legend-pin | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.legend-pin { background-color: var(--brand); }
+
+/* Selector: .legend-line | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.legend-line { width: 20px; border-top: 3px dotted var(--brand); display: inline-block; }
+
+
+/* Selector: .place-list | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.place-list { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+
+
+/* Selector: .place-item | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.place-item {
+    width: 100%;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    text-align: left;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem;
+    cursor: pointer;
+}
+
+
+/* Selector: .place-item:hover | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.place-item:hover { background-color: var(--gray-50); }
+
+/* Selector: .place-item.active | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.place-item.active { background-color: var(--brand-light); border-color: var(--brand); }
+
+/* Selector: .place-item strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.place-item strong { display: block; font-size: 0.875rem; }
+
+/* Selector: .place-item small | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.place-item small { display: block; color: var(--gray-dark); font-size: 0.75rem; }
+
+
+/* Selector: .place-pin | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.place-pin {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--brand);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Selector: .btn.is-disabled | Botón de acción; evento se asigna en JavaScript. Archivo: acceso. */
+.btn.is-disabled { opacity: 0.55; pointer-events: none; }
+
+/* ==========================================================================
+   14. CONTACTO Y REDES (pie de página en todas las secciones)
+   ========================================================================== */
+
+/* Selector: .site-footer | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.site-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--gray-light);
+}
+
+
+/* Selector: .auth-contact | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.auth-contact { width: 100%; max-width: 720px; margin-top: 0; }
+
+
+/* Selector: .footer-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.footer-title { font-size: 0.8125rem; font-weight: 700; color: var(--gray-dark); margin-bottom: 0.75rem; }
+
+
+/* Selector: .contact-links | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.contact-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.5rem;
+}
+
+
+/* Selector: .contact-link | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.contact-link {
+    display: flex;
+    gap: 0.625rem;
+    align-items: center;
+    padding: 0.625rem 0.75rem;
+    background-color: var(--white);
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+    color: var(--black);
+    text-decoration: none;
+    min-width: 0;
+}
+
+
+/* Selector: a.contact-link:hover | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+a.contact-link:hover { border-color: var(--brand); }
+
+/* Selector: .contact-link > span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.contact-link > span { min-width: 0; overflow: hidden; }
+
+/* Selector: .contact-link strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.contact-link strong { display: block; font-size: 0.8125rem; color: var(--brand); }
+
+/* Selector: .contact-link small | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.contact-link small { display: block; font-size: 0.75rem; color: var(--gray-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Selector: .contact-link.is-disabled | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.contact-link.is-disabled { opacity: 0.7; cursor: default; }
+
+/* Selector: .contact-icon | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.contact-icon { width: 22px; height: 22px; flex-shrink: 0; color: var(--brand); }
+
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media (max-width: 860px) {
+    .map-layout { grid-template-columns: 1fr; }
+    .account-grid { grid-template-columns: 1fr; }
+    .map-pin { width: 24px; height: 24px; font-size: 0.6875rem; border-width: 2px; }
+    .map-pin.is-selected { width: 30px; height: 30px; }
+}
+
+/* Selector: .map-pin span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.map-pin span { display: inline-block; }
+
+/* Selector: .map-pin.is-selected span | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.map-pin.is-selected span { transform: rotate(45deg); }
+
+/* ==========================================================================
+   15. AJUSTES DE LA REUNIÓN CON EL CLIENTE
+   ========================================================================== */
+
+/* Día y horario resaltados: lo más visible de cada grupo (requisitos 9-11) */
+
+/* Selector: .group-info | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.group-info { display: flex; flex-direction: column; gap: 0.125rem; }
+
+/* Selector: .group-when | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.group-when { display: inline-flex; align-items: center; gap: 0.5rem; }
+
+
+/* Selector: .day-chip | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.day-chip {
+    display: inline-block;
+    background-color: var(--brand);
+    color: var(--white);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+
+/* Selector: .group-time | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.group-time { font-size: 1.0625rem; font-weight: 700; color: var(--black); letter-spacing: 0.01em; white-space: nowrap; }
+
+/* Selector: .group-label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.group-label { font-size: 0.75rem; color: var(--gray-dark); }
+
+/* Selector: .group-when.is-large .day-chip | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.group-when.is-large .day-chip { font-size: 1rem; padding: 0.25rem 0.75rem; }
+
+/* Selector: .group-when.is-large .group-time | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.group-when.is-large .group-time { font-size: 1.5rem; }
+
+/* Imagen representativa arriba de la tarjeta (requisitos 12 y 42) */
+
+/* Selector: .activity-cover | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-cover {
+    display: block;
+    width: calc(100% + 2.25rem);
+    margin: -1.125rem -1.125rem 0.25rem;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+
+/* Selector: .activity-cover | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-cover { position: relative; overflow: hidden; }
+
+/* Selector: .activity-cover img | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+
+/* Selector: .activity-cover.is-empty | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.activity-cover.is-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--brand-50);
+    background-image: repeating-linear-gradient(45deg, transparent 0 12px, rgba(27, 57, 106, 0.05) 12px 24px);
+    border-bottom: 1px dashed var(--gray);
+    color: var(--gray-dark);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+/* Encabezado de sección con color o imagen institucional (requisito 13) */
+
+/* Selector: .page-hero | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.page-hero {
+    background-color: var(--brand);
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+}
+
+
+/* Selector: .page-hero p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.page-hero p { color: rgba(255, 255, 255, 0.88); }
+
+/* Selector: .page-hero.has-image | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.page-hero.has-image { padding: 2.75rem 1.75rem; }
+
+/* Pantalla de confirmación e inscripción completada */
+
+/* Selector: .confirm-box | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.confirm-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    background-color: var(--brand-50);
+    border: 1px solid var(--brand-light);
+    border-radius: var(--radius);
+    padding: 1rem 1.125rem;
+    margin-bottom: 1rem;
+}
+
+
+/* Selector: .confirm-activity | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.confirm-activity { display: flex; align-items: center; gap: 0.625rem; font-size: 1.0625rem; }
+
+/* Selector: .info-list.compact | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.info-list.compact { grid-template-columns: 110px 1fr; font-size: 0.875rem; gap: 0.375rem 0.75rem; }
+
+
+/* Selector: .done-header | Cabecera y marca del portal. Archivo: acceso. */
+.done-header { text-align: center; margin-bottom: 1rem; }
+
+/* Selector: .done-header h3 | Cabecera y marca del portal. Archivo: acceso. */
+.done-header h3 { font-size: 1.375rem; margin-top: 0.5rem; }
+
+
+/* Selector: .done-icon | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.done-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background-color: var(--success);
+    color: var(--white);
+    font-size: 1.75rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Opciones de cambio de grupo */
+
+/* Selector: .option-list | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.option-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+
+/* Selector: .option-item | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.option-item {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+    padding: 0.625rem 0.75rem;
+    cursor: pointer;
+}
+
+
+/* Selector: .option-item:has(input:checked) | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.option-item:has(input:checked) { border-color: var(--brand); background-color: var(--brand-50); }
+
+/* Selector: .option-item.is-disabled | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.option-item.is-disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Selector: .option-item input | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.option-item input { accent-color: var(--brand); width: 16px; height: 16px; }
+
+/* Selector: .option-item small | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.option-item small { display: block; color: var(--gray-dark); font-size: 0.75rem; margin-top: 0.125rem; }
+
+/* Aviso de captura abierta o cerrada (requisitos 22, 49 y 50) */
+
+/* Selector: .capture-status | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.capture-status {
+    border-radius: var(--radius-sm);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+
+/* Selector: .capture-status:empty | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.capture-status:empty { display: none; }
+
+/* Selector: .capture-status.is-open | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.capture-status.is-open { background-color: var(--success-bg); color: var(--success); }
+
+/* Selector: .capture-status.is-closed | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.capture-status.is-closed { background-color: var(--danger-bg); color: var(--danger); }
+
+
+/* Selector: .calendar-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0 1rem;
+}
+
+/* Tablas de reportes */
+
+/* Selector: .report-table .module-row td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.report-table .module-row td { background-color: var(--gray-50); font-weight: 700; color: var(--brand); }
+
+/* Selector: .report-table .subtotal-row td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.report-table .subtotal-row td { font-weight: 700; background-color: var(--brand-50); }
+
+/* Selector: .report-table .total-row td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.report-table .total-row td { font-weight: 700; background-color: var(--brand); color: var(--white); }
+
+/* --------------------------------------------------------------------------
+   Impresión: listas, constancias, comprobantes y reportes
+   Solo se imprime #print-root; cada .print-page va en su propia hoja.
+   -------------------------------------------------------------------------- */
+
+/* Selector: #print-root | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+#print-root { display: none; }
+
+
+/* Selector: .print-header | Cabecera y marca del portal. Archivo: acceso. */
+.print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--brand);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.8125rem;
+}
+
+
+/* Selector: .print-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.print-title { font-size: 1.125rem; font-weight: 700; color: var(--brand); text-transform: uppercase; }
+
+
+/* Selector: .print-info, .print-table | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.print-info, .print-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin-bottom: 1rem; }
+
+/* Selector: .print-info th | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.print-info th { text-align: left; width: 16%; color: var(--gray-dark); padding: 0.25rem 0.375rem; }
+
+/* Selector: .print-info td | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.print-info td { padding: 0.25rem 0.375rem; font-weight: 600; }
+
+/* Selector: .print-table th, .print-table td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.print-table th, .print-table td { border: 1px solid #555; padding: 0.3rem 0.375rem; text-align: left; }
+
+/* Selector: .print-table th | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.print-table th { background-color: #eee; }
+
+/* Selector: .print-table .date-col | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.print-table .date-col { width: 4.2%; text-align: center; font-size: 0.5625rem; }
+
+/* Selector: .print-table.report td:not(:first-child), .print-table.report th:not(:first-child) | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.print-table.report td:not(:first-child), .print-table.report th:not(:first-child) { text-align: center; }
+
+/* Selector: .print-table.report .cat td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.print-table.report .cat td { background-color: #eee; font-weight: 700; }
+
+/* Selector: .print-table.report .sub td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: acceso. */
+.print-table.report .sub td { font-weight: 700; }
+
+/* Selector: .print-doc h3 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.print-doc h3 { font-size: 0.9375rem; margin: 1rem 0 0.5rem; }
+
+
+/* Selector: .print-sign | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.print-sign {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    font-size: 0.75rem;
+}
+
+
+/* Selector: .print-sign span:first-child | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.print-sign span:first-child { border-top: 1px solid #333; padding-top: 0.25rem; width: 240px; text-align: center; }
+
+
+/* Bloque @page: Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Respetar cascada y precedencia. */
+@page landscape-sheet { size: letter landscape; margin: 1cm; }
+
+/* Selector: .print-list | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.print-list { page: landscape-sheet; }
+
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media print {
+    body.print-mode > *:not(#print-root) { display: none !important; }
+    body.print-mode #print-root { display: block; }
+    body.print-mode { background: var(--white); }
+    .print-page { break-after: page; }
+    .print-page:last-child { break-after: auto; }
+    .certificate-sheet.print-page { margin-top: 1cm; }
+}
+
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media (max-width: 640px) {
+    .group-row { flex-wrap: wrap; }
+    .group-row-side { width: 100%; justify-content: space-between; }
+    .page-hero { padding: 1.25rem; }
+}
+
+
+/* Selector: .place-pin.is-pending | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.place-pin.is-pending { background-color: var(--gray); }
+
+/* Selector: img | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+img { max-width: 100%; }
+
+/* ==========================================================================
+   16. DISEÑO RESPONSIVO (celular y tableta)
+   - Hasta 860 px: menú lateral desplegable con el botón de tres líneas.
+   - Hasta 640 px: tablas en forma de tarjetas, botones a lo ancho,
+     ventanas emergentes desde abajo y textos de 16 px en formularios
+     (evita el zoom automático del iPhone).
+   ========================================================================== */
+
+/* Botón de menú (oculto en computadora) */
+
+/* Selector: .menu-toggle | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    padding: 0 9px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+
+/* Selector: .menu-toggle span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.menu-toggle span { display: block; height: 2px; background-color: var(--white); border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease; }
+
+/* Selector: .sidebar-open .menu-toggle span:nth-child(1) | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: acceso. */
+.sidebar-open .menu-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+
+/* Selector: .sidebar-open .menu-toggle span:nth-child(2) | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: acceso. */
+.sidebar-open .menu-toggle span:nth-child(2) { opacity: 0; }
+
+/* Selector: .sidebar-open .menu-toggle span:nth-child(3) | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: acceso. */
+.sidebar-open .menu-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+
+/* Selector: .sidebar-backdrop | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: acceso. */
+.sidebar-backdrop { display: none; }
+
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media (max-width: 860px) {
+    .menu-toggle { display: inline-flex; }
+
+    .sidebar {
+        position: fixed;
+        top: var(--topbar-height);
+        bottom: 0;
+        left: 0;
+        z-index: 150;
+        width: min(290px, 85vw);
+        overflow-y: auto;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .sidebar-open .sidebar { transform: translateX(0); box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15); }
+
+    .sidebar-backdrop {
+        position: fixed;
+        inset: var(--topbar-height) 0 0 0;
+        z-index: 140;
+        background-color: rgba(0, 0, 0, 0.35);
+    }
+
+    .sidebar-open .sidebar-backdrop { display: block; }
+    .nav-item { padding: 0.75rem; }
+
+    .topbar { padding: 0 0.75rem; }
+    .topbar-brand { gap: 0.5rem; }
+    .topbar-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-brand, .topbar-brand > div:last-child { min-width: 0; }
+    .page-hero { padding: 1.25rem; }
+}
+
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media (prefers-reduced-motion: reduce) {
+    .sidebar, .menu-toggle span { transition: none; }
+}
+
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media (max-width: 640px) {
+    /* Formularios y botones */
+    .form-control { font-size: 16px; }
+    .page-header { flex-direction: column; align-items: stretch; }
+    .page-header > .btn, .page-actions { width: 100%; }
+    .page-actions .btn { flex: 1 1 auto; }
+    .filters { flex-direction: column; }
+    .filters .form-control, .filters select.form-control { width: 100%; min-width: 0; }
+    .filters .page-actions .btn { flex: 1; }
+    .context-bar { flex-direction: column; align-items: stretch; }
+    .context-bar .form-control { max-width: none; }
+    .form-actions { flex-direction: column-reverse; }
+    .form-actions .btn { width: 100%; }
+    .card-header .btn { width: 100%; }
+
+    /* Indicadores en dos columnas */
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+    .kpi-value { font-size: 1.375rem; }
+    .welcome-banner { flex-direction: column; align-items: stretch; }
+    .welcome-stat { width: 100%; }
+
+    /* Ventanas emergentes desde la parte de abajo */
+    .modal-overlay { align-items: flex-end; padding: 0; }
+    .modal-body, .modal-body.modal-lg { max-width: none; max-height: 92vh; border-radius: 16px 16px 0 0; padding: 1.25rem 1rem; }
+
+    /* Tablas como tarjetas: cada celda muestra el nombre de su columna */
+    .table-wrapper { border: none; overflow: visible; }
+    .data-table thead { display: none; }
+    .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+    .data-table tr {
+        background-color: var(--white);
+        border: 1px solid var(--gray-light);
+        border-radius: var(--radius-sm);
+        padding: 0.375rem 0.75rem;
+        margin-bottom: 0.625rem;
+    }
+    .data-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        text-align: right;
+        border: none;
+        padding: 0.375rem 0;
+        white-space: normal;
+    }
+    .data-table td::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        max-width: 45%;
+        text-align: left;
+        font-size: 0.75rem;
+        font-weight: 600;
+        font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+        color: var(--gray-dark);
+    }
+    .data-table td:not([data-label])::before { content: none; }
+    .data-table td[colspan] { display: block; text-align: center; }
+    .data-table td:last-child { flex-wrap: wrap; justify-content: flex-end; }
+    .data-table td .btn + .btn { margin-left: 0; }
+    .data-table td .form-control { margin: 0 !important; }
+    .data-table tr.module-row { background-color: transparent; border: none; padding: 0.5rem 0 0; margin: 0; }
+    .data-table tr.module-row td { background: none; padding: 0; text-align: left; }
+    .report-table .subtotal-row td, .report-table .total-row td { background: none; color: inherit; }
+    .report-table tr.total-row { background-color: var(--brand); color: var(--white); }
+    .report-table tr.total-row td::before { color: rgba(255, 255, 255, 0.85); }
+
+    /* Los reportes se quedan como TABLA en celular: se leen comparando columnas
+       (mujeres, hombres, total). Si no caben, la tabla se desliza de lado. */
+    .table-wrapper.report-wrapper { overflow-x: auto; border: 1px solid var(--gray-light); }
+    .data-table.report-table { display: table; font-size: 0.8125rem; }
+    .data-table.report-table thead { display: table-header-group; }
+    .data-table.report-table tbody { display: table-row-group; }
+    .data-table.report-table tr { display: table-row; border: none; border-radius: 0; padding: 0; margin: 0; }
+    .data-table.report-table th, .data-table.report-table td {
+        display: table-cell; width: auto; padding: 0.5rem 0.5rem;
+        border-bottom: 1px solid var(--gray-light); white-space: nowrap;
+    }
+    .data-table.report-table th { white-space: normal; }
+    .data-table.report-table td { text-align: left; }
+    .data-table.report-table td.text-center { text-align: center; }
+    .data-table.report-table td:first-child { white-space: normal; min-width: 8rem; }
+    .data-table.report-table td::before { content: none; }
+    .data-table.report-table tr.module-row td { background-color: var(--gray-50); padding: 0.5rem; }
+    .data-table.report-table .subtotal-row td { background-color: var(--brand-50); }
+    .data-table.report-table tr.total-row td { background-color: var(--brand); color: var(--white); }
+    .matrix-table th.is-current, .matrix-table td.is-current { background: none; }
+
+    /* Mapa y contacto */
+    .map-caption { flex-direction: column; align-items: flex-start; }
+    .contact-links { grid-template-columns: 1fr; }
+    .group-when.is-large .group-time { font-size: 1.25rem; }
+}
+
+/* Pantallas muy angostas (menos de 380 px) */
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media (max-width: 380px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .logo-slot-sm { display: none; }
+    .btn-on-dark { padding: 0 0.625rem; }
+}
+
+/* ==========================================================================
+   17. SUPERVISIÓN Y BITÁCORA
+   ========================================================================== */
+
+/* Selector: .supervision-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.supervision-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+
+/* Selector: .supervision-grid .card | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.supervision-grid .card { margin-bottom: 1.25rem; }
+
+/* Selector: .progress-item | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.progress-item { margin-bottom: 1rem; }
+
+/* Selector: .progress-item:last-child | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.progress-item:last-child { margin-bottom: 0; }
+
+/* Selector: .progress-item-head | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.progress-item-head { display: flex; justify-content: space-between; font-size: 0.875rem; }
+
+/* Selector: .progress-item small | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.progress-item small { display: block; margin-top: 0.25rem; font-size: 0.75rem; }
+
+
+/* Selector: .log-list | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.log-list { list-style: none; font-size: 0.8125rem; }
+
+/* Selector: .log-list li | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.log-list li { display: flex; gap: 0.625rem; padding: 0.5rem 0; border-bottom: 1px solid var(--gray-light); }
+
+/* Selector: .log-list li:last-child | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.log-list li:last-child { border-bottom: none; }
+
+/* Selector: .log-list small | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.log-list small { display: block; color: var(--gray-dark); font-size: 0.75rem; margin-top: 0.125rem; }
+
+/* Selector: .log-dot | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.log-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--brand); margin-top: 0.375rem; flex-shrink: 0; }
+
+
+/* Selector: .capture-status.is-warning | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.capture-status.is-warning { background-color: var(--warning-bg); color: var(--warning); }
+
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media (max-width: 860px) {
+    .supervision-grid { grid-template-columns: 1fr; }
+}
+
+/* Identificador local cuando no se dispone del logotipo institucional. */
+
+/* Selector: .logo-slot.is-empty | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.logo-slot.is-empty { border:0; background:#183f77; }
+
+/* Selector: .logo-slot.is-empty .logo-slot-text | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: acceso. */
+.logo-slot.is-empty .logo-slot-text { color:#fff; font-size:0.8rem; }
+
+/* SGCC V20.11: anotación discreta para los apellidos opcionales del registro. */
+
+/* Selector: .optional-field | Campos de captura; las reglas finales se validan también en Java. Archivo: acceso. */
+.optional-field{font-size:.82em;font-weight:400;color:#64748b}
+
+/* SGCC V20.28 | Formularios accesibles también en la página de acceso. */
+:focus-visible { outline: 3px solid #225ca5; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important;
+    scroll-behavior: auto !important; }
+}
+
+/* SGCC V20.28.4: selector compacto de prefijos para inscripción provisional pública. */
+.sgcc-reg-phone{position:relative;min-width:0}.sgcc-reg-phone-row{display:flex;gap:8px;min-width:0}
+.sgcc-reg-phone-row #autore-prefijo{flex:0 0 84px;max-width:84px;text-align:center}
+.sgcc-reg-phone-row #autore-numero{flex:1 1 auto;min-width:0}
+.sgcc-reg-phone-sugerencias{position:absolute;z-index:40;left:0;right:0;top:100%;max-height:190px;
+ overflow-y:auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 4px 12px #172b4d20}
+.sgcc-reg-phone-sugerencias[hidden]{display:none}
+.sgcc-reg-phone-option{display:block;width:100%;padding:8px 12px;text-align:left;border:0;background:#fff;color:#183153;cursor:pointer}
+.sgcc-reg-phone-option:hover,.sgcc-reg-phone-option:focus{background:#e9f1fb;outline:2px solid #2a6cb0}
+
+/* V20.30.13 UI1 — Accesos separados. Editar aquí la ubicación del botón de nuevo ingreso.
+   El atributo hidden lo controla JS según el servidor; nunca es un control de seguridad. */
+#screen-login { position: relative; }
+#screen-login:has(#abrir-matricula-local:not([hidden])) { padding-top: 5.5rem; }
+#screen-login [hidden] { display: none !important; }
+.acceso-nuevo-esquina {
+    position: absolute; top: 1.25rem; right: clamp(1rem, 3vw, 2.5rem);
+    color: var(--brand); border-color: var(--brand); background: var(--white);
+    gap: .6rem; min-height: 44px;
+}
+.acceso-nuevo-esquina:hover { background: var(--brand-light); }
+.acceso-volver {
+    display: inline-block; border: 0; background: transparent; color: var(--brand);
+    font: inherit; font-size: .875rem; font-weight: 600; cursor: pointer;
+    padding: .5rem 0; margin-bottom: 1rem; text-align: left;
+}
+.acceso-volver:hover { text-decoration: underline; }
+.acceso-nuevo-esquina:focus-visible, .acceso-volver:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+#matricula-local-aviso:not(:empty) { color: var(--danger); margin: .75rem 0; font-size: .875rem; }
+@media (max-width: 480px) {
+    .acceso-nuevo-esquina { right: 1rem; top: 1rem; }
+    #screen-login:has(#abrir-matricula-local:not([hidden])) { padding-top: 5rem; }
+}
+
+/* UI13.4 | Zoom y desplazamiento solo en Unidad Deportiva; no altera el mapa del plantel. */
+.ud-map-shell{min-width:0;width:100%}
+.ud-map-zoom{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:.8rem;color:#52616c;margin:0 0 8px}
+.ud-map-zoom select{width:auto;padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;background:white;color:#1b3868}
+.ud-map-viewport{width:100%;overflow:auto;border-radius:8px;overscroll-behavior:contain}
+.ud-map-viewport.ud-ampliado{max-height:min(70vh,720px)}
+.ud-map-viewport>.map-canvas,.ud-map-viewport>.sgcc-mapa-lienzo{max-width:none;min-width:0}
+
+/* UI13.5: encabezados del directorio y separación del estado de ubicación. */
+.ud-directory-heading{padding:9px 5px 3px;color:var(--gray-dark);font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;}
+
+/* UI13.7: números del directorio coinciden con los pines del plano deportivo. */
+.ud-numbered-map .map-pin { width: 24px; height: 24px; border-width: 2px; font-size: 11px; padding: 0; background: #194b80; }
+.ud-numbered-map .map-pin.is-selected { z-index: 4; background: #194b80; width: 28px; height: 28px; }
+.ud-numbered-map .map-pin:focus-visible { outline: 2px solid #153b61; outline-offset: 2px; z-index: 5; }
+.ud-numbered-map .map-pin.is-dimmed { opacity: .6; }
+
+/* UI13.36 | Enlaces independientes del menú público. */
+a.nav-item{text-decoration:none;box-sizing:border-box}

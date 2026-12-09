@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  GUÍA SGCC UI13.39 | Documento HTML de Activación excepcional: SGCC · Activación excepcional. Contiene el marco y los recursos que necesita el navegador para iniciar esta vista.
+  Archivo: src/main/resources/static/vistas/activacion-excepcional/index.html
+  head contiene metadatos y estilos; body contiene la interfaz. id conecta un elemento con JS; class conecta con CSS; name identifica un dato del formulario.
+  No escribas registros de alumnos, cupos o actividades directamente en el HTML. Los datos llegan desde Java/SQL.
+  Identificadores de ejemplo: activacion, correo, sms, clave, clave2.
+  Recursos de ejemplo: /compartido/css/panel.css, /vistas/activacion-excepcional/css/activacion.css, /compartido/css/responsivo.css, /vistas/activacion-excepcional/js/activacion.js.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+
+
+
+<html lang="es"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGCC · Activación excepcional</title>
+<link rel="stylesheet" href="/compartido/css/panel.css">
+<link rel="stylesheet" href="/vistas/activacion-excepcional/css/activacion.css?v=ui13.38"><link rel="stylesheet" href="/compartido/css/responsivo.css?v=ui13.38">
+</head><body class="sgcc-cuenta-simple">
+<main><p>SGCC · TecNM Campus Chetumal</p><h1>Activa tu cuenta</h1>
+<p>Si el Departamento registró una inscripción excepcional, confirma los <strong>dos códigos</strong> recibidos y crea tu contraseña. Tu identidad académica se valida por separado.</p>
+<form id="activacion" autocomplete="off">
+<label for="correo">Código recibido por correo</label>
+<input id="correo" name="correo" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+<label for="sms">Código recibido por SMS</label>
+<input id="sms" name="sms" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+<label for="clave">Nueva contraseña</label>
+<input id="clave" name="clave" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+<label for="clave2">Confirmar contraseña</label>
+<input id="clave2" name="clave2" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+<button type="submit">Activar cuenta</button>
+</form><p id="mensaje" role="status" aria-live="polite"></p><p><a href="/">Volver a iniciar sesión</a></p></main>
+<script src="/vistas/activacion-excepcional/js/activacion.js?v=ui13.38"></script></body></html>

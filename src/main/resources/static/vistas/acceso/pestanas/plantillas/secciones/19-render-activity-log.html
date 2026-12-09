@@ -1,0 +1,40 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: mostrar actividad bitácora. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/19-render-activity-log.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/19-render-activity-log#fragmento-1, vistas/acceso/secciones/19-render-activity-log#renderActivityLog-1, vistas/acceso/secciones/19-render-activity-log#bar-1, vistas/acceso/secciones/19-render-activity-log#fragmento-2, vistas/acceso/secciones/19-render-activity-log#fragmento-3.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/19-render-activity-log.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/19-render-activity-log#fragmento-1 -->
+        <tr>
+            <td style="white-space: nowrap;">{{sgcc_0}}</td>
+            <td><strong>{{sgcc_1}}</strong></td>
+            <td>{{sgcc_2}}</td>
+            <td><span class="badge badge-info">{{sgcc_3}}</span></td>
+            <td>{{sgcc_4}}</td>
+        </tr><!-- SGCC:fin vistas/acceso/secciones/19-render-activity-log#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/19-render-activity-log#renderActivityLog-1 --><tr><td colspan="5" class="empty-state">No hay registros con esos filtros.</td></tr><!-- SGCC:fin vistas/acceso/secciones/19-render-activity-log#renderActivityLog-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/19-render-activity-log#bar-1 -->
+            <div class="progress-item">
+                <div class="progress-item-head"><span>{{sgcc_0}}</span><strong>{{sgcc_1}} de {{sgcc_2}}</strong></div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: {{sgcc_3}}%;"></div></div>
+                <small class="muted">{{sgcc_4}}</small>
+            </div><!-- SGCC:fin vistas/acceso/secciones/19-render-activity-log#bar-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/19-render-activity-log#fragmento-2 -->
+        <li>
+            <span class="log-dot"></span>
+            <div>
+                <strong>{{sgcc_0}}</strong> · {{sgcc_1}}
+                <small>{{sgcc_2}} · {{sgcc_3}}</small>
+            </div>
+        </li><!-- SGCC:fin vistas/acceso/secciones/19-render-activity-log#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/19-render-activity-log#fragmento-3 --><tr><td>{{sgcc_0}}</td><td class="text-center"><strong>{{sgcc_1}}</strong></td></tr><!-- SGCC:fin vistas/acceso/secciones/19-render-activity-log#fragmento-3 -->

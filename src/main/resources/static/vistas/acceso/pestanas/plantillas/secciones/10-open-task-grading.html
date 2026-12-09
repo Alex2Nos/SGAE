@@ -1,0 +1,107 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: abrir tarea grading. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/10-open-task-grading#fragmento-1, vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-1, vistas/acceso/secciones/10-open-task-grading#fragmento-2, vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-2, vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-1.
+  Identificadores de ejemplo: task-grade-{{sgcc_2}}.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/10-open-task-grading.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-1 -->
+            <tr>
+                <td style="font-family: monospace; font-weight: 700;">{{sgcc_0}}</td>
+                <td><strong>{{sgcc_1}}</strong></td>
+                <td style="text-align: center;">
+                    <input type="number" min="0" max="100" step="1" id="task-grade-{{sgcc_2}}" value="{{sgcc_3}}" class="form-control" style="width: 80px; text-align: center; margin: 0 auto; padding: 0.25rem;">
+                </td>
+            </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-1 --><tr><td colspan="3" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-2 -->
+        <tr>
+            <td style="font-family: monospace; font-weight: 700;">{{sgcc_0}}</td>
+            <td><strong>{{sgcc_1}}</strong></td>
+            <td style="text-align: center;">
+                <input type="number" min="0" max="100" step="1" id="task-grade-{{sgcc_2}}" value="{{sgcc_3}}" class="form-control" style="width: 80px; text-align: center; margin: 0 auto; padding: 0.25rem;">
+            </td>
+        </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-2 --><tr><td colspan="3" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-1 -->
+            <tr>
+                <th>Matrícula</th>
+                <th>Estudiante</th>
+                {{sgcc_0}}
+                <th style="text-align: center;">Final</th>
+            </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-3 -->
+                <tr>
+                    <td style="font-family: monospace; font-weight: 700;">{{sgcc_0}}</td>
+                    <td><strong>{{sgcc_1}}</strong></td>
+                    {{sgcc_2}}
+                    <td style="text-align: center;">{{sgcc_3}}</td>
+                </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-2 --><tr><td colspan="{{sgcc_0}}" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-3 -->
+        <tr>
+            <th>Matrícula</th>
+            <th>Estudiante</th>
+            {{sgcc_0}}
+            <th style="text-align: center;">Final</th>
+        </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-4 -->
+            <tr>
+                <td style="font-family: monospace; font-weight: 700;">{{sgcc_0}}</td>
+                <td><strong>{{sgcc_1}}</strong></td>
+                {{sgcc_2}}
+                <td style="text-align: center;">{{sgcc_3}}</td>
+            </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-4 --><tr><td colspan="{{sgcc_0}}" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-4 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-5 -->
+        <tr>
+            <td style="font-family: monospace;">{{sgcc_0}}</td>
+            <td><strong>{{sgcc_1}}</strong></td>
+            <td style="text-align: center;"><strong>{{sgcc_2}}</strong></td>
+            <td style="text-align: center; color: var(--warning-600); font-weight: 700;">{{sgcc_3}}</td>
+            <td style="text-align: center; color: var(--success-600); font-weight: 700;">{{sgcc_4}}</td>
+            <td><span class="badge {{sgcc_5}}">{{sgcc_6}}</span></td>
+        </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#fragmento-5 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherInventory-1 --><tr><td colspan="6" class="empty-state">No hay material registrado para {{sgcc_0}}.</td></tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherInventory-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#buildCertificateHTML-1 -->
+        <div class="certificate-sheet print-page">
+            <div class="certificate-header">
+                <h2 style="font-size: 0.875rem; text-transform: uppercase; color: var(--slate-500);">Instituto Tecnológico de Chetumal</h2>
+                <h1 class="certificate-title">Departamento de Actividades Extraescolares</h1>
+                <p style="font-size: 0.8125rem; font-weight: 700; margin-top: 0.5rem;">CONSTANCIA DE CUMPLIMIENTO DE CRÉDITO COMPLEMENTARIO</p>
+            </div>
+            <div class="certificate-body">
+                El que suscribe, Jefe del Departamento de Actividades Extraescolares, hace constar que el estudiante(a):
+                <span class="certificate-student">{{sgcc_0}} · N° CONTROL: {{sgcc_1}}</span>
+                ha cumplido satisfactoriamente su crédito complementario participando en la actividad de <strong style="text-transform: uppercase;">{{sgcc_2}} · Grupo {{sgcc_3}}</strong>, con horario <strong>{{sgcc_4}}</strong>, durante el periodo escolar <strong>{{sgcc_5}}</strong>, obteniendo una evaluación de <strong>{{sgcc_6}}/100</strong> y un porcentaje de asistencia del <strong>{{sgcc_7}}%</strong>.
+                <br><br>Se expide la presente el {{sgcc_8}}.
+            </div>
+            <div class="certificate-signatures">
+                <div class="signature-line">
+                    Ing. Carlos Gómez Silva<br>
+                    <span style="font-weight: 400; color: var(--slate-500);">Coordinador Extraescolar</span>
+                </div>
+                <div class="signature-line">
+                    Sello Digital de Validación<br>
+                    <span style="font-weight: 400; font-family: monospace; font-size: 0.625rem;">FOLIO: {{sgcc_9}}</span>
+                </div>
+            </div>
+        </div><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#buildCertificateHTML-1 -->

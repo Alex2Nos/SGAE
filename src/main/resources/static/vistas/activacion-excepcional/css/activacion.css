@@ -1,0 +1,16 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Activación excepcional: activacion. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/activacion-excepcional/css/activacion.css
+ * Ejemplos de selectores reales: body, main, label, input, button.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+/* UI13.16 | Apariencia de la activación excepcional. */
+
+ body{background:#eef2f8;color:#18263e;font-family:system-ui,sans-serif;margin:0}
+ main{max-width:510px;margin:6vh auto;padding:24px;background:#fff;border-radius:15px;box-shadow:0 8px 25px #122b4b18}
+ label{display:block;font-weight:600;margin:14px 0 5px}
+ input{display:block;width:100%;box-sizing:border-box;padding:11px;border:1px solid #bcc9dc;border-radius:7px}
+ button{margin-top:18px;background:#1d4178;color:#fff;border:0;border-radius:7px;padding:12px 20px;cursor:pointer}
+ button:disabled{opacity:.6} #mensaje{padding-top:12px;line-height:1.5}

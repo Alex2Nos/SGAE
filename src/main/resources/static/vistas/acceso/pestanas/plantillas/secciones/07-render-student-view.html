@@ -1,0 +1,39 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: mostrar estudiante view. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/07-render-student-view.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/07-render-student-view#renderStudentActivitiesGrid-1, vistas/acceso/secciones/07-render-student-view#fragmento-1, vistas/acceso/secciones/07-render-student-view#fragmento-2, vistas/acceso/secciones/07-render-student-view#fragmento-3, vistas/acceso/secciones/07-render-student-view#renderStudentHistory-1.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/07-render-student-view.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentActivitiesGrid-1 --><div class="card empty-state" style="grid-column: 1 / -1;">No hay oferta disponible en este momento.</div><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#renderStudentActivitiesGrid-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#fragmento-1 -->{{sgcc_0}}
+               <button onclick="openDropForm('{{sgcc_1}}')" class="btn btn-danger btn-sm">Darme de baja</button><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#fragmento-2 --><button onclick="openChangeGroupForm('{{sgcc_0}}')" class="btn btn-secondary btn-sm">Cambiar de grupo</button><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#fragmento-3 -->
+            <tr>
+                <td><strong>{{sgcc_0}}</strong><div class="muted">Grupo {{sgcc_1}} {{sgcc_2}}</div></td>
+                <td>{{sgcc_3}}</td>
+                <td>{{sgcc_4}}</td>
+                <td>{{sgcc_5}}</td>
+                <td>{{sgcc_6}}</td>
+                <td><span class="badge {{sgcc_7}}">{{sgcc_8}}</span></td>
+                <td>{{sgcc_9}}</td>
+            </tr><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentHistory-1 --><tr><td colspan="7" class="empty-state">Aún no tienes actividades registradas.</td></tr><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#renderStudentHistory-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-1 --><div class="panel empty-state">Aún no tienes constancias generadas. La Secretaría la emite cuando acreditas una actividad.</div><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-2 --><select class="form-control" style="width: auto;" onchange="selectedStudentCertificateId = this.value; renderStudentCertificate();">
+                {{sgcc_0}}
+           </select><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-3 -->{{sgcc_0}}<button onclick="printCertificate(selectedStudentCertificateId)" class="btn btn-primary">Imprimir o guardar PDF</button><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-3 -->

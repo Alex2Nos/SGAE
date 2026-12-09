@@ -1,0 +1,17 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: cargar catalogos persona SQL. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/03-cargar-catalogos-persona-sql#fragmento-1, vistas/acceso/secciones/03-cargar-catalogos-persona-sql#renderCatalogosSQL-1, vistas/acceso/secciones/03-cargar-catalogos-persona-sql#fragmento-2.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/03-cargar-catalogos-persona-sql.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/03-cargar-catalogos-persona-sql#fragmento-1 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}} a {{sgcc_2}}</td><td>{{sgcc_3}}</td><td><button class="btn btn-secondary btn-sm" onclick="editarPeriodoSQL({{sgcc_4}})">Modificar</button> <button class="btn btn-danger btn-sm" onclick="eliminarPeriodoSQL({{sgcc_5}})">Eliminar</button></td></tr><!-- SGCC:fin vistas/acceso/secciones/03-cargar-catalogos-persona-sql#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/03-cargar-catalogos-persona-sql#renderCatalogosSQL-1 --><tr><td colspan="4">Registra el primer periodo para crear grupos.</td></tr><!-- SGCC:fin vistas/acceso/secciones/03-cargar-catalogos-persona-sql#renderCatalogosSQL-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/03-cargar-catalogos-persona-sql#fragmento-2 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}} – {{sgcc_2}}</td><td><button class="btn btn-secondary btn-sm" onclick="editarTurnoSQL({{sgcc_3}})">Modificar</button> <button class="btn btn-danger btn-sm" onclick="eliminarTurnoSQL({{sgcc_4}})">Desactivar</button></td></tr><!-- SGCC:fin vistas/acceso/secciones/03-cargar-catalogos-persona-sql#fragmento-2 -->

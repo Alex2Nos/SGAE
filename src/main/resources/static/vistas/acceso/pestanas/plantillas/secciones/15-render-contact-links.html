@@ -1,0 +1,50 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: mostrar contact links. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/15-render-contact-links.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/15-render-contact-links#fragmento-1, vistas/acceso/secciones/15-render-contact-links#fragmento-2, vistas/acceso/secciones/15-render-contact-links#renderContactLinks-1, vistas/acceso/secciones/15-render-contact-links#fragmento-3, vistas/acceso/secciones/15-render-contact-links#fragmento-4.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/15-render-contact-links.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-1 --><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{sgcc_0}}</svg><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-2 --><span class="contact-link is-disabled" title="Enlace próximamente">{{sgcc_0}}</span><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#renderContactLinks-1 -->
+        <div class="footer-title">Contacto y redes del Departamento de Actividades Extraescolares</div>
+        <div class="contact-links">{{sgcc_0}}</div><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#renderContactLinks-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-3 -->
+        <div class="role-card {{sgcc_0}}">
+            <div class="role-card-name">{{sgcc_1}}{{sgcc_2}}</div>
+            <div class="role-card-desc">{{sgcc_3}}</div>
+            <div class="role-card-count">{{sgcc_4}} permisos</div>
+        </div><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-4 -->
+        <tr class="module-row"><td colspan="{{sgcc_0}}">{{sgcc_1}}</td></tr>
+        {{sgcc_2}}
+    <!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-5 -->
+            <tr>
+                <td>{{sgcc_0}}</td>
+                {{sgcc_1}}
+            </tr><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#fragmento-5 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#renderPermissionsMatrix-1 -->
+        <div class="role-cards">{{sgcc_0}}</div>
+        <div class="card">
+            <div class="table-wrapper">
+                <table class="data-table matrix-table">
+                    <thead>{{sgcc_1}}</thead>
+                    <tbody>{{sgcc_2}}</tbody>
+                </table>
+            </div>
+        </div><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#renderPermissionsMatrix-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#buildScheduleChip-1 --><span class="group-when {{sgcc_0}}"><span class="day-chip">{{sgcc_1}}</span><span class="group-time">{{sgcc_2}}</span></span><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#buildScheduleChip-1 -->
