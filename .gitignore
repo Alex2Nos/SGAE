@@ -1,0 +1,17 @@
+# SGCC V20.27: prevenir secretos y respaldos en repositorio
+.env
+.env.*
+!.env.example
+*.bak
+*.bacpac
+*.mdf
+*.ldf
+*.log
+/target/
+/.idea/
+/.vscode/settings.json
+*.class
+*.jar
+# No subir credenciales o archivos con datos de alumnos
+credenciales*.txt
+*contraseñas*.txt
