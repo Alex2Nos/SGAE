@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | DIAGNÓSTICO RÁPIDO
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+SI NO APARECE TU CAMBIO
+  1. Comprueba que abriste el proyecto correcto y guardaste con Ctrl+S.
+  2. Comprueba que estás viendo el puerto y la página correctos.
+  3. Ctrl+F5 en el navegador. Si el servidor sirve recursos empaquetados,
+     reinicia o recompila. No edites target/.
+  4. Si es un documento generado, modifica el marco o plantilla correspondiente
+     y ejecuta los dos generadores indicados en GUIA_DESDE_CERO.html.
+  5. F12 > Elements: selecciona el elemento y comprueba sus clases y estilos.
+
+SI UN BOTÓN NO FUNCIONA
+  F12 > Console: busca el primer error (archivo y línea).
+  F12 > Network: pulsa el botón y revisa si se envía una petición.
+  400: datos inválidos; 401: sesión no válida; 403: permiso insuficiente;
+  404: ruta/recurso no encontrado; 500: revisar registro del servidor.
+  Estos códigos orientan, no identifican por sí solos la causa exacta.
+  Busca la ruta en RUTAS_API.html, abre el controlador y sigue el servicio.
+  No desactives las validaciones, no cambies roles ni borres datos para probar.
+
+SI UN DATO NO APARECE
+  Comprueba filtros, periodo, estado y permisos. En Invitados, el mapa solo
+  lista grupos publicados/activos con ubicación; no agregar datos de ejemplo.
+  Si el registro sí existe, revisa la respuesta de la API y su renderizador.
+  Para problemas SQL, consulta docs/SGCC_BD_CONEXION.md y database/README.md.
+  No reinstales la base ni ejecutes migraciones sin una copia y autorización.
+
+SI CAMBIAS JAVA
+  Ejecuta .\mvnw.cmd clean test desde PowerShell y reinicia la aplicación.
+  Revisa la salida del servidor y prueba con una cuenta autorizada.
+
+AL TERMINAR
+  Revisa los cambios con el control de versiones o compáralos con el respaldo.
+  Conserva IDs, permisos, validaciones y los contratos de plantillas.
+  Documenta qué cambiaste, dónde y qué comprobaste.
+-->
+</body>
+</html>

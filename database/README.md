@@ -1,0 +1,59 @@
+# Inventario SQL — UI13.38
+
+No se modificó, eliminó ni movió ningún SQL. La numeración histórica y las rutas se conservan por compatibilidad. No ejecutar todos los archivos en secuencia.
+
+## Instalación nueva
+
+- `SGCC_BD_UI11_INSTALACION_COMPLETA.sql`: revisar antes de usar; no corresponde a un respaldo en tiempo real de JESS.
+
+## Diagnósticos / verificaciones (revisar antes de ejecutar)
+
+- `00_DIAGNOSTICO_PREVIO_SOLO_LECTURA.sql`
+- `12_DIAGNOSTICO_SOLO_LECTURA_V20_27.sql`
+- `14_CONSULTAR_GENEROS_SOLO_LECTURA_V20_28_1.sql`
+- `16_AUTOREGISTRO_ORDINARIO_DOBLE_VERIFICACION_V20_28_4.sql`
+- `17_DIAGNOSTICO_ALTA_ESTUDIANTE_SOLO_LECTURA.sql`
+- `18_DIAGNOSTICO_INTEGRAL_SOLO_LECTURA.sql`
+- `20_DIAGNOSTICO_CREDITOS_V20_29.sql`
+- `21_VERIFICACION_ENTREGA_SOLO_LECTURA.sql`
+- `23_DIAGNOSTICO_V20_30_SOLO_LECTURA.sql`
+- `26_DIAGNOSTICO_V20_30_7_SOLO_LECTURA.sql`
+- `28_DIAGNOSTICO_V20_30_8_SOLO_LECTURA.sql`
+- `30_DIAGNOSTICO_V20_30_9_SOLO_LECTURA.sql`
+- `32_DIAGNOSTICO_V20_30_10_SOLO_LECTURA.sql`
+- `34_DIAGNOSTICO_V20_30_11_SOLO_LECTURA.sql`
+- `35_VERIFICACION_V20_30_11_SOLO_LECTURA.sql`
+
+## Migraciones y operaciones históricas (requieren respaldo y autorización)
+
+- `05_SEDES_EXTERNAS_V20_9_PRERREQUISITO.sql`
+- `06_ALTAS_MASIVAS_Y_ACTIVACION_V20_12.sql`
+- `07_AUTOREGISTRO_CORREO_V20_13.sql`
+- `09_TRANSICION_MATRICULA_NOCONTROL_V20_15.sql`
+- `10_AUTORREGISTRO_SIN_PADRON_V20_20.sql`
+- `11_LUGARES_EXTERNOS_V20_26.sql`
+- `13_INCLUSION_MOVILIDAD_V20_28.sql`
+- `15_INVITACIONES_Y_TELEFONO_VERIFICADO_V20_28_3.sql`
+- `19_PADRON_CONTINUIDAD_CREDITOS_V20_29.sql`
+- `22_INTEGRIDAD_ACADEMICA_V20_30.sql`
+- `24_SGCC_DB_V20_30_6_ACTUALIZACION.sql`
+- `25_SGCC_DB_V20_30_7_ACTUALIZACION.sql`
+- `27_SGCC_DB_V20_30_8_ACTUALIZACION.sql`
+- `29_SGCC_DB_V20_30_9_ACTUALIZACION.sql`
+- `31_SGCC_DB_V20_30_10_ACTUALIZACION.sql`
+- `33_SGCC_DB_V20_30_11_ACTUALIZACION.sql`
+- `36_SGCC_DB_V20_30_13_ACTUALIZACION_UNICA.sql`
+- `37_SGCC_DB_V20_30_13_UI3_REGULARIZAR_ADMISION.sql`
+- `38_SGCC_DB_V20_30_13_UI4_PERIODOS.sql`
+- `39_SGCC_DB_V20_30_13_UI5_PROGRAMACION.sql`
+- `41_SGCC_BD_UI13_14_CREDITOS_CATALOGO.sql`
+- `42_SGCC_BD_UI13_24_SESIONES_CONJUNTAS.sql`
+- `43_SGCC_BD_UI13_25_NOMBRES_POR_TIPO.sql`
+- `44_REGISTRAR_SELECTIVOS_UI13_25.sql`
+- `45_RENUMERAR_SELECTIVOS_PREVIOS_UI13_25.sql`
+
+## Catálogos
+
+- `catalogos/tecnm_2026_anexo_1_225_registros.csv`
+
+Las guías de sesiones conjuntas y numeración por tipo se conservan en `docs/`. Los archivos `44` y `45` son propuestas opcionales relacionadas con selectivos, no parte de esta instalación.

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/html/administracion.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Html · Administracion
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `activacion.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/activacion.html [src/main/resources/static/vistas/administracion/activacion.html]
+
+Documento independiente de Administración: SGCC · Periodo de inscripciones. El atributo data-sgcc-pagina identifica el apartado activacion; el módulo del portal carga sus datos.
+
+**Ruta web:** `/vistas/administracion/activacion.html`. Generada desde index.html y tools/generar-paginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `padron.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/activacion/padron.html [src/main/resources/static/vistas/administracion/activacion/padron.html]
+
+Documento independiente de Administración: SGCC · Padrón institucional. La subruta activacion/padron identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/administracion/activacion/padron.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/css/subpaginas.css`, `/vistas/administracion/activacion.html`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `sin-control.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/activacion/sin-control.html [src/main/resources/static/vistas/administracion/activacion/sin-control.html]
+
+Documento independiente de Administración: SGCC · Acceso sin número de control. La subruta activacion/sin-control identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/administracion/activacion/sin-control.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/css/subpaginas.css`, `/vistas/administracion/activacion.html`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `ventana.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/activacion/ventana.html [src/main/resources/static/vistas/administracion/activacion/ventana.html]
+
+Documento independiente de Administración: SGCC · Periodo de inscripciones. La subruta activacion/ventana identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/administracion/activacion/ventana.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/css/subpaginas.css`, `/vistas/administracion/activacion.html`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `bitacora.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/bitacora.html [src/main/resources/static/vistas/administracion/bitacora.html]
+
+Documento independiente de Administración: SGCC · Bitácora. El atributo data-sgcc-pagina identifica el apartado bitacora; el módulo del portal carga sus datos.
+
+**Ruta web:** `/vistas/administracion/bitacora.html`. Generada desde index.html y tools/generar-paginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `cuenta.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/cuenta.html [src/main/resources/static/vistas/administracion/cuenta.html]
+
+Documento independiente de Administración: SGCC · Mi cuenta. El atributo data-sgcc-pagina identifica el apartado cuenta; el módulo del portal carga sus datos.
+
+**Ruta web:** `/vistas/administracion/cuenta.html`. Generada desde index.html y tools/generar-paginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `estado.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/estado.html [src/main/resources/static/vistas/administracion/estado.html]
+
+Documento independiente de Administración: SGCC · Estado del sistema. El atributo data-sgcc-pagina identifica el apartado estado; el módulo del portal carga sus datos.
+
+**Ruta web:** `/vistas/administracion/estado.html`. Generada desde index.html y tools/generar-paginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `index.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/index.html [src/main/resources/static/vistas/administracion/index.html]
+
+Documento HTML de Administración: SGCC · Administración del sistema. Contiene el marco y los recursos que necesita el navegador para iniciar esta vista.
+
+**Ruta web:** `/vistas/administracion/index.html`. Marco o página de entrada.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `permisos.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/permisos.html [src/main/resources/static/vistas/administracion/permisos.html]
+
+Documento independiente de Administración: SGCC · Roles y permisos. El atributo data-sgcc-pagina identifica el apartado permisos; el módulo del portal carga sus datos.
+
+**Ruta web:** `/vistas/administracion/permisos.html`. Generada desde index.html y tools/generar-paginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `anexos.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/pestanas/anexos.html [src/main/resources/static/vistas/administracion/pestanas/anexos.html]
+
+Fragmento HTML de Administración: anexos. Contiene marcado que se inserta en la interfaz; no es una ruta de navegación independiente.
+
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `listado.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/pestanas/bitacora/listado.html [src/main/resources/static/vistas/administracion/pestanas/bitacora/listado.html]
+
+Fragmento HTML de Administración: listado. Contiene marcado que se inserta en la interfaz; no es una ruta de navegación independiente.
+
+**IDs existentes (muestra):** `log-filters`, `l-usuario`, `l-accion`, `l-tabla`, `l-desde`, `l-hasta`, `l-clear`, `log-count`, `log-table`.
+**Espacios de sustitución:** `{{acciones}}`, `{{tablas}}`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `admin.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/pestanas/plantillas/admin.html [src/main/resources/static/vistas/administracion/pestanas/plantillas/admin.html]
+
+Plantilla reutilizable de Administración: admin. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `alta-ventana-contenido`, `alta-padron-contenido`, `alta-nocontrol-contenido`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`.
+**Bloques:** `vistas/administracion/admin#head-1`, `vistas/administracion/admin#fragmento-1`.
+**Recursos declarados:** `/vistas/administracion/activacion/ventana.html`, `/vistas/administracion/activacion/padron.html`, `/vistas/administracion/activacion/sin-control.html`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `02-render-users.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html [src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html]
+
+Plantilla reutilizable de Administración: mostrar usuarios. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `new-user`, `export-users`, `filter-role`, `filter-state`, `filter-text`, `users-count`, `users-table`, `{{sgcc_2}}`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`.
+**Bloques:** `vistas/administracion/secciones/02-render-users#renderUsers-1`, `vistas/administracion/secciones/02-render-users#renderUsers-2`, `vistas/administracion/secciones/02-render-users#icono-1`, `vistas/administracion/secciones/02-render-users#drawUsers-1`, `vistas/administracion/secciones/02-render-users#drawUsers-2`, `vistas/administracion/secciones/02-render-users#drawUsers-3`, `vistas/administracion/secciones/02-render-users#drawUsers-4`, `vistas/administracion/secciones/02-render-users#drawUsers-5`, `vistas/administracion/secciones/02-render-users#drawUsers-6`, `vistas/administracion/secciones/02-render-users#fragmento-1`, `vistas/administracion/secciones/02-render-users#drawUsers-7`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `03-open-user-form.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html [src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html]
+
+Plantilla reutilizable de Administración: abrir usuario formulario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `f-usuario`, `f-rol`, `f-correo`, `f-metodo`, `f-clave`, `f-clave2`, `f-cambio`, `f-envio-correo`, `f-docente`, `f-empleado`, `f-docente-nuevo`, `f-nombres`, `f-ap1`, `f-ap2`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`.
+**Bloques:** `vistas/administracion/secciones/03-open-user-form#openUserForm-1`, `vistas/administracion/secciones/03-open-user-form#openCorreoForm-1`, `vistas/administracion/secciones/03-open-user-form#openRoleForm-1`, `vistas/administracion/secciones/03-open-user-form#openResetForm-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `04-open-relevo-form.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html [src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html]
+
+Plantilla reutilizable de Administración: abrir relevo formulario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `f-motivo`, `f-emp`, `f-detalle`, `f-usuario`, `f-correo`, `f-metodo`, `f-clave`, `f-clave2`, `p-user`, `p-reload`, `p-editor`, `p-save`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`.
+**Bloques:** `vistas/administracion/secciones/04-open-relevo-form#toggleUser-1`, `vistas/administracion/secciones/04-open-relevo-form#toggleUser-2`, `vistas/administracion/secciones/04-open-relevo-form#toggleUser-3`, `vistas/administracion/secciones/04-open-relevo-form#toggleUser-4`, `vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-1`, `vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-2`, `vistas/administracion/secciones/04-open-relevo-form#renderPermissions-1`, `vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-1`, `vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-2`, `vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-3`, `vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-4`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `05-render-log.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html [src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html]
+
+Plantilla reutilizable de Administración: mostrar bitácora. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `export-log`, `refresh-status`, `do-backup`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`.
+**Bloques:** `vistas/administracion/secciones/05-render-log#renderLog-1`, `vistas/administracion/secciones/05-render-log#loadLog-1`, `vistas/administracion/secciones/05-render-log#fragmento-1`, `vistas/administracion/secciones/05-render-log#loadLog-2`, `vistas/administracion/secciones/05-render-log#renderStatus-1`, `vistas/administracion/secciones/05-render-log#renderStatus-2`, `vistas/administracion/secciones/05-render-log#renderStatus-3`, `vistas/administracion/secciones/05-render-log#fragmento-2`, `vistas/administracion/secciones/05-render-log#renderStatus-4`, `vistas/administracion/secciones/05-render-log#renderStatus-5`, `vistas/administracion/secciones/05-render-log#renderStatus-6`, `vistas/administracion/secciones/05-render-log#renderStatus-7`, `vistas/administracion/secciones/05-render-log#renderStatus-8`, `vistas/administracion/secciones/05-render-log#renderStatus-9`, `vistas/administracion/secciones/05-render-log#renderStatus-10`, `vistas/administracion/secciones/05-render-log#renderBackups-1`, `vistas/administracion/secciones/05-render-log#renderBackups-2`, `vistas/administracion/secciones/05-render-log#renderBackups-3`, `vistas/administracion/secciones/05-render-log#renderBackups-4`, `vistas/administracion/secciones/05-render-log#renderBackups-5`, `vistas/administracion/secciones/05-render-log#fragmento-3`, `vistas/administracion/secciones/05-render-log#renderBackups-6`, `vistas/administracion/secciones/05-render-log#renderBackups-7`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `06-render-account.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html [src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html]
+
+Plantilla reutilizable de Administración: mostrar cuenta. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `pwd-form`, `p-actual`, `p-nueva`, `p-nueva2`, `admin-correo-seguridad`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`.
+**Bloques:** `vistas/administracion/secciones/06-render-account#renderAccount-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `07-estado-servicios.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/07-estado-servicios.html [src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/07-estado-servicios.html]
+
+Plantilla reutilizable de Administración: estado servicios. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `servicios-actualizar`, `servicios-probar`, `servicios-resultado`.
+**Espacios de sustitución:** `{{sgcc_N}}`.
+**Bloques:** `vistas/administracion/secciones/07-estado-servicios#renderServicios-1`, `vistas/administracion/secciones/07-estado-servicios#renderServicios-2`, `vistas/administracion/secciones/07-estado-servicios#renderServicios-3`, `vistas/administracion/secciones/07-estado-servicios#renderServicios-4`, `vistas/administracion/secciones/07-estado-servicios#renderServicios-5`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `respaldos.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/respaldos.html [src/main/resources/static/vistas/administracion/respaldos.html]
+
+Documento independiente de Administración: SGCC · Respaldos. El atributo data-sgcc-pagina identifica el apartado respaldos; el módulo del portal carga sus datos.
+
+**Ruta web:** `/vistas/administracion/respaldos.html`. Generada desde index.html y tools/generar-paginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `servicios.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/servicios.html [src/main/resources/static/vistas/administracion/servicios.html]
+
+Documento independiente de Administración: SGCC · Servicios. El atributo data-sgcc-pagina identifica el apartado servicios; el módulo del portal carga sus datos.
+
+**Ruta web:** `/vistas/administracion/servicios.html`. Generada desde index.html y tools/generar-paginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `usuarios.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/usuarios.html [src/main/resources/static/vistas/administracion/usuarios.html]
+
+Documento independiente de Administración: SGCC · Cuentas y accesos. El atributo data-sgcc-pagina identifica el apartado usuarios; el módulo del portal carga sus datos.
+
+**Ruta web:** `/vistas/administracion/usuarios.html`. Generada desde index.html y tools/generar-paginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `correo.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/usuarios/correo.html [src/main/resources/static/vistas/administracion/usuarios/correo.html]
+
+Documento independiente de Administración: SGCC · Cambiar correo. La subruta usuarios/correo identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/administracion/usuarios/correo.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/css/subpaginas.css`, `/vistas/administracion/usuarios.html`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `editar-rol.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/usuarios/editar-rol.html [src/main/resources/static/vistas/administracion/usuarios/editar-rol.html]
+
+Documento independiente de Administración: SGCC · Cambiar rol. La subruta usuarios/editar-rol identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/administracion/usuarios/editar-rol.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/css/subpaginas.css`, `/vistas/administracion/usuarios.html`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `registrar.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/usuarios/registrar.html [src/main/resources/static/vistas/administracion/usuarios/registrar.html]
+
+Documento independiente de Administración: SGCC · Registrar cuenta. La subruta usuarios/registrar identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/administracion/usuarios/registrar.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/css/subpaginas.css`, `/vistas/administracion/usuarios.html`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `relevo.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/usuarios/relevo.html [src/main/resources/static/vistas/administracion/usuarios/relevo.html]
+
+Documento independiente de Administración: SGCC · Relevo de cuenta. La subruta usuarios/relevo identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/administracion/usuarios/relevo.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/css/subpaginas.css`, `/vistas/administracion/usuarios.html`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `restablecer.html`
+
+**Archivo:** src/main/resources/static/vistas/administracion/usuarios/restablecer.html [src/main/resources/static/vistas/administracion/usuarios/restablecer.html]
+
+Documento independiente de Administración: SGCC · Restablecer contraseña. La subruta usuarios/restablecer identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/administracion/usuarios/restablecer.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `app`, `admin-nav`, `identity`, `btn-exit`, `toggle-menu`, `notice`, `page-body`, `edit-overlay`, `editor-title`, `close-editor`, `edit-form`, `edit-fields`, `form-message`, `cancel-editor`.
+**Recursos declarados:** `/compartido/css/panel.css`, `/vistas/administracion/css/estilos-locales.css`, `/compartido/css/tablas-adaptables.css`, `/vistas/administracion/css/personalizacion.css`, `/compartido/js/tablas-adaptables.js`, `/compartido/css/responsivo.css`, `/compartido/css/formularios-simples.css`, `/compartido/js/formularios-simples.js`, `/compartido/css/subpaginas.css`, `/vistas/administracion/usuarios.html`, `/compartido/js/plantillas.js`, `/compartido/js/correo-seguridad.js`, `/compartido/js/iconos.js`, `/compartido/js/altas-cuentas.js`, `/compartido/js/anexos.js`, `/compartido/js/navegacion.js`, `/vistas/administracion/js/navegacion/menu.js`, `/vistas/administracion/js/admin.js`, `/vistas/administracion/js/secciones/02-render-users.js`, `/vistas/administracion/js/secciones/03-open-user-form.js`, `/vistas/administracion/js/secciones/04-open-relevo-form.js`, `/vistas/administracion/js/secciones/05-render-log.js`, `/vistas/administracion/js/secciones/06-render-account.js`, `/vistas/administracion/js/secciones/07-estado-servicios.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+-->
+</body>
+</html>

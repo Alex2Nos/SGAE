@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/css/acceso.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Css · Acceso
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `style.css`
+
+**Archivo:** src/main/resources/static/vistas/acceso/css/style.css [src/main/resources/static/vistas/acceso/css/style.css]
+
+Hoja de estilos de Acceso e Invitados: style. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `:root`: presentación específica; propiedades: `--brand`, `--gray`, `--black`, `--white`, `--brand-dark`, `--brand-light`, `--brand-50`, `--gray-dark`, `--gray-light`, `--gray-50`, `--success`, `--success-bg`, `--warning`, `--warning-bg`, `--danger`, `--danger-bg`, `--radius`, `--radius-sm`, `--sidebar-width`, `--topbar-height`, `--primary-900`, `--primary-800`, `--primary-700`, `--primary-600`, `--primary-500`, `--primary-100`, `--primary-50`, `--slate-900`, `--slate-800`, `--slate-700`, `--slate-600`, `--slate-500`, `--slate-400`, `--slate-300`, `--slate-200`, `--slate-100`, `--slate-50`, `--success-600`, `--success-100`, `--warning-600`, `--warning-100`, `--danger-600`, `--danger-100`.
+- `*`: espaciado; propiedades: `box-sizing`, `margin`, `padding`.
+- `body`: colores, texto y legibilidad; propiedades: `font-family`, `font-size`, `line-height`, `color`, `background-color`, `-webkit-font-smoothing`.
+- `button, input, select, textarea`: colores; propiedades: `font`, `color`.
+- `a`: colores; propiedades: `color`.
+- `.hidden`: distribución; propiedades: `display`.
+- `.text-center, .data-table th.text-center`: presentación específica; propiedades: `text-align`.
+- `.muted`: colores, texto y legibilidad; propiedades: `color`, `font-size`.
+- `.link`: colores, texto y legibilidad; propiedades: `color`, `font-weight`, `text-decoration`.
+- `.link:hover`: presentación específica; propiedades: `text-decoration`.
+- `:focus-visible`: presentación específica; propiedades: `outline`, `outline-offset`.
+- `.auth-screen`: colores, dimensiones, distribución, espaciado; propiedades: `min-height`, `display`, `flex-direction`, `gap`, `align-items`, `justify-content`, `padding`, `background-color`.
+- `.auth-card`: colores, dimensiones, espaciado, bordes y relieve; propiedades: `width`, `max-width`, `background-color`, `border`, `border-top`, `border-radius`, `padding`.
+- `.auth-card-wide`: dimensiones; propiedades: `max-width`.
+- `.auth-brand`: distribución, espaciado; propiedades: `display`, `align-items`, `gap`, `margin-bottom`.
+- `.logo-slot`: dimensiones, distribución, bordes y relieve; propiedades: `width`, `height`, `flex-shrink`, `display`, `align-items`, `justify-content`, `border-radius`.
+- `.logo-slot img`: dimensiones; propiedades: `max-width`, `max-height`, `object-fit`.
+- `.logo-slot-text`: colores, texto y legibilidad, distribución; propiedades: `display`, `font-size`, `font-weight`, `color`.
+- `.logo-slot.is-empty`: bordes y relieve; propiedades: `border`.
+- `.logo-slot.is-empty .logo-slot-text`: distribución; propiedades: `display`.
+- `.logo-slot-sm`: dimensiones; propiedades: `width`, `height`.
+- `.logo-slot-sm.is-empty`: colores; propiedades: `border-color`.
+- `.logo-slot-sm .logo-slot-text`: colores, texto y legibilidad; propiedades: `color`, `font-size`.
+- `.auth-brand-title`: texto y legibilidad; propiedades: `font-weight`, `font-size`.
+- `.auth-brand-subtitle`: colores, texto y legibilidad; propiedades: `font-size`, `color`.
+- `.auth-title`: texto y legibilidad; propiedades: `font-size`, `font-weight`, `margin-bottom`.
+- `.auth-text`: colores, texto y legibilidad; propiedades: `color`, `font-size`, `margin-bottom`.
+- `.auth-divider`: colores, texto y legibilidad, distribución, espaciado; propiedades: `display`, `align-items`, `gap`, `margin`, `color`, `font-size`.
+- `.auth-divider::before, .auth-divider::after`: colores, dimensiones, distribución; propiedades: `content`, `flex`, `height`, `background-color`.
+- `.auth-footer`: colores, texto y legibilidad; propiedades: `text-align`, `font-size`, `color`, `margin-top`.
+- `.topbar`: colores, dimensiones, distribución, espaciado, posición y superposición; propiedades: `position`, `top`, `z-index`, `height`, `background-color`, `color`, `display`, `align-items`, `justify-content`, `padding`, `gap`.
+- `.topbar-brand`: dimensiones, distribución, espaciado; propiedades: `display`, `align-items`, `gap`, `min-width`.
+- `.topbar-title`: texto y legibilidad; propiedades: `font-weight`, `font-size`.
+- `.topbar-subtitle`: texto y legibilidad, visibilidad/interacción; propiedades: `font-size`, `opacity`.
+- `.topbar-user`: distribución, espaciado; propiedades: `display`, `align-items`, `gap`.
+- `.topbar-user-text`: presentación específica; propiedades: `text-align`.
+- `.topbar-user-name`: texto y legibilidad; propiedades: `font-weight`, `font-size`.
+- `.topbar-user-role`: texto y legibilidad, visibilidad/interacción; propiedades: `font-size`, `opacity`.
+- `.app-layout`: dimensiones, distribución; propiedades: `display`, `min-height`.
+- `.sidebar`: colores, dimensiones, espaciado; propiedades: `width`, `flex-shrink`, `background-color`, `border-right`, `padding`.
+- `.nav-group-title`: colores, texto y legibilidad, espaciado; propiedades: `font-size`, `font-weight`, `text-transform`, `letter-spacing`, `color`, `padding`.
+- `.nav-item`: colores, texto y legibilidad, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `display`, `width`, `text-align`, `background`, `border`, `border-radius`, `padding`, `font-size`, `color`, `cursor`.
+- `.nav-item:hover`: colores; propiedades: `background-color`.
+- `.nav-item.active`: colores, texto y legibilidad; propiedades: `background-color`, `color`, `font-weight`.
+- `.content`: dimensiones, distribución, espaciado; propiedades: `flex`, `min-width`, `padding`, `max-width`.
+- `.page-header`: distribución, espaciado; propiedades: `display`, `justify-content`, `align-items`, `gap`, `flex-wrap`, `margin-bottom`.
+- `.page-header h1`: texto y legibilidad; propiedades: `font-size`, `font-weight`.
+- `.page-header p`: colores, texto y legibilidad; propiedades: `color`, `font-size`.
+- `.page-actions`: distribución, espaciado; propiedades: `display`, `gap`, `flex-wrap`.
+- `.context-bar`: colores, distribución, espaciado, bordes y relieve; propiedades: `display`, `align-items`, `gap`, `background-color`, `border`, `border-radius`, `padding`, `margin-bottom`.
+- `.context-bar label`: texto y legibilidad; propiedades: `font-weight`, `font-size`.
+- `.context-bar .form-control`: dimensiones; propiedades: `max-width`.
+- `.field`: presentación específica; propiedades: `margin-bottom`.
+- `.field-full`: presentación específica; propiedades: `grid-column`.
+- `.field label`: texto y legibilidad, distribución; propiedades: `display`, `font-size`, `font-weight`, `margin-bottom`.
+- `.form-control`: colores, texto y legibilidad, dimensiones, espaciado, bordes y relieve; propiedades: `width`, `height`, `padding`, `border`, `border-radius`, `background-color`, `font-size`.
+- `textarea.form-control`: dimensiones, espaciado; propiedades: `height`, `padding`, `resize`.
+- `.form-control::placeholder`: colores; propiedades: `color`.
+- `.form-control:focus`: colores, bordes y relieve; propiedades: `outline`, `border-color`, `box-shadow`.
+- `.form-control:disabled`: colores; propiedades: `background-color`, `color`.
+- `.form-control.is-invalid`: colores; propiedades: `border-color`.
+- `.form-control.is-valid`: colores; propiedades: `border-color`.
+- `.field-error`: colores, texto y legibilidad, dimensiones, distribución; propiedades: `display`, `color`, `font-size`, `margin-top`, `min-height`.
+- `.field-error:empty`: distribución; propiedades: `display`.
+- `.field-hint`: colores, texto y legibilidad, distribución; propiedades: `display`, `color`, `font-size`, `margin-top`.
+- `.field-row-end`: texto y legibilidad, distribución, espaciado; propiedades: `display`, `justify-content`, `margin`, `font-size`.
+- `.form-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`.
+- `.form-section-title`: colores, texto y legibilidad, espaciado; propiedades: `font-size`, `font-weight`, `color`, `margin`, `padding-bottom`, `border-bottom`.
+- `.form-actions`: distribución, espaciado; propiedades: `display`, `justify-content`, `gap`, `margin-top`.
+- `.form-narrow`: dimensiones; propiedades: `max-width`.
+- `.checkbox`: texto y legibilidad, distribución, espaciado; propiedades: `display`, `gap`, `align-items`, `font-size`, `cursor`, `margin-top`.
+- `.checkbox input`: dimensiones; propiedades: `margin-top`, `width`, `height`, `accent-color`.
+- `.input-with-action`: posición y superposición; propiedades: `position`.
+- `.input-with-action .form-control`: presentación específica; propiedades: `padding-right`.
+- `.input-action`: colores, texto y legibilidad, espaciado, posición y superposición, bordes y relieve; propiedades: `position`, `right`, `top`, `transform`, `background`, `border`, `color`, `font-size`, `font-weight`, `padding`, `cursor`.
+- `.password-rules`: colores, texto y legibilidad, distribución, espaciado; propiedades: `list-style`, `display`, `grid-template-columns`, `gap`, `margin-top`, `font-size`, `color`.
+- `.password-rules li::before`: presentación específica; propiedades: `content`.
+- `.password-rules li.ok`: colores; propiedades: `color`.
+- `.password-rules li.ok::before`: presentación específica; propiedades: `content`.
+- `.btn`: texto y legibilidad, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `display`, `align-items`, `justify-content`, `gap`, `height`, `padding`, `border-radius`, `border`, `font-size`, `font-weight`, `cursor`, `white-space`, `text-decoration`.
+- `.btn-primary`: colores; propiedades: `background-color`, `color`.
+- `.btn-primary:hover`: colores; propiedades: `background-color`.
+- `.btn-secondary`: colores; propiedades: `background-color`, `color`, `border-color`.
+- `.btn-secondary:hover`: colores; propiedades: `background-color`.
+- `.btn-success`: colores; propiedades: `background-color`, `color`.
+- `.btn-success:hover`: presentación específica; propiedades: `filter`.
+- `.btn-danger`: colores; propiedades: `background-color`, `color`.
+- `.btn-danger:hover`: presentación específica; propiedades: `filter`.
+- `.btn-on-dark`: colores; propiedades: `background-color`, `color`, `border-color`.
+- `.btn-on-dark:hover`: colores; propiedades: `background-color`.
+- `.btn-sm`: texto y legibilidad, dimensiones, espaciado; propiedades: `height`, `padding`, `font-size`.
+- `.btn-block`: dimensiones; propiedades: `width`.
+- `.btn:disabled`: visibilidad/interacción; propiedades: `cursor`, `opacity`.
+- `.filters`: distribución, espaciado; propiedades: `display`, `gap`, `margin-bottom`, `flex-wrap`.
+- `.filters .form-control:first-child`: dimensiones, distribución; propiedades: `flex`, `min-width`.
+- `.filters select.form-control`: dimensiones; propiedades: `width`, `min-width`.
+- `.inline-form`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `align-items`.
+- `.inline-form .field`: presentación específica; propiedades: `margin-bottom`.
+- `.table-wrapper`: dimensiones, desplazamiento, bordes y relieve; propiedades: `width`, `overflow-x`, `border`, `border-radius`.
+- `.data-table`: texto y legibilidad, dimensiones; propiedades: `width`, `border-collapse`, `font-size`.
+- `.data-table th`: colores, texto y legibilidad, espaciado; propiedades: `background-color`, `color`, `font-weight`, `font-size`, `text-align`, `padding`, `border-bottom`, `white-space`.
+- `.data-table td`: espaciado; propiedades: `padding`, `border-bottom`, `vertical-align`.
+- `.data-table tr:last-child td`: presentación específica; propiedades: `border-bottom`.
+- `.data-table td .btn + .btn`: presentación específica; propiedades: `margin-left`.
+- `.data-table td:last-child`: presentación específica; propiedades: `white-space`.
+- `.badge`: texto y legibilidad, distribución, espaciado, bordes y relieve; propiedades: `display`, `padding`, `border-radius`, `font-size`, `font-weight`, `white-space`.
+- `.badge-success`: colores; propiedades: `background-color`, `color`.
+- `.badge-warning`: colores; propiedades: `background-color`, `color`.
+- `.badge-danger`: colores; propiedades: `background-color`, `color`.
+- `.badge-info`: colores; propiedades: `background-color`, `color`.
+- `.badge-neutral`: colores; propiedades: `background-color`, `color`.
+- `.empty-state`: colores, texto y legibilidad, espaciado; propiedades: `text-align`, `color`, `padding`, `font-size`.
+- `.card, .panel`: colores, espaciado, bordes y relieve; propiedades: `background-color`, `border`, `border-radius`, `padding`, `margin-bottom`.
+- `.card-header`: distribución, espaciado; propiedades: `display`, `justify-content`, `align-items`, `gap`, `flex-wrap`, `margin-bottom`.
+- `.card-title`: texto y legibilidad; propiedades: `font-size`, `font-weight`, `margin-bottom`.
+- `.card-header .card-title`: presentación específica; propiedades: `margin-bottom`.
+- `.kpi-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `margin-bottom`.
+- `.kpi-card`: colores, espaciado, bordes y relieve; propiedades: `background-color`, `border`, `border-radius`, `padding`.
+- `.kpi-title`: colores, texto y legibilidad; propiedades: `font-size`, `color`, `font-weight`.
+- `.kpi-value`: colores, texto y legibilidad; propiedades: `font-size`, `font-weight`, `color`, `line-height`.
+- `.cards-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`.
+- `.activity-card`: colores, distribución, espaciado, bordes y relieve; propiedades: `background-color`, `border`, `border-radius`, `padding`, `display`, `flex-direction`, `justify-content`, `gap`.
+- `.activity-card-header`: distribución, espaciado; propiedades: `display`, `justify-content`, `align-items`, `gap`, `margin-bottom`.
+- `.activity-title`: texto y legibilidad; propiedades: `font-size`, `font-weight`, `margin-bottom`.
+- `.activity-meta`: colores, texto y legibilidad, distribución, espaciado; propiedades: `display`, `flex-direction`, `gap`, `font-size`, `color`, `margin-bottom`.
+- `.progress-bar-bg`: colores, dimensiones, desplazamiento, bordes y relieve; propiedades: `width`, `height`, `background-color`, `border-radius`, `overflow`, `margin-top`.
+- `.progress-bar-fill`: colores, dimensiones, bordes y relieve; propiedades: `height`, `background-color`, `border-radius`, `transition`.
+- `.welcome-banner`: colores, distribución, espaciado, bordes y relieve; propiedades: `background-color`, `color`, `border-radius`, `padding`, `display`, `justify-content`, `align-items`, `gap`, `flex-wrap`, `margin-bottom`.
+- `.welcome-banner h1`: texto y legibilidad; propiedades: `font-size`.
+- `.welcome-banner p`: texto y legibilidad, visibilidad/interacción; propiedades: `opacity`, `font-size`.
+- `.welcome-stat`: colores, espaciado, bordes y relieve; propiedades: `background-color`, `border-radius`, `padding`, `text-align`.
+- `.welcome-stat span`: texto y legibilidad, distribución, visibilidad/interacción; propiedades: `display`, `font-size`, `opacity`.
+- `.welcome-stat strong`: texto y legibilidad; propiedades: `font-size`.
+- `.catalog-section-title`: distribución, espaciado; propiedades: `grid-column`, `display`, `align-items`, `justify-content`, `gap`, `border-bottom`, `padding-bottom`, `margin-top`.
+- `.catalog-section-title h2`: colores, texto y legibilidad; propiedades: `font-size`, `font-weight`, `color`.
+- `.catalog-section-title:first-child`: presentación específica; propiedades: `margin-top`.
+- `.report-card-head`: distribución, espaciado; propiedades: `display`, `flex-wrap`, `align-items`, `justify-content`, `gap`, `margin-bottom`.
+- `.report-card-head .card-title`: presentación específica; propiedades: `margin-bottom`.
+- `.report-card-head .btn-group`: distribución, espaciado; propiedades: `display`, `gap`.
+- `.modal-overlay`: colores, distribución, espaciado, posición y superposición; propiedades: `position`, `inset`, `background-color`, `display`, `align-items`, `justify-content`, `z-index`, `padding`.
+- `.modal-body`: colores, dimensiones, espaciado, desplazamiento, bordes y relieve; propiedades: `background-color`, `border-radius`, `width`, `max-width`, `max-height`, `overflow-y`, `padding`.
+- `.modal-body.modal-lg`: dimensiones; propiedades: `max-width`.
+- `.modal-header`: distribución; propiedades: `display`, `justify-content`, `align-items`, `margin-bottom`.
+- `.modal-title`: texto y legibilidad; propiedades: `font-size`, `font-weight`.
+- `.modal-close`: colores, texto y legibilidad, dimensiones, bordes y relieve; propiedades: `background`, `border`, `font-size`, `color`, `cursor`, `width`, `height`, `border-radius`.
+- `.modal-close:hover`: colores; propiedades: `background-color`.
+- `.alert`: texto y legibilidad, espaciado, bordes y relieve; propiedades: `border-radius`, `padding`, `font-size`, `margin-bottom`.
+- `.alert ul`: espaciado; propiedades: `margin`.
+- `.alert-error`: colores; propiedades: `background-color`, `color`.
+- `.alert-success`: colores; propiedades: `background-color`, `color`.
+- `.alert-warning`: colores; propiedades: `background-color`, `color`.
+- `.toast`: colores, texto y legibilidad, dimensiones, espaciado, posición y superposición, bordes y relieve; propiedades: `position`, `right`, `bottom`, `z-index`, `max-width`, `background-color`, `color`, `border-radius`, `padding`, `font-size`, `white-space`, `box-shadow`.
+- `.toast.toast-error`: colores; propiedades: `background-color`.
+- `.tabs-nav`: colores, dimensiones, distribución, espaciado, desplazamiento, bordes y relieve; propiedades: `display`, `gap`, `background-color`, `border`, `border-radius`, `padding`, `margin-bottom`, `max-width`, `overflow-x`.
+- `.tab-btn`: colores, texto y legibilidad, espaciado, bordes y relieve; propiedades: `background`, `border`, `border-radius`, `padding`, `font-size`, `font-weight`, `color`, `cursor`, `white-space`.
+- `.tab-btn:hover`: colores; propiedades: `color`.
+- `.tab-btn.active`: colores; propiedades: `background-color`, `color`.
+- `.tab-count`: colores, texto y legibilidad, distribución, espaciado, bordes y relieve; propiedades: `display`, `margin-left`, `padding`, `border-radius`, `font-size`, `background-color`, `color`.
+- `.tab-btn.active .tab-count`: colores; propiedades: `background-color`, `color`.
+- `.rubric-total`: presentación específica; propiedades: `margin-top`.
+- `.rubric-total-text`: colores, texto y legibilidad, distribución; propiedades: `display`, `justify-content`, `font-size`, `color`.
+- `.account-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `align-items`.
+- `.info-list`: texto y legibilidad, distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `font-size`.
+- `.info-list dt`: colores, texto y legibilidad; propiedades: `color`, `font-weight`.
+- `.info-list dd`: texto y legibilidad; propiedades: `font-weight`, `word-break`.
+- `.permission-list`: texto y legibilidad; propiedades: `list-style`, `font-size`.
+- `.permission-list li`: espaciado; propiedades: `padding`, `border-bottom`.
+- `.permission-list li:last-child`: presentación específica; propiedades: `border-bottom`.
+- `.permission-list li::before`: colores, texto y legibilidad; propiedades: `content`, `color`, `font-weight`.
+- `.role-cards`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `margin-bottom`.
+- `.role-card`: colores, espaciado, bordes y relieve; propiedades: `background-color`, `border`, `border-radius`, `padding`.
+- `.role-card.is-current`: bordes y relieve; propiedades: `border`.
+- `.role-card-name`: colores, texto y legibilidad; propiedades: `font-weight`, `color`.
+- `.role-card-desc`: colores, texto y legibilidad; propiedades: `font-size`, `color`, `margin-top`.
+- `.role-card-count`: texto y legibilidad; propiedades: `font-size`, `font-weight`, `margin-top`.
+- `.matrix-table th.role-col, .matrix-table td.role-col`: dimensiones; propiedades: `text-align`, `width`.
+- `.matrix-table th.is-current, .matrix-table td.is-current`: colores; propiedades: `background-color`.
+- `.matrix-table .module-row td`: colores, texto y legibilidad; propiedades: `background-color`, `font-weight`, `font-size`, `color`.
+- `.mark-yes`: colores, texto y legibilidad; propiedades: `color`, `font-weight`, `font-size`.
+- `.mark-no`: colores; propiedades: `color`.
+- `.certificate-sheet`: colores, dimensiones, espaciado, bordes y relieve; propiedades: `background-color`, `border`, `padding`, `max-width`, `margin`, `text-align`.
+- `.certificate-header`: presentación específica; propiedades: `border-bottom`, `padding-bottom`, `margin-bottom`.
+- `.certificate-title`: colores, texto y legibilidad; propiedades: `font-size`, `font-weight`, `text-transform`, `color`.
+- `.certificate-body`: texto y legibilidad; propiedades: `font-size`, `line-height`, `text-align`, `margin-bottom`.
+- `.certificate-student`: colores, texto y legibilidad, distribución, espaciado; propiedades: `display`, `text-align`, `font-size`, `font-weight`, `color`, `text-decoration`, `margin`.
+- `.certificate-signatures`: distribución, espaciado; propiedades: `display`, `justify-content`, `gap`, `margin-top`.
+- `.signature-line`: texto y legibilidad, dimensiones; propiedades: `border-top`, `width`, `padding-top`, `font-size`, `font-weight`, `text-transform`.
+- `.content`: espaciado; propiedades: `padding`.
+- `.topbar-subtitle, .topbar-user-role`: distribución; propiedades: `display`.
+- `.form-grid, .inline-form, .password-rules`: distribución; propiedades: `grid-template-columns`.
+- `.auth-card`: espaciado; propiedades: `padding`.
+- `.info-list`: distribución, espaciado; propiedades: `grid-template-columns`, `gap`.
+- `.info-list dd`: presentación específica; propiedades: `margin-bottom`.
+- `.topbar-title`: texto y legibilidad; propiedades: `font-size`.
+- `.topbar-user-text`: distribución; propiedades: `display`.
+- `.certificate-sheet`: espaciado; propiedades: `padding`.
+- `.activity-card-top`: distribución, espaciado; propiedades: `display`, `gap`, `align-items`.
+- `.activity-card-top .activity-title`: espaciado; propiedades: `margin`.
+- `.activity-logo`: colores, dimensiones, bordes y relieve; propiedades: `width`, `height`, `flex-shrink`, `border-radius`, `object-fit`, `background-color`.
+- `.activity-logo.is-empty`: colores, texto y legibilidad, distribución, bordes y relieve; propiedades: `display`, `align-items`, `justify-content`, `border`, `color`, `font-weight`, `font-size`, `background-color`.
+- `.activity-logo.sm`: texto y legibilidad, dimensiones; propiedades: `width`, `height`, `font-size`, `border-width`.
+- `.activity-logo`: desplazamiento, posición y superposición; propiedades: `position`, `overflow`.
+- `.activity-logo img`: colores, dimensiones, posición y superposición; propiedades: `position`, `inset`, `width`, `height`, `object-fit`, `background-color`.
+- `.activity-logo.lg`: texto y legibilidad, dimensiones; propiedades: `width`, `height`, `font-size`.
+- `.table-activity`: distribución, espaciado; propiedades: `display`, `align-items`, `gap`.
+- `.group-list`: presentación específica; propiedades: `list-style`, `border-top`.
+- `.group-row`: texto y legibilidad, distribución, espaciado; propiedades: `display`, `justify-content`, `align-items`, `gap`, `padding`, `border-bottom`, `font-size`.
+- `.group-row-side`: presentación específica; propiedades: `flex-shrink`.
+- `.group-row-side`: distribución, espaciado; propiedades: `display`, `align-items`, `gap`.
+- `.group-seats`: colores, texto y legibilidad; propiedades: `font-size`, `font-weight`, `color`.
+- `.group-seats.is-full`: colores; propiedades: `color`.
+- `.gallery-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`.
+- `.gallery-item`: colores, desplazamiento, posición y superposición, bordes y relieve; propiedades: `aspect-ratio`, `border-radius`, `overflow`, `background-color`, `position`.
+- `.gallery-item img`: dimensiones, distribución; propiedades: `width`, `height`, `object-fit`, `display`.
+- `.gallery-item figcaption`: colores, texto y legibilidad, espaciado, posición y superposición; propiedades: `position`, `inset`, `padding`, `font-size`, `color`, `background`.
+- `.gallery-item.is-empty`: colores, texto y legibilidad, distribución, bordes y relieve; propiedades: `display`, `align-items`, `justify-content`, `border`, `color`, `font-size`.
+- `.media-logo-row`: distribución, espaciado; propiedades: `display`, `gap`, `align-items`.
+- `.file-control`: dimensiones, espaciado; propiedades: `height`, `padding`.
+- `.link-button`: colores, texto y legibilidad, espaciado, bordes y relieve; propiedades: `background`, `border`, `padding`, `margin-top`, `font-size`, `cursor`.
+- `.map-layout`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `align-items`.
+- `.map-card`: espaciado; propiedades: `padding`.
+- `.map-tabs`: distribución, espaciado; propiedades: `display`, `flex-wrap`, `gap`, `margin-bottom`.
+- `.map-tab`: colores, texto y legibilidad, distribución, espaciado, bordes y relieve; propiedades: `display`, `align-items`, `gap`, `padding`, `border`, `border-radius`, `background-color`, `color`, `font`, `font-size`, `font-weight`, `cursor`.
+- `.map-tab:hover`: colores; propiedades: `background-color`.
+- `.map-tab.active`: colores; propiedades: `background-color`, `border-color`, `color`.
+- `.map-tab-count`: colores, texto y legibilidad, dimensiones, espaciado, bordes y relieve; propiedades: `min-width`, `padding`, `border-radius`, `background-color`, `color`, `font-size`, `text-align`.
+- `.map-tab.active .map-tab-count`: colores; propiedades: `background-color`.
+- `.map-beta`: colores, texto y legibilidad, distribución, espaciado, bordes y relieve; propiedades: `display`, `padding`, `border-radius`, `background-color`, `color`, `font-size`, `font-weight`, `text-transform`, `letter-spacing`.
+- `.map-canvas`: colores, dimensiones, desplazamiento, posición y superposición, bordes y relieve; propiedades: `position`, `width`, `border-radius`, `overflow`, `background-color`, `cursor`.
+- `.map-image`: dimensiones, distribución; propiedades: `display`, `width`, `height`, `user-select`.
+- `.map-canvas.is-empty`: bordes y relieve; propiedades: `aspect-ratio`, `border`, `background-image`, `background-size`.
+- `.map-canvas.is-empty::before`: colores, texto y legibilidad, espaciado, posición y superposición, bordes y relieve; propiedades: `content`, `position`, `top`, `left`, `font-size`, `font-weight`, `color`, `background-color`, `padding`, `border-radius`.
+- `.map-overlay`: dimensiones, posición y superposición, visibilidad/interacción; propiedades: `position`, `inset`, `width`, `height`, `pointer-events`.
+- `.map-route-casing`: presentación específica; propiedades: `fill`, `stroke`, `stroke-width`, `stroke-linecap`, `stroke-linejoin`.
+- `.map-route`: presentación específica; propiedades: `fill`, `stroke`, `stroke-width`, `stroke-linecap`, `stroke-linejoin`, `stroke-dasharray`, `animation`.
+- `to`: presentación específica; propiedades: `stroke-dashoffset`.
+- `.map-route`: presentación específica; propiedades: `animation`.
+- `.map-pin`: colores, texto y legibilidad, dimensiones, posición y superposición, bordes y relieve; propiedades: `position`, `transform`, `width`, `height`, `border-radius`, `border`, `background-color`, `color`, `font-size`, `font-weight`, `cursor`, `box-shadow`, `transition`.
+- `.map-pin:hover`: presentación específica; propiedades: `transform`.
+- `.map-pin.is-dimmed`: visibilidad/interacción; propiedades: `opacity`.
+- `.map-pin.is-selected`: texto y legibilidad, dimensiones, posición y superposición, bordes y relieve; propiedades: `width`, `height`, `font-size`, `border-radius`, `transform`, `z-index`.
+- `.map-pin.is-selected:hover`: presentación específica; propiedades: `transform`.
+- `.map-entrance`: colores, texto y legibilidad, espaciado, posición y superposición, bordes y relieve, visibilidad/interacción; propiedades: `position`, `transform`, `background-color`, `color`, `font-size`, `font-weight`, `padding`, `border-radius`, `white-space`, `pointer-events`.
+- `.map-caption`: texto y legibilidad, distribución, espaciado; propiedades: `display`, `justify-content`, `align-items`, `flex-wrap`, `gap`, `padding`, `font-size`.
+- `.map-legend`: colores, texto y legibilidad, distribución, espaciado; propiedades: `display`, `gap`, `font-size`, `color`.
+- `.map-legend span`: distribución, espaciado; propiedades: `display`, `align-items`, `gap`.
+- `.legend-dot`: dimensiones, distribución, bordes y relieve; propiedades: `width`, `height`, `border-radius`, `display`.
+- `.legend-entrance`: colores; propiedades: `background-color`.
+- `.legend-pin`: colores; propiedades: `background-color`.
+- `.legend-line`: dimensiones, distribución; propiedades: `width`, `border-top`, `display`.
+- `.place-list`: distribución, espaciado; propiedades: `list-style`, `display`, `flex-direction`, `gap`.
+- `.place-item`: colores, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `width`, `display`, `gap`, `align-items`, `text-align`, `background`, `border`, `border-radius`, `padding`, `cursor`.
+- `.place-item:hover`: colores; propiedades: `background-color`.
+- `.place-item.active`: colores; propiedades: `background-color`, `border-color`.
+- `.place-item strong`: texto y legibilidad, distribución; propiedades: `display`, `font-size`.
+- `.place-item small`: colores, texto y legibilidad, distribución; propiedades: `display`, `color`, `font-size`.
+- `.place-pin`: colores, texto y legibilidad, dimensiones, distribución, bordes y relieve; propiedades: `width`, `height`, `flex-shrink`, `border-radius`, `background-color`, `color`, `font-size`, `font-weight`, `display`, `align-items`, `justify-content`.
+- `.btn.is-disabled`: visibilidad/interacción; propiedades: `opacity`, `pointer-events`.
+- `.site-footer`: presentación específica; propiedades: `margin-top`, `padding-top`, `border-top`.
+- `.auth-contact`: dimensiones; propiedades: `width`, `max-width`, `margin-top`.
+- `.footer-title`: colores, texto y legibilidad; propiedades: `font-size`, `font-weight`, `color`, `margin-bottom`.
+- `.contact-links`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`.
+- `.contact-link`: colores, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `display`, `gap`, `align-items`, `padding`, `background-color`, `border`, `border-radius`, `color`, `text-decoration`, `min-width`.
+- `a.contact-link:hover`: colores; propiedades: `border-color`.
+- `.contact-link > span`: dimensiones, desplazamiento; propiedades: `min-width`, `overflow`.
+- `.contact-link strong`: colores, texto y legibilidad, distribución; propiedades: `display`, `font-size`, `color`.
+- `.contact-link small`: colores, texto y legibilidad, distribución, desplazamiento; propiedades: `display`, `font-size`, `color`, `overflow`, `text-overflow`, `white-space`.
+- `.contact-link.is-disabled`: visibilidad/interacción; propiedades: `opacity`, `cursor`.
+- `.contact-icon`: colores, dimensiones; propiedades: `width`, `height`, `flex-shrink`, `color`.
+- `.map-layout`: distribución; propiedades: `grid-template-columns`.
+- `.account-grid`: distribución; propiedades: `grid-template-columns`.
+- `.map-pin`: texto y legibilidad, dimensiones; propiedades: `width`, `height`, `font-size`, `border-width`.
+- `.map-pin.is-selected`: dimensiones; propiedades: `width`, `height`.
+- `.map-pin span`: distribución; propiedades: `display`.
+- `.map-pin.is-selected span`: presentación específica; propiedades: `transform`.
+- `.group-info`: distribución, espaciado; propiedades: `display`, `flex-direction`, `gap`.
+- `.group-when`: distribución, espaciado; propiedades: `display`, `align-items`, `gap`.
+- `.day-chip`: colores, texto y legibilidad, distribución, espaciado, bordes y relieve; propiedades: `display`, `background-color`, `color`, `font-size`, `font-weight`, `padding`, `border-radius`.
+- `.group-time`: colores, texto y legibilidad; propiedades: `font-size`, `font-weight`, `color`, `letter-spacing`, `white-space`.
+- `.group-label`: colores, texto y legibilidad; propiedades: `font-size`, `color`.
+- `.group-when.is-large .day-chip`: texto y legibilidad, espaciado; propiedades: `font-size`, `padding`.
+- `.group-when.is-large .group-time`: texto y legibilidad; propiedades: `font-size`.
+- `.activity-cover`: dimensiones, distribución, espaciado, bordes y relieve; propiedades: `display`, `width`, `margin`, `aspect-ratio`, `object-fit`, `border-radius`.
+- `.activity-cover`: desplazamiento, posición y superposición; propiedades: `position`, `overflow`.
+- `.activity-cover img`: dimensiones, posición y superposición; propiedades: `position`, `inset`, `width`, `height`, `object-fit`.
+- `.activity-cover.is-empty`: colores, texto y legibilidad, distribución, espaciado; propiedades: `display`, `align-items`, `justify-content`, `background-color`, `background-image`, `border-bottom`, `color`, `font-size`, `font-weight`, `text-align`, `padding`.
+- `.page-hero`: colores, espaciado, bordes y relieve; propiedades: `background-color`, `background-size`, `background-position`, `color`, `border-radius`, `padding`.
+- `.page-hero p`: colores; propiedades: `color`.
+- `.page-hero.has-image`: espaciado; propiedades: `padding`.
+- `.confirm-box`: colores, distribución, espaciado, bordes y relieve; propiedades: `display`, `flex-direction`, `align-items`, `gap`, `background-color`, `border`, `border-radius`, `padding`, `margin-bottom`.
+- `.confirm-activity`: texto y legibilidad, distribución, espaciado; propiedades: `display`, `align-items`, `gap`, `font-size`.
+- `.info-list.compact`: texto y legibilidad, distribución, espaciado; propiedades: `grid-template-columns`, `font-size`, `gap`.
+- `.done-header`: presentación específica; propiedades: `text-align`, `margin-bottom`.
+- `.done-header h3`: texto y legibilidad; propiedades: `font-size`, `margin-top`.
+- `.done-icon`: colores, texto y legibilidad, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `width`, `height`, `margin`, `border-radius`, `background-color`, `color`, `font-size`, `font-weight`, `display`, `align-items`, `justify-content`.
+- `.option-list`: distribución, espaciado; propiedades: `display`, `flex-direction`, `gap`.
+- `.option-item`: distribución, espaciado, bordes y relieve; propiedades: `display`, `gap`, `align-items`, `border`, `border-radius`, `padding`, `cursor`.
+- `.option-item:has(input:checked)`: colores; propiedades: `border-color`, `background-color`.
+- `.option-item.is-disabled`: visibilidad/interacción; propiedades: `opacity`, `cursor`.
+- `.option-item input`: dimensiones; propiedades: `accent-color`, `width`, `height`.
+- `.option-item small`: colores, texto y legibilidad, distribución; propiedades: `display`, `color`, `font-size`, `margin-top`.
+- `.capture-status`: texto y legibilidad, espaciado, bordes y relieve; propiedades: `border-radius`, `padding`, `font-size`, `font-weight`, `margin-bottom`.
+- `.capture-status:empty`: distribución; propiedades: `display`.
+- `.capture-status.is-open`: colores; propiedades: `background-color`, `color`.
+- `.capture-status.is-closed`: colores; propiedades: `background-color`, `color`.
+- `.calendar-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`.
+- `.report-table .module-row td`: colores, texto y legibilidad; propiedades: `background-color`, `font-weight`, `color`.
+- `.report-table .subtotal-row td`: colores, texto y legibilidad; propiedades: `font-weight`, `background-color`.
+- `.report-table .total-row td`: colores, texto y legibilidad; propiedades: `font-weight`, `background-color`, `color`.
+- `#print-root`: distribución; propiedades: `display`.
+- `.print-header`: texto y legibilidad, distribución; propiedades: `display`, `justify-content`, `align-items`, `border-bottom`, `padding-bottom`, `margin-bottom`, `font-size`.
+- `.print-title`: colores, texto y legibilidad; propiedades: `font-size`, `font-weight`, `color`, `text-transform`.
+- `.print-info, .print-table`: texto y legibilidad, dimensiones; propiedades: `width`, `border-collapse`, `font-size`, `margin-bottom`.
+- `.print-info th`: colores, dimensiones, espaciado; propiedades: `text-align`, `width`, `color`, `padding`.
+- `.print-info td`: texto y legibilidad, espaciado; propiedades: `padding`, `font-weight`.
+- `.print-table th, .print-table td`: espaciado, bordes y relieve; propiedades: `border`, `padding`, `text-align`.
+- `.print-table th`: colores; propiedades: `background-color`.
+- `.print-table .date-col`: texto y legibilidad, dimensiones; propiedades: `width`, `text-align`, `font-size`.
+- `.print-table.report td:not(:first-child), .print-table.report th:not(:first-child)`: presentación específica; propiedades: `text-align`.
+- `.print-table.report .cat td`: colores, texto y legibilidad; propiedades: `background-color`, `font-weight`.
+- `.print-table.report .sub td`: texto y legibilidad; propiedades: `font-weight`.
+- `.print-doc h3`: texto y legibilidad, espaciado; propiedades: `font-size`, `margin`.
+- `.print-sign`: texto y legibilidad, distribución; propiedades: `display`, `justify-content`, `margin-top`, `font-size`.
+- `.print-sign span:first-child`: dimensiones; propiedades: `border-top`, `padding-top`, `width`, `text-align`.
+- `.print-list`: presentación específica; propiedades: `page`.
+- `body.print-mode > *:not(#print-root)`: distribución; propiedades: `display`.
+- `body.print-mode #print-root`: distribución; propiedades: `display`.
+- `body.print-mode`: colores; propiedades: `background`.
+- `.print-page`: presentación específica; propiedades: `break-after`.
+- `.print-page:last-child`: presentación específica; propiedades: `break-after`.
+- `.certificate-sheet.print-page`: presentación específica; propiedades: `margin-top`.
+- `.group-row`: presentación específica; propiedades: `flex-wrap`.
+- `.group-row-side`: dimensiones, distribución; propiedades: `width`, `justify-content`.
+- `.page-hero`: espaciado; propiedades: `padding`.
+- `.place-pin.is-pending`: colores; propiedades: `background-color`.
+- `img`: dimensiones; propiedades: `max-width`.
+- `.menu-toggle`: colores, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `display`, `flex-direction`, `justify-content`, `gap`, `width`, `height`, `padding`, `background`, `border`, `border-radius`, `cursor`, `flex-shrink`.
+- `.menu-toggle span`: colores, dimensiones, distribución, bordes y relieve; propiedades: `display`, `height`, `background-color`, `border-radius`, `transition`.
+- `.sidebar-open .menu-toggle span:nth-child(1)`: presentación específica; propiedades: `transform`.
+- `.sidebar-open .menu-toggle span:nth-child(2)`: visibilidad/interacción; propiedades: `opacity`.
+- `.sidebar-open .menu-toggle span:nth-child(3)`: presentación específica; propiedades: `transform`.
+- `.sidebar-backdrop`: distribución; propiedades: `display`.
+- `.menu-toggle`: distribución; propiedades: `display`.
+- `.sidebar`: dimensiones, desplazamiento, posición y superposición; propiedades: `position`, `top`, `bottom`, `left`, `z-index`, `width`, `overflow-y`, `transform`, `transition`.
+- `.sidebar-open .sidebar`: bordes y relieve; propiedades: `transform`, `box-shadow`.
+- `.sidebar-backdrop`: colores, posición y superposición; propiedades: `position`, `inset`, `z-index`, `background-color`.
+- `.sidebar-open .sidebar-backdrop`: distribución; propiedades: `display`.
+- `.nav-item`: espaciado; propiedades: `padding`.
+- `.topbar`: espaciado; propiedades: `padding`.
+- `.topbar-brand`: espaciado; propiedades: `gap`.
+- `.topbar-title`: desplazamiento; propiedades: `white-space`, `overflow`, `text-overflow`.
+- `.topbar-brand, .topbar-brand > div:last-child`: dimensiones; propiedades: `min-width`.
+- `.page-hero`: espaciado; propiedades: `padding`.
+- `.sidebar, .menu-toggle span`: presentación específica; propiedades: `transition`.
+- `.form-control`: texto y legibilidad; propiedades: `font-size`.
+- `.page-header`: distribución; propiedades: `flex-direction`, `align-items`.
+- `.page-header > .btn, .page-actions`: dimensiones; propiedades: `width`.
+- `.page-actions .btn`: distribución; propiedades: `flex`.
+- `.filters`: distribución; propiedades: `flex-direction`.
+- `.filters .form-control, .filters select.form-control`: dimensiones; propiedades: `width`, `min-width`.
+- `.filters .page-actions .btn`: distribución; propiedades: `flex`.
+- `.context-bar`: distribución; propiedades: `flex-direction`, `align-items`.
+- `.context-bar .form-control`: dimensiones; propiedades: `max-width`.
+- `.form-actions`: distribución; propiedades: `flex-direction`.
+- `.form-actions .btn`: dimensiones; propiedades: `width`.
+- `.card-header .btn`: dimensiones; propiedades: `width`.
+- `.kpi-grid`: distribución, espaciado; propiedades: `grid-template-columns`, `gap`.
+- `.kpi-value`: texto y legibilidad; propiedades: `font-size`.
+- `.welcome-banner`: distribución; propiedades: `flex-direction`, `align-items`.
+- `.welcome-stat`: dimensiones; propiedades: `width`.
+- `.modal-overlay`: distribución, espaciado; propiedades: `align-items`, `padding`.
+- `.modal-body, .modal-body.modal-lg`: dimensiones, espaciado, bordes y relieve; propiedades: `max-width`, `max-height`, `border-radius`, `padding`.
+- `.table-wrapper`: desplazamiento, bordes y relieve; propiedades: `border`, `overflow`.
+- `.data-table thead`: distribución; propiedades: `display`.
+- `.data-table, .data-table tbody, .data-table tr, .data-table td`: dimensiones, distribución; propiedades: `display`, `width`.
+- `.data-table tr`: colores, espaciado, bordes y relieve; propiedades: `background-color`, `border`, `border-radius`, `padding`, `margin-bottom`.
+- `.data-table td`: distribución, espaciado, bordes y relieve; propiedades: `display`, `justify-content`, `align-items`, `gap`, `text-align`, `border`, `padding`, `white-space`.
+- `.data-table td::before`: colores, texto y legibilidad, dimensiones; propiedades: `content`, `flex-shrink`, `max-width`, `text-align`, `font-size`, `font-weight`, `font-family`, `color`.
+- `.data-table td:not([data-label])::before`: presentación específica; propiedades: `content`.
+- `.data-table td[colspan]`: distribución; propiedades: `display`, `text-align`.
+- `.data-table td:last-child`: distribución; propiedades: `flex-wrap`, `justify-content`.
+- `.data-table td .btn + .btn`: presentación específica; propiedades: `margin-left`.
+- `.data-table td .form-control`: espaciado; propiedades: `margin`.
+- `.data-table tr.module-row`: colores, espaciado, bordes y relieve; propiedades: `background-color`, `border`, `padding`, `margin`.
+- `.data-table tr.module-row td`: colores, espaciado; propiedades: `background`, `padding`, `text-align`.
+- `.report-table .subtotal-row td, .report-table .total-row td`: colores; propiedades: `background`, `color`.
+- `.report-table tr.total-row`: colores; propiedades: `background-color`, `color`.
+- `.report-table tr.total-row td::before`: colores; propiedades: `color`.
+- `.table-wrapper.report-wrapper`: desplazamiento, bordes y relieve; propiedades: `overflow-x`, `border`.
+- `.data-table.report-table`: texto y legibilidad, distribución; propiedades: `display`, `font-size`.
+- `.data-table.report-table thead`: distribución; propiedades: `display`.
+- `.data-table.report-table tbody`: distribución; propiedades: `display`.
+- `.data-table.report-table tr`: distribución, espaciado, bordes y relieve; propiedades: `display`, `border`, `border-radius`, `padding`, `margin`.
+- `.data-table.report-table th, .data-table.report-table td`: dimensiones, distribución, espaciado; propiedades: `display`, `width`, `padding`, `border-bottom`, `white-space`.
+- `.data-table.report-table th`: presentación específica; propiedades: `white-space`.
+- `.data-table.report-table td`: presentación específica; propiedades: `text-align`.
+- `.data-table.report-table td.text-center`: presentación específica; propiedades: `text-align`.
+- `.data-table.report-table td:first-child`: dimensiones; propiedades: `white-space`, `min-width`.
+- `.data-table.report-table td::before`: presentación específica; propiedades: `content`.
+- `.data-table.report-table tr.module-row td`: colores, espaciado; propiedades: `background-color`, `padding`.
+- `.data-table.report-table .subtotal-row td`: colores; propiedades: `background-color`.
+- `.data-table.report-table tr.total-row td`: colores; propiedades: `background-color`, `color`.
+- `.matrix-table th.is-current, .matrix-table td.is-current`: colores; propiedades: `background`.
+- `.map-caption`: distribución; propiedades: `flex-direction`, `align-items`.
+- `.contact-links`: distribución; propiedades: `grid-template-columns`.
+- `.group-when.is-large .group-time`: texto y legibilidad; propiedades: `font-size`.
+- `.kpi-grid`: distribución; propiedades: `grid-template-columns`.
+- `.logo-slot-sm`: distribución; propiedades: `display`.
+- `.btn-on-dark`: espaciado; propiedades: `padding`.
+- `.supervision-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `align-items`.
+- `.supervision-grid .card`: presentación específica; propiedades: `margin-bottom`.
+- `.progress-item`: presentación específica; propiedades: `margin-bottom`.
+- `.progress-item:last-child`: presentación específica; propiedades: `margin-bottom`.
+- `.progress-item-head`: texto y legibilidad, distribución; propiedades: `display`, `justify-content`, `font-size`.
+- `.progress-item small`: texto y legibilidad, distribución; propiedades: `display`, `margin-top`, `font-size`.
+- `.log-list`: texto y legibilidad; propiedades: `list-style`, `font-size`.
+- `.log-list li`: distribución, espaciado; propiedades: `display`, `gap`, `padding`, `border-bottom`.
+- `.log-list li:last-child`: presentación específica; propiedades: `border-bottom`.
+- `.log-list small`: colores, texto y legibilidad, distribución; propiedades: `display`, `color`, `font-size`, `margin-top`.
+- `.log-dot`: colores, dimensiones, bordes y relieve; propiedades: `width`, `height`, `border-radius`, `background-color`, `margin-top`, `flex-shrink`.
+- `.capture-status.is-warning`: colores; propiedades: `background-color`, `color`.
+- `.supervision-grid`: distribución; propiedades: `grid-template-columns`.
+- `.logo-slot.is-empty`: colores, bordes y relieve; propiedades: `border`, `background`.
+- `.logo-slot.is-empty .logo-slot-text`: colores, texto y legibilidad; propiedades: `color`, `font-size`.
+- `.optional-field`: colores, texto y legibilidad; propiedades: `font-size`, `font-weight`, `color`.
+- `:focus-visible`: presentación específica; propiedades: `outline`, `outline-offset`.
+- `*, *::before, *::after`: presentación específica; propiedades: `animation-duration`, `transition-duration`, `scroll-behavior`.
+- `.sgcc-reg-phone`: dimensiones, posición y superposición; propiedades: `position`, `min-width`.
+- `.sgcc-reg-phone-row`: dimensiones, distribución, espaciado; propiedades: `display`, `gap`, `min-width`.
+- `.sgcc-reg-phone-row #autore-prefijo`: dimensiones, distribución; propiedades: `flex`, `max-width`, `text-align`.
+- `.sgcc-reg-phone-row #autore-numero`: dimensiones, distribución; propiedades: `flex`, `min-width`.
+- `.sgcc-reg-phone-sugerencias`: colores, dimensiones, desplazamiento, posición y superposición, bordes y relieve; propiedades: `position`, `z-index`, `left`, `right`, `top`, `max-height`, `overflow-y`, `background`, `border`, `border-radius`, `box-shadow`.
+- `.sgcc-reg-phone-sugerencias[hidden]`: distribución; propiedades: `display`.
+- `.sgcc-reg-phone-option`: colores, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `display`, `width`, `padding`, `text-align`, `border`, `background`, `color`, `cursor`.
+- `.sgcc-reg-phone-option:hover,.sgcc-reg-phone-option:focus`: colores; propiedades: `background`, `outline`.
+- `#screen-login`: posición y superposición; propiedades: `position`.
+- `#screen-login:has(#abrir-matricula-local:not([hidden]))`: presentación específica; propiedades: `padding-top`.
+- `#screen-login [hidden]`: distribución; propiedades: `display`.
+- `.acceso-nuevo-esquina`: colores, dimensiones, espaciado, posición y superposición; propiedades: `position`, `top`, `right`, `color`, `border-color`, `background`, `gap`, `min-height`.
+- `.acceso-nuevo-esquina:hover`: colores; propiedades: `background`.
+- `.acceso-volver`: colores, texto y legibilidad, distribución, espaciado, bordes y relieve; propiedades: `display`, `border`, `background`, `color`, `font`, `font-size`, `font-weight`, `cursor`, `padding`, `margin-bottom`, `text-align`.
+- `.acceso-volver:hover`: presentación específica; propiedades: `text-decoration`.
+- `.acceso-nuevo-esquina:focus-visible, .acceso-volver:focus-visible`: presentación específica; propiedades: `outline`, `outline-offset`.
+- `#matricula-local-aviso:not(:empty)`: colores, texto y legibilidad, espaciado; propiedades: `color`, `margin`, `font-size`.
+- `.acceso-nuevo-esquina`: posición y superposición; propiedades: `right`, `top`.
+- `#screen-login:has(#abrir-matricula-local:not([hidden]))`: presentación específica; propiedades: `padding-top`.
+- `.ud-map-shell`: dimensiones; propiedades: `min-width`, `width`.
+- `.ud-map-zoom`: colores, texto y legibilidad, distribución, espaciado; propiedades: `display`, `align-items`, `justify-content`, `gap`, `font-size`, `color`, `margin`.
+- `.ud-map-zoom select`: colores, dimensiones, espaciado, bordes y relieve; propiedades: `width`, `padding`, `border`, `border-radius`, `background`, `color`.
+- `.ud-map-viewport`: dimensiones, desplazamiento, bordes y relieve; propiedades: `width`, `overflow`, `border-radius`, `overscroll-behavior`.
+- `.ud-map-viewport.ud-ampliado`: dimensiones; propiedades: `max-height`.
+- `.ud-map-viewport>.map-canvas,.ud-map-viewport>.sgcc-mapa-lienzo`: dimensiones; propiedades: `max-width`, `min-width`.
+- `.ud-directory-heading`: colores, texto y legibilidad, espaciado; propiedades: `padding`, `color`, `font-size`, `font-weight`, `text-transform`, `letter-spacing`.
+- `.ud-numbered-map .map-pin`: colores, texto y legibilidad, dimensiones, espaciado; propiedades: `width`, `height`, `border-width`, `font-size`, `padding`, `background`.
+- `.ud-numbered-map .map-pin.is-selected`: colores, dimensiones, posición y superposición; propiedades: `z-index`, `background`, `width`, `height`.
+- `.ud-numbered-map .map-pin:focus-visible`: posición y superposición; propiedades: `outline`, `outline-offset`, `z-index`.
+- `.ud-numbered-map .map-pin.is-dimmed`: visibilidad/interacción; propiedades: `opacity`.
+- `a.nav-item`: presentación específica; propiedades: `text-decoration`, `box-sizing`.
+
+---
+-->
+</body>
+</html>

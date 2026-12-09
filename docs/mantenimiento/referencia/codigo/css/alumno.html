@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/css/alumno.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Css · Alumno
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `estilos-locales.css`
+
+**Archivo:** src/main/resources/static/vistas/alumno/css/estilos-locales.css [src/main/resources/static/vistas/alumno/css/estilos-locales.css]
+
+Hoja de estilos de Estudiante: estilos locales. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `body`: visibilidad/interacción; propiedades: `visibility`.
+- `.activity-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `margin-top`.
+- `.activity-card`: colores, distribución, espaciado, bordes y relieve; propiedades: `background`, `border`, `border-radius`, `padding`, `display`, `flex-direction`, `gap`.
+- `.activity-card .act-name`: colores, texto y legibilidad; propiedades: `font-size`, `font-weight`, `color`, `line-height`.
+- `.activity-card .act-meta`: colores, texto y legibilidad, distribución, espaciado; propiedades: `font-size`, `color`, `display`, `flex-direction`, `gap`.
+- `.activity-card .act-meta span`: distribución, espaciado; propiedades: `display`, `align-items`, `gap`.
+- `.activity-card .act-footer`: distribución, espaciado; propiedades: `display`, `align-items`, `justify-content`, `margin-top`, `flex-wrap`, `gap`.
+- `.capacity-badge`: colores, texto y legibilidad, espaciado, bordes y relieve; propiedades: `font-size`, `font-weight`, `padding`, `border-radius`, `background`, `color`.
+- `.capacity-badge.low`: colores; propiedades: `background`, `color`.
+- `.capacity-badge.full`: colores; propiedades: `background`, `color`.
+- `.status-chip`: texto y legibilidad, espaciado, bordes y relieve; propiedades: `font-size`, `font-weight`, `padding`, `border-radius`.
+- `.status-chip.activa`: colores; propiedades: `background`, `color`.
+- `.status-chip.cancelada`: colores; propiedades: `background`, `color`.
+- `.status-chip.pendiente`: colores; propiedades: `background`, `color`.
+- `.section-toggle`: dimensiones, distribución, espaciado, desplazamiento, bordes y relieve; propiedades: `display`, `gap`, `margin-bottom`, `border`, `border-radius`, `overflow`, `width`.
+- `.section-toggle button`: colores, texto y legibilidad, espaciado, bordes y relieve; propiedades: `border`, `background`, `padding`, `font-size`, `font-weight`, `cursor`, `color`.
+- `.section-toggle button.active`: colores; propiedades: `background`, `color`.
+- `.insc-table-wrap`: desplazamiento; propiedades: `overflow`.
+- `.sgcc-datos-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `margin-top`.
+- `.sgcc-datos-grid>div`: colores, espaciado, bordes y relieve; propiedades: `border`, `padding`, `border-radius`, `background`.
+- `.sgcc-datos-grid small`: colores, distribución; propiedades: `display`, `color`, `margin-bottom`.
+- `.sgcc-datos-grid strong`: distribución; propiedades: `display`, `overflow-wrap`.
+- `.sgcc-datos-form`: distribución, espaciado; propiedades: `display`, `flex-wrap`, `align-items`, `gap`, `margin-top`.
+- `.sgcc-datos-form label`: dimensiones, distribución, espaciado; propiedades: `display`, `flex-direction`, `gap`, `min-width`, `flex`.
+- `.sgcc-datos-form input`: dimensiones, espaciado, bordes y relieve; propiedades: `padding`, `border`, `border-radius`, `width`.
+- `.sgcc-datos-form button`: presentación específica; propiedades: `align-self`.
+
+---
+
+### `personalizacion.css`
+
+**Archivo:** src/main/resources/static/vistas/alumno/css/personalizacion.css [src/main/resources/static/vistas/alumno/css/personalizacion.css]
+
+Hoja de estilos de Estudiante: personalizacion. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `#sgcc-anexo`: espaciado; propiedades: `margin-top`, `padding`.
+
+---
+
+### `portal.css`
+
+**Archivo:** src/main/resources/static/vistas/alumno/css/portal.css [src/main/resources/static/vistas/alumno/css/portal.css]
+
+Hoja de estilos de Estudiante: portal. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `.student-welcome`: colores, distribución, espaciado, bordes y relieve; propiedades: `display`, `align-items`, `justify-content`, `gap`, `background`, `color`, `border-radius`, `padding`, `margin-bottom`, `flex-wrap`.
+- `.student-welcome h1`: texto y legibilidad, espaciado; propiedades: `margin`, `font-size`.
+- `.student-welcome p`: colores, texto y legibilidad, espaciado; propiedades: `margin`, `font-size`, `color`.
+- `.student-progress`: espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `text-align`.
+- `.student-progress span`: colores, texto y legibilidad, distribución; propiedades: `display`, `font-size`, `color`.
+- `.student-progress strong`: texto y legibilidad, distribución; propiedades: `font-size`, `display`, `margin-top`.
+- `.student-filterbar`: distribución, espaciado; propiedades: `display`, `gap`, `align-items`, `flex-wrap`, `margin-bottom`.
+- `.student-filterbar input,.student-filterbar select`: colores, espaciado, bordes y relieve; propiedades: `padding`, `border-radius`, `border`, `background`.
+- `.student-filterbar input`: dimensiones, distribución; propiedades: `flex`, `min-width`.
+- `.student-filterbar select`: dimensiones, distribución; propiedades: `flex`, `min-width`.
+- `.event-tabs`: distribución, espaciado; propiedades: `display`, `gap`, `margin-bottom`, `flex-wrap`.
+- `.event-tabs button`: colores, texto y legibilidad, espaciado, bordes y relieve; propiedades: `background`, `border`, `padding`, `border-radius`, `font-weight`.
+- `.event-tabs button.active`: colores; propiedades: `background`, `color`, `border-color`.
+- `.event-card`: colores, distribución, espaciado, bordes y relieve; propiedades: `padding`, `background`, `border`, `border-radius`, `margin-bottom`, `display`, `justify-content`, `gap`, `flex-wrap`.
+- `.event-card h3`: texto y legibilidad, espaciado; propiedades: `margin`, `font-size`.
+- `.event-card p`: colores, texto y legibilidad, espaciado; propiedades: `margin`, `font-size`, `color`.
+- `.certificate-sheet`: colores, texto y legibilidad, dimensiones, espaciado, bordes y relieve; propiedades: `max-width`, `margin`, `background`, `border`, `padding`, `text-align`, `line-height`.
+- `.certificate-sheet h2`: colores, texto y legibilidad; propiedades: `font-size`, `color`.
+- `.certificate-sheet .cert-stamp`: colores, texto y legibilidad, distribución, espaciado, bordes y relieve; propiedades: `display`, `background`, `border`, `color`, `font-weight`, `padding`, `margin`.
+- `.certificate-sheet .cert-folio`: texto y legibilidad; propiedades: `font-family`, `font-weight`.
+- `.certificate-sheet .cert-signature`: distribución; propiedades: `margin-top`, `border-top`, `display`, `padding-top`.
+- `.certificate-sheet .cert-note`: colores, texto y legibilidad; propiedades: `font-size`, `color`.
+- `#page-body:has(#hoja-constancia) > :not(#certificado-contenido)`: distribución; propiedades: `display`.
+- `.student-welcome,.student-filterbar,.no-print,.event-tabs,.notice,.sidebar,.topbar`: distribución; propiedades: `display`.
+- `.certificate-sheet`: dimensiones, espaciado, bordes y relieve; propiedades: `margin`, `max-width`, `border`, `min-height`, `box-shadow`.
+- `.page-content`: espaciado; propiedades: `padding`.
+- `.real-footer`: distribución; propiedades: `display`.
+
+---
+-->
+</body>
+</html>

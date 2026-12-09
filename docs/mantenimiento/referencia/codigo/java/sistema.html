@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/sistema.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Sistema
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `HealthController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/sistema/HealthController.java [src/main/java/sgcc/modulos/sistema/HealthController.java]
+
+Controlador de Servicios del sistema: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `HealthController`, `health`.
+**Rutas literales encontradas:** `/api/health`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`HealthController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `HealthService service`.
+- **`health`** (método). Auxiliar de health: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `org.springframework.http.ResponseEntity<Map<String, String>>`. Llama a: health. Ruta Spring: @GetMapping("/api/health").
+
+---
+
+### `HealthService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/sistema/HealthService.java [src/main/java/sgcc/modulos/sistema/HealthService.java]
+
+Servicio de Servicios del sistema: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `HealthService`, `health`, `esquemaAcademicoCompleto`.
+**Tablas referenciadas:** `dbo.sgcc_regla_credito`, `dbo.sgcc_credito_extraescolar`, `dbo.sgcc_credito_evidencia`, `dbo.sgcc_padron_aspirante`, `dbo.grupo`, `dbo.periodo`, `dbo.sgcc_ventana_activacion`, `dbo.TR_sgcc_cupos_liberados_v20313`, `dbo.inscripcion`, `dbo.TR_sgcc_grupo_cupos_liberados_v20313`, `dbo.sgcc_autoregistro_codigo`, `dbo.sgcc_autoregistro_limite_ip`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`HealthService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository jdbc`.
+- **`health`** (método). Auxiliar de health: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `Map<String, String>`. Llama a: queryForObject.
+- **`esquemaAcademicoCompleto`** (método). Comprobación de esquema academico completo. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `SqlRepository jdbc`. Tipo de retorno: `boolean`. Tablas SQL citadas: sgcc_regla_credito, sgcc_credito_extraescolar, sgcc_credito_evidencia, sgcc_padron_aspirante, grupo, periodo, sgcc_ventana_activacion, TR_sgcc_cupos_liberados_v20313, inscripcion, TR_sgcc_grupo_cupos_liberados_v20313, sgcc_autoregistro_codigo, sgcc_autoregistro_limite_ip. Llama a: queryForObject.
+
+---
+
+### `VistasWebController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/sistema/VistasWebController.java [src/main/java/sgcc/modulos/sistema/VistasWebController.java]
+
+Controlador de acceso a vistas web y rutas de entrada; coordina las páginas que se sirven al navegador.
+
+**Funciones o métodos declarados:** `acceso`, `administracion`, `jefatura`, `secretaria`, `docente`, `alumno`, `recuperar`, `verificarCorreo`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`acceso`** (método). Auxiliar de acceso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `String`. Ruta Spring: @GetMapping({"/", "/index.html"}).
+- **`administracion`** (método). Auxiliar de administracion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `String`. Ruta Spring: @GetMapping("/admin.html").
+- **`jefatura`** (método). Auxiliar de jefatura: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `String`. Ruta Spring: @GetMapping("/jefe.html").
+- **`secretaria`** (método). Auxiliar de secretaria: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `String`. Ruta Spring: @GetMapping("/secretaria.html").
+- **`docente`** (método). Auxiliar de docente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `String`. Ruta Spring: @GetMapping("/maestro.html").
+- **`alumno`** (método). Auxiliar de alumno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `String`. Ruta Spring: @GetMapping("/alumno.html").
+- **`recuperar`** (método). Auxiliar de recuperar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `String`. Ruta Spring: @GetMapping("/recuperar.html").
+- **`verificarCorreo`** (método). Auxiliar de verificar correo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `String`. Ruta Spring: @GetMapping("/verificar-correo.html").
+
+---
+-->
+</body>
+</html>

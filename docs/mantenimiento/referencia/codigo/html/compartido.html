@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/html/compartido.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Html · Compartido
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `altas-cuentas.html`
+
+**Archivo:** src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html [src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html]
+
+Plantilla reutilizable de Componentes compartidos: altas cuentas. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `sgcc-ventana-form`, `sgcc-ven-inicio`, `sgcc-ven-fin`, `sgcc-ven-habilitado`, `sgcc-credenciales-cierre`, `sgcc-credenciales-salida`, `sgcc-padron-plantilla`, `sgcc-padron-archivo`, `sgcc-padron-previa-btn`, `sgcc-padron-confirmar`, `sgcc-padron-consultar`, `sgcc-padron-exportar`, `sgcc-padron-cuentas`, `sgcc-padron-resultado`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`, `{{sgcc_10}}`.
+**Bloques:** `compartido/altas-cuentas#ventana-1`, `compartido/altas-cuentas#ventana-2`, `compartido/altas-cuentas#padron-1`, `compartido/altas-cuentas#fragmento-1`, `compartido/altas-cuentas#fragmento-2`, `compartido/altas-cuentas#fragmento-3`, `compartido/altas-cuentas#importar-1`, `compartido/altas-cuentas#importar-2`, `compartido/altas-cuentas#importar-3`, `compartido/altas-cuentas#fragmento-4`, `compartido/altas-cuentas#fragmento-5`, `compartido/altas-cuentas#fragmento-6`, `compartido/altas-cuentas#noControl-1`, `compartido/altas-cuentas#estado-1`, `compartido/altas-cuentas#fragmento-7`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `config.html`
+
+**Archivo:** src/main/resources/static/compartido/pestanas/plantillas/config.html [src/main/resources/static/compartido/pestanas/plantillas/config.html]
+
+Plantilla reutilizable de Componentes compartidos: config. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`.
+**Bloques:** `compartido/config#controlesZoomUnidad-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `correo-seguridad.html`
+
+**Archivo:** src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html [src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html]
+
+Plantilla reutilizable de Componentes compartidos: correo seguridad. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `sgcc-correo-titulo`, `sgcc-correo-actual`, `sgcc-correo-estado`, `sgcc-correo-configurar`, `sgcc-correo-nuevo`, `sgcc-correo-clave`, `sgcc-correo-confirmar`, `sgcc-correo-codigo`, `sgcc-correo-mensaje`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`.
+**Bloques:** `compartido/correo-seguridad#render-1`, `compartido/correo-seguridad#render-2`, `compartido/correo-seguridad#recordarVerificacion-1`, `compartido/correo-seguridad#fragmento-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `creditos-gestion.html`
+
+**Archivo:** src/main/resources/static/compartido/pestanas/plantillas/creditos-gestion.html [src/main/resources/static/compartido/pestanas/plantillas/creditos-gestion.html]
+
+Plantilla reutilizable de Componentes compartidos: creditos gestion. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `creditos-buscar`, `creditos-q`, `creditos-regla`, `creditos-mensaje`, `creditos-tabla`, `creditos-cambiar-regla`, `creditos-prev`, `creditos-next`, `creditos-conciliacion`, `credito-conciliar-form`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`, `{{sgcc_10}}`, `{{sgcc_11}}`.
+**Bloques:** `compartido/creditos-gestion#render-1`, `compartido/creditos-gestion#cargar-1`, `compartido/creditos-gestion#cargar-2`, `compartido/creditos-gestion#fragmento-1`, `compartido/creditos-gestion#fragmento-2`, `compartido/creditos-gestion#fragmento-3`, `compartido/creditos-gestion#fragmento-4`, `compartido/creditos-gestion#fragmento-5`, `compartido/creditos-gestion#fragmento-6`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `formularios-simples.html`
+
+**Archivo:** src/main/resources/static/compartido/pestanas/plantillas/formularios-simples.html [src/main/resources/static/compartido/pestanas/plantillas/formularios-simples.html]
+
+Plantilla reutilizable de Componentes compartidos: formularios simples. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `sgcc-idioma-opcion`, `edit-idioma_comunicacion`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`.
+**Bloques:** `compartido/formularios-simples#idiomaHTML-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `iconos.html`
+
+**Archivo:** src/main/resources/static/compartido/pestanas/plantillas/iconos.html [src/main/resources/static/compartido/pestanas/plantillas/iconos.html]
+
+Plantilla reutilizable de Componentes compartidos: iconos. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`.
+**Bloques:** `compartido/iconos#svg-1`, `compartido/iconos#boton-1`, `compartido/iconos#leyendaEstatus-1`, `compartido/iconos#leyendaSiglas-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `impresion-listas.html`
+
+**Archivo:** src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html [src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html]
+
+Plantilla reutilizable de Componentes compartidos: impresion listas. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `sdl-periodo`, `sdl-seccion`, `sdl-texto`, `sdl-grupos`, `sdl-vigentes`, `sdl-firma`, `sdl-error`, `sdl-cuenta`, `sdl-imprimir`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`.
+**Bloques:** `compartido/impresion-listas#abrir-1`, `compartido/impresion-listas#fragmento-1`, `compartido/impresion-listas#fragmento-2`, `compartido/impresion-listas#fragmento-3`, `compartido/impresion-listas#fragmento-4`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `mapa-lugar.html`
+
+**Archivo:** src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html [src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html]
+
+Plantilla reutilizable de Componentes compartidos: mapa lugar. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`, `{{sgcc_10}}`, `{{sgcc_11}}`.
+**Bloques:** `compartido/mapa-lugar#insignia-1`, `compartido/mapa-lugar#html-1`, `compartido/mapa-lugar#html-2`, `compartido/mapa-lugar#html-3`, `compartido/mapa-lugar#html-4`, `compartido/mapa-lugar#html-5`, `compartido/mapa-lugar#html-6`, `compartido/mapa-lugar#html-7`, `compartido/mapa-lugar#html-8`, `compartido/mapa-lugar#abrir-1`, `compartido/mapa-lugar#selectorMapaHTML-1`, `compartido/mapa-lugar#fragmento-1`, `compartido/mapa-lugar#fragmento-2`, `compartido/mapa-lugar#selectorMapaHTML-2`, `compartido/mapa-lugar#selectorMapaHTML-3`, `compartido/mapa-lugar#pintar-1`, `compartido/mapa-lugar#pintar-2`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `mi-cuenta.html`
+
+**Archivo:** src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html [src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html]
+
+Plantilla reutilizable de Componentes compartidos: mi cuenta. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `mc-form`, `mc-msg`, `mc-correo-seguridad`, `mc-ir`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`.
+**Bloques:** `compartido/mi-cuenta#render-1`, `compartido/mi-cuenta#render-2`, `compartido/mi-cuenta#avisar-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `prefijos-telefonicos.html`
+
+**Archivo:** src/main/resources/static/compartido/pestanas/plantillas/prefijos-telefonicos.html [src/main/resources/static/compartido/pestanas/plantillas/prefijos-telefonicos.html]
+
+Plantilla reutilizable de Componentes compartidos: prefijos telefonicos. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `edit-telefono-prefijo`, `edit-telefono-sugerencias`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`.
+**Bloques:** `compartido/prefijos-telefonicos#renderControl-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+-->
+</body>
+</html>

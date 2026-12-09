@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/validacion.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Validacion
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `ClaveBcrypt.java`
+
+**Archivo:** src/main/java/sgcc/comun/validacion/ClaveBcrypt.java [src/main/java/sgcc/comun/validacion/ClaveBcrypt.java]
+
+Funciones de manejo de contraseñas mediante BCrypt. No guardar claves en texto plano ni rebajar las comprobaciones para facilitar pruebas.
+
+**Funciones o métodos declarados:** `ClaveBcrypt`, `longitudAdmitida`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ClaveBcrypt`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`longitudAdmitida`** (método). Auxiliar de longitud admitida: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String valor`. Tipo de retorno: `boolean`.
+
+---
+
+### `IdentidadInclusiva.java`
+
+**Archivo:** src/main/java/sgcc/comun/validacion/IdentidadInclusiva.java [src/main/java/sgcc/comun/validacion/IdentidadInclusiva.java]
+
+Clase o auxiliar IdentidadInclusiva del área Validación de datos. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `IdentidadInclusiva`, `paisValido`, `normalizarTelefono`, `telefonoValido`, `idiomaValido`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`IdentidadInclusiva`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`paisValido`** (método). Auxiliar de pais valido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String codigo`. Tipo de retorno: `boolean`.
+- **`normalizarTelefono`** (método). Auxiliar de normalizar telefono: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String numero`. Tipo de retorno: `String`. Busca elementos: [0-9]{10}.
+- **`telefonoValido`** (método). Auxiliar de telefono valido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String numero`. Tipo de retorno: `boolean`. Busca elementos: \\+[1-9][0-9]{6,14}.
+- **`idiomaValido`** (método). Auxiliar de idioma valido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String codigo`. Tipo de retorno: `boolean`.
+
+---
+
+### `NumeroEntero.java`
+
+**Archivo:** src/main/java/sgcc/comun/validacion/NumeroEntero.java [src/main/java/sgcc/comun/validacion/NumeroEntero.java]
+
+Clase o auxiliar NumeroEntero del área Validación de datos. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `NumeroEntero`, `entre`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`NumeroEntero`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`entre`** (método). Auxiliar de entre: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object valor, int minimo, int maximo`. Tipo de retorno: `Integer`. Busca elementos: -?[0-9]+.
+
+---
+
+### `ValidacionesEntrada.java`
+
+**Archivo:** src/main/java/sgcc/comun/validacion/ValidacionesEntrada.java [src/main/java/sgcc/comun/validacion/ValidacionesEntrada.java]
+
+Clase o auxiliar ValidacionesEntrada del área Validación de datos. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `ValidacionesEntrada`, `validar`, `titulo`, `telefono`, `validarNumero`, `persona`, `email`, `usuario`, `simple`, `longitudMaxima`.
+**Tablas referenciadas:** `dbo.carrera`, `dbo.genero_catalogo`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ValidacionesEntrada`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`validar`** (método). Comprobación de validar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `String tabla, String campo, Object valor`. Tipo de retorno: `void`. Busca elementos: [0-9]{8}.
+- **`titulo`** (método). Auxiliar de titulo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String valor`. Tipo de retorno: `String`.
+- **`telefono`** (método). Auxiliar de telefono: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String campo, String valor`. Tipo de retorno: `String`. Busca elementos: [+0-9 ()-]+.
+- **`validarNumero`** (método). Comprobación de validar numero. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `String campo, BigDecimal numero`. Tipo de retorno: `void`.
+- **`persona`** (método). Auxiliar de persona: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String campo, String valor, int max`. Tipo de retorno: `void`.
+- **`email`** (método). Auxiliar de email: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String campo, String valor, int max`. Tipo de retorno: `void`.
+- **`usuario`** (método). Auxiliar de usuario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String valor`. Tipo de retorno: `void`.
+- **`simple`** (método). Auxiliar de simple: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String campo, String valor, int max`. Tipo de retorno: `void`.
+- **`longitudMaxima`** (método). Auxiliar de longitud maxima: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String tabla, String campo`. Tipo de retorno: `int`.
+
+---
+-->
+</body>
+</html>

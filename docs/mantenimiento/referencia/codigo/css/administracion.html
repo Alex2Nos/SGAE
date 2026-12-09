@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/css/administracion.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Css · Administracion
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `estilos-locales.css`
+
+**Archivo:** src/main/resources/static/vistas/administracion/css/estilos-locales.css [src/main/resources/static/vistas/administracion/css/estilos-locales.css]
+
+Hoja de estilos de Administración: estilos locales. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `body`: visibilidad/interacción; propiedades: `visibility`.
+- `.status-ok`: colores, texto y legibilidad; propiedades: `color`, `font-weight`.
+- `.status-bad`: colores, texto y legibilidad; propiedades: `color`, `font-weight`.
+- `.tag.ok`: colores; propiedades: `background`, `color`.
+- `.tag.bad`: colores; propiedades: `background`, `color`.
+- `.tag.tmp`: colores; propiedades: `background`, `color`.
+- `.filters`: distribución, espaciado; propiedades: `display`, `flex-wrap`, `gap`, `align-items`, `padding`, `border-bottom`.
+- `.filters label`: colores, texto y legibilidad, distribución; propiedades: `display`, `font-size`, `font-weight`, `color`, `margin-bottom`.
+- `.filters input,.filters select`: colores, dimensiones, espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `background`, `min-width`.
+- `.kv`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `padding`.
+- `.kv dt`: colores, texto y legibilidad; propiedades: `font-weight`, `color`.
+- `.kv dd`: colores, espaciado; propiedades: `margin`, `color`, `overflow-wrap`.
+- `.data-table td.action-cell`: dimensiones, desplazamiento; propiedades: `max-width`, `overflow`.
+- `.matrix td:not(:first-child),.matrix th:not(:first-child)`: presentación específica; propiedades: `text-align`.
+- `.sgcc-altas-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `align-items`.
+- `.sgcc-altas-grid label`: texto y legibilidad, distribución, espaciado; propiedades: `display`, `flex-direction`, `gap`, `font-weight`.
+- `.sgcc-altas-grid input[type=date]`: espaciado, bordes y relieve; propiedades: `padding`, `border`, `border-radius`.
+- `.sgcc-altas-checkbox`: distribución; propiedades: `flex-direction`, `align-items`.
+- `.sgcc-altas-resultado`: presentación específica; propiedades: `margin-top`.
+- `.sgcc-altas-resultado .table-scroll`: dimensiones, desplazamiento; propiedades: `max-height`, `overflow`.
+
+---
+
+### `personalizacion.css`
+
+**Archivo:** src/main/resources/static/vistas/administracion/css/personalizacion.css [src/main/resources/static/vistas/administracion/css/personalizacion.css]
+
+Hoja de estilos de Administración: personalizacion. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `#sgcc-anexo`: espaciado; propiedades: `margin-top`, `padding`.
+
+---
+-->
+</body>
+</html>

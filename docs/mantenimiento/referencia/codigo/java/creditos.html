@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/creditos.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Creditos
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `CreditoController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/creditos/CreditoController.java [src/main/java/sgcc/modulos/creditos/CreditoController.java]
+
+Controlador de Créditos complementarios: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `CreditoController`, `propios`, `listado`, `acreditar`, `regla`.
+**Rutas literales encontradas:** `/api/alumno/creditos`, `/api/secretaria/creditos`, `/api/secretaria/creditos/{id}`, `/api/jefe/regla-creditos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`CreditoController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `CreditoService service`.
+- **`propios`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.propio; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: propio. Ruta Spring: @GetMapping("/api/alumno/creditos").
+- **`listado`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.listado; buscar ese método en la clase del servicio. Entradas: `String q, int pagina, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: listado. Ruta Spring: @GetMapping("/api/secretaria/creditos").
+- **`acreditar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.acreditar; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: acreditar. Ruta Spring: @PostMapping("/api/secretaria/creditos/{id}").
+- **`regla`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.regla; buscar ese método en la clase del servicio. Entradas: `Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: regla. Ruta Spring: @PutMapping("/api/jefe/regla-creditos").
+
+---
+
+### `CreditoService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/creditos/CreditoService.java [src/main/java/sgcc/modulos/creditos/CreditoService.java]
+
+Servicio de Créditos complementarios: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `CreditoService`, `LibroInconsistente`, `n`, `bit`, `personal`, `negar`, `conflicto`, `mismaDisciplina`, `aprobadas`, `reglas`, `creditos`, `historicas`, `resumen`, `resumenBloqueado`, `permiteInscripcion`, `propio`, `listado`, `regla`, `acreditar`.
+**Tablas referenciadas:** `dbo.sgcc_regla_credito`, `dbo.inscripcion`, `dbo.grupo`, `dbo.actividad`, `dbo.periodo`, `dbo.calificacion`, `dbo.sgcc_credito_evidencia`, `dbo.sgcc_credito_extraescolar`, `dbo.constancia`, `dbo.sgcc_revision_constancia_historica`, `dbo.estudiante`, `dbo.asistencia`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`CreditoService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql, org.springframework.transaction.PlatformTransactionManager gestor`.
+- **`LibroInconsistente`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`n`** (método). Auxiliar de n: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object x`. Tipo de retorno: `int`.
+- **`bit`** (método). Auxiliar de bit: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object x`. Tipo de retorno: `boolean`.
+- **`personal`** (método). Auxiliar de personal: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `boolean`.
+- **`negar`** (método). Auxiliar de negar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`conflicto`** (método). Auxiliar de conflicto: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String m`. Tipo de retorno: `ResponseEntity<?>`.
+- **`mismaDisciplina`** (método). Auxiliar de misma disciplina: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `boolean`. Tablas SQL citadas: sgcc_regla_credito. Llama a: queryForObject.
+- **`aprobadas`** (método). Auxiliar de aprobadas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int est`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: inscripcion, grupo, actividad, periodo, calificacion, sgcc_credito_evidencia. Llama a: queryForList.
+- **`reglas`** (método). Auxiliar de reglas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `List<Map<String, Object>> filas`. Tipo de retorno: `List<ReglasCredito.Aprobacion>`.
+- **`creditos`** (método). Auxiliar de creditos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int est`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: sgcc_credito_extraescolar. Llama a: queryForList.
+- **`historicas`** (método). Auxiliar de historicas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int est`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: constancia, sgcc_revision_constancia_historica, sgcc_credito_extraescolar. Llama a: queryForList.
+- **`resumen`** (método). Auxiliar de resumen: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int est`. Tipo de retorno: `Map<String, Object>`. Tablas SQL citadas: estudiante. Llama a: queryForList.
+- **`resumenBloqueado`** (método). Auxiliar de resumen bloqueado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int est`. Tipo de retorno: `Map<String, Object>`. Tablas SQL citadas: sgcc_credito_evidencia, sgcc_credito_extraescolar, asistencia, inscripcion, periodo. Llama a: queryForList, size, get, queryForObject, queryForMap.
+- **`permiteInscripcion`** (método). Auxiliar de permite inscripcion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int est`. Tipo de retorno: `boolean`.
+- **`propio`** (método). Auxiliar de propio: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: estudiante, usuario. Llama a: query.
+- **`listado`** (método). Auxiliar de listado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String q, int pagina, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: estudiante. Llama a: queryForList, queryForObject.
+- **`regla`** (método). Auxiliar de regla: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `boolean misma, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: sgcc_regla_credito, auditoria. Llama a: update.
+- **`acreditar`** (método). Auxiliar de acreditar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int est, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: estudiante, sgcc_regla_credito, sgcc_credito_extraescolar, sgcc_credito_evidencia, auditoria. Llama a: queryForList, queryForObject, update. Busca elementos: [0-9]{8}.
+
+---
+
+### `ReglasCredito.java`
+
+**Archivo:** src/main/java/sgcc/modulos/creditos/ReglasCredito.java [src/main/java/sgcc/modulos/creditos/ReglasCredito.java]
+
+Reglas de cálculo y elegibilidad de créditos; modificar solamente tras confirmar la política institucional y probar los casos límite.
+
+**Funciones o métodos declarados:** `ReglasCredito`, `constanciaConciliable`, `cronologiaHistoricaValida`, `pareja`, `parejas`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ReglasCredito`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`constanciaConciliable`** (método). Auxiliar de constancia conciliable: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String estado, Object cantidad`. Tipo de retorno: `boolean`.
+- **`cronologiaHistoricaValida`** (método). Auxiliar de cronologia historica valida: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String fin, String aprobacion, String emision`. Tipo de retorno: `boolean`.
+- **`pareja`** (método). Auxiliar de pareja: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `List<Aprobacion> libres, boolean mismaDisciplina`. Tipo de retorno: `List<Aprobacion>`.
+- **`parejas`** (método). Auxiliar de parejas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `List<Aprobacion> libres, boolean mismaDisciplina`. Tipo de retorno: `int`.
+
+---
+-->
+</body>
+</html>

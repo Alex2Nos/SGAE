@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/html/acceso.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Html · Acceso
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `index.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/index.html [src/main/resources/static/vistas/acceso/index.html]
+
+Documento HTML de Acceso e Invitados: Créditos Complementarios - Actividades Extraescolares. Contiene el marco y los recursos que necesita el navegador para iniciar esta vista.
+
+**Ruta web:** `/vistas/acceso/index.html`. Marco o página de entrada.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `page-guest-catalog.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog.html [src/main/resources/static/vistas/acceso/page-guest-catalog.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Catálogo de actividades. El atributo data-sgcc-pagina identifica el apartado page-guest-catalog; el módulo del portal carga sus datos.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog.html`. Generada desde index.html y tools/generar-paginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `academicas.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html [src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Académica. La subruta page-guest-catalog/academicas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/academicas.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `civicas.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/civicas.html [src/main/resources/static/vistas/acceso/page-guest-catalog/civicas.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Cívica. La subruta page-guest-catalog/civicas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/civicas.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `culturales.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/culturales.html [src/main/resources/static/vistas/acceso/page-guest-catalog/culturales.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Cultural. La subruta page-guest-catalog/culturales identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/culturales.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `deportivas.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/deportivas.html [src/main/resources/static/vistas/acceso/page-guest-catalog/deportivas.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Deportiva. La subruta page-guest-catalog/deportivas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/deportivas.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `extraescolares-academicas.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-academicas.html [src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-academicas.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Extraescolar · Académica. La subruta page-guest-catalog/extraescolares-academicas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/extraescolares-academicas.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `extraescolares-civicas.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-civicas.html [src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-civicas.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Extraescolar · Cívica. La subruta page-guest-catalog/extraescolares-civicas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/extraescolares-civicas.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `extraescolares-culturales.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-culturales.html [src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-culturales.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Extraescolar · Cultural. La subruta page-guest-catalog/extraescolares-culturales identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/extraescolares-culturales.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `extraescolares-deportivas.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-deportivas.html [src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-deportivas.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Extraescolar · Deportiva. La subruta page-guest-catalog/extraescolares-deportivas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/extraescolares-deportivas.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `extraescolares-otra-categoria.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-otra-categoria.html [src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-otra-categoria.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Extraescolar · Otra categoría. La subruta page-guest-catalog/extraescolares-otra-categoria identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/extraescolares-otra-categoria.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `extraescolares.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares.html [src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Extraescolar. La subruta page-guest-catalog/extraescolares identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/extraescolares.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `otra-categoria.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/otra-categoria.html [src/main/resources/static/vistas/acceso/page-guest-catalog/otra-categoria.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Otra categoría. La subruta page-guest-catalog/otra-categoria identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/otra-categoria.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `otro-tipo-academicas.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-academicas.html [src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-academicas.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Otro tipo · Académica. La subruta page-guest-catalog/otro-tipo-academicas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/otro-tipo-academicas.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `otro-tipo-civicas.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-civicas.html [src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-civicas.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Otro tipo · Cívica. La subruta page-guest-catalog/otro-tipo-civicas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/otro-tipo-civicas.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `otro-tipo-culturales.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-culturales.html [src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-culturales.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Otro tipo · Cultural. La subruta page-guest-catalog/otro-tipo-culturales identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/otro-tipo-culturales.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `otro-tipo-deportivas.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-deportivas.html [src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-deportivas.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Otro tipo · Deportiva. La subruta page-guest-catalog/otro-tipo-deportivas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/otro-tipo-deportivas.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `otro-tipo-otra-categoria.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-otra-categoria.html [src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-otra-categoria.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Otro tipo · Otra categoría. La subruta page-guest-catalog/otro-tipo-otra-categoria identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/otro-tipo-otra-categoria.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `otro-tipo.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo.html [src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Otro tipo. La subruta page-guest-catalog/otro-tipo identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/otro-tipo.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `selectivos-academicas.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-academicas.html [src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-academicas.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Selectivo · Académica. La subruta page-guest-catalog/selectivos-academicas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/selectivos-academicas.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `selectivos-civicas.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-civicas.html [src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-civicas.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Selectivo · Cívica. La subruta page-guest-catalog/selectivos-civicas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/selectivos-civicas.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `selectivos-culturales.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-culturales.html [src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-culturales.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Selectivo · Cultural. La subruta page-guest-catalog/selectivos-culturales identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/selectivos-culturales.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `selectivos-deportivas.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-deportivas.html [src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-deportivas.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Selectivo · Deportiva. La subruta page-guest-catalog/selectivos-deportivas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/selectivos-deportivas.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `selectivos-otra-categoria.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-otra-categoria.html [src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-otra-categoria.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Selectivo · Otra categoría. La subruta page-guest-catalog/selectivos-otra-categoria identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/selectivos-otra-categoria.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `selectivos.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos.html [src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Selectivo. La subruta page-guest-catalog/selectivos identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-catalog/selectivos.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `page-guest-events.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-events.html [src/main/resources/static/vistas/acceso/page-guest-events.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Eventos. El atributo data-sgcc-pagina identifica el apartado page-guest-events; el módulo del portal carga sus datos.
+
+**Ruta web:** `/vistas/acceso/page-guest-events.html`. Generada desde index.html y tools/generar-paginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `futuro.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-events/futuro.html [src/main/resources/static/vistas/acceso/page-guest-events/futuro.html]
+
+Documento independiente de Acceso e Invitados: SGCC · futuro. La subruta page-guest-events/futuro identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-events/futuro.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `pasado.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-events/pasado.html [src/main/resources/static/vistas/acceso/page-guest-events/pasado.html]
+
+Documento independiente de Acceso e Invitados: SGCC · pasado. La subruta page-guest-events/pasado identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-events/pasado.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `presente.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-guest-events/presente.html [src/main/resources/static/vistas/acceso/page-guest-events/presente.html]
+
+Documento independiente de Acceso e Invitados: SGCC · presente. La subruta page-guest-events/presente identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-guest-events/presente.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `page-map.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-map.html [src/main/resources/static/vistas/acceso/page-map.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Cómo llegar. El atributo data-sgcc-pagina identifica el apartado page-map; el módulo del portal carga sus datos.
+
+**Ruta web:** `/vistas/acceso/page-map.html`. Generada desde index.html y tools/generar-paginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `campus.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-map/campus.html [src/main/resources/static/vistas/acceso/page-map/campus.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Plantel. La subruta page-map/campus identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-map/campus.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `unidad-deportiva.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/page-map/unidad-deportiva.html [src/main/resources/static/vistas/acceso/page-map/unidad-deportiva.html]
+
+Documento independiente de Acceso e Invitados: SGCC · Unidad Deportiva. La subruta page-map/unidad-deportiva identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+
+**Ruta web:** `/vistas/acceso/page-map/unidad-deportiva.html`. Generada desde el marco del portal; la subpágina también depende de tools/generar-subpaginas.cjs.
+**IDs existentes (muestra):** `screen-login`, `abrir-matricula-local`, `acceso-matricula-local`, `volver-acceso-cuenta`, `form-matricula-local`, `matricula-local`, `matricula-local-aviso`, `matricula-local-entrar`, `acceso-con-cuenta`, `acceso-matricula-estado-aviso`, `login-form`, `login-user`, `login-user-error`, `login-password`.
+**Recursos declarados:** `/vistas/acceso/css/style.css`, `/compartido/css/responsivo.css`, `/compartido/css/subpaginas.css`, `/compartido/js/config.js`, `/vistas/acceso/js/datos.js`, `/compartido/js/excel.js`, `/vistas/acceso/js/app.js`, `/vistas/acceso/js/secciones/02-show-screen.js`, `/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js`, `/vistas/acceso/js/secciones/04-render-topbar.js`, `/vistas/acceso/js/secciones/05-render-admin-requests-tables.js`, `/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js`, `/vistas/acceso/js/secciones/07-render-student-view.js`, `/vistas/acceso/js/secciones/08-render-teacher-students-table.js`, `/vistas/acceso/js/secciones/09-render-teacher-rubric.js`, `/vistas/acceso/js/secciones/10-open-task-grading.js`, `/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js`, `/vistas/acceso/js/secciones/12-render-account-info.js`, `/vistas/acceso/js/secciones/13-handle-user-form-submit.js`, `/vistas/acceso/js/secciones/14-open-gallery.js`, `/vistas/acceso/js/secciones/15-render-contact-links.js`, `/vistas/acceso/js/secciones/16-open-change-group-form.js`, `/vistas/acceso/js/secciones/17-render-secretaria-lists.js`, `/vistas/acceso/js/secciones/18-render-report-tables.js`, `/vistas/acceso/js/secciones/19-render-activity-log.js`, `/vistas/acceso/js/secciones/20-view-certificate.js`, `/vistas/acceso/js/activacion.js`, `/compartido/js/prefijos-telefonicos.js`, `/vistas/acceso/js/autoregistro.js`, `/compartido/js/validacion-campos.js`, `/compartido/js/trazabilidad-codigo.js`, `/vistas/acceso/js/acceso-matricula-local.js`, `/compartido/js/paginas-rutas.js`, `/compartido/js/subpaginas-rutas.js`, `/compartido/js/paginas.js`, `/compartido/js/vistas-html.js`.
+
+---
+
+### `03-cargar-catalogos-persona-sql.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html]
+
+Plantilla reutilizable de Acceso e Invitados: cargar catalogos persona SQL. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`.
+**Bloques:** `vistas/acceso/secciones/03-cargar-catalogos-persona-sql#fragmento-1`, `vistas/acceso/secciones/03-cargar-catalogos-persona-sql#renderCatalogosSQL-1`, `vistas/acceso/secciones/03-cargar-catalogos-persona-sql#fragmento-2`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `04-render-topbar.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/04-render-topbar.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/04-render-topbar.html]
+
+Plantilla reutilizable de Acceso e Invitados: mostrar barra superior. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`, `{{sgcc_10}}`, `{{sgcc_11}}`, `{{sgcc_12}}`, `{{sgcc_13}}`, `{{sgcc_14}}`, `{{sgcc_15}}`, `{{sgcc_16}}`, `{{sgcc_17}}`, `{{sgcc_18}}`.
+**Bloques:** `vistas/acceso/secciones/04-render-topbar#fragmento-1`, `vistas/acceso/secciones/04-render-topbar#fragmento-2`, `vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1`, `vistas/acceso/secciones/04-render-topbar#buildEventCard-1`, `vistas/acceso/secciones/04-render-topbar#buildEventCard-2`, `vistas/acceso/secciones/04-render-topbar#fragmento-3`, `vistas/acceso/secciones/04-render-topbar#fragmento-4`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `05-render-admin-requests-tables.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html]
+
+Plantilla reutilizable de Acceso e Invitados: mostrar admin requests tables. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`.
+**Bloques:** `vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-1`, `vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-2`, `vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-1`, `vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminRequestsTables-1`, `vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-2`, `vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-3`, `vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-4`, `vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-5`, `vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-6`, `vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminEventsTable-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `06-render-secretaria-certificates-table.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html]
+
+Plantilla reutilizable de Acceso e Invitados: mostrar secretaria constancias tabla. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`.
+**Bloques:** `vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaCertificatesTable-1`, `vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaValidationTable-1`, `vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-1`, `vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-1`, `vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-2`, `vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-2`, `vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-3`.
+**Recursos declarados:** `/vistas/secretaria/index.html`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `07-render-student-view.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/07-render-student-view.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/07-render-student-view.html]
+
+Plantilla reutilizable de Acceso e Invitados: mostrar estudiante view. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`.
+**Bloques:** `vistas/acceso/secciones/07-render-student-view#renderStudentActivitiesGrid-1`, `vistas/acceso/secciones/07-render-student-view#fragmento-1`, `vistas/acceso/secciones/07-render-student-view#fragmento-2`, `vistas/acceso/secciones/07-render-student-view#fragmento-3`, `vistas/acceso/secciones/07-render-student-view#renderStudentHistory-1`, `vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-1`, `vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-2`, `vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-3`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `08-render-teacher-students-table.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/08-render-teacher-students-table.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/08-render-teacher-students-table.html]
+
+Plantilla reutilizable de Acceso e Invitados: mostrar docente students tabla. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `grade-sql-{{sgcc_4}}`, `att-{{sgcc_3}}`, `att-date-input`, `att-roster-tbody`, `att-status-{{sgcc_2}}`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`.
+**Bloques:** `vistas/acceso/secciones/08-render-teacher-students-table#renderTeacherStudentsTable-1`, `vistas/acceso/secciones/08-render-teacher-students-table#fragmento-1`, `vistas/acceso/secciones/08-render-teacher-students-table#renderTeacherStudentsTable-2`, `vistas/acceso/secciones/08-render-teacher-students-table#fragmento-2`, `vistas/acceso/secciones/08-render-teacher-students-table#renderAttendanceRecorder-1`, `vistas/acceso/secciones/08-render-teacher-students-table#fragmento-3`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `09-render-teacher-rubric.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/09-render-teacher-rubric.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/09-render-teacher-rubric.html]
+
+Plantilla reutilizable de Acceso e Invitados: mostrar docente rúbrica. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`, `{{sgcc_10}}`, `{{sgcc_11}}`, `{{sgcc_12}}`.
+**Bloques:** `vistas/acceso/secciones/09-render-teacher-rubric#fragmento-1`, `vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherRubric-1`, `vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-1`, `vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-2`, `vistas/acceso/secciones/09-render-teacher-rubric#fragmento-2`, `vistas/acceso/secciones/09-render-teacher-rubric#fragmento-3`, `vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-3`, `vistas/acceso/secciones/09-render-teacher-rubric#fragmento-4`, `vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-4`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `10-open-task-grading.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html]
+
+Plantilla reutilizable de Acceso e Invitados: abrir tarea grading. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `task-grade-{{sgcc_2}}`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`.
+**Bloques:** `vistas/acceso/secciones/10-open-task-grading#fragmento-1`, `vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-1`, `vistas/acceso/secciones/10-open-task-grading#fragmento-2`, `vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-2`, `vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-1`, `vistas/acceso/secciones/10-open-task-grading#fragmento-3`, `vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-2`, `vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-3`, `vistas/acceso/secciones/10-open-task-grading#fragmento-4`, `vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-4`, `vistas/acceso/secciones/10-open-task-grading#fragmento-5`, `vistas/acceso/secciones/10-open-task-grading#renderTeacherInventory-1`, `vistas/acceso/secciones/10-open-task-grading#buildCertificateHTML-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `12-render-account-info.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/12-render-account-info.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/12-render-account-info.html]
+
+Plantilla reutilizable de Acceso e Invitados: mostrar cuenta info. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`.
+**Bloques:** `vistas/acceso/secciones/12-render-account-info#fragmento-1`, `vistas/acceso/secciones/12-render-account-info#fragmento-2`, `vistas/acceso/secciones/12-render-account-info#fragmento-3`, `vistas/acceso/secciones/12-render-account-info#fragmento-4`, `vistas/acceso/secciones/12-render-account-info#renderAdminUsersTable-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `13-handle-user-form-submit.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html]
+
+Plantilla reutilizable de Acceso e Invitados: procesar usuario formulario enviar. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`, `{{sgcc_10}}`, `{{sgcc_11}}`, `{{sgcc_12}}`, `{{sgcc_13}}`, `{{sgcc_14}}`.
+**Bloques:** `vistas/acceso/secciones/13-handle-user-form-submit#buildGroupTypeBadge-1`, `vistas/acceso/secciones/13-handle-user-form-submit#buildActivityLogo-1`, `vistas/acceso/secciones/13-handle-user-form-submit#fragmento-1`, `vistas/acceso/secciones/13-handle-user-form-submit#fragmento-2`, `vistas/acceso/secciones/13-handle-user-form-submit#fragmento-3`, `vistas/acceso/secciones/13-handle-user-form-submit#fragmento-4`, `vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-1`, `vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-2`, `vistas/acceso/secciones/13-handle-user-form-submit#constante-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `14-open-gallery.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/14-open-gallery.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/14-open-gallery.html]
+
+Plantilla reutilizable de Acceso e Invitados: abrir gallery. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**IDs existentes (muestra):** `map-canvas`.
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`, `{{sgcc_10}}`.
+**Bloques:** `vistas/acceso/secciones/14-open-gallery#fragmento-1`, `vistas/acceso/secciones/14-open-gallery#previewMediaLogo-1`, `vistas/acceso/secciones/14-open-gallery#fragmento-2`, `vistas/acceso/secciones/14-open-gallery#renderMapPage-1`, `vistas/acceso/secciones/14-open-gallery#fragmento-3`, `vistas/acceso/secciones/14-open-gallery#fragmento-4`, `vistas/acceso/secciones/14-open-gallery#renderMapCanvas-1`, `vistas/acceso/secciones/14-open-gallery#renderMapCanvas-2`, `vistas/acceso/secciones/14-open-gallery#renderMapCanvas-3`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `15-render-contact-links.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/15-render-contact-links.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/15-render-contact-links.html]
+
+Plantilla reutilizable de Acceso e Invitados: mostrar contact links. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`.
+**Bloques:** `vistas/acceso/secciones/15-render-contact-links#fragmento-1`, `vistas/acceso/secciones/15-render-contact-links#fragmento-2`, `vistas/acceso/secciones/15-render-contact-links#renderContactLinks-1`, `vistas/acceso/secciones/15-render-contact-links#fragmento-3`, `vistas/acceso/secciones/15-render-contact-links#fragmento-4`, `vistas/acceso/secciones/15-render-contact-links#fragmento-5`, `vistas/acceso/secciones/15-render-contact-links#renderPermissionsMatrix-1`, `vistas/acceso/secciones/15-render-contact-links#buildScheduleChip-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `16-open-change-group-form.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/16-open-change-group-form.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/16-open-change-group-form.html]
+
+Plantilla reutilizable de Acceso e Invitados: abrir change grupo formulario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`.
+**Bloques:** `vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-1`, `vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-2`, `vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-1`, `vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-2`, `vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-3`, `vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-4`, `vistas/acceso/secciones/16-open-change-group-form#printEnrollmentReceipt-1`, `vistas/acceso/secciones/16-open-change-group-form#fragmento-1`, `vistas/acceso/secciones/16-open-change-group-form#openChangeGroupForm-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `17-render-secretaria-lists.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/17-render-secretaria-lists.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/17-render-secretaria-lists.html]
+
+Plantilla reutilizable de Acceso e Invitados: mostrar secretaria lists. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`, `{{sgcc_7}}`, `{{sgcc_8}}`, `{{sgcc_9}}`, `{{sgcc_10}}`.
+**Bloques:** `vistas/acceso/secciones/17-render-secretaria-lists#buildPrintHeader-1`, `vistas/acceso/secciones/17-render-secretaria-lists#printAttendanceList-1`, `vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-1`, `vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-2`, `vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-3`, `vistas/acceso/secciones/17-render-secretaria-lists#fragmento-1`, `vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-4`, `vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-5`, `vistas/acceso/secciones/17-render-secretaria-lists#fragmento-2`, `vistas/acceso/secciones/17-render-secretaria-lists#renderInventoryMovements-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `18-render-report-tables.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/18-render-report-tables.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/18-render-report-tables.html]
+
+Plantilla reutilizable de Acceso e Invitados: mostrar reporte tables. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`.
+**Bloques:** `vistas/acceso/secciones/18-render-report-tables#buildReportTableHTML-1`, `vistas/acceso/secciones/18-render-report-tables#renderReportTables-1`, `vistas/acceso/secciones/18-render-report-tables#fragmento-1`, `vistas/acceso/secciones/18-render-report-tables#renderReportTables-2`, `vistas/acceso/secciones/18-render-report-tables#renderReportTables-3`, `vistas/acceso/secciones/18-render-report-tables#renderReportTables-4`, `vistas/acceso/secciones/18-render-report-tables#renderReportTables-5`, `vistas/acceso/secciones/18-render-report-tables#buildReportPrintHTML-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `19-render-activity-log.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/19-render-activity-log.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/19-render-activity-log.html]
+
+Plantilla reutilizable de Acceso e Invitados: mostrar actividad bitácora. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`.
+**Bloques:** `vistas/acceso/secciones/19-render-activity-log#fragmento-1`, `vistas/acceso/secciones/19-render-activity-log#renderActivityLog-1`, `vistas/acceso/secciones/19-render-activity-log#bar-1`, `vistas/acceso/secciones/19-render-activity-log#fragmento-2`, `vistas/acceso/secciones/19-render-activity-log#fragmento-3`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+
+### `20-view-certificate.html`
+
+**Archivo:** src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/20-view-certificate.html [src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/20-view-certificate.html]
+
+Plantilla reutilizable de Acceso e Invitados: view constancia. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+
+**Espacios de sustitución:** `{{sgcc_N}}`, `{{sgcc_0}}`, `{{sgcc_1}}`, `{{sgcc_2}}`, `{{sgcc_3}}`, `{{sgcc_4}}`, `{{sgcc_5}}`, `{{sgcc_6}}`.
+**Bloques:** `vistas/acceso/secciones/20-view-certificate#viewCertificate-1`.
+**Edición segura:** cambiar etiqueta visible o clase tras comprobar CSS; no alterar el contrato de la plantilla.
+
+---
+-->
+</body>
+</html>

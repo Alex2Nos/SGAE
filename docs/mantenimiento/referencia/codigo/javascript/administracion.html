@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/javascript/administracion.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Javascript · Administracion
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `admin.js`
+
+**Archivo:** src/main/resources/static/vistas/administracion/js/admin.js [src/main/resources/static/vistas/administracion/js/admin.js]
+
+Estado, peticiones API, avisos y navegación del portal Administración. Las secciones especializadas manejan usuarios, permisos, bitácora, servicios y cuenta.
+
+**Funciones o métodos declarados:** `$`, `esc`, `fecha`, `isTrue`, `api`, `notify`, `clearNotice`, `head`, `downloadCSV`, `q`, `init`, `go`, `goUna`, `renderActivacionSeparada`.
+**Rutas literales encontradas:** `/api/auth/me`, `/api/auth/logout`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`$`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `id`.
+- **`esc`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `v`.
+- **`fecha`** (función). Auxiliar de fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`. Llama a: fecha.
+- **`isTrue`** (función). Comprobación de comprobar si true. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `v`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `path, options = {}`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Puede cambiar la dirección del navegador.
+- **`notify`** (función). Presenta un mensaje al usuario; no confirma por sí mismo que una operación haya sido guardada. Entradas: `msg, isError = false`.
+- **`clearNotice`** (función). Auxiliar de limpiar aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`head`** (función). Auxiliar de head: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `eyebrow, title, desc, actions = ''`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`downloadCSV`** (función). Auxiliar de descargar csv: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rows, cols, name`.
+- **`q`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `x`.
+- **`init`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Puede cambiar la dirección del navegador. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/auth/me, /api/auth/logout. Llama a: iniciar, inicio.
+- **`go`** (función). Control de acceso a la interfaz o flujo: go. Conservar el contexto y los identificadores utilizados. Entradas: `section`.
+- **`goUna`** (función). Control de acceso a la interfaz o flujo: go una. Conservar el contexto y los identificadores utilizados. Entradas: `section`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Llama a: seleccionar, cerrar.
+- **`renderActivacionSeparada`** (función). Prepara la presentación de activacion separada. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, ventana, padron, noControl.
+
+---
+
+### `menu.js`
+
+**Archivo:** src/main/resources/static/vistas/administracion/js/navegacion/menu.js [src/main/resources/static/vistas/administracion/js/navegacion/menu.js]
+
+Define los nombres visibles, identificadores y agrupaciones de opciones del menú del portal. El identificador conecta con la ruta y el renderizador; cambiar el texto no requiere renombrarlo.
+
+**Funciones o métodos declarados:** `iniciar`, `seleccionar`, `cerrar`, `etiqueta`.
+**Rutas literales encontradas:** `/api/admin/usuarios`, `/api/altas`, `/api/admin/permisos`, `/api/admin/bitacora`, `/api/admin/estado`, `/api/admin/respaldos`, `/api/admin/cuenta`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`iniciar`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `alSeleccionar`. Llama a: montar.
+- **`seleccionar`** (función). Auxiliar de seleccionar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+- **`cerrar`** (función). Control de acceso a la interfaz o flujo: cerrar. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`.
+- **`etiqueta`** (función). Auxiliar de etiqueta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+
+---
+
+### `02-render-users.js`
+
+**Archivo:** src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js [src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js]
+
+Módulo JavaScript de Administración: mostrar usuarios. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderUsers`, `filteredUsers`, `drawUsers`, `icono`, `roleOptions`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderUsers`** (función). Prepara la presentación de usuarios. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render.
+- **`filteredUsers`** (función). Consulta o preparación de filtered usuarios. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`drawUsers`** (función). Prepara la presentación de usuarios. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: [data-act].
+- **`icono`** (función). Auxiliar de icono: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `accion, id, titulo, svg, clase = ''`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`roleOptions`** (función). Auxiliar de rol opciones: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `selected`.
+
+---
+
+### `03-open-user-form.js`
+
+**Archivo:** src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js [src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js]
+
+Módulo JavaScript de Administración: abrir usuario formulario. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `openUserForm`, `ajustarDocente`, `esRolDocente`, `openCorreoForm`, `openRoleForm`, `openResetForm`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`openUserForm`** (función). Control de acceso a la interfaz o flujo: abrir usuario formulario. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Tablas SQL citadas: empleado. Llama a: render.
+- **`ajustarDocente`** (función). Auxiliar de ajustar docente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
+- **`esRolDocente`** (función). Comprobación de es rol docente. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `idRol`.
+- **`openCorreoForm`** (función). Control de acceso a la interfaz o flujo: abrir correo formulario. Conservar el contexto y los identificadores utilizados. Entradas: `u`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`openRoleForm`** (función). Control de acceso a la interfaz o flujo: abrir rol formulario. Conservar el contexto y los identificadores utilizados. Entradas: `u`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`openResetForm`** (función). Control de acceso a la interfaz o flujo: abrir restablecer formulario. Conservar el contexto y los identificadores utilizados. Entradas: `u`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+
+---
+
+### `04-open-relevo-form.js`
+
+**Archivo:** src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js [src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js]
+
+Módulo JavaScript de Administración: abrir relevo formulario. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `toggleUser`, `openRelevoForm`, `openForm`, `closeForm`, `submitForm`, `renderPermissions`, `loadUserPermissions`, `opciones`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`toggleUser`** (función). Auxiliar de alternar usuario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `u`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`openRelevoForm`** (función). Control de acceso a la interfaz o flujo: abrir relevo formulario. Conservar el contexto y los identificadores utilizados. Entradas: `u`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`openForm`** (función). Prepara o abre un formulario; inspecciona los parámetros para distinguir registro y edición y conservar el identificador si corresponde. Entradas: `title, html, onSubmit`. Actualiza el marcado del navegador. Busca elementos: input,select.
+- **`closeForm`** (función). Control de acceso a la interfaz o flujo: cerrar formulario. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Llama a: volver.
+- **`submitForm`** (función). Auxiliar de enviar formulario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `e`. Es async: puede esperar operaciones mediante await. Llama a: volver.
+- **`renderPermissions`** (función). Prepara la presentación de permisos. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`loadUserPermissions`** (función). Consulta o preparación de cargar usuario permisos. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `id`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: #p-editor .p-estado:not([disabled]).
+- **`opciones`** (función). Auxiliar de opciones: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `valor, disabled`.
+
+---
+
+### `05-render-log.js`
+
+**Archivo:** src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js [src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js]
+
+Módulo JavaScript de Administración: mostrar bitácora. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderLog`, `loadLog`, `renderStatus`, `metric`, `renderBackups`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderLog`** (función). Prepara la presentación de bitácora. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render, renderPortal.
+- **`loadLog`** (función). Consulta o preparación de cargar bitácora. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`renderStatus`** (función). Prepara la presentación de estado. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: [data-actualizar].
+- **`metric`** (función). Auxiliar de metric: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `label, value`.
+- **`renderBackups`** (función). Prepara la presentación de backups. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+
+---
+
+### `06-render-account.js`
+
+**Archivo:** src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js [src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js]
+
+Módulo JavaScript de Administración: mostrar cuenta. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderAccount`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderAccount`** (función). Prepara la presentación de cuenta. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render, verClave, dialogo, aviso.
+
+---
+
+### `07-estado-servicios.js`
+
+**Archivo:** src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js [src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js]
+
+Módulo JavaScript de Administración: estado servicios. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderServicios`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderServicios`** (función). Prepara la presentación de servicios. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `probar=false`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+
+---
+-->
+</body>
+</html>

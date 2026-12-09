@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.42 | MANUAL INTERNO PARA PRINCIPIANTES
+Abrir como código en VS Code. No publicar en static/.
+Todas las rutas parten de la carpeta sgcc.
+
+PORTAL: Secretaría
+
+ABRE LA FICHA DEL APARTADO QUE QUIERES MODIFICAR.
+Cada ficha reúne HTML, CSS, JS y Java; no hace falta saber qué lenguaje buscar primero.
+
+  SGCC · Actividades | actividades.html | 0 subpáginas
+  SGCC · Constancias | constancias.html | 0 subpáginas
+  SGCC · Seguimiento de créditos | creditos.html | 0 subpáginas
+  SGCC · Mi cuenta | cuenta.html | 0 subpáginas
+  SGCC · Exportar reportes | exportar.html | 0 subpáginas
+  SGCC · Secretaría | index.html | 0 subpáginas
+  SGCC · Listas por grupo | listas.html | 0 subpáginas
+  SGCC · Padrón completo | padron.html | 2 subpáginas
+  SGCC · Sin inscripción | sin-inscripcion.html | 0 subpáginas
+  SGCC · Validación de información | validaciones.html | 0 subpáginas
+
+ARCHIVOS DEL PORTAL
+Entrada y páginas: src/main/resources/static/vistas/secretaria
+Menú: src/main/resources/static/vistas/secretaria/js/navegacion/menu.js
+Coordinación: src/main/resources/static/vistas/secretaria/js/secretaria.js
+
+Inventario de HTML (incluye plantillas):
+  src/main/resources/static/vistas/secretaria/actividades.html
+  src/main/resources/static/vistas/secretaria/constancias.html
+  src/main/resources/static/vistas/secretaria/creditos.html
+  src/main/resources/static/vistas/secretaria/cuenta.html
+  src/main/resources/static/vistas/secretaria/exportar.html
+  src/main/resources/static/vistas/secretaria/index.html
+  src/main/resources/static/vistas/secretaria/listas.html
+  src/main/resources/static/vistas/secretaria/padron/editar.html
+  src/main/resources/static/vistas/secretaria/padron/registrar.html
+  src/main/resources/static/vistas/secretaria/padron.html
+  src/main/resources/static/vistas/secretaria/pestanas/anexos.html
+  src/main/resources/static/vistas/secretaria/pestanas/constancias/listado.html
+  src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/02-sec-render-constancias.html
+  src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/03-sec-generate.html
+  src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/04-sec-fila-estudiante.html
+  src/main/resources/static/vistas/secretaria/pestanas/plantillas/secretaria.html
+  src/main/resources/static/vistas/secretaria/sin-inscripcion.html
+  src/main/resources/static/vistas/secretaria/validaciones.html
+
+CSS:
+  src/main/resources/static/vistas/secretaria/css/estilos-locales.css
+  src/main/resources/static/vistas/secretaria/css/personalizacion.css
+  src/main/resources/static/vistas/secretaria/css/secretaria.css
+
+JavaScript:
+  src/main/resources/static/vistas/secretaria/js/navegacion/menu.js
+  src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js
+  src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js
+  src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js
+  src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js
+  src/main/resources/static/vistas/secretaria/js/secretaria.js
+
+Java: módulos relacionados, no exclusivos de este portal:
+  src/main/java/sgcc/modulos/secretaria/
+  src/main/java/sgcc/modulos/constancias/
+  src/main/java/sgcc/modulos/creditos/
+
+Para modificar un texto del menú cambia la etiqueta, nunca la clave de ruta.
+Si editas un marco generado, revisa tools/generar-paginas.cjs y generar-subpaginas.cjs; no ejecutes los generadores sobre el proyecto de trabajo sin comparar el resultado.
+-->
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/usuarios.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Usuarios
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `UsuarioController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/usuarios/UsuarioController.java [src/main/java/sgcc/modulos/usuarios/UsuarioController.java]
+
+Controlador de Usuarios y cuentas: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `UsuarioController`, `obtenerUsuarios`, `crearUsuario`.
+**Rutas literales encontradas:** `/api/usuarios`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`UsuarioController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `UsuarioService service`.
+- **`obtenerUsuarios`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.obtenerUsuarios; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: obtenerUsuarios. Ruta Spring: @GetMapping.
+- **`crearUsuario`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.crearUsuario; buscar ese método en la clase del servicio. Entradas: `NuevoUsuario d, HttpSession session`. Tipo de retorno: `ResponseEntity<Map<String, Object>>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: crearUsuario. Ruta Spring: @PostMapping.
+
+---
+
+### `UsuarioService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/usuarios/UsuarioService.java [src/main/java/sgcc/modulos/usuarios/UsuarioService.java]
+
+Servicio de Usuarios y cuentas: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `UsuarioService`, `obtenerUsuarios`, `crearUsuario`.
+**Rutas literales encontradas:** `/api/jefe/docentes`, `/api/admin/usuarios`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Tablas referenciadas:** `dbo.usuario`, `dbo.rol`, `dbo.empleado`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`UsuarioService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository jdbc`.
+- **`obtenerUsuarios`** (método). Consulta o preparación de obtener usuarios. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: usuario, rol, empleado. Llama a: queryForList.
+- **`crearUsuario`** (método). Operación de crear usuario. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `NuevoUsuario d, HttpSession session`. Tipo de retorno: `ResponseEntity<Map<String, Object>>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente.
+
+---
+-->
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.42 | MANUAL INTERNO PARA PRINCIPIANTES
+Abrir como código en VS Code. No publicar en static/.
+Todas las rutas parten de la carpeta sgcc.
+
+ESTUDIANTE | SGCC · Constancias históricas
+
+1. ¿DÓNDE ESTÁ ESTA PANTALLA?
+   src/main/resources/static/vistas/alumno/constancias.html
+   URL: /vistas/alumno/constancias.html
+   Esta es la entrada HTML. Puede cargar datos y plantillas con JavaScript.
+   No necesariamente contiene todo el texto que ves en el navegador.
+
+2. ¿QUÉ ARCHIVOS ABRO PRIMERO?
+HTML: estructura, texto, campos y tablas. Busca el texto visible con Ctrl+F.
+  src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html
+
+CSS: apariencia. Para un cambio local prueba primero el estilo de este portal.
+  src/main/resources/static/vistas/alumno/css/estilos-locales.css
+  src/main/resources/static/vistas/alumno/css/personalizacion.css
+  src/main/resources/static/vistas/alumno/css/portal.css
+   Estilos comunes: src/main/resources/static/compartido/css/ (afectan otros portales).
+
+JAVASCRIPT: botones, filtros y comunicación con el servidor.
+  src/main/resources/static/vistas/alumno/js/expediente.js
+   Punto de entrada indicado por el código: renderConstancias
+   Orquestador: src/main/resources/static/vistas/alumno/js/alumno.js
+
+3. SUBPÁGINAS DE ESTE APARTADO
+  SGCC · Consultar constancia
+    src/main/resources/static/vistas/alumno/constancias/consultar.html
+
+4. CÓMO HACER UN CAMBIO SENCILLO
+   a) Abre la pantalla y copia un texto visible. En VS Code usa Ctrl+Shift+F.
+      Limita la búsqueda a src/main/resources/static/vistas/alumno.
+   b) Si lo encuentras en HTML, cambia solo la etiqueta o el placeholder.
+      id es el nombre interno, class aplica estilos, name identifica el campo.
+      No cambies esos identificadores ni los espacios de plantillas ({{...}}).
+   c) Para cambiar un color usa F12 > Inspeccionar, identifica la clase y
+      busca esa clase en los CSS anteriores. Cambia una sola propiedad.
+   d) Para un botón: busca el texto, onclick, addEventListener o button(.
+      Identifica la función que llama. Si solo renombras el botón, conserva
+      la llamada. Para entender qué guarda, sigue la petición API en F12 > Red.
+   e) Guarda con Ctrl+S, recarga con Ctrl+F5 y revisa el resultado.
+
+5. SI NECESITAS ENTENDER LA OPERACIÓN JAVA
+   Java recibe la solicitud, comprueba la sesión y las reglas, y accede a SQL.
+   Archivos candidatos por módulo (no todos los métodos pertenecen a esta pantalla):
+  src/main/java/sgcc/modulos/constancias/ConstanciaHistoricaController.java
+  src/main/java/sgcc/modulos/constancias/ConstanciaHistoricaService.java
+   Confirma el método correcto: copia la ruta de F12 > Red, consulta
+   docs/mantenimiento/RUTAS_API.html y busca @GetMapping o @PostMapping.
+   No cambies SQL para arreglar un color o el nombre visible de un botón.
+
+   Funciones existentes encontradas en los JS listados (muestra):
+  expediente.js: renderHistorial, renderConstancias, mostrarConstancia, renderEventos
+
+   Rutas literales /api/ encontradas (pueden corresponder a otras acciones del mismo archivo):
+  El auxiliar de este portal puede construir el prefijo /api; comprueba F12 > Red.
+
+6. PRUEBA SIN RIESGO
+   No emitas constancias institucionales reales como prueba.
+   Comprueba que abre el apartado, que los filtros funcionan, que el formulario
+   conserva sus valores y que los botones no muestran errores en F12 > Consola.
+   Para guardar o eliminar, usa una copia de prueba, nunca datos reales.
+
+7. MÁS INFORMACIÓN SIN SALIR DEL PORTAL
+   docs/mantenimiento/por-vista/alumno/00_INDICE.html
+   docs/mantenimiento/referencia/codigo/html/alumno.html
+   docs/mantenimiento/referencia/codigo/css/alumno.html
+   docs/mantenimiento/referencia/codigo/javascript/alumno.html
+   docs/mantenimiento/referencia/codigo/java/constancias.html
+-->
+</body>
+</html>

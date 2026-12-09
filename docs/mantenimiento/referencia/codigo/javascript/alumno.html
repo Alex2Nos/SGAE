@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/javascript/alumno.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Javascript · Alumno
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `alumno.js`
+
+**Archivo:** src/main/resources/static/vistas/alumno/js/alumno.js [src/main/resources/static/vistas/alumno/js/alumno.js]
+
+Coordina la sesión del alumno, datos de su expediente, acceso por matrícula local y selección de sección. Las decisiones de inscripción se consultan al servidor.
+
+**Funciones o métodos declarados:** `api`, `logout`, `init`, `iniciarConsultaMatriculaLocal`, `verificar`, `terminar`, `cargarDatos`, `renderSection`, `tieneInscripcionActiva`, `esDelPeriodoActual`, `yaInscritoEnGrupo`.
+**Rutas literales encontradas:** `/api/auth/logout`, `/api/auth/me`, `/api/acceso-matricula/perfil`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `path, opts = {}`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+- **`logout`** (función). Auxiliar de logout: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Puede cambiar la dirección del navegador. Segmentos o rutas API: /api/auth/logout.
+- **`init`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Puede cambiar la dirección del navegador. Segmentos o rutas API: /api/auth/me. Busca elementos: identity.
+- **`iniciarConsultaMatriculaLocal`** (función). Auxiliar de iniciar consulta matricula local: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/acceso-matricula/perfil. Busca elementos: identity, #alumno-nav [data-section], avisos-count, periodo-label, page-body.
+- **`verificar`** (función). Auxiliar de verificar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/acceso-matricula/perfil.
+- **`terminar`** (función). Auxiliar de terminar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: page-body, identity.
+- **`cargarDatos`** (función). Solicita o prepara los datos de la vista y actualiza el estado que consumen los renderizadores. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Busca elementos: avisos-count, periodo-label.
+- **`renderSection`** (función). Prepara la presentación de section. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sec`. Busca elementos: page-body.
+- **`tieneInscripcionActiva`** (función). Comprobación de tiene inscripcion activa. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `sin parámetros declarados`.
+- **`esDelPeriodoActual`** (función). Comprobación de es del periodo actual. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `i`.
+- **`yaInscritoEnGrupo`** (función). Auxiliar de ya inscrito en grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `idGrupo`.
+
+---
+
+### `creditos.js`
+
+**Archivo:** src/main/resources/static/vistas/alumno/js/creditos.js [src/main/resources/static/vistas/alumno/js/creditos.js]
+
+Módulo JavaScript de Estudiante: creditos. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderCreditos`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderCreditos`** (función). Prepara la presentación de creditos. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: page-body, [data-credito], credito-comprobante, #credito-print.
+
+---
+
+### `expediente.js`
+
+**Archivo:** src/main/resources/static/vistas/alumno/js/expediente.js [src/main/resources/static/vistas/alumno/js/expediente.js]
+
+Módulo JavaScript de Estudiante: expediente. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderHistorial`, `renderConstancias`, `mostrarConstancia`, `renderEventos`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderHistorial`** (función). Prepara la presentación de historial. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: page-body.
+- **`renderConstancias`** (función). Prepara la presentación de constancias. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: page-body, [data-constancia].
+- **`mostrarConstancia`** (función). Prepara la presentación de constancia. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `id`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: certificado-contenido, imprimir-constancia.
+- **`renderEventos`** (función). Prepara la presentación de eventos. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: page-body, [data-event-filter].
+
+---
+
+### `inicializacion.js`
+
+**Archivo:** src/main/resources/static/vistas/alumno/js/inicializacion.js [src/main/resources/static/vistas/alumno/js/inicializacion.js]
+
+Módulo JavaScript de Estudiante: inicializacion. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+
+---
+
+### `mis-datos.js`
+
+**Archivo:** src/main/resources/static/vistas/alumno/js/mis-datos.js [src/main/resources/static/vistas/alumno/js/mis-datos.js]
+
+Módulo JavaScript de Estudiante: mis datos. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `esc`, `vacio`, `enviar`, `renderMisDatos`, `vigente`.
+**Rutas literales encontradas:** `/api/alumno/mis-datos`, `/api/alumno/mis-datos/telefono/solicitar`, `/api/alumno/mis-datos/telefono/confirmar`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`esc`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `s`.
+- **`vacio`** (función). Auxiliar de vacio: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+- **`enviar`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `url, body`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+- **`renderMisDatos`** (función). Prepara la presentación de mis datos. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/alumno/mis-datos, /api/alumno/mis-datos/telefono/solicitar, /api/alumno/mis-datos/telefono/confirmar. Llama a: render. Busca elementos: page-body, #mis-datos-telefono-mensaje, #mis-datos-solicitar, #mis-datos-telefono, #mis-datos-contrasena, #mis-datos-confirmar, #mis-datos-codigo, mis-datos-confirmar.
+- **`vigente`** (función). Auxiliar de vigente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `menu.js`
+
+**Archivo:** src/main/resources/static/vistas/alumno/js/navegacion/menu.js [src/main/resources/static/vistas/alumno/js/navegacion/menu.js]
+
+Define los nombres visibles, identificadores y agrupaciones de opciones del menú del portal. El identificador conecta con la ruta y el renderizador; cambiar el texto no requiere renombrarlo.
+
+**Funciones o métodos declarados:** `iniciar`, `seleccionar`, `cerrar`, `etiqueta`.
+**Rutas literales encontradas:** `/api/alumno`, `/api/auth`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`iniciar`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `alSeleccionar`. Llama a: montar.
+- **`seleccionar`** (función). Auxiliar de seleccionar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+- **`cerrar`** (función). Control de acceso a la interfaz o flujo: cerrar. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`.
+- **`etiqueta`** (función). Auxiliar de etiqueta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+
+---
+
+### `02-render-oferta.js`
+
+**Archivo:** src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js [src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js]
+
+Módulo JavaScript de Estudiante: mostrar oferta. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderOferta`, `renderInscripciones`, `jsArg`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderOferta`** (función). Prepara la presentación de oferta. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: page-body, buscar-oferta, categoria-oferta.
+- **`renderInscripciones`** (función). Prepara la presentación de inscripciones. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, boton, estatus, leyendaEstatus, leyenda. Busca elementos: page-body.
+- **`jsArg`** (función). Auxiliar de js arg: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+
+---
+
+### `03-show-notice.js`
+
+**Archivo:** src/main/resources/static/vistas/alumno/js/secciones/03-show-notice.js [src/main/resources/static/vistas/alumno/js/secciones/03-show-notice.js]
+
+Módulo JavaScript de Estudiante: mostrar aviso. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `escHtml`, `showNotice`, `fechaISOVisible`, `renderAvisos`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`escHtml`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `s`.
+- **`showNotice`** (función). Auxiliar de mostrar aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `type, msg`. Busca elementos: notice.
+- **`fechaISOVisible`** (función). Auxiliar de fecha iso visible: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `valor`. Llama a: fecha.
+- **`renderAvisos`** (función). Prepara la presentación de avisos. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: page-body.
+
+---
+-->
+</body>
+</html>

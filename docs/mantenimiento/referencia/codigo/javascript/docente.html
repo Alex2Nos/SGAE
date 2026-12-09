@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/javascript/docente.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Javascript · Docente
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `comun.js`
+
+**Archivo:** src/main/resources/static/vistas/docente/js/comun.js [src/main/resources/static/vistas/docente/js/comun.js]
+
+Módulo JavaScript de Docente: comun. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `esc`, `num`, `entero`, `fechaHoy`, `v`, `titulo`, `aviso`, `api`, `grupoId`, `dibujar`, `csv`, `fmt`, `asistenciaEnRevision`, `asistenciaPct`, `calificacionEnRevision`, `calificacion`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`esc`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `v`.
+- **`num`** (función). Auxiliar de num: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`entero`** (función). Auxiliar de entero: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v, min=0, max=100`.
+- **`fechaHoy`** (función). Auxiliar de fecha hoy: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `d=new Date()`.
+- **`v`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `k`.
+- **`titulo`** (función). Auxiliar de titulo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `t, sub=''`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`aviso`** (función). Auxiliar de aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `mensaje, error=false`. Busca elementos: notice.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `path, opts={}`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+- **`grupoId`** (función). Auxiliar de grupo identificador: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`dibujar`** (función). Prepara la presentación de dibujar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `html`. Actualiza el marcado del navegador. Busca elementos: page-body.
+- **`csv`** (función). Auxiliar de csv: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `nombre, headers, rows`.
+- **`fmt`** (función). Auxiliar de fmt: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`asistenciaEnRevision`** (función). Auxiliar de asistencia en revision: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+- **`asistenciaPct`** (función). Auxiliar de asistencia pct: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+- **`calificacionEnRevision`** (función). Auxiliar de calificacion en revision: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+- **`calificacion`** (función). Auxiliar de calificacion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+
+---
+
+### `maestro.js`
+
+**Archivo:** src/main/resources/static/vistas/docente/js/maestro.js [src/main/resources/static/vistas/docente/js/maestro.js]
+
+Coordina el portal docente, carga de grupo, navegación y actualización de datos de la sección. Las pestañas especializadas implementan las acciones de asistencia, evaluación e inventario.
+
+**Funciones o métodos declarados:** `cuenta`, `cargarGrupo`, `mostrarAjustesDocente`, `pintar`, `navegar`, `refrescar`, `iniciar`.
+**Rutas literales encontradas:** `/api/auth/logout`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`cuenta`** (función). Auxiliar de cuenta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: page-body.
+- **`cargarGrupo`** (función). Consulta o preparación de cargar grupo. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Busca elementos: grupo-resumen.
+- **`mostrarAjustesDocente`** (función). Prepara la presentación de ajustes docente. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `grupos=estado.grupos`. Actualiza el marcado del navegador. Busca elementos: ajustes-docente-ui5.
+- **`pintar`** (función). Prepara la presentación de pintar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`navegar`** (función). Control de acceso a la interfaz o flujo: navegar. Conservar el contexto y los identificadores utilizados. Entradas: `sec`. Llama a: seleccionar. Busca elementos: .sidebar.
+- **`refrescar`** (función). Auxiliar de refrescar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`iniciar`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Puede cambiar la dirección del navegador. Llama a: iniciar, seleccionar, render. Busca elementos: identity, selector-grupo.
+
+---
+
+### `menu.js`
+
+**Archivo:** src/main/resources/static/vistas/docente/js/navegacion/menu.js [src/main/resources/static/vistas/docente/js/navegacion/menu.js]
+
+Define los nombres visibles, identificadores y agrupaciones de opciones del menú del portal. El identificador conecta con la ruta y el renderizador; cambiar el texto no requiere renombrarlo.
+
+**Funciones o métodos declarados:** `iniciar`, `seleccionar`, `cerrar`, `etiqueta`.
+**Rutas literales encontradas:** `/api/maestro`, `/api/inventario`, `/api/auth`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`iniciar`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `alSeleccionar, inventarioHabilitado=false`. Llama a: montar.
+- **`seleccionar`** (función). Auxiliar de seleccionar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+- **`cerrar`** (función). Control de acceso a la interfaz o flujo: cerrar. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`.
+- **`etiqueta`** (función). Auxiliar de etiqueta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+
+---
+
+### `asistencia.js`
+
+**Archivo:** src/main/resources/static/vistas/docente/js/pestanas/asistencia.js [src/main/resources/static/vistas/docente/js/pestanas/asistencia.js]
+
+Módulo JavaScript de Docente: asistencia. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderAsistencia`, `guardar`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderAsistencia`** (función). Prepara la presentación de asistencia. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: fecha-asistencia, guardar-asistencia, btn-imprimir-asistencia, btn-exportar-asistencia.
+- **`guardar`** (función). Operación de guardar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Busca elementos: [data-asistencia], guardar-asistencia.
+
+---
+
+### `calificaciones.js`
+
+**Archivo:** src/main/resources/static/vistas/docente/js/pestanas/calificaciones.js [src/main/resources/static/vistas/docente/js/pestanas/calificaciones.js]
+
+Módulo JavaScript de Docente: calificaciones. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `calcular`, `plazoCerrado`, `renderCalificaciones`, `guardarFinal`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`calcular`** (función). Auxiliar de calcular: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+- **`plazoCerrado`** (función). Auxiliar de plazo cerrado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`renderCalificaciones`** (función). Prepara la presentación de calificaciones. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, fecha. Busca elementos: [data-final].
+- **`guardarFinal`** (función). Operación de guardar final. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `id`. Es async: puede esperar operaciones mediante await.
+
+---
+
+### `evaluables.js`
+
+**Archivo:** src/main/resources/static/vistas/docente/js/pestanas/evaluables.js [src/main/resources/static/vistas/docente/js/pestanas/evaluables.js]
+
+Módulo JavaScript de Docente: evaluables. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderEvaluables`, `crear`, `desactivar`, `dibujarCalificacion`, `guardarNotas`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderEvaluables`** (función). Prepara la presentación de evaluables. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, boton. Busca elementos: form-tarea, [data-grade], [data-off].
+- **`crear`** (función). Operación de crear. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `e`. Es async: puede esperar operaciones mediante await. Busca elementos: nombre-tarea, criterio-tarea.
+- **`desactivar`** (función). Auxiliar de desactivar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`. Es async: puede esperar operaciones mediante await.
+- **`dibujarCalificacion`** (función). Prepara la presentación de calificacion. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: panel-calificar, cerrar-calificaciones, guardar-notas-tarea.
+- **`guardarNotas`** (función). Operación de guardar notas. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Busca elementos: [data-tarea-alumno].
+
+---
+
+### `eventos.js`
+
+**Archivo:** src/main/resources/static/vistas/docente/js/pestanas/eventos.js [src/main/resources/static/vistas/docente/js/pestanas/eventos.js]
+
+Módulo JavaScript de Docente: eventos. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `bool`, `formatoFecha`, `renderEventos`, `vigente`.
+**Rutas literales encontradas:** `/api/maestro/eventos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`bool`** (función). Auxiliar de bool: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`formatoFecha`** (función). Auxiliar de formato fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`renderEventos`** (función). Prepara la presentación de eventos. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: evento-seleccion, refrescar-eventos, guardar-lista-evento, [data-lista-evento]:checked, [data-registrar], [data-quitar].
+- **`vigente`** (función). Auxiliar de vigente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `inventario.js`
+
+**Archivo:** src/main/resources/static/vistas/docente/js/pestanas/inventario.js [src/main/resources/static/vistas/docente/js/pestanas/inventario.js]
+
+Módulo JavaScript de Docente: inventario. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderInventario`, `cargarSolicitudes`, `abrirSolicitud`, `mostrarError`, `tope`, `cargarDevoluciones`, `abrirDevolucionDocente`, `fallo`.
+**Rutas literales encontradas:** `/api/maestro/grupos/{id}/inventario`, `/api/maestro/inventario`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderInventario`** (función). Prepara la presentación de inventario. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render. Busca elementos: inv-solicitar.
+- **`cargarSolicitudes`** (función). Consulta o preparación de cargar solicitudes. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render, fecha, boton. Busca elementos: inv-mis-solicitudes, [data-cancelar], [data-devolver-docente].
+- **`abrirSolicitud`** (función). Control de acceso a la interfaz o flujo: abrir solicitud. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render, volver. Busca elementos: inv-dialogo, #inv-articulo, #inv-cantidad, #inv-max, #inv-error, [data-cerrar], #inv-form, #inv-motivo.
+- **`mostrarError`** (función). Prepara la presentación de error. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `m`.
+- **`tope`** (función). Auxiliar de tope: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`cargarDevoluciones`** (función). Consulta o preparación de cargar devoluciones. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render. Busca elementos: inv-mis-devoluciones, [data-cancelar-devolucion].
+- **`abrirDevolucionDocente`** (función). Control de acceso a la interfaz o flujo: abrir devolucion docente. Conservar el contexto y los identificadores utilizados. Entradas: `b`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render, volver. Busca elementos: dev-docente-dialogo, #dev-docente-error, [data-cerrar], form, #dev-docente-cantidad, #dev-docente-enviar, #dev-docente-notas.
+- **`fallo`** (función). Auxiliar de fallo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `m`. Busca elementos: #dev-docente-error.
+
+---
+
+### `rubrica.js`
+
+**Archivo:** src/main/resources/static/vistas/docente/js/pestanas/rubrica.js [src/main/resources/static/vistas/docente/js/pestanas/rubrica.js]
+
+Módulo JavaScript de Docente: rubrica. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `desdeDB`, `capturar`, `renderRubrica`, `guardar`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`desdeDB`** (función). Auxiliar de desde db: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`capturar`** (función). Auxiliar de capturar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: .criterion-row, .crit-nombre, .crit-peso, .crit-tipo, .crit-desc.
+- **`renderRubrica`** (función). Prepara la presentación de rubrica. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `reset=false`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render, boton. Busca elementos: .crit-peso, .rubric-summary, agregar-criterio, [data-remove], descartar-rubrica, guardar-rubrica.
+- **`guardar`** (función). Operación de guardar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+
+---
+-->
+</body>
+</html>

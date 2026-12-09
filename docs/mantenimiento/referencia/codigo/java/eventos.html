@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/eventos.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Eventos
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `EventoAsistenciaController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/eventos/EventoAsistenciaController.java [src/main/java/sgcc/modulos/eventos/EventoAsistenciaController.java]
+
+Controlador de Eventos y asistencia: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `EventoAsistenciaController`, `listar`, `alumnos`, `confirmar`, `lista`, `retirar`.
+**Rutas literales encontradas:** `/api/maestro/eventos`, `/api/maestro/eventos/{evento}/alumnos`, `/api/maestro/eventos/{evento}/asistencia`, `/api/maestro/eventos/{evento}/pase-lista`, `/api/maestro/eventos/{evento}/asistencia/{alumno}`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`EventoAsistenciaController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `EventoAsistenciaService service`.
+- **`listar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.listarEventos; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: listarEventos. Ruta Spring: @GetMapping.
+- **`alumnos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.alumnos; buscar ese método en la clase del servicio. Entradas: `int evento, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: alumnos. Ruta Spring: @GetMapping("/{evento}/alumnos").
+- **`confirmar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.registrar; buscar ese método en la clase del servicio. Entradas: `int evento, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: registrar. Ruta Spring: @PostMapping("/{evento}/asistencia").
+- **`lista`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.paseLista; buscar ese método en la clase del servicio. Entradas: `int evento, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: paseLista. Ruta Spring: @PostMapping("/{evento}/pase-lista").
+- **`retirar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.corregir; buscar ese método en la clase del servicio. Entradas: `int evento, int alumno, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: corregir. Ruta Spring: @DeleteMapping("/{evento}/asistencia/{alumno}").
+
+---
+
+### `EventoAsistenciaService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/eventos/EventoAsistenciaService.java [src/main/java/sgcc/modulos/eventos/EventoAsistenciaService.java]
+
+Servicio de Eventos y asistencia: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `EventoAsistenciaService`, `usuario`, `sinPermiso`, `pertenece`, `listarEventos`, `alumnos`, `registrar`, `paseLista`, `corregir`.
+**Tablas referenciadas:** `dbo.usuario`, `dbo.rol`, `dbo.empleado`, `dbo.inscripcion`, `dbo.grupo`, `dbo.evento_departamento`, `dbo.periodo`, `dbo.sgcc_evento_asistencia`, `dbo.lugar`, `dbo.estudiante`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`EventoAsistenciaService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql`.
+- **`usuario`** (método). Auxiliar de usuario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession session`. Tipo de retorno: `Integer`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: usuario, rol, empleado. Llama a: queryForObject.
+- **`sinPermiso`** (método). Auxiliar de sin permiso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`pertenece`** (método). Auxiliar de pertenece: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int idUsuario, int alumno, int evento`. Tipo de retorno: `boolean`. Tablas SQL citadas: inscripcion, grupo, empleado, evento_departamento, periodo. Llama a: queryForObject.
+- **`listarEventos`** (método). Consulta o preparación de listar eventos. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `HttpSession ses`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: sgcc_evento_asistencia, evento_departamento, lugar. Llama a: queryForList.
+- **`alumnos`** (método). Auxiliar de alumnos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int evento, HttpSession ses`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: evento_departamento, estudiante, inscripcion, grupo, empleado, sgcc_evento_asistencia, periodo. Llama a: queryForObject, queryForList.
+- **`registrar`** (método). Operación de registrar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int evento, Map<String, Object> body, HttpSession ses`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: evento_departamento, sgcc_evento_asistencia. Llama a: queryForObject, update.
+- **`paseLista`** (método). Auxiliar de pase lista: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int evento, Map<String, Object> body, HttpSession ses`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: evento_departamento, sgcc_evento_asistencia. Llama a: queryForObject, update.
+- **`corregir`** (método). Auxiliar de corregir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int evento, int alumno, HttpSession ses`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: evento_departamento, sgcc_evento_asistencia. Llama a: queryForObject, update.
+
+---
+
+### `EventoProgramacionService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/eventos/EventoProgramacionService.java [src/main/java/sgcc/modulos/eventos/EventoProgramacionService.java]
+
+Servicio de Eventos y asistencia: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `EventoProgramacionService`, `avisarNuevoEvento`, `afterCommit`, `sincronizar`, `distribuirAviso`.
+**Tablas referenciadas:** `dbo.evento_departamento`, `dbo.sgcc_notificacion`, `dbo.estudiante`, `dbo.usuario`, `dbo.rol`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`EventoProgramacionService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql, org.springframework.transaction.PlatformTransactionManager gestor`.
+- **`avisarNuevoEvento`** (método). Auxiliar de avisar nuevo evento: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int evento`. Tipo de retorno: `void`.
+- **`afterCommit`** (método). Auxiliar de after commit: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`sincronizar`** (método). Auxiliar de sincronizar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`. Tablas SQL citadas: evento_departamento, sgcc_notificacion, estudiante, usuario, rol. Llama a: update, queryForList.
+- **`distribuirAviso`** (método). Auxiliar de distribuir aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int idEvento, String tipo`. Tipo de retorno: `void`. Tablas SQL citadas: sgcc_notificacion, evento_departamento, estudiante, usuario, rol. Llama a: update.
+
+---
+-->
+</body>
+</html>

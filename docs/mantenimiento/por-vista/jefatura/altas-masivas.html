@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.42 | MANUAL INTERNO PARA PRINCIPIANTES
+Abrir como código en VS Code. No publicar en static/.
+Todas las rutas parten de la carpeta sgcc.
+
+JEFATURA | SGCC · Importación masiva y cuentas
+
+1. ¿DÓNDE ESTÁ ESTA PANTALLA?
+   src/main/resources/static/vistas/jefatura/altas-masivas.html
+   URL: /vistas/jefatura/altas-masivas.html
+   Esta es la entrada HTML. Puede cargar datos y plantillas con JavaScript.
+   No necesariamente contiene todo el texto que ves en el navegador.
+
+2. ¿QUÉ ARCHIVOS ABRO PRIMERO?
+HTML: estructura, texto, campos y tablas. Busca el texto visible con Ctrl+F.
+  src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html
+
+CSS: apariencia. Para un cambio local prueba primero el estilo de este portal.
+  src/main/resources/static/vistas/jefatura/css/actividades.css
+  src/main/resources/static/vistas/jefatura/css/base-jefatura.css
+  src/main/resources/static/vistas/jefatura/css/grupos.css
+  src/main/resources/static/vistas/jefatura/css/horarios-lugares.css
+  src/main/resources/static/vistas/jefatura/css/personalizacion.css
+  src/main/resources/static/vistas/jefatura/css/reportes.css
+  src/main/resources/static/vistas/jefatura/css/vistas.css
+   Estilos comunes: src/main/resources/static/compartido/css/ (afectan otros portales).
+
+JAVASCRIPT: botones, filtros y comunicación con el servidor.
+  src/main/resources/static/compartido/js/altas-cuentas.js
+   Punto de entrada indicado por el código: SGCCAltas.importar
+   Orquestador: src/main/resources/static/vistas/jefatura/js/jefe.js
+
+3. SUBPÁGINAS DE ESTE APARTADO
+  No hay subpáginas físicas en esta familia; algunos controles siguen siendo locales.
+
+4. CÓMO HACER UN CAMBIO SENCILLO
+   a) Abre la pantalla y copia un texto visible. En VS Code usa Ctrl+Shift+F.
+      Limita la búsqueda a src/main/resources/static/vistas/jefatura.
+   b) Si lo encuentras en HTML, cambia solo la etiqueta o el placeholder.
+      id es el nombre interno, class aplica estilos, name identifica el campo.
+      No cambies esos identificadores ni los espacios de plantillas ({{...}}).
+   c) Para cambiar un color usa F12 > Inspeccionar, identifica la clase y
+      busca esa clase en los CSS anteriores. Cambia una sola propiedad.
+   d) Para un botón: busca el texto, onclick, addEventListener o button(.
+      Identifica la función que llama. Si solo renombras el botón, conserva
+      la llamada. Para entender qué guarda, sigue la petición API en F12 > Red.
+   e) Guarda con Ctrl+S, recarga con Ctrl+F5 y revisa el resultado.
+
+5. SI NECESITAS ENTENDER LA OPERACIÓN JAVA
+   Java recibe la solicitud, comprueba la sesión y las reglas, y accede a SQL.
+   Archivos candidatos por módulo (no todos los métodos pertenecen a esta pantalla):
+  src/main/java/sgcc/modulos/autenticacion/AccesoMatriculaLocalController.java
+  src/main/java/sgcc/modulos/autenticacion/AltaMasivaController.java
+  src/main/java/sgcc/modulos/autenticacion/AltaMasivaService.java
+  src/main/java/sgcc/modulos/autenticacion/AuthController.java
+  src/main/java/sgcc/modulos/autenticacion/AuthService.java
+  src/main/java/sgcc/modulos/autenticacion/AutorregistroController.java
+  src/main/java/sgcc/modulos/autenticacion/AutorregistroService.java
+  src/main/java/sgcc/modulos/autenticacion/CredencialesInscripcionService.java
+  src/main/java/sgcc/modulos/autenticacion/EstadoVerificacionService.java
+  src/main/java/sgcc/modulos/autenticacion/InvitacionExcepcionalController.java
+  src/main/java/sgcc/modulos/autenticacion/InvitacionExcepcionalService.java
+  src/main/java/sgcc/modulos/autenticacion/NuevoIngresoLocalService.java
+  src/main/java/sgcc/modulos/autenticacion/RegistroLibreController.java
+  src/main/java/sgcc/modulos/autenticacion/RegistroLibreService.java
+   Confirma el método correcto: copia la ruta de F12 > Red, consulta
+   docs/mantenimiento/RUTAS_API.html y busca @GetMapping o @PostMapping.
+   No cambies SQL para arreglar un color o el nombre visible de un botón.
+
+   Funciones existentes encontradas en los JS listados (muestra):
+  altas-cuentas.js: csv, download, plantilla, ventana, padron, importar, noControl, estado
+
+   Rutas literales /api/ encontradas (pueden corresponder a otras acciones del mismo archivo):
+  /api/altas/gestion/credenciales-cierre
+  /api/altas/gestion/estado
+  /api/altas/gestion/importar
+  /api/altas/gestion/previsualizar
+  /api/altas/gestion/ventana
+  /api/autoregistro/gestion/padron
+  /api/autoregistro/gestion/padron/previsualizar
+  /api/numcontrol/gestion/aplicar
+  /api/numcontrol/gestion/cargar
+  /api/numcontrol/gestion/estado
+  /api/numcontrol/gestion/previsualizar
+  /api/numcontrol/gestion/resumen-provisionales
+
+6. PRUEBA SIN RIESGO
+   Previsualizar no guarda. Importar padrón no crea cuentas anticipadamente. Los tres campos adicionales del expediente siguen pendientes en el importador.
+   Comprueba que abre el apartado, que los filtros funcionan, que el formulario
+   conserva sus valores y que los botones no muestran errores en F12 > Consola.
+   Para guardar o eliminar, usa una copia de prueba, nunca datos reales.
+
+7. MÁS INFORMACIÓN SIN SALIR DEL PORTAL
+   docs/mantenimiento/por-vista/jefatura/00_INDICE.html
+   docs/mantenimiento/referencia/codigo/html/jefatura.html
+   docs/mantenimiento/referencia/codigo/css/jefatura.html
+   docs/mantenimiento/referencia/codigo/javascript/jefatura.html
+   docs/mantenimiento/referencia/codigo/java/autenticacion.html
+-->
+</body>
+</html>

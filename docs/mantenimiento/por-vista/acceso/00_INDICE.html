@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.42 | MANUAL INTERNO PARA PRINCIPIANTES
+Abrir como código en VS Code. No publicar en static/.
+Todas las rutas parten de la carpeta sgcc.
+
+PORTAL: Acceso e Invitados
+
+ABRE LA FICHA DEL APARTADO QUE QUIERES MODIFICAR.
+Cada ficha reúne HTML, CSS, JS y Java; no hace falta saber qué lenguaje buscar primero.
+
+  Créditos Complementarios - Actividades Extraescolares | index.html | 0 subpáginas
+  SGCC · Catálogo de actividades | page-guest-catalog.html | 23 subpáginas
+  SGCC · Eventos | page-guest-events.html | 3 subpáginas
+  SGCC · Cómo llegar | page-map.html | 2 subpáginas
+
+ARCHIVOS DEL PORTAL
+Entrada y páginas: src/main/resources/static/vistas/acceso
+Menú: La pantalla no tiene menú independiente de este tipo.
+Coordinación: src/main/resources/static/vistas/acceso/js/app.js
+
+Inventario de HTML (incluye plantillas):
+  src/main/resources/static/vistas/acceso/index.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/civicas.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/culturales.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/deportivas.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-academicas.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-civicas.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-culturales.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-deportivas.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares-otra-categoria.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/extraescolares.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/otra-categoria.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-academicas.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-civicas.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-culturales.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-deportivas.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo-otra-categoria.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/otro-tipo.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-academicas.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-civicas.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-culturales.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-deportivas.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos-otra-categoria.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog/selectivos.html
+  src/main/resources/static/vistas/acceso/page-guest-catalog.html
+  src/main/resources/static/vistas/acceso/page-guest-events/futuro.html
+  src/main/resources/static/vistas/acceso/page-guest-events/pasado.html
+  src/main/resources/static/vistas/acceso/page-guest-events/presente.html
+  src/main/resources/static/vistas/acceso/page-guest-events.html
+  src/main/resources/static/vistas/acceso/page-map/campus.html
+  src/main/resources/static/vistas/acceso/page-map/unidad-deportiva.html
+  src/main/resources/static/vistas/acceso/page-map.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/04-render-topbar.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/07-render-student-view.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/08-render-teacher-students-table.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/09-render-teacher-rubric.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/12-render-account-info.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/14-open-gallery.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/15-render-contact-links.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/16-open-change-group-form.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/17-render-secretaria-lists.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/18-render-report-tables.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/19-render-activity-log.html
+  src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/20-view-certificate.html
+
+CSS:
+  src/main/resources/static/vistas/acceso/css/style.css
+
+JavaScript:
+  src/main/resources/static/vistas/acceso/js/acceso-matricula-local.js
+  src/main/resources/static/vistas/acceso/js/activacion.js
+  src/main/resources/static/vistas/acceso/js/app.js
+  src/main/resources/static/vistas/acceso/js/autoregistro.js
+  src/main/resources/static/vistas/acceso/js/datos.js
+  src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js
+  src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js
+  src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js
+  src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js
+  src/main/resources/static/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js
+  src/main/resources/static/vistas/acceso/js/secciones/07-render-student-view.js
+  src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js
+  src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js
+  src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js
+  src/main/resources/static/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js
+  src/main/resources/static/vistas/acceso/js/secciones/12-render-account-info.js
+  src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js
+  src/main/resources/static/vistas/acceso/js/secciones/14-open-gallery.js
+  src/main/resources/static/vistas/acceso/js/secciones/15-render-contact-links.js
+  src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js
+  src/main/resources/static/vistas/acceso/js/secciones/17-render-secretaria-lists.js
+  src/main/resources/static/vistas/acceso/js/secciones/18-render-report-tables.js
+  src/main/resources/static/vistas/acceso/js/secciones/19-render-activity-log.js
+  src/main/resources/static/vistas/acceso/js/secciones/20-view-certificate.js
+
+Java: módulos relacionados, no exclusivos de este portal:
+  src/main/java/sgcc/modulos/autenticacion/
+  src/main/java/sgcc/modulos/actividades/
+  src/main/java/sgcc/modulos/eventos/
+
+Para modificar un texto del menú cambia la etiqueta, nunca la clave de ruta.
+Si editas un marco generado, revisa tools/generar-paginas.cjs y generar-subpaginas.cjs; no ejecutes los generadores sobre el proyecto de trabajo sin comparar el resultado.
+-->
+</body>
+</html>

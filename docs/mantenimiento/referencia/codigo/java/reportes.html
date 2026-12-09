@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/reportes.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Reportes
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `ReporteDepartamentoController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java [src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java]
+
+Controlador de Reportes: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `ReporteDepartamentoController`, `grupos`, `datos`.
+**Rutas literales encontradas:** `/api/jefe`, `/api/jefe/grupos/clasificados`, `/api/jefe/reportes/datos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ReporteDepartamentoController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `ReporteDepartamentoService service`.
+- **`grupos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.gruposClasificados; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: gruposClasificados. Ruta Spring: @GetMapping("/grupos/clasificados").
+- **`datos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.datosReporte; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: datosReporte. Ruta Spring: @GetMapping("/reportes/datos").
+
+---
+
+### `ReporteDepartamentoService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/reportes/ReporteDepartamentoService.java [src/main/java/sgcc/modulos/reportes/ReporteDepartamentoService.java]
+
+Servicio de Reportes: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `ReporteDepartamentoService`, `autorizado`, `prohibido`, `gruposClasificados`, `datosReporte`.
+**Tablas referenciadas:** `dbo.usuario`, `dbo.rol`, `dbo.inscripcion`, `dbo.grupo`, `dbo.actividad`, `dbo.periodo`, `dbo.categoria_actividad`, `dbo.estudiante`, `dbo.genero_catalogo`, `dbo.calificacion`, `dbo.sgcc_credito_evidencia`, `dbo.sgcc_credito_extraescolar`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ReporteDepartamentoService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql`.
+- **`autorizado`** (método). Comprueba el rol de la sesión antes de permitir el flujo correspondiente. Entradas: `HttpSession s`. Tipo de retorno: `boolean`. Tablas SQL citadas: usuario, rol. Llama a: queryForObject.
+- **`prohibido`** (método). Auxiliar de prohibido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`gruposClasificados`** (método). Consulta la clasificación de grupos para Jefatura; revisar la autorización, las columnas devueltas y las consultas de este método. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inscripcion, grupo, actividad, periodo, categoria_actividad. Llama a: queryForList.
+- **`datosReporte`** (método). Auxiliar de datos reporte: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inscripcion, estudiante, grupo, actividad, periodo, categoria_actividad, genero_catalogo, calificacion, sgcc_credito_evidencia, sgcc_credito_extraescolar. Llama a: queryForList.
+
+---
+-->
+</body>
+</html>

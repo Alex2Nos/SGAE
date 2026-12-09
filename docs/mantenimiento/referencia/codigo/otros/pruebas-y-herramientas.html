@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/otros/pruebas-y-herramientas.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Otros · Pruebas Y Herramientas
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `autoregistro-servicios.test.cjs`
+
+**Archivo:** tests/autoregistro-servicios.test.cjs [tests/autoregistro-servicios.test.cjs]
+
+Script Node de prueba y regresión: autoregistro servicios.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `montar`, `get`, `add`, `remove`, `contains`, `toggle`, `setAttribute`, `appendChild`, `addEventListener`, `focus`, `reset`, `closest`, `showScreen`, `scrollTo`, `normalizar`, `fetch`, `json`, `createElement`, `fetches`, `ready`, `preventDefault`.
+**Rutas literales encontradas:** `/api/altas/estado`, `/api/catalogos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`montar`** (función). Auxiliar de montar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/altas/estado, /api/catalogos.
+- **`get`** (función). Consulta o preparación de obtener. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `id`. Conecta eventos del navegador con acciones.
+- **`add`** (función). Auxiliar de add: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `...x`.
+- **`remove`** (función). Auxiliar de retirar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `...x`.
+- **`contains`** (función). Auxiliar de contains: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+- **`toggle`** (función). Auxiliar de alternar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x, v`.
+- **`setAttribute`** (función). Auxiliar de establecer attribute: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`appendChild`** (función). Auxiliar de append child: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`addEventListener`** (función). Auxiliar de add evento listener: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `k, fn`.
+- **`focus`** (función). Auxiliar de focus: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`reset`** (función). Auxiliar de restablecer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`closest`** (función). Control de acceso a la interfaz o flujo: closest. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`.
+- **`showScreen`** (función). Auxiliar de mostrar pantalla: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`scrollTo`** (función). Auxiliar de scroll to: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`normalizar`** (función). Auxiliar de normalizar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`fetch`** (función). Auxiliar de fetch: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `url, opt`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/altas/estado, /api/catalogos.
+- **`json`** (función). Auxiliar de json: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`json`** (función). Auxiliar de json: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`createElement`** (función). Operación de crear element. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`.
+- **`fetches`** (función). Auxiliar de fetches: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`ready`** (función). Auxiliar de ready: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`json`** (función). Auxiliar de json: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`preventDefault`** (función). Auxiliar de prevent default: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`preventDefault`** (función). Auxiliar de prevent default: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`preventDefault`** (función). Auxiliar de prevent default: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`json`** (función). Auxiliar de json: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`json`** (función). Auxiliar de json: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`preventDefault`** (función). Auxiliar de prevent default: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `busqueda-inscripciones.test.cjs`
+
+**Archivo:** tests/busqueda-inscripciones.test.cjs [tests/busqueda-inscripciones.test.cjs]
+
+Script Node de prueba y regresión: busqueda inscripciones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `element`, `add`, `remove`, `addEventListener`, `loadReference`, `findMeta`, `optionLabel`, `escapeH`, `studentCardHTMLFor`, `api`, `setTimeout`, `clearTimeout`, `closest`, `preventDefault`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`element`** (función). Auxiliar de element: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`. Actualiza el marcado del navegador. Conecta eventos del navegador con acciones.
+- **`add`** (función). Auxiliar de add: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`remove`** (función). Auxiliar de retirar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`addEventListener`** (función). Auxiliar de add evento listener: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `k, f`.
+- **`loadReference`** (función). Consulta o preparación de cargar reference. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `k`. Es async: puede esperar operaciones mediante await.
+- **`findMeta`** (función). Consulta o preparación de buscar meta. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`optionLabel`** (función). Auxiliar de option etiqueta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`escapeH`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `x`.
+- **`studentCardHTMLFor`** (función). Auxiliar de estudiante card HTML for: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `url`.
+- **`setTimeout`** (función). Auxiliar de establecer timeout: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `f`.
+- **`clearTimeout`** (función). Auxiliar de limpiar timeout: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`closest`** (función). Control de acceso a la interfaz o flujo: closest. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`.
+- **`preventDefault`** (función). Auxiliar de prevent default: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `entrega-contratos.test.cjs`
+
+**Archivo:** tests/entrega-contratos.test.cjs [tests/entrega-contratos.test.cjs]
+
+Script Node de prueba y regresión: entrega contratos.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `leer`, `archivos`, `getElementById`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`leer`** (función). Auxiliar de leer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`archivos`** (función). Auxiliar de archivos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+
+---
+
+### `exportacion-padron-regresion.test.cjs`
+
+**Archivo:** tests/exportacion-padron-regresion.test.cjs [tests/exportacion-padron-regresion.test.cjs]
+
+Script Node de prueba y regresión: exportacion padron regresion.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `fixture`, `api`, `run`, `requests`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`fixture`** (función). Auxiliar de fixture: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `total, change`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `url`. Es async: puede esperar operaciones mediante await.
+- **`run`** (función). Auxiliar de run: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`requests`** (función). Auxiliar de requests: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `navegacion-docente-regresion.test.cjs`
+
+**Archivo:** tests/navegacion-docente-regresion.test.cjs [tests/navegacion-docente-regresion.test.cjs]
+
+Script Node de prueba y regresión: navegacion docente regresion.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `run`, `grupoId`, `api`, `aviso`, `dibujar`, `titulo`, `entero`, `boton`, `getElementById`, `querySelectorAll`, `renderAsistencia`, `renderRubrica`, `renderEvaluables`, `renderCalificaciones`, `renderInventario`, `renderEventos`, `addEventListener`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `f`.
+- **`run`** (función). Auxiliar de run: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `file, ctx`.
+- **`grupoId`** (función). Auxiliar de grupo identificador: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `sin parámetros declarados`.
+- **`aviso`** (función). Auxiliar de aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`dibujar`** (función). Prepara la presentación de dibujar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `h`.
+- **`titulo`** (función). Auxiliar de titulo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`entero`** (función). Auxiliar de entero: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`boton`** (función). Auxiliar de boton: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `id`.
+- **`querySelectorAll`** (función). Auxiliar de query selector all: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`grupoId`** (función). Auxiliar de grupo identificador: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `p`.
+- **`aviso`** (función). Auxiliar de aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`dibujar`** (función). Prepara la presentación de dibujar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderAsistencia`** (función). Prepara la presentación de asistencia. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderRubrica`** (función). Prepara la presentación de rubrica. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderEvaluables`** (función). Prepara la presentación de evaluables. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderCalificaciones`** (función). Prepara la presentación de calificaciones. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderInventario`** (función). Prepara la presentación de inventario. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderEventos`** (función). Prepara la presentación de eventos. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`addEventListener`** (función). Auxiliar de add evento listener: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+
+---
+
+### `prefijos-telefonicos.test.cjs`
+
+**Archivo:** tests/prefijos-telefonicos.test.cjs [tests/prefijos-telefonicos.test.cjs]
+
+Script Node de prueba y regresión: prefijos telefonicos.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `pais`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`pais`** (función). Auxiliar de pais: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `iso`.
+
+---
+
+### `vm-vistas.cjs`
+
+**Archivo:** tests/soporte/vm-vistas.cjs [tests/soporte/vm-vistas.cjs]
+
+Script Node de prueba y regresión: vm vistas. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `cargar`, `preparar`, `alListo`, `createContext`, `runInContext`, `runInNewContext`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`cargar`** (función). Consulta o preparación de cargar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `d`.
+- **`preparar`** (función). Auxiliar de preparar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `c={}`. Conecta eventos del navegador con acciones.
+- **`alListo`** (función). Auxiliar de al listo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `fn`. Conecta eventos del navegador con acciones.
+- **`createContext`** (función). Operación de crear context. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `c={}, o`.
+- **`runInContext`** (función). Auxiliar de run in context: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s, c, o`.
+- **`runInNewContext`** (función). Auxiliar de run in new context: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s, c={}, o`.
+
+---
+
+### `ui1321-inventario.test.cjs`
+
+**Archivo:** tests/ui1321-inventario.test.cjs [tests/ui1321-inventario.test.cjs]
+
+Script Node de prueba y regresión: ui1321 inventario.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `montar`, `ids`, `grupoId`, `api`, `aviso`, `dibujar`, `renderAsistencia`, `renderRubrica`, `renderEvaluables`, `renderCalificaciones`, `renderInventario`, `renderEventos`, `addEventListener`, `getElementById`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`montar`** (función). Auxiliar de montar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `opts`.
+- **`ids`** (función). Auxiliar de ids: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`grupoId`** (función). Auxiliar de grupo identificador: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `p`. Es async: puede esperar operaciones mediante await.
+- **`aviso`** (función). Auxiliar de aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`dibujar`** (función). Prepara la presentación de dibujar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderAsistencia`** (función). Prepara la presentación de asistencia. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderRubrica`** (función). Prepara la presentación de rubrica. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderEvaluables`** (función). Prepara la presentación de evaluables. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderCalificaciones`** (función). Prepara la presentación de calificaciones. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderInventario`** (función). Prepara la presentación de inventario. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderEventos`** (función). Prepara la presentación de eventos. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`addEventListener`** (función). Auxiliar de add evento listener: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+
+---
+
+### `ui1325-nombres-tipo.test.cjs`
+
+**Archivo:** tests/ui1325-nombres-tipo.test.cjs [tests/ui1325-nombres-tipo.test.cjs]
+
+Script Node de prueba y regresión: ui1325 nombres tipo.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `el`, `addEventListener`, `findMeta`, `setHeading`, `api`, `escapeH`, `button`, `boton`, `estatus`, `leyenda`, `fetch`, `text`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`el`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `id`. Actualiza el marcado del navegador. Conecta eventos del navegador con acciones.
+- **`addEventListener`** (función). Auxiliar de add evento listener: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`findMeta`** (función). Consulta o preparación de buscar meta. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`setHeading`** (función). Auxiliar de establecer heading: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`escapeH`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `x`.
+- **`button`** (función). Auxiliar de button: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`boton`** (función). Auxiliar de boton: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`estatus`** (función). Comprobación de estatus. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `sin parámetros declarados`.
+- **`leyenda`** (función). Auxiliar de leyenda: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`fetch`** (función). Auxiliar de fetch: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `url`. Es async: puede esperar operaciones mediante await.
+- **`text`** (función). Auxiliar de text: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+
+---
+
+### `ui1329-formularios.test.cjs`
+
+**Archivo:** tests/ui1329-formularios.test.cjs [tests/ui1329-formularios.test.cjs]
+
+Script Node de prueba y regresión: ui1329 formularios.test. No forma parte del arranque normal del sistema.
+
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+
+---
+
+### `ui1335-plantillas-html.test.cjs`
+
+**Archivo:** tests/ui1335-plantillas-html.test.cjs [tests/ui1335-plantillas-html.test.cjs]
+
+Script Node de prueba y regresión: ui1335 plantillas html.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `leer`, `recorrer`, `rel`, `motor`, `revisar`, `hasAttribute`, `append`, `createElement`, `setAttribute`, `remove`, `getElementById`, `querySelectorAll`, `fetch`, `text`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`leer`** (función). Auxiliar de leer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `f`.
+- **`recorrer`** (función). Auxiliar de recorrer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `d`.
+- **`rel`** (función). Auxiliar de rel: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `f`.
+- **`motor`** (función). Auxiliar de motor: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`revisar`** (función). Auxiliar de revisar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `f`.
+- **`hasAttribute`** (función). Comprobación de comprobar si tiene attribute. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `n`.
+- **`hasAttribute`** (función). Comprobación de comprobar si tiene attribute. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `sin parámetros declarados`.
+- **`hasAttribute`** (función). Comprobación de comprobar si tiene attribute. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `n`.
+- **`append`** (función). Auxiliar de append: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`append`** (función). Auxiliar de append: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, alListo.
+- **`createElement`** (función). Operación de crear element. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`.
+- **`setAttribute`** (función). Auxiliar de establecer attribute: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`remove`** (función). Auxiliar de retirar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`querySelectorAll`** (función). Auxiliar de query selector all: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`fetch`** (función). Auxiliar de fetch: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`text`** (función). Auxiliar de text: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+
+---
+
+### `ui1336-paginas-independientes.test.cjs`
+
+**Archivo:** tests/ui1336-paginas-independientes.test.cjs [tests/ui1336-paginas-independientes.test.cjs]
+
+Script Node de prueba y regresión: ui1336 paginas independientes.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `leer`, `motor`, `assign`, `replace`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`leer`** (función). Auxiliar de leer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`motor`** (función). Auxiliar de motor: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol, pagina, hash=''`.
+- **`assign`** (función). Auxiliar de assign: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+- **`replace`** (función). Auxiliar de replace: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+
+---
+
+### `ui1337-subpaginas.test.cjs`
+
+**Archivo:** tests/ui1337-subpaginas.test.cjs [tests/ui1337-subpaginas.test.cjs]
+
+Script Node de prueba y regresión: ui1337 subpaginas.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `leer`, `motor`, `assign`, `replace`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`leer`** (función). Auxiliar de leer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`motor`** (función). Auxiliar de motor: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol, parent, sub=null, search=''`.
+- **`assign`** (función). Auxiliar de assign: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+- **`replace`** (función). Auxiliar de replace: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+
+---
+
+### `ui1338-limpieza.test.cjs`
+
+**Archivo:** tests/ui1338-limpieza.test.cjs [tests/ui1338-limpieza.test.cjs]
+
+Script Node de prueba y regresión: ui1338 limpieza.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `walk`, `actual`, `startSession`, `notify`, `peticionSQL`, `renderAll`.
+**Rutas literales encontradas:** `/api/oferta-publica`, `/api/eventos-publicos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `f`.
+- **`walk`** (función). Auxiliar de walk: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `d`.
+- **`actual`** (función). Auxiliar de actual: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`startSession`** (función). Auxiliar de iniciar session: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `u`.
+- **`notify`** (función). Presenta un mensaje al usuario; no confirma por sí mismo que una operación haya sido guardada. Entradas: `x`.
+- **`peticionSQL`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `u`. Es async: puede esperar operaciones mediante await.
+- **`renderAll`** (función). Prepara la presentación de all. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`actual`** (función). Auxiliar de actual: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`startSession`** (función). Auxiliar de iniciar session: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`notify`** (función). Presenta un mensaje al usuario; no confirma por sí mismo que una operación haya sido guardada. Entradas: `sin parámetros declarados`.
+- **`peticionSQL`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `u`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/oferta-publica.
+- **`renderAll`** (función). Prepara la presentación de all. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+
+---
+
+### `v2030-regresiones.test.cjs`
+
+**Archivo:** tests/v2030-regresiones.test.cjs [tests/v2030-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v2030 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `leer`, `deferred`, `elemento`, `setAttribute`, `replaceChildren`, `remove`, `entorno`, `el`, `clearNotice`, `replaceState`, `seleccionar`, `cerrar`, `renderUsers`, `renderPermissions`, `renderLog`, `renderStatus`, `renderServicios`, `renderBackups`, `renderAccount`, `querySelector`, `etiqueta`, `renderHome`, `renderActividades`, `renderGrupos`, `setHeading`, `notify`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`leer`** (función). Auxiliar de leer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`deferred`** (función). Auxiliar de deferred: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`elemento`** (función). Auxiliar de elemento: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador.
+- **`setAttribute`** (función). Auxiliar de establecer attribute: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`replaceChildren`** (función). Auxiliar de replace children: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`remove`** (función). Auxiliar de retirar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`entorno`** (función). Auxiliar de entorno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`el`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `id`.
+- **`clearNotice`** (función). Auxiliar de limpiar aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`replaceState`** (función). Auxiliar de replace state: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`seleccionar`** (función). Auxiliar de seleccionar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`cerrar`** (función). Control de acceso a la interfaz o flujo: cerrar. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`.
+- **`renderUsers`** (función). Prepara la presentación de usuarios. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderPermissions`** (función). Prepara la presentación de permisos. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
+- **`renderLog`** (función). Prepara la presentación de bitácora. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderStatus`** (función). Prepara la presentación de estado. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderServicios`** (función). Prepara la presentación de servicios. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderBackups`** (función). Prepara la presentación de backups. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderAccount`** (función). Prepara la presentación de cuenta. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`clearNotice`** (función). Auxiliar de limpiar aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`querySelector`** (función). Auxiliar de query selector: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`seleccionar`** (función). Auxiliar de seleccionar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`etiqueta`** (función). Auxiliar de etiqueta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+- **`renderHome`** (función). Prepara la presentación de home. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`renderActividades`** (función). Prepara la presentación de actividades. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
+- **`renderGrupos`** (función). Presenta los grupos y sus cupos separados por tipo y categoría; conserva sus acciones y filtros. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`setHeading`** (función). Auxiliar de establecer heading: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`notify`** (función). Presenta un mensaje al usuario; no confirma por sí mismo que una operación haya sido guardada. Entradas: `sin parámetros declarados`.
+
+---
+
+### `v20301-regresiones.test.cjs`
+
+**Archivo:** tests/v20301-regresiones.test.cjs [tests/v20301-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v20301 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `entorno`, `el`, `insertAdjacentHTML`, `appendChild`, `querySelector`, `createElement`, `fetch`, `json`, `tick`, `resp`, `text`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`entorno`** (función). Auxiliar de entorno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador.
+- **`el`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `id`. Actualiza el marcado del navegador.
+- **`insertAdjacentHTML`** (función). Auxiliar de insert adjacent HTML: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`appendChild`** (función). Auxiliar de append child: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`querySelector`** (función). Auxiliar de query selector: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sel`.
+- **`createElement`** (función). Operación de crear element. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`.
+- **`fetch`** (función). Auxiliar de fetch: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `url, opt`. Es async: puede esperar operaciones mediante await.
+- **`json`** (función). Auxiliar de json: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`tick`** (función). Auxiliar de tick: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`resp`** (función). Auxiliar de resp: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `filas`.
+- **`json`** (función). Auxiliar de json: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`text`** (función). Auxiliar de text: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`text`** (función). Auxiliar de text: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+
+---
+
+### `v20302-regresiones.test.cjs`
+
+**Archivo:** tests/v20302-regresiones.test.cjs [tests/v20302-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v20302 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `tick`, `leer`, `carga`, `secretaria`, `getElementById`, `querySelectorAll`, `secApi`, `secTable`, `secEscape`, `secTurno`, `secStatus`, `secLeyendas`, `secRowError`, `confirm`, `secChange`, `secNotice`, `creditos`, `querySelector`, `api`, `preventDefault`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`tick`** (función). Auxiliar de tick: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`leer`** (función). Auxiliar de leer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`carga`** (función). Auxiliar de carga: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p, c`.
+- **`secretaria`** (función). Auxiliar de secretaria: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `id`.
+- **`querySelectorAll`** (función). Auxiliar de query selector all: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`secApi`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `url`.
+- **`secTable`** (función). Auxiliar de Secretaría tabla: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `h, rows`.
+- **`secEscape`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `x`.
+- **`secTurno`** (función). Auxiliar de Secretaría turno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+- **`secStatus`** (función). Auxiliar de Secretaría estado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+- **`secLeyendas`** (función). Auxiliar de Secretaría leyendas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`secRowError`** (función). Auxiliar de Secretaría fila error: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `e`.
+- **`confirm`** (función). Auxiliar de confirm: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`secApi`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `url`.
+- **`secChange`** (función). Auxiliar de Secretaría change: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`secNotice`** (función). Auxiliar de Secretaría aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`creditos`** (función). Auxiliar de creditos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador.
+- **`confirm`** (función). Auxiliar de confirm: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`querySelector`** (función). Auxiliar de query selector: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `k`. Actualiza el marcado del navegador.
+- **`querySelectorAll`** (función). Auxiliar de query selector all: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `url`.
+- **`preventDefault`** (función). Auxiliar de prevent default: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `v20303-regresiones.test.cjs`
+
+**Archivo:** tests/v20303-regresiones.test.cjs [tests/v20303-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v20303 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `leer`, `oferta`, `getElementById`, `esDelPeriodoActual`, `tieneInscripcionActiva`, `yaInscritoEnGrupo`, `escHtml`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`leer`** (función). Auxiliar de leer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`oferta`** (función). Auxiliar de oferta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `estado, avance`. Actualiza el marcado del navegador.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `id`.
+- **`esDelPeriodoActual`** (función). Comprobación de es del periodo actual. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `i`.
+- **`tieneInscripcionActiva`** (función). Comprobación de tiene inscripcion activa. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `sin parámetros declarados`.
+- **`yaInscritoEnGrupo`** (función). Auxiliar de ya inscrito en grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`escHtml`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `x`.
+
+---
+
+### `v20304-regresiones.test.cjs`
+
+**Archivo:** tests/v20304-regresiones.test.cjs [tests/v20304-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v20304 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `asistenciaPct`, `asistenciaEnRevision`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`asistenciaPct`** (función). Auxiliar de asistencia pct: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`asistenciaEnRevision`** (función). Auxiliar de asistencia en revision: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `v20305-regresiones.test.cjs`
+
+**Archivo:** tests/v20305-regresiones.test.cjs [tests/v20305-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v20305 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `contexto`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`contexto`** (función). Auxiliar de contexto: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `v20306-regresiones.test.cjs`
+
+**Archivo:** tests/v20306-regresiones.test.cjs [tests/v20306-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v20306 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `fechaLocalHoy`, `$`, `api`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`fechaLocalHoy`** (función). Auxiliar de fecha local hoy: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`$`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `id`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `url`.
+
+---
+
+### `v20307-regresiones.test.cjs`
+
+**Archivo:** tests/v20307-regresiones.test.cjs [tests/v20307-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v20307 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+
+---
+
+### `v20308-regresiones.test.cjs`
+
+**Archivo:** tests/v20308-regresiones.test.cjs [tests/v20308-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v20308 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `secNotice`, `secApi`, `secPage`, `secBody`, `getElementById`, `text`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`secNotice`** (función). Auxiliar de Secretaría aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `m, e`.
+- **`secApi`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `p`. Es async: puede esperar operaciones mediante await.
+- **`secPage`** (función). Auxiliar de Secretaría página: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`secBody`** (función). Auxiliar de Secretaría cuerpo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `h`.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`text`** (función). Auxiliar de text: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+
+---
+
+### `v20309-regresiones.test.cjs`
+
+**Archivo:** tests/v20309-regresiones.test.cjs [tests/v20309-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v20309 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `deferred`, `confirm`, `secApi`, `secChange`, `secNotice`, `secPage`, `secBody`, `getElementById`, `text`, `querySelector`, `querySelectorAll`, `secDownloadCsv`, `capture`, `reset`, `namedItem`, `showModal`, `map`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`deferred`** (función). Auxiliar de deferred: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`confirm`** (función). Auxiliar de confirm: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`secApi`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `sin parámetros declarados`.
+- **`secChange`** (función). Auxiliar de Secretaría change: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+- **`secNotice`** (función). Auxiliar de Secretaría aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+- **`secApi`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `p`. Es async: puede esperar operaciones mediante await.
+- **`secPage`** (función). Auxiliar de Secretaría página: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`secBody`** (función). Auxiliar de Secretaría cuerpo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `h`.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`text`** (función). Auxiliar de text: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`querySelector`** (función). Auxiliar de query selector: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sel`. Actualiza el marcado del navegador.
+- **`querySelectorAll`** (función). Auxiliar de query selector all: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`confirm`** (función). Auxiliar de confirm: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`secApi`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`secNotice`** (función). Auxiliar de Secretaría aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`secDownloadCsv`** (función). Auxiliar de Secretaría descargar csv: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `...args`.
+- **`capture`** (función). Auxiliar de capture: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `...args`.
+- **`secApi`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `sin parámetros declarados`.
+- **`reset`** (función). Auxiliar de restablecer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`namedItem`** (función). Auxiliar de named item: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `k`.
+- **`showModal`** (función). Auxiliar de mostrar modal: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`secApi`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `sin parámetros declarados`.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `k`.
+- **`secNotice`** (función). Auxiliar de Secretaría aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`map`** (función). Auxiliar de mapa: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `v20310-regresiones.test.cjs`
+
+**Archivo:** tests/v20310-regresiones.test.cjs [tests/v20310-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v20310 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `deferred`, `exportContext`, `secNotice`, `capture`, `reset`, `namedItem`, `showModal`, `secApi`, `getElementById`, `map`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`deferred`** (función). Auxiliar de deferred: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`exportContext`** (función). Auxiliar de exportar context: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `api`.
+- **`secNotice`** (función). Auxiliar de Secretaría aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `...x`.
+- **`capture`** (función). Auxiliar de capture: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `...x`.
+- **`reset`** (función). Auxiliar de restablecer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`namedItem`** (función). Auxiliar de named item: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `k`.
+- **`showModal`** (función). Auxiliar de mostrar modal: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`secApi`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `sin parámetros declarados`.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `k`.
+- **`secNotice`** (función). Auxiliar de Secretaría aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`map`** (función). Auxiliar de mapa: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `v20311-regresiones.test.cjs`
+
+**Archivo:** tests/v20311-regresiones.test.cjs [tests/v20311-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v20311 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `r`, `caso`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`r`** (función). Auxiliar de r: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`caso`** (función). Auxiliar de caso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol, nombre`.
+
+---
+
+### `v20312-matricula.test.cjs`
+
+**Archivo:** tests/v20312-matricula.test.cjs [tests/v20312-matricula.test.cjs]
+
+Script Node de prueba y regresión: v20312 matricula.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `r`, `acceso`, `focus`, `contains`, `addEventListener`, `getElementById`, `assign`, `setInterval`, `fetch`, `json`, `preventDefault`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`r`** (función). Auxiliar de r: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`acceso`** (función). Auxiliar de acceso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `habilitado, identificador, status, accion='enviar'`. Es async: puede esperar operaciones mediante await. Conecta eventos del navegador con acciones.
+- **`focus`** (función). Auxiliar de focus: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`contains`** (función). Auxiliar de contains: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`addEventListener`** (función). Auxiliar de add evento listener: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `k, fn`.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `x`.
+- **`addEventListener`** (función). Auxiliar de add evento listener: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `k, fn`.
+- **`assign`** (función). Auxiliar de assign: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`addEventListener`** (función). Auxiliar de add evento listener: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`setInterval`** (función). Auxiliar de establecer interval: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `fn`.
+- **`fetch`** (función). Auxiliar de fetch: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p, o`. Es async: puede esperar operaciones mediante await.
+- **`json`** (función). Auxiliar de json: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`json`** (función). Auxiliar de json: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`preventDefault`** (función). Auxiliar de prevent default: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `v20313-inscripciones.test.cjs`
+
+**Archivo:** tests/v20313-inscripciones.test.cjs [tests/v20313-inscripciones.test.cjs]
+
+Script Node de prueba y regresión: v20313 inscripciones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `r`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`r`** (función). Auxiliar de r: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+
+---
+
+### `v20313-ui10-limpieza.test.cjs`
+
+**Archivo:** tests/v20313-ui10-limpieza.test.cjs [tests/v20313-ui10-limpieza.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui10 limpieza.test. No forma parte del arranque normal del sistema.
+
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+
+---
+
+### `v20313-ui12-alta.test.cjs`
+
+**Archivo:** tests/v20313-ui12-alta.test.cjs [tests/v20313-ui12-alta.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui12 alta.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `entorno`, `$`, `addEventListener`, `roleOptions`, `openForm`, `api`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`entorno`** (función). Auxiliar de entorno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `diferir`. Conecta eventos del navegador con acciones.
+- **`$`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `id`. Conecta eventos del navegador con acciones.
+- **`addEventListener`** (función). Auxiliar de add evento listener: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`roleOptions`** (función). Auxiliar de rol opciones: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`openForm`** (función). Prepara o abre un formulario; inspecciona los parámetros para distinguir registro y edición y conservar el identificador si corresponde. Entradas: `t, h, g`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `p, o`. Es async: puede esperar operaciones mediante await.
+
+---
+
+### `v20313-ui13-correo.test.cjs`
+
+**Archivo:** tests/v20313-ui13-correo.test.cjs [tests/v20313-ui13-correo.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui13 correo.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `before`, `addEventListener`, `getElementById`, `createElement`, `setAttribute`, `querySelector`, `fetch`, `json`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`before`** (función). Auxiliar de before: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+- **`addEventListener`** (función). Auxiliar de add evento listener: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `id`.
+- **`createElement`** (función). Operación de crear element. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`.
+- **`setAttribute`** (función). Auxiliar de establecer attribute: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`querySelector`** (función). Auxiliar de query selector: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`fetch`** (función). Auxiliar de fetch: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`json`** (función). Auxiliar de json: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+
+---
+
+### `v20313-ui1310-lugares.test.cjs`
+
+**Archivo:** tests/v20313-ui1310-lugares.test.cjs [tests/v20313-ui1310-lugares.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui1310 lugares.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `guardar`, `control`, `focus`, `el`, `api`, `navigate`, `notify`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`guardar`** (función). Operación de guardar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `{page='lugares',editing=null,ambito='Interno',disabled=true,point='unidad:PA',nombre='Unidad Deportiva – Pista de Atletismo'}={}`. Es async: puede esperar operaciones mediante await.
+- **`control`** (función). Auxiliar de control: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `value, disabled=false`.
+- **`focus`** (función). Auxiliar de focus: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`el`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `id`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `url, options`. Es async: puede esperar operaciones mediante await.
+- **`navigate`** (función). Control de acceso a la interfaz o flujo: navigate. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`notify`** (función). Presenta un mensaje al usuario; no confirma por sí mismo que una operación haya sido guardada. Entradas: `sin parámetros declarados`.
+
+---
+
+### `v20313-ui1311-mapas.test.cjs`
+
+**Archivo:** tests/v20313-ui1311-mapas.test.cjs [tests/v20313-ui1311-mapas.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui1311 mapas.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `setup`, `run`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`setup`** (función). Auxiliar de setup: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `point='', type=''`. Actualiza el marcado del navegador. Conecta eventos del navegador con acciones. Llama a: vincularSelectorLugar.
+- **`run`** (función). Auxiliar de run: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+
+---
+
+### `v20313-ui1312-directorio-campus.test.cjs`
+
+**Archivo:** tests/v20313-ui1312-directorio-campus.test.cjs [tests/v20313-ui1312-directorio-campus.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui1312 directorio campus.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `setup`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`setup`** (función). Auxiliar de setup: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `v20313-ui1313-botones.test.cjs`
+
+**Archivo:** tests/v20313-ui1313-botones.test.cjs [tests/v20313-ui1313-botones.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui1313 botones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `run`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`run`** (función). Auxiliar de run: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+
+---
+
+### `v20313-ui1314-creditos.test.cjs`
+
+**Archivo:** tests/v20313-ui1314-creditos.test.cjs [tests/v20313-ui1314-creditos.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui1314 creditos.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+
+---
+
+### `v20313-ui1315-actividades.test.cjs`
+
+**Archivo:** tests/v20313-ui1315-actividades.test.cjs [tests/v20313-ui1315-actividades.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui1315 actividades.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `refLabel`, `boton`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+- **`refLabel`** (función). Auxiliar de ref etiqueta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`boton`** (función). Auxiliar de boton: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `icon, label, attrs`.
+
+---
+
+### `v20313-ui1316-mantenimiento.test.cjs`
+
+**Archivo:** tests/v20313-ui1316-mantenimiento.test.cjs [tests/v20313-ui1316-mantenimiento.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui1316 mantenimiento.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `env`, `text`, `slots`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`env`** (función). Auxiliar de env: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `fetch`.
+- **`text`** (función). Auxiliar de text: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`slots`** (función). Auxiliar de slots: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+
+---
+
+### `v20313-ui1317-edicion.test.cjs`
+
+**Archivo:** tests/v20313-ui1317-edicion.test.cjs [tests/v20313-ui1317-edicion.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui1317 edicion.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `fetch`, `text`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+- **`fetch`** (función). Auxiliar de fetch: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `url, options`. Es async: puede esperar operaciones mediante await.
+- **`text`** (función). Auxiliar de text: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+
+---
+
+### `v20313-ui1322-planeacion.test.cjs`
+
+**Archivo:** tests/v20313-ui1322-planeacion.test.cjs [tests/v20313-ui1322-planeacion.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui1322 planeacion.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `r`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`r`** (función). Auxiliar de r: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+
+---
+
+### `v20313-ui134-mapa.test.cjs`
+
+**Archivo:** tests/v20313-ui134-mapa.test.cjs [tests/v20313-ui134-mapa.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui134 mapa.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `contexto`, `run`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`contexto`** (función). Auxiliar de contexto: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`run`** (función). Auxiliar de run: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `c, s`.
+
+---
+
+### `v20313-ui135-directorio.test.cjs`
+
+**Archivo:** tests/v20313-ui135-directorio.test.cjs [tests/v20313-ui135-directorio.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui135 directorio.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `ctx`, `getElementById`, `toggle`, `escapeHTML`, `run`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`ctx`** (función). Auxiliar de ctx: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador.
+- **`getElementById`** (función). Consulta o preparación de obtener element by identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `id`. Actualiza el marcado del navegador.
+- **`toggle`** (función). Auxiliar de alternar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`escapeHTML`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `v`.
+- **`run`** (función). Auxiliar de run: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+
+---
+
+### `v20313-ui138-domo.test.cjs`
+
+**Archivo:** tests/v20313-ui138-domo.test.cjs [tests/v20313-ui138-domo.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui138 domo.test. No forma parte del arranque normal del sistema.
+
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+
+---
+
+### `v20313-ui139-vinculos.test.cjs`
+
+**Archivo:** tests/v20313-ui139-vinculos.test.cjs [tests/v20313-ui139-vinculos.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui139 vinculos.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `setup`, `run`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`setup`** (función). Auxiliar de setup: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`run`** (función). Auxiliar de run: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+
+---
+
+### `v20313-ui3-regresiones.test.cjs`
+
+**Archivo:** tests/v20313-ui3-regresiones.test.cjs [tests/v20313-ui3-regresiones.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui3 regresiones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `r`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`r`** (función). Auxiliar de r: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+
+---
+
+### `v20313-ui4-periodos.test.cjs`
+
+**Archivo:** tests/v20313-ui4-periodos.test.cjs [tests/v20313-ui4-periodos.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui4 periodos.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `r`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`r`** (función). Auxiliar de r: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+
+---
+
+### `v20313-ui5-programacion.test.cjs`
+
+**Archivo:** tests/v20313-ui5-programacion.test.cjs [tests/v20313-ui5-programacion.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui5 programacion.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `r`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`r`** (función). Auxiliar de r: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p`.
+
+---
+
+### `v20313-ui6-tablas.test.cjs`
+
+**Archivo:** tests/v20313-ui6-tablas.test.cjs [tests/v20313-ui6-tablas.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui6 tablas.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `r`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`r`** (función). Auxiliar de r: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `f`.
+
+---
+
+### `v20313-ui7-tablas.test.cjs`
+
+**Archivo:** tests/v20313-ui7-tablas.test.cjs [tests/v20313-ui7-tablas.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui7 tablas.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `r`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`r`** (función). Auxiliar de r: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `f`.
+
+---
+
+### `v20313-ui8-grupos.test.cjs`
+
+**Archivo:** tests/v20313-ui8-grupos.test.cjs [tests/v20313-ui8-grupos.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui8 grupos.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `entorno`, `findMeta`, `prompt`, `confirm`, `api`, `navigate`, `notify`, `ejecutar`.
+**Rutas literales encontradas:** `/api/jefe/datos/grupos/42`, `/api/jefe/datos/grupos/42/definitivo`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`entorno`** (función). Auxiliar de entorno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `{respuesta='ELIMINAR',confirmar=true,error=null,meta={deletable:true,hardDeletable:true},estado='Activo'}={}`.
+- **`findMeta`** (función). Consulta o preparación de buscar meta. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`prompt`** (función). Auxiliar de prompt: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`confirm`** (función). Auxiliar de confirm: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `u, o`. Es async: puede esperar operaciones mediante await.
+- **`navigate`** (función). Control de acceso a la interfaz o flujo: navigate. Conservar el contexto y los identificadores utilizados. Entradas: `k`. Es async: puede esperar operaciones mediante await.
+- **`notify`** (función). Presenta un mensaje al usuario; no confirma por sí mismo que una operación haya sido guardada. Entradas: `...args`.
+- **`ejecutar`** (función). Auxiliar de ejecutar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `def`.
+
+---
+
+### `v20313-ui9-botones.test.cjs`
+
+**Archivo:** tests/v20313-ui9-botones.test.cjs [tests/v20313-ui9-botones.test.cjs]
+
+Script Node de prueba y regresión: v20313 ui9 botones.test. No forma parte del arranque normal del sistema.
+
+**Funciones o métodos declarados:** `read`, `env`, `el`, `addEventListener`, `notify`, `api`, `setHeading`, `columns`, `tableHTML`, `button`, `findMeta`, `preloadReferences`, `filter`, `navigate`, `openForm`, `downloadXLSX`, `downloadCSV`.
+**Rutas literales encontradas:** `/api/jefe/datos/inscripciones`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`read`** (función). Auxiliar de read: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `f`.
+- **`env`** (función). Auxiliar de env: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador.
+- **`el`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `id`. Actualiza el marcado del navegador.
+- **`addEventListener`** (función). Auxiliar de add evento listener: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event, fn`.
+- **`notify`** (función). Presenta un mensaje al usuario; no confirma por sí mismo que una operación haya sido guardada. Entradas: `sin parámetros declarados`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `u`. Es async: puede esperar operaciones mediante await.
+- **`setHeading`** (función). Auxiliar de establecer heading: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`columns`** (función). Auxiliar de columns: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`tableHTML`** (función). Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML. Entradas: `sin parámetros declarados`.
+- **`button`** (función). Auxiliar de button: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `...a`.
+- **`findMeta`** (función). Consulta o preparación de buscar meta. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`preloadReferences`** (función). Auxiliar de preload references: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`filter`** (función). Consulta o preparación de filtrar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`navigate`** (función). Control de acceso a la interfaz o flujo: navigate. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`openForm`** (función). Prepara o abre un formulario; inspecciona los parámetros para distinguir registro y edición y conservar el identificador si corresponde. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await.
+- **`downloadXLSX`** (función). Auxiliar de descargar xlsx: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`downloadCSV`** (función). Auxiliar de descargar csv: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `generar-paginas.cjs`
+
+**Archivo:** tools/generar-paginas.cjs [tools/generar-paginas.cjs]
+
+Genera documentos HTML de apartados a partir del index del portal y su menú; también escribe paginas-rutas.js.
+
+**Funciones o métodos declarados:** `esc`, `write`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`esc`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `s`.
+- **`write`** (función). Auxiliar de write: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol, html, id, label`.
+
+---
+
+### `generar-subpaginas.cjs`
+
+**Archivo:** tools/generar-subpaginas.cjs [tools/generar-subpaginas.cjs]
+
+Genera documentos de categorías, tipos y acciones a partir de las páginas principales; también escribe subpaginas-rutas.js.
+
+**Funciones o métodos declarados:** `add`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`add`** (función). Auxiliar de add: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol, parent, id, title, kind, extra={}`.
+
+---
+-->
+</body>
+</html>

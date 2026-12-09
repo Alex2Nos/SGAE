@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/jefatura.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Jefatura
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `BloqueoHorario.java`
+
+**Archivo:** src/main/java/sgcc/modulos/jefatura/BloqueoHorario.java [src/main/java/sgcc/modulos/jefatura/BloqueoHorario.java]
+
+Clase o auxiliar BloqueoHorario del área Gestión de Jefatura. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `BloqueoHorario`, `bloquearCambios`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`BloqueoHorario`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`bloquearCambios`** (método). Auxiliar de bloquear cambios: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sgcc.comun.persistencia.SqlRepository sql`. Tipo de retorno: `void`. Llama a: queryForObject.
+
+---
+
+### `HorarioSemanal.java`
+
+**Archivo:** src/main/java/sgcc/modulos/jefatura/HorarioSemanal.java [src/main/java/sgcc/modulos/jefatura/HorarioSemanal.java]
+
+Interpreta y valida horarios semanales en el servidor. Es la contraparte de la captura visual; conservar los intervalos y las restricciones institucionales.
+
+**Funciones o métodos declarados:** `HorarioSemanal`, `mismoValor`, `seCruzaCon`, `toString`, `validar`, `validarHorasPorDia`, `bloques`, `bloquesReserva`, `diaCanonico`, `interpretar`, `normal`, `deporte`, `autorizado`, `igualId`, `capacidad`, `domo`, `validarChoques`, `conflicto`.
+**Tablas referenciadas:** `dbo.grupo`, `dbo.actividad`, `dbo.categoria_actividad`, `dbo.lugar`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`HorarioSemanal`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`mismoValor`** (método). Auxiliar de mismo valor: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object a, Object b`. Tipo de retorno: `boolean`.
+- **`seCruzaCon`** (método). Auxiliar de se cruza con: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Bloque o`. Tipo de retorno: `boolean`.
+- **`toString`** (método). Auxiliar de to string: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `String`.
+- **`validar`** (método). Comprobación de validar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `String valor`. Tipo de retorno: `void`.
+- **`validar`** (método). Comprobación de validar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `String valor, boolean selectivo`. Tipo de retorno: `void`.
+- **`validarHorasPorDia`** (método). Comprobación de validar horas por dia. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `String horario, int horas`. Tipo de retorno: `void`.
+- **`bloques`** (método). Auxiliar de bloques: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String valor`. Tipo de retorno: `List<Bloque>`.
+- **`bloquesReserva`** (método). Auxiliar de bloques reserva: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String valor`. Tipo de retorno: `List<Bloque>`.
+- **`diaCanonico`** (método). Auxiliar de dia canonico: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String texto`. Tipo de retorno: `String`.
+- **`interpretar`** (método). Convierte el texto de horario en días e intervalos estructurados; devuelve un resultado nulo si no puede interpretarlo de forma válida. Entradas: `String valor, boolean reservaConservadora`. Tipo de retorno: `List<Bloque>`. Busca elementos: .*[-\u2013\u2014].*.
+- **`normal`** (método). Auxiliar de normal: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object v`. Tipo de retorno: `String`.
+- **`deporte`** (método). Auxiliar de deporte: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> g`. Tipo de retorno: `String`.
+- **`autorizado`** (método). Comprueba el rol de la sesión antes de permitir el flujo correspondiente. Entradas: `Object v`. Tipo de retorno: `boolean`.
+- **`igualId`** (método). Auxiliar de igual identificador: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object a, Object b`. Tipo de retorno: `boolean`.
+- **`capacidad`** (método). Auxiliar de capacidad: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object v`. Tipo de retorno: `int`.
+- **`domo`** (método). Auxiliar de domo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> g`. Tipo de retorno: `boolean`.
+- **`validarChoques`** (método). Comprobación de validar choques. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `String horario, Object idLugar, Object idEmpleado, Map<String, Object> candidato, List<Map<String, Object>> otros`. Tipo de retorno: `void`.
+- **`conflicto`** (método). Auxiliar de conflicto: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Bloque n, Map<String, Object> g, String motivo`. Tipo de retorno: `IllegalArgumentException`.
+- **`validarChoques`** (método). Comprobación de validar choques. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `String horario, Object idLugar, Object idEmpleado, List<Map<String, Object>> otros`. Tipo de retorno: `void`. Busca elementos: (?s).*\\p{L}\\s*[-\u2013\u2014]\\s*\\p{L}.*.
+
+---
+
+### `JefeDepartamentoCatalogo.java`
+
+**Archivo:** src/main/java/sgcc/modulos/jefatura/JefeDepartamentoCatalogo.java [src/main/java/sgcc/modulos/jefatura/JefeDepartamentoCatalogo.java]
+
+Metadatos de catálogos: recursos, tablas, campos y etiquetas. La interfaz genérica consume estos datos por API. Si un encabezado reaparece después de editar HTML, buscar aquí su definición.
+
+**Funciones o métodos declarados:** `JefeDepartamentoCatalogo`, `f`, `r`, `req`, `rr`, `choice`, `choiceReq`, `ro`, `spec`, `crearRecursos`, `agregar`, `recursos`.
+**Rutas literales encontradas:** `/api/jefe/meta`, `/api/jefe/datos/reportes`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Tablas referenciadas:** `dbo.estudiante`, `dbo.genero_catalogo`, `dbo.actividad`, `dbo.grupo`, `dbo.periodo`, `dbo.turno`, `dbo.categoria_actividad`, `dbo.actividad_extraescolar`, `dbo.sgcc_plantel_destino`, `dbo.lugar`, `dbo.empleado`, `dbo.inscripcion`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`JefeDepartamentoCatalogo`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`f`** (método). Auxiliar de f: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String name, String label, String type`. Tipo de retorno: `Campo`.
+- **`r`** (método). Auxiliar de r: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String name, String label, String ref`. Tipo de retorno: `Campo`.
+- **`req`** (método). Auxiliar de req: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String name, String label, String type`. Tipo de retorno: `Campo`.
+- **`rr`** (método). Auxiliar de rr: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String name, String label, String ref`. Tipo de retorno: `Campo`.
+- **`choice`** (método). Auxiliar de choice: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String name, String label, String choices`. Tipo de retorno: `Campo`.
+- **`choiceReq`** (método). Auxiliar de choice req: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String name, String label, String choices`. Tipo de retorno: `Campo`.
+- **`ro`** (método). Auxiliar de ro: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String name, String label, String type`. Tipo de retorno: `Campo`.
+- **`spec`** (método). Auxiliar de spec: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String key, String title, String table, String pk, String display, String softField, String softValue, Campo[] fields`. Tipo de retorno: `Recurso`.
+- **`crearRecursos`** (método). Operación de crear recursos. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Tipo de retorno: `Map<String, Recurso>`.
+- **`agregar`** (método). Auxiliar de agregar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Recurso> m, Recurso r`. Tipo de retorno: `void`.
+- **`recursos`** (método). Auxiliar de recursos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `Map<String, Recurso>`.
+
+---
+
+### `JefeDepartamentoController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java [src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java]
+
+Controlador de Gestión de Jefatura: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `JefeDepartamentoController`, `meta`, `municipios`, `directorioTecnm`, `localidades`, `generos`, `carreras`, `listar`, `listarLugaresPorAmbito`, `nombresGrupo`, `listarEstudiantesPagina`, `obtener`, `reenviarInvitacion`, `crear`, `modificar`, `desactivar`, `eliminarDefinitivo`, `yo`, `actualizarPerfil`, `cambiarMiClave`, `diagnostico`, `cancelarMiCuenta`, `resumen`, `constanciasElegibles`, `limpiezaRetirada`, `inscritosPorGrupo`, `bajaEstudiantesGrupo`, `vista`, `docentesAccesos`, `crearAccesoDocente`, `listarMaestros`, `crearMaestro`, `asignarGrupo`, `resetarClaveMaestro`.
+**Rutas literales encontradas:** `/api/jefe`, `/api/jefe/meta`, `/api/jefe/geografia/municipios`, `/api/jefe/generos`, `/api/jefe/carreras`, `/api/jefe/datos/{key}`, `/api/jefe/datos/alumnos/pagina`, `/api/jefe/datos/{key}/{id}`, `/api/jefe/datos/{key}/{id}/definitivo`, `/api/jefe/yo`, `/api/jefe/yo/clave`, `/api/jefe/diagnostico`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`JefeDepartamentoController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `JefeDepartamentoService service`.
+- **`meta`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.meta; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: meta. Ruta Spring: @GetMapping("/meta").
+- **`municipios`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.municipios; buscar ese método en la clase del servicio. Entradas: `String estado, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: municipios. Ruta Spring: @GetMapping("/geografia/municipios").
+- **`directorioTecnm`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.directorioTecnm; buscar ese método en la clase del servicio. Entradas: `String estado, String buscar, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: directorioTecnm. Ruta Spring: @GetMapping("/geografia/tecnm").
+- **`localidades`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.localidades; buscar ese método en la clase del servicio. Entradas: `String estado, String municipioClave, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: localidades. Ruta Spring: @GetMapping("/geografia/localidades").
+- **`generos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.generos; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: generos. Ruta Spring: @GetMapping("/generos").
+- **`carreras`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.carreras; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: carreras. Ruta Spring: @GetMapping("/carreras").
+- **`listar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.listar; buscar ese método en la clase del servicio. Entradas: `String key, boolean soloActual, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: listar. Ruta Spring: @GetMapping("/datos/{key}").
+- **`listarLugaresPorAmbito`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.listarLugaresPorAmbito; buscar ese método en la clase del servicio. Entradas: `String ambito, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Llama a: listarLugaresPorAmbito. Ruta Spring: @GetMapping("/lugares/por-ambito").
+- **`nombresGrupo`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.nombresGrupo; buscar ese método en la clase del servicio. Entradas: `int actividad, int periodo, String tipo, Integer excluir, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Llama a: nombresGrupo. Ruta Spring: @GetMapping("/grupos/nombres-disponibles").
+- **`listarEstudiantesPagina`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.listarEstudiantesPagina; buscar ese método en la clase del servicio. Entradas: `int pagina, int limite, String buscar, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Llama a: listarEstudiantesPagina. Ruta Spring: @GetMapping("/datos/alumnos/pagina").
+- **`obtener`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.obtener; buscar ese método en la clase del servicio. Entradas: `String key, int id, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: obtener. Ruta Spring: @GetMapping("/datos/{key}/{id}").
+- **`reenviarInvitacion`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.reenviarInvitacion; buscar ese método en la clase del servicio. Entradas: `int id, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Llama a: reenviarInvitacion. Ruta Spring: @PostMapping("/estudiantes/{id}/reenviar-invitacion").
+- **`crear`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.crear; buscar ese método en la clase del servicio. Entradas: `String key, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: crear. Ruta Spring: @PostMapping("/datos/{key}").
+- **`modificar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.modificar; buscar ese método en la clase del servicio. Entradas: `String key, int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: modificar. Ruta Spring: @PutMapping("/datos/{key}/{id}").
+- **`desactivar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.desactivar; buscar ese método en la clase del servicio. Entradas: `String key, int id, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: desactivar. Ruta Spring: @DeleteMapping("/datos/{key}/{id}").
+- **`eliminarDefinitivo`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.eliminarDefinitivo; buscar ese método en la clase del servicio. Entradas: `String key, int id, Map<String, String> confirmacion, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: eliminarDefinitivo. Ruta Spring: @DeleteMapping("/datos/{key}/{id}/definitivo").
+- **`yo`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.yo; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: yo. Ruta Spring: @GetMapping("/yo").
+- **`actualizarPerfil`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.actualizarPerfil; buscar ese método en la clase del servicio. Entradas: `Map<String, String> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: actualizarPerfil. Ruta Spring: @PutMapping("/yo").
+- **`cambiarMiClave`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.cambiarMiClave; buscar ese método en la clase del servicio. Entradas: `Map<String, String> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: cambiarMiClave. Ruta Spring: @PostMapping("/yo/clave").
+- **`diagnostico`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.diagnostico; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: diagnostico. Ruta Spring: @GetMapping("/diagnostico").
+- **`cancelarMiCuenta`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.cancelarMiCuenta; buscar ese método en la clase del servicio. Entradas: `Map<String, String> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: cancelarMiCuenta. Ruta Spring: @PostMapping("/yo/cancelar").
+- **`resumen`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.resumen; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: resumen. Ruta Spring: @GetMapping("/resumen").
+- **`constanciasElegibles`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.constanciasElegibles; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: constanciasElegibles. Ruta Spring: @GetMapping("/constancias/elegibles").
+- **`limpiezaRetirada`** (método). Auxiliar de limpieza retirada: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`. Ruta Spring: @RequestMapping(value = "/grupos/{id}/limpieza-pruebas", method = {RequestMethod.GET, RequestMethod.DELETE}).
+- **`inscritosPorGrupo`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.inscritosPorGrupo; buscar ese método en la clase del servicio. Entradas: `int id, boolean historial, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: inscritosPorGrupo. Ruta Spring: @GetMapping("/grupos/{id}/inscritos").
+- **`bajaEstudiantesGrupo`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.bajaEstudiantesGrupo; buscar ese método en la clase del servicio. Entradas: `int id, JefeDepartamentoService.ConfirmarBajaGrupo body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: bajaEstudiantesGrupo. Ruta Spring: @PutMapping("/grupos/{id}/bajas").
+- **`vista`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.vista; buscar ese método en la clase del servicio. Entradas: `String name, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: vista. Ruta Spring: @GetMapping("/vistas/{name}").
+- **`docentesAccesos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.docentesConAcceso; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: docentesConAcceso. Ruta Spring: @GetMapping("/docentes/accesos").
+- **`crearAccesoDocente`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.habilitarAccesoDocente; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: habilitarAccesoDocente. Ruta Spring: @PostMapping("/docentes/{id}/acceso").
+- **`listarMaestros`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.listarMaestros; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: listarMaestros. Ruta Spring: @GetMapping("/maestros").
+- **`crearMaestro`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.crearMaestro; buscar ese método en la clase del servicio. Entradas: `Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: crearMaestro. Ruta Spring: @PostMapping("/maestros").
+- **`asignarGrupo`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.asignarGrupo; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: asignarGrupo. Ruta Spring: @PutMapping("/maestros/{id}/grupo").
+- **`resetarClaveMaestro`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.resetarClaveMaestro; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: resetarClaveMaestro. Ruta Spring: @PutMapping("/maestros/{id}/contrasena").
+
+---
+
+### `JefeDepartamentoRepository.java`
+
+**Archivo:** src/main/java/sgcc/modulos/jefatura/JefeDepartamentoRepository.java [src/main/java/sgcc/modulos/jefatura/JefeDepartamentoRepository.java]
+
+Persistencia de catálogos de Jefatura: consultas, registros y relaciones SQL. Revisar campos y parámetros junto con Catalogo y Service.
+
+**Funciones o métodos declarados:** `JefeDepartamentoRepository`, `listar`, `listarLugaresPorAmbito`, `listarEstudiantesPagina`, `obtener`, `crear`, `modificar`, `desactivar`, `eliminar`, `generos`, `carreras`.
+**Tablas referenciadas:** `dbo.periodo`, `dbo.lugar`, `dbo.estudiante`, `dbo.sgcc_invitacion_excepcional`, `dbo.usuario`, `dbo.rol`, `dbo.empleado`, `dbo.genero_catalogo`, `dbo.carrera`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`JefeDepartamentoRepository`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql`.
+- **`listar`** (método). Consulta o preparación de listar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `Recurso recurso`. Tipo de retorno: `List<Map<String, Object>>`.
+- **`listar`** (método). Consulta o preparación de listar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `Recurso recurso, boolean soloActual`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: periodo. Llama a: queryForList.
+- **`listarLugaresPorAmbito`** (método). Consulta o preparación de listar lugares por ambito. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `String ambito`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: lugar. Llama a: queryForList.
+- **`listarEstudiantesPagina`** (método). Consulta o preparación de listar estudiantes pagina. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `int pagina, int limite, String busqueda`. Tipo de retorno: `Map<String, Object>`. Tablas SQL citadas: estudiante, sgcc_invitacion_excepcional, usuario, rol, empleado. Llama a: queryForObject, queryForList.
+- **`obtener`** (método). Consulta o preparación de obtener. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `Recurso recurso, int id`. Tipo de retorno: `Map<String, Object>`. Tablas SQL citadas: usuario, rol, empleado, estudiante. Llama a: queryForList.
+- **`crear`** (método). Operación de crear. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Recurso recurso, Map<String, Object> valores`. Tipo de retorno: `Number`. Llama a: queryForObject.
+- **`modificar`** (método). Operación de modificar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Recurso recurso, int id, Map<String, Object> valores`. Tipo de retorno: `int`. Llama a: update.
+- **`desactivar`** (método). Auxiliar de desactivar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Recurso recurso, int id`. Tipo de retorno: `int`. Llama a: update.
+- **`eliminar`** (método). Operación de eliminar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Recurso recurso, int id`. Tipo de retorno: `int`. Llama a: update.
+- **`generos`** (método). Auxiliar de generos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: genero_catalogo. Llama a: queryForList.
+- **`carreras`** (método). Auxiliar de carreras: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: carrera. Llama a: queryForList.
+
+---
+
+### `JefeDepartamentoService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/jefatura/JefeDepartamentoService.java [src/main/java/sgcc/modulos/jefatura/JefeDepartamentoService.java]
+
+Reglas del departamento para catálogos, actividades, grupos y otros recursos. Valida relaciones y operaciones antes de persistir mediante el repositorio.
+
+**Funciones o métodos declarados:** `JefeDepartamentoService`, `jefe`, `uid`, `forbidden`, `invalido`, `invalidoConRollback`, `recurso`, `editable`, `eliminable`, `tabla`, `esAdmin`, `rolAdmin`, `grabables`, `audit`, `convertir`, `datos`, `motivoNoAcreditable`, `bloquearExpedienteAcademico`, `fechaDia`, `instanteEvento`, `diaCampus`, `instanteCampus`, `reglas`, `bloquearEstudianteConstancia`, `constanciasElegibles`, `meta`, `municipios`, `directorioTecnm`, `localidades`, `generos`, `carreras`, `requiereMigracionV209`, `faltaMigracionSesiones`, `avisoMigracionSesiones`, `avisoMigracionV209`, `obtener`, `sincronizarDocenteGrupo`, `validarHorarioGrupo`, `listar`, `listarLugaresPorAmbito`, `listarEstudiantesPagina`, `reenviarInvitacion`, `asignarNombreGrupo`, `nombresGrupo`, `crear`, `modificar`, `desactivar`, `eliminarDefinitivo`, `recontarGrupo`, `movimiento`, `yo`, `actualizarPerfil`, `cambiarMiClave`, `afterCommit`, `limpiar`, `campoFisicoEnTabla`, `diagnostico`, `diagnosticoError`, `cancelarMiCuenta`, `resumen`, `filasEstudiantesGrupo`, `inscritosPorGrupo`, `bajaEstudiantesGrupo`, `vista`, `listarMaestros`, `cuentasSoloAdministracion`, `crearMaestro`, `docentesConAcceso`, `habilitarAccesoDocente`, `motivoDocenteNoAsignable`, `asignarGrupo`, `resetarClaveMaestro`.
+**Rutas literales encontradas:** `/api/jefe/lugares/por-ambito`, `/api/auth/mi-clave`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Tablas referenciadas:** `dbo.usuario`, `dbo.rol`, `dbo.auditoria`, `dbo.inventario_detalle`, `dbo.carrera`, `dbo.genero_catalogo`, `dbo.inscripcion`, `dbo.estudiante`, `dbo.calificacion`, `dbo.asistencia`, `dbo.grupo`, `dbo.empleado`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`JefeDepartamentoService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository jdbc, JefeDepartamentoRepository repo, InventarioPrestamosService inventarioAmpliado, NotificacionService avisos, RecuperacionService recuperacion, EventoProgramacionService eventosProgramados, InvitacionEx`.
+- **`jefe`** (método). Auxiliar de jefe: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `boolean`. Tablas SQL citadas: usuario, rol. Llama a: queryForObject.
+- **`uid`** (método). Obtiene el identificador de usuario guardado en la sesión; no toma un usuario enviado arbitrariamente por el navegador. Entradas: `HttpSession s`. Tipo de retorno: `int`.
+- **`forbidden`** (método). Auxiliar de forbidden: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`invalido`** (método). Auxiliar de invalido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String m`. Tipo de retorno: `ResponseEntity<?>`.
+- **`invalidoConRollback`** (método). Auxiliar de invalido con rollback: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String mensaje`. Tipo de retorno: `ResponseEntity<?>`.
+- **`recurso`** (método). Auxiliar de recurso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String nombre`. Tipo de retorno: `Recurso`.
+- **`editable`** (método). Auxiliar de editable: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Recurso r`. Tipo de retorno: `boolean`.
+- **`eliminable`** (método). Auxiliar de eliminable: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Recurso r`. Tipo de retorno: `boolean`.
+- **`tabla`** (método). Auxiliar de tabla: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Recurso r`. Tipo de retorno: `String`.
+- **`esAdmin`** (método). Comprobación de es admin. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `int id`. Tipo de retorno: `boolean`. Tablas SQL citadas: usuario, rol. Llama a: queryForObject.
+- **`rolAdmin`** (método). Auxiliar de rol admin: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object id`. Tipo de retorno: `boolean`. Tablas SQL citadas: rol. Llama a: queryForObject.
+- **`grabables`** (método). Auxiliar de grabables: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Recurso r`. Tipo de retorno: `List<Campo>`.
+- **`audit`** (método). Auxiliar de audit: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s, String accion, Recurso r, Object id, String detalle`. Tipo de retorno: `void`. Tablas SQL citadas: auditoria. Llama a: update.
+- **`convertir`** (método). Auxiliar de convertir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Campo c, Object v`. Tipo de retorno: `Object`. Busca elementos: -?[0-9]+.
+- **`datos`** (método). Auxiliar de datos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Recurso r, Map<String, Object> body, boolean creating`. Tipo de retorno: `Map<String, Object>`. Tablas SQL citadas: carrera, genero_catalogo. Llama a: queryForObject. Busca elementos: (?s).*[A-Za-z].*, (?s).*\\d.*, \\d{8}.
+- **`motivoNoAcreditable`** (método). Auxiliar de motivo no acreditable: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Integer idInscripcion`. Tipo de retorno: `String`. Tablas SQL citadas: inscripcion, estudiante, calificacion, asistencia. Llama a: queryForList, queryForMap.
+- **`bloquearExpedienteAcademico`** (método). Auxiliar de bloquear expediente academico: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object inscripcion`. Tipo de retorno: `void`. Tablas SQL citadas: estudiante, inscripcion, grupo. Llama a: queryForList.
+- **`fechaDia`** (método). Auxiliar de fecha dia: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object fecha`. Tipo de retorno: `java.time.LocalDate`.
+- **`instanteEvento`** (método). Auxiliar de instante evento: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object valor`. Tipo de retorno: `java.time.LocalDateTime`. Llama a: Timestamp.
+- **`diaCampus`** (método). Auxiliar de dia campus: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `LocalDate`.
+- **`instanteCampus`** (método). Auxiliar de instante campus: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `LocalDateTime`.
+- **`reglas`** (método). Auxiliar de reglas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Recurso r, Map<String, Object> vals, boolean creating, Integer id`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: usuario, rol, empleado, estudiante, sgcc_plantel_destino, lugar, turno, evento_departamento, periodo, grupo, inscripcion, calificacion. Llama a: queryForObject, queryForMap, queryForList, query, permiteInscripcion. Busca elementos: [0-9]{8}.
+- **`bloquearEstudianteConstancia`** (método). Auxiliar de bloquear estudiante constancia: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object idEstudiante`. Tipo de retorno: `void`. Tablas SQL citadas: estudiante. Llama a: query.
+- **`constanciasElegibles`** (método). Auxiliar de constancias elegibles: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+- **`meta`** (método). Auxiliar de meta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+- **`municipios`** (método). Auxiliar de municipios: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String estado, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+- **`directorioTecnm`** (método). Auxiliar de directorio tecnm: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String estado, String buscar, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: sgcc_directorio_tecnm_2026. Llama a: queryForList.
+- **`localidades`** (método). Auxiliar de localidades: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String estado, String municipioClave, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Busca elementos: [0-9]{3}.
+- **`generos`** (método). Auxiliar de generos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: generos.
+- **`carreras`** (método). Auxiliar de carreras: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: carreras.
+- **`requiereMigracionV209`** (método). Auxiliar de requiere migracion v209: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String key, boolean escritura`. Tipo de retorno: `boolean`. Tablas SQL citadas: sgcc_plantel_destino, lugar. Llama a: queryForObject.
+- **`faltaMigracionSesiones`** (método). Auxiliar de falta migracion sesiones: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String key`. Tipo de retorno: `boolean`. Tablas SQL citadas: grupo, TR_sgcc_sesion_conjunta_ui1324. Llama a: queryForObject.
+- **`avisoMigracionSesiones`** (método). Auxiliar de aviso migracion sesiones: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`avisoMigracionV209`** (método). Auxiliar de aviso migracion v209: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`obtener`** (método). Consulta o preparación de obtener. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `String key, int id, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: obtener.
+- **`sincronizarDocenteGrupo`** (método). Auxiliar de sincronizar docente grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> vals, Integer grupoId`. Tipo de retorno: `void`. Tablas SQL citadas: grupo, empleado. Llama a: query, queryForList.
+- **`validarHorarioGrupo`** (método). Comprobación de validar horario grupo. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `Map<String, Object> vals, Integer grupoId`. Tipo de retorno: `String`. Tablas SQL citadas: grupo, periodo, lugar. Llama a: queryForList, queryForObject, queryForMap.
+- **`listar`** (método). Consulta o preparación de listar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `String key, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+- **`listar`** (método). Consulta o preparación de listar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `String key, boolean soloActual, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: listar.
+- **`listarLugaresPorAmbito`** (método). Consulta o preparación de listar lugares por ambito. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `String ambito, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Llama a: listarLugaresPorAmbito.
+- **`listarEstudiantesPagina`** (método). Consulta o preparación de listar estudiantes pagina. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `int pagina, int limite, String buscar, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Llama a: listarEstudiantesPagina.
+- **`reenviarInvitacion`** (método). Auxiliar de reenviar invitacion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`.
+- **`asignarNombreGrupo`** (método). Auxiliar de asignar nombre grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> vals, Integer id`. Tipo de retorno: `void`. Tablas SQL citadas: grupo. Llama a: queryForMap.
+- **`nombresGrupo`** (método). Auxiliar de nombres grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int actividad, int periodo, String tipo, Integer excluir, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: grupo. Llama a: queryForList.
+- **`crear`** (método). Operación de crear. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `String key, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inscripcion, periodo, estudiante, validacion_departamento, inventario_articulo, inventario_movimiento, grupo. Llama a: queryForObject, queryForList, crear, update, emitir, query.
+- **`modificar`** (método). Operación de modificar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `String key, int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: estudiante, genero_catalogo, inscripcion, sgcc_credito_extraescolar, constancia, grupo, actividad, periodo. Llama a: queryForList, query, queryForObject, queryForMap, modificar, update, equals.
+- **`desactivar`** (método). Auxiliar de desactivar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String key, int id, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: sgcc_credito_extraescolar, grupo, actividad, inscripcion. Llama a: queryForObject, query, queryForList, desactivar.
+- **`eliminarDefinitivo`** (método). Operación de eliminar definitivo. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `String key, int id, Map<String, String> confirmacion, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: estudiante, genero_catalogo, periodo, grupo, constancia, inscripcion. Llama a: queryForObject, query, eliminar.
+- **`recontarGrupo`** (método). Auxiliar de recontar grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Integer gid`. Tipo de retorno: `void`. Tablas SQL citadas: grupo, inscripcion. Llama a: update.
+- **`movimiento`** (método). Auxiliar de movimiento: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inventario_articulo, inventario_movimiento. Llama a: update, queryForObject.
+- **`yo`** (método). Auxiliar de yo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: usuario, rol, empleado. Llama a: queryForList.
+- **`actualizarPerfil`** (método). Operación de actualizar perfil. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Map<String, String> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: empleado. Llama a: update.
+- **`cambiarMiClave`** (método). Auxiliar de cambiar mi clave: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, String> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: usuario, sgcc_usuario_recuperacion. Llama a: queryForObject, update, query. Busca elementos: .*[A-Za-z].*, .*\\d.*.
+- **`afterCommit`** (método). Auxiliar de after commit: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`limpiar`** (método). Auxiliar de limpiar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String x`. Tipo de retorno: `String`.
+- **`campoFisicoEnTabla`** (método). Auxiliar de campo fisico en tabla: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Recurso r, Campo f`. Tipo de retorno: `boolean`.
+- **`diagnostico`** (método). Auxiliar de diagnostico: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inventario_detalle, inventario_prestamo, inventario_solicitud_prestamo, inventario_devolucion. Llama a: queryForObject, queryForList.
+- **`diagnosticoError`** (método). Auxiliar de diagnostico error: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `DataAccessException e`. Tipo de retorno: `String`. Llama a: getMessage, getErrorCode.
+- **`cancelarMiCuenta`** (método). Comprobación de cancelar mi cuenta. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `Map<String, String> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: rol, usuario. Llama a: queryForList, queryForObject, update.
+- **`resumen`** (método). Auxiliar de resumen: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: estudiante, grupo, inscripcion, constancia, evento_departamento, inventario_articulo, periodo, sgcc_padron_aspirante, usuario, sgcc_credito_extraescolar. Llama a: queryForObject, queryForList.
+- **`filasEstudiantesGrupo`** (método). Auxiliar de filas estudiantes grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, boolean historial, boolean bloquear`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: asistencia, calificacion_tarea, evaluacion_departamento, validacion_departamento, sgcc_credito_evidencia, constancia, sgcc_revision_constancia_historica, solicitud_cambio, registro_abandono, inscripcion, grupo, periodo. Llama a: queryForList.
+- **`inscritosPorGrupo`** (método). Auxiliar de inscritos por grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, boolean historial, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: grupo. Llama a: queryForObject.
+- **`bajaEstudiantesGrupo`** (método). Operación de baja estudiantes grupo. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, ConfirmarBajaGrupo body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: grupo, inscripcion. Llama a: queryForList, update.
+- **`vista`** (método). Auxiliar de vista: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String name, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: queryForList.
+- **`listarMaestros`** (método). Consulta o preparación de listar maestros. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: grupo, empleado, usuario. Llama a: queryForList.
+- **`cuentasSoloAdministracion`** (método). Auxiliar de cuentas solo administracion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método.
+- **`crearMaestro`** (método). Operación de crear maestro. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+- **`docentesConAcceso`** (método). Auxiliar de docentes con acceso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: empleado, usuario, rol. Llama a: queryForList.
+- **`habilitarAccesoDocente`** (método). Auxiliar de habilitar acceso docente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Map<String, Object> datos, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+- **`motivoDocenteNoAsignable`** (método). Auxiliar de motivo docente no asignable: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object idEmpleado`. Tipo de retorno: `String`. Tablas SQL citadas: estudiante, empleado, usuario, rol. Llama a: queryForList.
+- **`asignarGrupo`** (método). Auxiliar de asignar grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: grupo, empleado, periodo. Llama a: queryForList, queryForObject, update.
+- **`resetarClaveMaestro`** (método). Auxiliar de resetar clave maestro: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+
+---
+
+### `LimpiezaPruebas.java`
+
+**Archivo:** src/main/java/sgcc/modulos/jefatura/LimpiezaPruebas.java [src/main/java/sgcc/modulos/jefatura/LimpiezaPruebas.java]
+
+Clase o auxiliar LimpiezaPruebas del área Gestión de Jefatura. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `LimpiezaPruebas`, `normal`, `permitido`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`LimpiezaPruebas`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`normal`** (método). Auxiliar de normal: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object v`. Tipo de retorno: `String`.
+- **`permitido`** (método). Auxiliar de permitido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> grupo`. Tipo de retorno: `boolean`.
+
+---
+
+### `PaginacionConsulta.java`
+
+**Archivo:** src/main/java/sgcc/modulos/jefatura/PaginacionConsulta.java [src/main/java/sgcc/modulos/jefatura/PaginacionConsulta.java]
+
+Clase o auxiliar PaginacionConsulta del área Gestión de Jefatura. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `PaginacionConsulta`, `pagina`, `limite`, `busqueda`, `patronLike`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`PaginacionConsulta`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`pagina`** (método). Auxiliar de pagina: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int valor`. Tipo de retorno: `int`.
+- **`limite`** (método). Auxiliar de limite: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int valor`. Tipo de retorno: `int`.
+- **`busqueda`** (método). Auxiliar de busqueda: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String texto`. Tipo de retorno: `String`.
+- **`patronLike`** (método). Auxiliar de patron like: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String texto`. Tipo de retorno: `String`.
+
+---
+
+### `ProgramacionController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/jefatura/ProgramacionController.java [src/main/java/sgcc/modulos/jefatura/ProgramacionController.java]
+
+Controlador de Gestión de Jefatura: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `ProgramacionController`, `historial`, `guardar`.
+**Rutas literales encontradas:** `/api/jefe/programacion`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ProgramacionController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `ProgramacionService servicio`.
+- **`historial`** (método). Auxiliar de historial: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int grupo, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Ruta Spring: @GetMapping("/{grupo}").
+- **`guardar`** (método). Operación de guardar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int grupo, ProgramacionService.Solicitud req, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Ruta Spring: @PostMapping("/{grupo}").
+
+---
+
+### `ProgramacionService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/jefatura/ProgramacionService.java [src/main/java/sgcc/modulos/jefatura/ProgramacionService.java]
+
+Operaciones de programación de sesiones y horarios de grupos, sus ajustes y registros. Revisar alcance del cambio y validaciones antes de modificar.
+
+**Funciones o métodos declarados:** `ProgramacionService`, `hoy`, `fecha`, `dia`, `hora`, `nombreDia`, `entero`, `igual`, `coincide`, `habitual`, `efectiva`, `jefe`, `historial`, `proximas`, `dentro`, `libreDeHistorial`, `guardar`, `descripcion`, `avisarHabitual`, `avisarDocente`, `avisosDocente`, `validarEdicionHabitual`.
+**Tablas referenciadas:** `dbo.sgcc_sesion_vigente`, `dbo.usuario`, `dbo.rol`, `dbo.sgcc_ajuste_sesion`, `dbo.lugar`, `dbo.grupo`, `dbo.periodo`, `dbo.actividad`, `dbo.asistencia`, `dbo.inscripcion`, `dbo.calificacion`, `dbo.sgcc_aviso_horario`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ProgramacionService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql`.
+- **`hoy`** (método). Auxiliar de hoy: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `LocalDate`.
+- **`fecha`** (método). Auxiliar de fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `LocalDate d`. Tipo de retorno: `java.sql.Date`.
+- **`dia`** (método). Auxiliar de dia: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object d`. Tipo de retorno: `LocalDate`.
+- **`hora`** (método). Auxiliar de hora: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object h`. Tipo de retorno: `LocalTime`.
+- **`nombreDia`** (método). Auxiliar de nombre dia: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `LocalDate d`. Tipo de retorno: `String`.
+- **`entero`** (método). Auxiliar de entero: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object o`. Tipo de retorno: `Integer`.
+- **`igual`** (método). Auxiliar de igual: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object a, Object b`. Tipo de retorno: `boolean`.
+- **`coincide`** (método). Auxiliar de coincide: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Sesion a, Sesion b`. Tipo de retorno: `boolean`.
+- **`habitual`** (método). Auxiliar de habitual: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> g, LocalDate d, boolean conservador`. Tipo de retorno: `Sesion`.
+- **`efectiva`** (método). Auxiliar de efectiva: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> g, LocalDate d, boolean conservador`. Tipo de retorno: `Sesion`. Tablas SQL citadas: sgcc_sesion_vigente. Llama a: queryForList.
+- **`jefe`** (método). Auxiliar de jefe: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `void`. Tablas SQL citadas: usuario, rol. Llama a: queryForObject.
+- **`historial`** (método). Auxiliar de historial: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int grupo, HttpSession s`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: sgcc_ajuste_sesion, usuario, lugar, sgcc_sesion_vigente. Llama a: queryForList.
+- **`proximas`** (método). Auxiliar de proximas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `SqlRepository sql, int grupo`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: sgcc_sesion_vigente, grupo, periodo, lugar. Llama a: queryForList.
+- **`dentro`** (método). Auxiliar de dentro: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> g, LocalDate d`. Tipo de retorno: `void`.
+- **`libreDeHistorial`** (método). Auxiliar de libre de historial: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int grupo, LocalDate d`. Tipo de retorno: `void`. Tablas SQL citadas: asistencia, inscripcion. Llama a: queryForObject.
+- **`guardar`** (método). Operación de guardar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int grupo, Solicitud req, HttpSession s`. Tipo de retorno: `Map<String, Object>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: grupo, calificacion, inscripcion, lugar, sgcc_sesion_vigente, sgcc_ajuste_sesion, sgcc_aviso_horario. Llama a: queryForList, queryForObject, update.
+- **`descripcion`** (método). Auxiliar de descripcion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Sesion x`. Tipo de retorno: `String`.
+- **`avisarHabitual`** (método). Auxiliar de avisar habitual: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `SqlRepository sql, int grupo, Map<String, Object> anterior`. Tipo de retorno: `void`. Tablas SQL citadas: grupo, actividad, lugar, sgcc_aviso_horario, inscripcion. Llama a: queryForMap, update.
+- **`avisarDocente`** (método). Auxiliar de avisar docente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `SqlRepository sql, int grupo, String lote, String mensaje`. Tipo de retorno: `void`. Tablas SQL citadas: sgcc_aviso_horario_docente, grupo. Llama a: update.
+- **`avisosDocente`** (método). Auxiliar de avisos docente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `SqlRepository sql, int grupo`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: sgcc_aviso_horario_docente, grupo, periodo. Llama a: queryForList.
+- **`validarEdicionHabitual`** (método). Comprobación de validar edicion habitual. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `SqlRepository sql, Integer grupo, String horario, Object lugar, Object docente`. Tipo de retorno: `void`. Tablas SQL citadas: sgcc_sesion_vigente, grupo, periodo. Llama a: queryForObject, queryForList.
+
+---
+
+### `SedeGeografica.java`
+
+**Archivo:** src/main/java/sgcc/modulos/jefatura/SedeGeografica.java [src/main/java/sgcc/modulos/jefatura/SedeGeografica.java]
+
+Clase o auxiliar SedeGeografica del área Gestión de Jefatura. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `SedeGeografica`, `codigoEstado`, `estadoValido`, `nombreValido`, `enlaceMapaValido`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`SedeGeografica`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`codigoEstado`** (método). Auxiliar de codigo estado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String nombre`. Tipo de retorno: `String`.
+- **`estadoValido`** (método). Comprobación de estado valido. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `Object valor`. Tipo de retorno: `boolean`.
+- **`nombreValido`** (método). Auxiliar de nombre valido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object valor, int max`. Tipo de retorno: `boolean`. Busca elementos: [\\p{L}\\p{M}0-9 .,\.
+- **`enlaceMapaValido`** (método). Auxiliar de enlace mapa valido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object valor`. Tipo de retorno: `boolean`.
+
+---
+-->
+</body>
+</html>

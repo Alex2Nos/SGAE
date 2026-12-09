@@ -1,0 +1,226 @@
+﻿region,entidad_federativa,nombre_plantel
+1,Baja California,Instituto Tecnológico de Ensenada
+1,Baja California,Instituto Tecnológico de Mexicali
+1,Baja California,Instituto Tecnológico de Tijuana
+1,Chihuahua,Centro Regional de Optimización y Desarrollo de Equipo de Chihuahua
+1,Chihuahua,Instituto Tecnológico de Cd. Cuauhtémoc
+1,Chihuahua,Instituto Tecnológico de Cd. Jiménez
+1,Chihuahua,Instituto Tecnológico de Cd. Juárez
+1,Chihuahua,Instituto Tecnológico de Chihuahua
+1,Chihuahua,Instituto Tecnológico de Chihuahua II
+1,Chihuahua,Instituto Tecnológico de Delicias
+1,Chihuahua,Instituto Tecnológico de Parral
+1,Chihuahua,Instituto Tecnológico Superior de Nuevo Casas Grandes
+1,Sonora,Instituto Tecnológico de Agua Prieta
+1,Sonora,Instituto Tecnológico de Guaymas
+1,Sonora,Instituto Tecnológico de Hermosillo
+1,Sonora,Instituto Tecnológico de Huatabampo
+1,Sonora,Instituto Tecnológico de Nogales
+1,Sonora,Instituto Tecnológico de Valle del Yaqui
+1,Sonora,Instituto Tecnológico Superior de Cajeme
+1,Sonora,Instituto Tecnológico Superior de Cananea
+1,Sonora,Instituto Tecnológico Superior de Puerto Peñasco
+2,Coahuila,Instituto Tecnológico de Estudios Superiores de La Región Carbonífera
+2,Coahuila,Instituto Tecnológico de La Laguna
+2,Coahuila,Instituto Tecnológico de Piedras Negras
+2,Coahuila,Instituto Tecnológico de Saltillo
+2,Coahuila,Instituto Tecnológico de Torreón
+2,Coahuila,Instituto Tecnológico Superior de Cd. Acuña
+2,Coahuila,Instituto Tecnológico Superior de Monclova
+2,Coahuila,Instituto Tecnológico Superior de Múzquiz
+2,Coahuila,Instituto Tecnológico Superior de San Pedro de las Colonias
+2,Nuevo León,Instituto Tecnológico de Linares
+2,Nuevo León,Instituto Tecnológico de Nuevo León
+2,San Luis Potosí,Instituto Tecnológico de Cd. Valles
+2,San Luis Potosí,Instituto Tecnológico de Matehuala
+2,San Luis Potosí,Instituto Tecnológico de San Luis Potosí
+2,San Luis Potosí,Instituto Tecnológico Superior de Ébano
+2,San Luis Potosí,Instituto Tecnológico Superior de Rioverde
+2,San Luis Potosí,Instituto Tecnológico Superior de San Luis Potosí Capital
+2,San Luis Potosí,Instituto Tecnológico Superior de Tamazunchale
+2,Tamaulipas,Instituto Tecnológico de Altamira
+2,Tamaulipas,Instituto Tecnológico de Cd. Madero
+2,Tamaulipas,Instituto Tecnológico de Cd. Victoria
+2,Tamaulipas,Instituto Tecnológico de Matamoros
+2,Tamaulipas,Instituto Tecnológico de Nuevo Laredo
+2,Tamaulipas,Instituto Tecnológico de Reynosa
+2,Tamaulipas,Instituto Tecnológico Superior de Mante
+2,Zacatecas,Instituto Tecnológico de Zacatecas
+2,Zacatecas,Instituto Tecnológico Superior de Fresnillo
+2,Zacatecas,Instituto Tecnológico Superior de Jerez
+2,Zacatecas,Instituto Tecnológico Superior de Loreto
+2,Zacatecas,Instituto Tecnológico Superior de Nochistlán
+2,Zacatecas,Instituto Tecnológico Superior de Zacatecas Norte
+2,Zacatecas,Instituto Tecnológico Superior de Zacatecas Occidente
+2,Zacatecas,Instituto Tecnológico Superior de Zacatecas Sur
+3,Baja California Sur,Instituto Tecnológico de Estudios Superiores de Los Cabos
+3,Baja California Sur,Instituto Tecnológico de La Paz
+3,Baja California Sur,Instituto Tecnológico Superior de Cd. Constitución
+3,Baja California Sur,Instituto Tecnológico Superior de Mulegé
+3,Durango,Instituto Tecnológico de Durango
+3,Durango,Instituto Tecnológico de El Salto
+3,Durango,Instituto Tecnológico de Valle del Guadiana
+3,Durango,Instituto Tecnológico Superior de La Región de los Llanos
+3,Durango,Instituto Tecnológico Superior de Lerdo
+3,Durango,Instituto Tecnológico Superior de Santa María del Oro
+3,Durango,Instituto Tecnológico Superior de Santiago Papasquiaro
+3,Nayarit,Instituto Tecnológico de Bahía de Banderas
+3,Nayarit,Instituto Tecnológico de Norte de Nayarit
+3,Nayarit,Instituto Tecnológico de Sur de Nayarit
+3,Nayarit,Instituto Tecnológico de Tepic
+3,Sinaloa,Instituto Tecnológico de Culiacán
+3,Sinaloa,Instituto Tecnológico de Los Mochis
+3,Sinaloa,Instituto Tecnológico de Mazatlán
+3,Sinaloa,Instituto Tecnológico de Sinaloa de Leyva
+3,Sinaloa,Instituto Tecnológico Superior de El Dorado
+3,Sinaloa,Instituto Tecnológico Superior de Guasave
+4,Aguascalientes,Instituto Tecnológico de Aguascalientes
+4,Aguascalientes,Instituto Tecnológico de Pabellón de Arteaga
+4,Aguascalientes,Instituto Tecnológico El Llano Aguascalientes
+4,Colima,Instituto Tecnológico de Colima
+4,Guanajuato,Centro Regional de Optimización y Desarrollo de Equipo de Celaya
+4,Guanajuato,Instituto Tecnológico de Celaya
+4,Guanajuato,Instituto Tecnológico de León
+4,Guanajuato,Instituto Tecnológico de Roque
+4,Guanajuato,Instituto Tecnológico Superior de Abasolo
+4,Guanajuato,Instituto Tecnológico Superior de Guanajuato
+4,Guanajuato,Instituto Tecnológico Superior de Irapuato
+4,Guanajuato,Instituto Tecnológico Superior de Purísima Del Rincón
+4,Guanajuato,Instituto Tecnológico Superior de Salvatierra
+4,Guanajuato,Instituto Tecnológico Superior de Sur de Guanajuato
+4,Jalisco,Instituto Tecnológico de Cd. Guzmán
+4,Jalisco,Instituto Tecnológico de Ocotlán
+4,Jalisco,Instituto Tecnológico de Tlajomulco
+4,Jalisco,Instituto Tecnológico José Mario Molina Pasquel y Henríquez
+4,Michoacán,Instituto Tecnológico de Estudios Superiores de Zamora
+4,Michoacán,Instituto Tecnológico de Jiquilpan
+4,Michoacán,Instituto Tecnológico de La Piedad
+4,Michoacán,Instituto Tecnológico de Lázaro Cárdenas
+4,Michoacán,Instituto Tecnológico de Morelia
+4,Michoacán,Instituto Tecnológico de Valle de Morelia
+4,Michoacán,Instituto Tecnológico de Zitácuaro
+4,Michoacán,Instituto Tecnológico Superior de Apatzingán
+4,Michoacán,Instituto Tecnológico Superior de Cd. Hidalgo
+4,Michoacán,Instituto Tecnológico Superior de Coalcomán
+4,Michoacán,Instituto Tecnológico Superior de Huetamo
+4,Michoacán,Instituto Tecnológico Superior de Los Reyes
+4,Michoacán,Instituto Tecnológico Superior de Pátzcuaro
+4,Michoacán,Instituto Tecnológico Superior de P'urhépecha
+4,Michoacán,Instituto Tecnológico Superior de Puruándiro
+4,Michoacán,Instituto Tecnológico Superior de Tacámbaro
+4,Michoacán,Instituto Tecnológico Superior de Uruapan
+4,Querétaro,Centro Interdisciplinario de Investigación y Docencia en Educación Técnica
+4,Querétaro,Instituto Tecnológico de Querétaro
+4,Querétaro,Instituto Tecnológico de San Juan del Río
+5,Guerrero,Instituto Tecnológico de Acapulco
+5,Guerrero,Instituto Tecnológico de Cd. Altamirano
+5,Guerrero,Instituto Tecnológico de Chilpancingo
+5,Guerrero,Instituto Tecnológico de Costa Grande
+5,Guerrero,Instituto Tecnológico de Iguala
+5,Guerrero,Instituto Tecnológico de San Marcos
+5,Guerrero,Instituto Tecnológico Superior de La Costa Chica
+5,Guerrero,Instituto Tecnológico Superior de La Montaña
+5,Oaxaca,Instituto Tecnológico de Comitancillo
+5,Oaxaca,Instituto Tecnológico de Istmo
+5,Oaxaca,Instituto Tecnológico de La Cuenca del Papaloapan
+5,Oaxaca,Instituto Tecnológico de Oaxaca
+5,Oaxaca,Instituto Tecnológico de Pinotepa
+5,Oaxaca,Instituto Tecnológico de Pochutla
+5,Oaxaca,Instituto Tecnológico de Salina Cruz
+5,Oaxaca,Instituto Tecnológico de Tlaxiaco
+5,Oaxaca,Instituto Tecnológico de Tuxtepec
+5,Oaxaca,Instituto Tecnológico de Valle de Etla
+5,Oaxaca,Instituto Tecnológico de Valle de Oaxaca
+5,Oaxaca,Instituto Tecnológico Superior de San Miguel el Grande
+5,Oaxaca,Instituto Tecnológico Superior de Teposcolula
+5,Morelos,Centro Nacional de Investigación y Desarrollo Tecnológico
+5,Morelos,Instituto Tecnológico de Cuautla
+5,Morelos,Instituto Tecnológico de Zacatepec
+6,Campeche,Instituto Tecnológico de Campeche
+6,Campeche,Instituto Tecnológico de Chiná
+6,Campeche,Instituto Tecnológico de Lerma
+6,Campeche,Instituto Tecnológico Superior de Calkiní
+6,Campeche,Instituto Tecnológico Superior de Champotón
+6,Campeche,Instituto Tecnológico Superior de Escárcega
+6,Campeche,Instituto Tecnológico Superior de Hopelchén
+6,Chiapas,Instituto Tecnológico de Comitán
+6,Chiapas,Instituto Tecnológico de Frontera Comalapa
+6,Chiapas,Instituto Tecnológico de Tapachula
+6,Chiapas,Instituto Tecnológico de Tuxtla Gutiérrez
+6,Chiapas,Instituto Tecnológico Superior de Cintalapa
+6,Quintana Roo,Instituto Tecnológico de Cancún
+6,Quintana Roo,Instituto Tecnológico de Chetumal
+6,Quintana Roo,Instituto Tecnológico de La Zona Maya
+6,Quintana Roo,Instituto Tecnológico Superior de Felipe Carrillo Puerto
+6,Tabasco,Instituto Tecnológico de Huimanguillo
+6,Tabasco,Instituto Tecnológico de La Chontalpa
+6,Tabasco,Instituto Tecnológico de La Zona Olmeca
+6,Tabasco,Instituto Tecnológico de Villahermosa
+6,Tabasco,Instituto Tecnológico Superior de Centla
+6,Tabasco,Instituto Tecnológico Superior de Comalcalco
+6,Tabasco,Instituto Tecnológico Superior de La Región Sierra
+6,Tabasco,Instituto Tecnológico Superior de Los Ríos
+6,Tabasco,Instituto Tecnológico Superior de Macuspana
+6,Tabasco,Instituto Tecnológico Superior de Villa La Venta
+6,Yucatán,Centro Regional de Optimización y Desarrollo de Equipo de Mérida
+6,Yucatán,Instituto Tecnológico de Conkal
+6,Yucatán,Instituto Tecnológico de Mérida
+6,Yucatán,Instituto Tecnológico de Tizimín
+6,Yucatán,Instituto Tecnológico Superior de Motul
+6,Yucatán,Instituto Tecnológico Superior de Progreso
+6,Yucatán,Instituto Tecnológico Superior de Sur del Estado de Yucatán
+6,Yucatán,Instituto Tecnológico Superior de Valladolid
+7,Hidalgo,Instituto Tecnológico de Atitalaquia
+7,Hidalgo,Instituto Tecnológico de Huejutla
+7,Hidalgo,Instituto Tecnológico de Pachuca
+7,Hidalgo,Instituto Tecnológico Superior de Huichapan
+7,Hidalgo,Instituto Tecnológico Superior de Occidente del Estado de Hidalgo
+7,Hidalgo,Instituto Tecnológico Superior de Oriente del Estado de Hidalgo
+7,Puebla,Instituto Tecnológico de Puebla
+7,Puebla,Instituto Tecnológico de Tecamtlán
+7,Puebla,Instituto Tecnológico de Tehuacán
+7,Puebla,Instituto Tecnológico Superior de Acatlán de Osorio
+7,Puebla,Instituto Tecnológico Superior de Atlixco
+7,Puebla,Instituto Tecnológico Superior de Cd. Serdán
+7,Puebla,Instituto Tecnológico Superior de Huauchinango
+7,Puebla,Instituto Tecnológico Superior de La Sierra Negra de Ajalpan
+7,Puebla,Instituto Tecnológico Superior de La Sierra Norte de Puebla
+7,Puebla,Instituto Tecnológico Superior de Libres
+7,Puebla,Instituto Tecnológico Superior de San Martín Texmelucan
+7,Puebla,Instituto Tecnológico Superior de Tepeaca
+7,Puebla,Instituto Tecnológico Superior de Tepexi de Rodríguez
+7,Puebla,Instituto Tecnológico Superior de Teziutlán
+7,Puebla,Instituto Tecnológico Superior de Tlatlauquitepec
+7,Puebla,Instituto Tecnológico Superior de Venustiano Carranza
+7,Puebla,Instituto Tecnológico Superior de Zacapoaxtla
+7,Tlaxcala,Instituto Tecnológico de Altiplano de Tlaxcala
+7,Tlaxcala,Instituto Tecnológico de Apizaco
+7,Tlaxcala,Instituto Tecnológico Superior de Tlaxco
+7,Veracruz,Centro Regional de Optimización y Desarrollo de Equipo de Orizaba
+7,Veracruz,Instituto Tecnológico de Boca del Río
+7,Veracruz,Instituto Tecnológico de Cerro Azul
+7,Veracruz,Instituto Tecnológico de Minatitlán
+7,Veracruz,Instituto Tecnológico de Orizaba
+7,Veracruz,Instituto Tecnológico de Úrsulo Galván
+7,Veracruz,Instituto Tecnológico de Veracruz
+7,Veracruz,Instituto Tecnológico Superior de Acayucan
+7,Veracruz,Instituto Tecnológico Superior de Álamo Temapache
+7,Veracruz,Instituto Tecnológico Superior de Alvarado
+7,Veracruz,Instituto Tecnológico Superior de Chicontepec
+7,Veracruz,Instituto Tecnológico Superior de Coatzacoalcos
+7,Veracruz,Instituto Tecnológico Superior de Cosamaloapan
+7,Veracruz,Instituto Tecnológico Superior de Huatusco
+7,Veracruz,Instituto Tecnológico Superior de Jesús Carranza
+7,Veracruz,Instituto Tecnológico Superior de Juan Rodríguez Clara
+7,Veracruz,Instituto Tecnológico Superior de Las Choapas
+7,Veracruz,Instituto Tecnológico Superior de Martínez de la Torre
+7,Veracruz,Instituto Tecnológico Superior de Misantla
+7,Veracruz,Instituto Tecnológico Superior de Naranjos
+7,Veracruz,Instituto Tecnológico Superior de Pánuco
+7,Veracruz,Instituto Tecnológico Superior de Perote
+7,Veracruz,Instituto Tecnológico Superior de Poza Rica
+7,Veracruz,Instituto Tecnológico Superior de San Andrés Tuxtla
+7,Veracruz,Instituto Tecnológico Superior de Tantoyuca
+7,Veracruz,Instituto Tecnológico Superior de Tierra Blanca
+7,Veracruz,Instituto Tecnológico Superior de Xalapa
+7,Veracruz,Instituto Tecnológico Superior de Zongolica

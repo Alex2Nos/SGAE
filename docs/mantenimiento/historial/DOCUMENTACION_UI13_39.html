@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/DOCUMENTACION_UI13_39.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Registro de documentación y comprobaciones — UI13.39
+
+**Base:** SGCC UI13.38 — Limpieza y organización. **Alcance:** documentación en español para mantenimiento desde cero, sin reestructurar de nuevo la arquitectura ni cambiar las operaciones.
+
+## Qué se añadió
+
+- Encabezados de lectura en los 304 HTML, 27 CSS, 100 JavaScript del navegador, 137 Java (106 backend y 31 pruebas/utilidades) y 53 CJS (pruebas y herramientas). Total: 621 archivos con comentarios incorporados.
+- 1,579 comentarios junto a declaraciones de funciones y métodos principales. Los auxiliares de una sola expresión y funciones en línea se explican en el índice cuando tienen nombre declarado; no se añadió un comentario por cada línea o cada callback anónimo.
+- 60 guías por lenguaje, portal y módulo más un índice principal; incluyen 675 fichas de archivos (621 comentados, 41 SQL y 13 archivos de configuración, ejecución o datos documentados externamente). Los SQL y archivos de configuración se conservaron byte a byte.
+- Guía desde cero, recorridos reales por portal y listado de 202 declaraciones/rutas HTTP detectadas en controladores Java. Las fichas identifican métodos, entradas, referencias literales a rutas y tablas, y selectores; las explicaciones breves de auxiliares menores se basan en nombres y operaciones del cuerpo y requieren leer su implementación para comprender todos sus casos.
+
+## Comprobaciones efectuadas
+
+| Comprobación | Resultado |
+|---|---|
+| Regresión Node sobre UI13.38 sin cambios | 250/250 aprobadas |
+| Regresión Node sobre UI13.39 | 250/250 aprobadas |
+| Árboles sintácticos Java (parser JDK 21, sin resolución de dependencias) | 137/137 equivalentes |
+| Árboles sintácticos JS/CJS (Acorn) | 153/153 equivalentes |
+| Árboles CSS sin comentarios ni metadatos de formato (PostCSS) | 27/27 equivalentes |
+| HTML original conservado, salvo inserción de comentarios y salto asociado | 304/304 |
+| Comparación byte a byte de los 41 SQL | 41/41 idénticos |
+| Comprobación de que los 693 archivos de la base siguen presentes | Aprobada |
+| Verificación de enlaces del índice de código | Aprobada |
+
+La comparación de inserciones confirmó que el contenido anterior se conserva exactamente en las fuentes; no se eliminaron funciones, declaraciones, rutas ni validaciones. Se mantuvieron las claves de caché UI13.38 porque esta actualización no modifica el comportamiento. Las 209 rutas de páginas y subpáginas se conservan; los comentarios adicionales no son una nueva migración de interfaz.
+
+## Límites y decisiones
+
+- No se realizó una compilación Maven completa, ya que Maven no está instalado en el entorno de comprobación. El parser de Java no verifica dependencias ni tipos de Spring.
+- No se abrió una sesión real en JESS ni se ejecutaron migraciones; no se probó la interfaz completa en navegador en esta actualización. Las pruebas son de regresión automatizada y comparación del código, no una garantía integral de funcionamiento en producción.
+- Se conservaron los comentarios históricos por precaución. Si citan documentos antiguos, utiliza las guías UI13.39 para la ubicación y organización actuales. Regenerar documentos desde el marco puede sustituir comentarios específicos de páginas derivadas.
+- No se añadieron campos al importador ni se corrigieron otras funcionalidades pendientes: se trata de una actualización exclusivamente documental.
+- No se añadió Python al proyecto; las herramientas de documentación utilizadas fuera del proyecto no son necesarias para ejecutar SGCC.
+
+Comienza en GUIA_DESDE_CERO.md (consulta docs/mantenimiento/referencia/GUIA_AMPLIADA.html) y sigue el localizador de código (consulta docs/mantenimiento/referencia/codigo/README.html).
+-->
+</body>
+</html>

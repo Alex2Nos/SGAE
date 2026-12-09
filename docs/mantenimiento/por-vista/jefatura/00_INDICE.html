@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.42 | MANUAL INTERNO PARA PRINCIPIANTES
+Abrir como código en VS Code. No publicar en static/.
+Todas las rutas parten de la carpeta sgcc.
+
+PORTAL: Jefatura
+
+ABRE LA FICHA DEL APARTADO QUE QUIERES MODIFICAR.
+Cada ficha reúne HTML, CSS, JS y Java; no hace falta saber qué lenguaje buscar primero.
+
+  SGCC · Actividades | actividades.html | 7 subpáginas
+  SGCC · Importación masiva y cuentas | altas-masivas.html | 0 subpáginas
+  SGCC · Estudiantes | alumnos.html | 2 subpáginas
+  SGCC · Categorías | categorias.html | 2 subpáginas
+  SGCC · Constancias | constancias.html | 4 subpáginas
+  SGCC · Continuidad y créditos | creditos.html | 0 subpáginas
+  SGCC · Diagnóstico | diagnostico.html | 0 subpáginas
+  SGCC · Docentes y empleados | docentes.html | 2 subpáginas
+  SGCC · Eventos | eventos.html | 2 subpáginas
+  SGCC · Exportar a Excel / CSV | exportar.html | 0 subpáginas
+  SGCC · Grupos y cupos | grupos.html | 29 subpáginas
+  SGCC · Regularización histórica | historicas.html | 0 subpáginas
+  SGCC · Horarios y lugares | horarios-lugares.html | 24 subpáginas
+  SGCC · Jefe de Departamento | index.html | 0 subpáginas
+  SGCC · Inicio | inicio.html | 0 subpáginas
+  SGCC · Inscripciones | inscripciones.html | 2 subpáginas
+  SGCC · Inventario / Artículos | inventario.html | 8 subpáginas
+  SGCC · Listas de estudiantes | listas.html | 0 subpáginas
+  SGCC · Lugares internos | lugares.html | 2 subpáginas
+  SGCC · Gestión de Docentes | maestros.html | 1 subpáginas
+  SGCC · Mis datos y seguridad | micuenta.html | 0 subpáginas
+  SGCC · Movimientos de inventario | movimientos.html | 2 subpáginas
+  SGCC · Periodos escolares | periodos.html | 2 subpáginas
+  SGCC · Lugares externos | planteles.html | 4 subpáginas
+  SGCC · Estudiantes por grupo | porgrupo.html | 0 subpáginas
+  SGCC · Reportes del periodo | reportes-vivo.html | 1 subpáginas
+  SGCC · Reportes | reportes.html | 0 subpáginas
+  SGCC · Turnos | turnos.html | 2 subpáginas
+  SGCC · Periodo de inscripciones | ventana-cuentas.html | 0 subpáginas
+
+ARCHIVOS DEL PORTAL
+Entrada y páginas: src/main/resources/static/vistas/jefatura
+Menú: src/main/resources/static/vistas/jefatura/js/navegacion/menu.js
+Coordinación: src/main/resources/static/vistas/jefatura/js/jefe.js
+
+Inventario de HTML (incluye plantillas):
+  src/main/resources/static/vistas/jefatura/actividades/academicas.html
+  src/main/resources/static/vistas/jefatura/actividades/civicas.html
+  src/main/resources/static/vistas/jefatura/actividades/culturales.html
+  src/main/resources/static/vistas/jefatura/actividades/deportivas.html
+  src/main/resources/static/vistas/jefatura/actividades/editar.html
+  src/main/resources/static/vistas/jefatura/actividades/otra-categoria.html
+  src/main/resources/static/vistas/jefatura/actividades/registrar.html
+  src/main/resources/static/vistas/jefatura/actividades.html
+  src/main/resources/static/vistas/jefatura/altas-masivas.html
+  src/main/resources/static/vistas/jefatura/alumnos/editar.html
+  src/main/resources/static/vistas/jefatura/alumnos/registrar.html
+  src/main/resources/static/vistas/jefatura/alumnos.html
+  src/main/resources/static/vistas/jefatura/categorias/editar.html
+  src/main/resources/static/vistas/jefatura/categorias/registrar.html
+  src/main/resources/static/vistas/jefatura/categorias.html
+  src/main/resources/static/vistas/jefatura/constancias/consulta-general.html
+  src/main/resources/static/vistas/jefatura/constancias/editar.html
+  src/main/resources/static/vistas/jefatura/constancias/por-grupo.html
+  src/main/resources/static/vistas/jefatura/constancias/registrar.html
+  src/main/resources/static/vistas/jefatura/constancias.html
+  src/main/resources/static/vistas/jefatura/creditos.html
+  src/main/resources/static/vistas/jefatura/diagnostico.html
+  src/main/resources/static/vistas/jefatura/docentes/editar.html
+  src/main/resources/static/vistas/jefatura/docentes/registrar.html
+  src/main/resources/static/vistas/jefatura/docentes.html
+  src/main/resources/static/vistas/jefatura/eventos/editar.html
+  src/main/resources/static/vistas/jefatura/eventos/registrar.html
+  src/main/resources/static/vistas/jefatura/eventos.html
+  src/main/resources/static/vistas/jefatura/exportar.html
+  src/main/resources/static/vistas/jefatura/grupos/academicas.html
+  src/main/resources/static/vistas/jefatura/grupos/civicas.html
+  src/main/resources/static/vistas/jefatura/grupos/culturales.html
+  src/main/resources/static/vistas/jefatura/grupos/cupos.html
+  src/main/resources/static/vistas/jefatura/grupos/deportivas.html
+  src/main/resources/static/vistas/jefatura/grupos/editar.html
+  src/main/resources/static/vistas/jefatura/grupos/estudiantes.html
+  src/main/resources/static/vistas/jefatura/grupos/extraescolares-academicas.html
+  src/main/resources/static/vistas/jefatura/grupos/extraescolares-civicas.html
+  src/main/resources/static/vistas/jefatura/grupos/extraescolares-culturales.html
+  src/main/resources/static/vistas/jefatura/grupos/extraescolares-deportivas.html
+  src/main/resources/static/vistas/jefatura/grupos/extraescolares-otra-categoria.html
+  src/main/resources/static/vistas/jefatura/grupos/extraescolares.html
+  src/main/resources/static/vistas/jefatura/grupos/historial.html
+  src/main/resources/static/vistas/jefatura/grupos/inscripciones-periodo.html
+  src/main/resources/static/vistas/jefatura/grupos/otra-categoria.html
+  src/main/resources/static/vistas/jefatura/grupos/otro-tipo-academicas.html
+  src/main/resources/static/vistas/jefatura/grupos/otro-tipo-civicas.html
+  src/main/resources/static/vistas/jefatura/grupos/otro-tipo-culturales.html
+  src/main/resources/static/vistas/jefatura/grupos/otro-tipo-deportivas.html
+  src/main/resources/static/vistas/jefatura/grupos/otro-tipo-otra-categoria.html
+  src/main/resources/static/vistas/jefatura/grupos/otro-tipo.html
+  src/main/resources/static/vistas/jefatura/grupos/registrar.html
+  src/main/resources/static/vistas/jefatura/grupos/selectivos-academicas.html
+  src/main/resources/static/vistas/jefatura/grupos/selectivos-civicas.html
+  src/main/resources/static/vistas/jefatura/grupos/selectivos-culturales.html
+  src/main/resources/static/vistas/jefatura/grupos/selectivos-deportivas.html
+  src/main/resources/static/vistas/jefatura/grupos/selectivos-otra-categoria.html
+  src/main/resources/static/vistas/jefatura/grupos/selectivos.html
+  src/main/resources/static/vistas/jefatura/grupos.html
+  src/main/resources/static/vistas/jefatura/historicas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/academicas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/administrar.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/civicas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/culturales.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/deportivas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/extraescolares-academicas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/extraescolares-civicas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/extraescolares-culturales.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/extraescolares-deportivas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/extraescolares-otra-categoria.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/extraescolares.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/otra-categoria.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/otro-tipo-academicas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/otro-tipo-civicas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/otro-tipo-culturales.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/otro-tipo-deportivas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/otro-tipo-otra-categoria.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/otro-tipo.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/selectivos-academicas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/selectivos-civicas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/selectivos-culturales.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/selectivos-deportivas.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/selectivos-otra-categoria.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares/selectivos.html
+  src/main/resources/static/vistas/jefatura/horarios-lugares.html
+  src/main/resources/static/vistas/jefatura/index.html
+  src/main/resources/static/vistas/jefatura/inicio.html
+  src/main/resources/static/vistas/jefatura/inscripciones/editar.html
+  src/main/resources/static/vistas/jefatura/inscripciones/registrar.html
+  src/main/resources/static/vistas/jefatura/inscripciones.html
+  src/main/resources/static/vistas/jefatura/inventario/autorizar-solicitud.html
+  src/main/resources/static/vistas/jefatura/inventario/confirmar-devolucion.html
+  src/main/resources/static/vistas/jefatura/inventario/devolver.html
+  src/main/resources/static/vistas/jefatura/inventario/editar.html
+  src/main/resources/static/vistas/jefatura/inventario/prestar.html
+  src/main/resources/static/vistas/jefatura/inventario/rechazar-devolucion.html
+  src/main/resources/static/vistas/jefatura/inventario/rechazar-solicitud.html
+  src/main/resources/static/vistas/jefatura/inventario/registrar.html
+  src/main/resources/static/vistas/jefatura/inventario.html
+  src/main/resources/static/vistas/jefatura/listas.html
+  src/main/resources/static/vistas/jefatura/lugares/editar.html
+  src/main/resources/static/vistas/jefatura/lugares/registrar.html
+  src/main/resources/static/vistas/jefatura/lugares.html
+  src/main/resources/static/vistas/jefatura/maestros/asignar-grupo.html
+  src/main/resources/static/vistas/jefatura/maestros.html
+  src/main/resources/static/vistas/jefatura/micuenta.html
+  src/main/resources/static/vistas/jefatura/movimientos/editar.html
+  src/main/resources/static/vistas/jefatura/movimientos/registrar.html
+  src/main/resources/static/vistas/jefatura/movimientos.html
+  src/main/resources/static/vistas/jefatura/periodos/editar.html
+  src/main/resources/static/vistas/jefatura/periodos/registrar.html
+  src/main/resources/static/vistas/jefatura/periodos.html
+  src/main/resources/static/vistas/jefatura/pestanas/actividades/categoria.html
+  src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html
+  src/main/resources/static/vistas/jefatura/pestanas/actividades/formulario.html
+  src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html
+  src/main/resources/static/vistas/jefatura/pestanas/anexos.html
+  src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html
+  src/main/resources/static/vistas/jefatura/pestanas/grupos/fila.html
+  src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html
+  src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html
+  src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/ajuste.html
+  src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/listado.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/05-render-resource.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/07-cerrar-constancias.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/constancias-historicas.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/12-render-maestros-modales.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/13-guardar-acceso-docente.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/inicio-y-navegacion/02-render-home.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/04-open-prestamo-form.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/jefe.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/lugares/lugares-externos.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html
+  src/main/resources/static/vistas/jefatura/planteles/editar.html
+  src/main/resources/static/vistas/jefatura/planteles/lugar-editar.html
+  src/main/resources/static/vistas/jefatura/planteles/lugar-registrar.html
+  src/main/resources/static/vistas/jefatura/planteles/registrar.html
+  src/main/resources/static/vistas/jefatura/planteles.html
+  src/main/resources/static/vistas/jefatura/porgrupo.html
+  src/main/resources/static/vistas/jefatura/reportes-vivo/configurar.html
+  src/main/resources/static/vistas/jefatura/reportes-vivo.html
+  src/main/resources/static/vistas/jefatura/reportes.html
+  src/main/resources/static/vistas/jefatura/turnos/editar.html
+  src/main/resources/static/vistas/jefatura/turnos/registrar.html
+  src/main/resources/static/vistas/jefatura/turnos.html
+  src/main/resources/static/vistas/jefatura/ventana-cuentas.html
+
+CSS:
+  src/main/resources/static/vistas/jefatura/css/actividades.css
+  src/main/resources/static/vistas/jefatura/css/base-jefatura.css
+  src/main/resources/static/vistas/jefatura/css/grupos.css
+  src/main/resources/static/vistas/jefatura/css/horarios-lugares.css
+  src/main/resources/static/vistas/jefatura/css/personalizacion.css
+  src/main/resources/static/vistas/jefatura/css/reportes.css
+  src/main/resources/static/vistas/jefatura/css/vistas.css
+
+JavaScript:
+  src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js
+  src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js
+  src/main/resources/static/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js
+  src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js
+  src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js
+  src/main/resources/static/vistas/jefatura/js/constancias/constancias-historicas.js
+  src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js
+  src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js
+  src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js
+  src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js
+  src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js
+  src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js
+  src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js
+  src/main/resources/static/vistas/jefatura/js/inicializacion.js
+  src/main/resources/static/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js
+  src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js
+  src/main/resources/static/vistas/jefatura/js/inventario/04-open-prestamo-form.js
+  src/main/resources/static/vistas/jefatura/js/jefe.js
+  src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js
+  src/main/resources/static/vistas/jefatura/js/navegacion/menu.js
+  src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js
+
+Java: módulos relacionados, no exclusivos de este portal:
+  src/main/java/sgcc/modulos/jefatura/
+  src/main/java/sgcc/modulos/reportes/
+  src/main/java/sgcc/modulos/actividades/
+  src/main/java/sgcc/modulos/autenticacion/
+  src/main/java/sgcc/modulos/inscripciones/
+  src/main/java/sgcc/modulos/constancias/
+  src/main/java/sgcc/modulos/creditos/
+  src/main/java/sgcc/modulos/inventario/
+
+Para modificar un texto del menú cambia la etiqueta, nunca la clave de ruta.
+Si editas un marco generado, revisa tools/generar-paginas.cjs y generar-subpaginas.cjs; no ejecutes los generadores sobre el proyecto de trabajo sin comparar el resultado.
+-->
+</body>
+</html>

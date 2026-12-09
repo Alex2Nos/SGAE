@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/LIMPIEZA_UI13_38.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Registro de limpieza UI13.38
+
+Base: SGCC UI13.37 (752 archivos). El alcance es una limpieza conservadora, no una eliminación de módulos ni una reescritura del sistema.
+
+## Retirado del proyecto operativo
+
+- Registros de demostración precargados en `vistas/acceso/js/datos.js`: actividades, grupos representativos, usuarios, inscripciones, eventos, material, movimientos, calificaciones de ejemplo y bitácora. Las estructuras que aún consumen funciones existentes permanecen vacías. Invitados obtiene oferta y eventos mediante las API; las pruebas cubren éxito y fallo de conexión simulados.
+- Cinco funciones sin llamadas operativas encontradas: `buildActivitiesFromSchedule`, `cargarDisciplinasSQL`, `getValidationRecords`, `validateRecord`, `generateCertificate`. Las últimas cuatro pertenecían al flujo legado de Acceso; la primera generaba los datos de ejemplo retirados. No se eliminó su contraparte funcional en los portales autenticados.
+- 2,380 bloques de comentarios repetitivos o históricos (1,303 de HTML, 1,033 de JS y 44 de CSS), conservando comentarios funcionales, delimitadores de plantillas y marcadores requeridos por pruebas.
+- 70 documentos históricos respaldados aparte, incluyendo las versiones anteriores de las guías de raíz y una evidencia de prueba trasladada a `tests/evidencias/`. El ZIP histórico no se necesita para iniciar el proyecto.
+
+## Reorganización
+
+- `README.md`, `EMPEZAR_A_EDITAR.md` y `LOCALIZADOR_PESTANAS.md`: documentación vigente y catálogo de las 209 rutas.
+- `docs/mantenimiento/`: índice de fuentes y esta bitácora.
+- `tools/verificacion/`: ocho utilidades Java trasladadas y referencias de `VERIFICAR_SGCC.ps1` adaptadas. Generadores conservan sus comandos.
+- `database/README.md`: índice de instalador, diagnósticos, migraciones y catálogos; los SQL conservan sus rutas originales para no romper referencias.
+- Claves de caché de recursos actualizadas a UI13.38; documentos regenerados. Se ajustaron tres pruebas anteriores únicamente para la nueva clave de caché y una para la ubicación de su evidencia.
+
+## Comprobaciones
+
+- 250 pruebas Node aprobadas: 245 de UI13.37 y cinco de limpieza.
+- 304 archivos HTML conservados; comparación del marcado ignorando comentarios, espacios y claves de caché: 304/304 equivalentes.
+- 100 scripts web; comparación del árbol sintáctico JavaScript ignorando posiciones y claves de caché: 97 equivalentes y tres con cambios de limpieza deliberados en Acceso.
+- 106/106 fuentes Java del backend, 15/15 pruebas Java Maven y 41/41 SQL idénticos byte a byte a UI13.37. Verificación sintáctica Java: 121 archivos, cero errores.
+- Se conservaron los 64 apartados y 145 subapartados, así como 499 bloques HTML reutilizables en 69 archivos de plantillas. Se comprobó la existencia de los recursos de código y plantillas declarados por los documentos.
+- Sin archivos Python, temporales de compilación ni duplicados exactos por SHA-256 en el proyecto operativo.
+
+## Límites
+
+No se borraron módulos deshabilitados, migraciones, validaciones, formularios compartidos, ni recursos cuyos usos dinámicos no pudieron descartarse. Se conservan renderizadores y algunas funciones legadas que mantienen dependencias; por tanto, esta limpieza no prueba que cada función restante se ejecute ni que todas las ventanas tengan documento propio. Las páginas generadas conservan el marco común porque el usuario solicitó documentos independientes. No se ha migrado a Thymeleaf. Las pruebas anteriores y nuevas son de contrato y simulación: queda pendiente comprobar la navegación y operaciones completas en navegador, Maven y SQL Server JESS. No se modificó ni se consultó la base de datos real. Conservar UI13.37 como respaldo.
+-->
+</body>
+</html>

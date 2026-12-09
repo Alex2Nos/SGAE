@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.42 | MANUAL INTERNO PARA PRINCIPIANTES
+Abrir como código en VS Code. No publicar en static/.
+Todas las rutas parten de la carpeta sgcc.
+
+PORTAL: Administración
+
+ABRE LA FICHA DEL APARTADO QUE QUIERES MODIFICAR.
+Cada ficha reúne HTML, CSS, JS y Java; no hace falta saber qué lenguaje buscar primero.
+
+  SGCC · Periodo de inscripciones | activacion.html | 3 subpáginas
+  SGCC · Bitácora | bitacora.html | 0 subpáginas
+  SGCC · Mi cuenta | cuenta.html | 0 subpáginas
+  SGCC · Estado del sistema | estado.html | 0 subpáginas
+  SGCC · Administración del sistema | index.html | 0 subpáginas
+  SGCC · Roles y permisos | permisos.html | 0 subpáginas
+  SGCC · Respaldos | respaldos.html | 0 subpáginas
+  SGCC · Servicios | servicios.html | 0 subpáginas
+  SGCC · Cuentas y accesos | usuarios.html | 5 subpáginas
+
+ARCHIVOS DEL PORTAL
+Entrada y páginas: src/main/resources/static/vistas/administracion
+Menú: src/main/resources/static/vistas/administracion/js/navegacion/menu.js
+Coordinación: src/main/resources/static/vistas/administracion/js/admin.js
+
+Inventario de HTML (incluye plantillas):
+  src/main/resources/static/vistas/administracion/activacion/padron.html
+  src/main/resources/static/vistas/administracion/activacion/sin-control.html
+  src/main/resources/static/vistas/administracion/activacion/ventana.html
+  src/main/resources/static/vistas/administracion/activacion.html
+  src/main/resources/static/vistas/administracion/bitacora.html
+  src/main/resources/static/vistas/administracion/cuenta.html
+  src/main/resources/static/vistas/administracion/estado.html
+  src/main/resources/static/vistas/administracion/index.html
+  src/main/resources/static/vistas/administracion/permisos.html
+  src/main/resources/static/vistas/administracion/pestanas/anexos.html
+  src/main/resources/static/vistas/administracion/pestanas/bitacora/listado.html
+  src/main/resources/static/vistas/administracion/pestanas/plantillas/admin.html
+  src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html
+  src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html
+  src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html
+  src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html
+  src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html
+  src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/07-estado-servicios.html
+  src/main/resources/static/vistas/administracion/respaldos.html
+  src/main/resources/static/vistas/administracion/servicios.html
+  src/main/resources/static/vistas/administracion/usuarios/correo.html
+  src/main/resources/static/vistas/administracion/usuarios/editar-rol.html
+  src/main/resources/static/vistas/administracion/usuarios/registrar.html
+  src/main/resources/static/vistas/administracion/usuarios/relevo.html
+  src/main/resources/static/vistas/administracion/usuarios/restablecer.html
+  src/main/resources/static/vistas/administracion/usuarios.html
+
+CSS:
+  src/main/resources/static/vistas/administracion/css/estilos-locales.css
+  src/main/resources/static/vistas/administracion/css/personalizacion.css
+
+JavaScript:
+  src/main/resources/static/vistas/administracion/js/admin.js
+  src/main/resources/static/vistas/administracion/js/navegacion/menu.js
+  src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js
+  src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js
+  src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js
+  src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js
+  src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js
+  src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js
+
+Java: módulos relacionados, no exclusivos de este portal:
+  src/main/java/sgcc/modulos/administracion/
+  src/main/java/sgcc/modulos/autenticacion/
+  src/main/java/sgcc/modulos/sistema/
+
+Para modificar un texto del menú cambia la etiqueta, nunca la clave de ruta.
+Si editas un marco generado, revisa tools/generar-paginas.cjs y generar-subpaginas.cjs; no ejecutes los generadores sobre el proyecto de trabajo sin comparar el resultado.
+-->
+</body>
+</html>

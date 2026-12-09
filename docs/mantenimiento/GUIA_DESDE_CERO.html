@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | GUÍA RÁPIDA: cambios habituales
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+Antes de empezar: haz una copia del proyecto y usa una base de prueba
+si vas a registrar, eliminar o cambiar información institucional.
+
+1. CAMBIAR UN TEXTO (HTML) | nivel inicial
+   Ejemplo real: el texto del buscador de Grupos y cupos.
+   Abre: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html
+   Busca: id="grupos-buscar"
+   Cambia únicamente el valor de placeholder, por ejemplo a "Buscar grupo…".
+   Guarda y recarga la página. No cambies id: JavaScript lo utiliza para buscar.
+   No cambies {{categorias}}, {{contador}} o {{secciones}}: son espacios de datos.
+   Si el texto no está en una plantilla, puede venir de JS o Java; usa Ctrl+Shift+F.
+
+2. CAMBIAR COLOR O TAMAÑO (CSS) | nivel inicial
+   Abre: src/main/resources/static/vistas/jefatura/css/grupos.css
+   Busca: .grupos-tipo-seccion>h2
+   background:#eef4fa cambia el fondo; color:#18364f cambia el texto;
+   font-size:1.15rem cambia el tamaño; padding:10px 12px cambia el espacio interior.
+   Cambia una propiedad por vez. Conserva las llaves, puntos y punto y coma.
+   Recarga y revisa escritorio y móvil. Evita modificar panel.css si el ajuste
+   solo pertenece a Grupos y cupos: panel.css se comparte entre portales.
+
+3. CAMBIAR UN BOTÓN O FILTRO (JavaScript) | nivel intermedio
+   Abre: src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js
+   Busca: button('+ Nuevo grupo'
+   El texto entre comillas es la etiqueta visible. openForm('grupos') abre
+   el formulario. No cambies la clave grupos sin revisar rutas y permisos.
+   Busca renderGrupos para entender la lista y sus filtros.
+   Busca case 'editar' o case 'cupos' para seguir las acciones existentes.
+   Si solo cambias el texto, conserva la función que ejecuta el botón.
+
+4. CAMBIAR UN FORMULARIO
+   Grupos: src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html
+   JS: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js
+   Cambiar la etiqueta es distinto de agregar un campo nuevo: este último puede
+   requerir JS, Java y SQL. Conserva name, id y los marcadores de plantilla.
+
+5. ENTENDER QUÉ HACE JAVA | nivel avanzado
+   Ejemplo: renderGrupos llama a /api/jefe/grupos/clasificados.
+   Abre: src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java
+   Busca: @GetMapping("/grupos/clasificados")
+   El método grupos llama a service.gruposClasificados(s).
+   Busca ese método en ReporteDepartamentoService.java (mismo módulo).
+   Controller recibe la petición; Service valida y coordina; Repository consulta
+   o modifica la base. No quites validaciones o permisos para resolver un error.
+   Para las altas y modificaciones de catálogo, revisa JefeDepartamentoController,
+   JefeDepartamentoService y JefeDepartamentoRepository en modulos/jefatura/.
+
+6. CAMBIAR UNA PÁGINA O MENÚ
+   Los HTML independientes son rutas reales, pero se generan desde el marco del
+   portal y comparten plantillas. No edites todas las copias a mano.
+   Para Jefatura, el menú está en vistas/jefatura/js/navegacion/menu.js
+   (prefijo src/main/resources/static/). Para cabecera común, edita index.html
+   del portal. Después, con Node instalado, ejecuta desde la raíz:
+     node tools/generar-paginas.cjs
+     node tools/generar-subpaginas.cjs
+   Si cambias las rutas, revisa compartido/js/paginas-rutas.js y subpaginas-rutas.js.
+
+7. COMPROBAR UN CAMBIO
+   Para frontend: guarda, reinicia si corresponde y pulsa Ctrl+F5 en el navegador.
+   El script de inicio admite -EditarFrontend solo para servidor local 127.0.0.1.
+   Para Java: desde PowerShell, .\mvnw.cmd clean test; reinicia el servidor.
+   Pruebas de regresión de interfaz (Node): node --test tests/*.test.cjs
+   Una prueba simulada no sustituye la prueba real con SQL Server.
+
+REGLA: modifica primero una sola cosa, comprueba el resultado y luego continúa.
+No necesitas modificar Java o SQL para cambiar un color o un texto.
+Para profundizar: referencia/GUIA_AMPLIADA.html y referencia/codigo/.
+-->
+</body>
+</html>
