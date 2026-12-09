@@ -1,0 +1,29 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: mi cuenta. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: compartido/mi-cuenta#render-1, compartido/mi-cuenta#render-2, compartido/mi-cuenta#avisar-1.
+  Identificadores de ejemplo: mc-form, mc-msg, mc-correo-seguridad, mc-ir.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de compartido/mi-cuenta.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla compartido/mi-cuenta#render-1 -->
+      <div class="page-head"><div><div class="eyebrow">Mi cuenta</div><h1>Mis datos y contraseña</h1>
+      </div></div><div class="panel"><div class="panel-head"><h2>Mi perfil</h2></div><div class="detail"><dl class="sgcc-profile-summary"><dt>Usuario</dt><dd>{{sgcc_0}}</dd><dt>Rol</dt><dd>{{sgcc_1}}</dd></dl></div></div>
+      {{sgcc_2}}
+      <div class="panel"><div class="panel-head"><h2>Seguridad</h2></div><form id="mc-form" style="padding:18px 20px;display:grid;gap:12px" novalidate>
+        <label>Contraseña actual<input type="password" name="actual" autocomplete="current-password" required style="display:block;width:100%;margin-top:4px"></label>
+        <label>Nueva contraseña<input type="password" name="nueva" autocomplete="new-password" minlength="10" maxlength="128" required style="display:block;width:100%;margin-top:4px"></label>
+        <label>Confirmar nueva contraseña<input type="password" name="confirmar" autocomplete="new-password" required style="display:block;width:100%;margin-top:4px"></label>
+        <small style="color:#667085">Mínimo 10 caracteres, con letras y números. Al cambiarla se cierran tus otras sesiones abiertas.</small>
+        <div id="mc-msg" class="notice hidden" role="status"></div>
+        <div><button class="btn btn-primary" type="submit">Cambiar contraseña</button></div>
+      </form></div><div id="mc-correo-seguridad"></div><!-- SGCC:fin compartido/mi-cuenta#render-1 -->
+
+<!-- SGCC:plantilla compartido/mi-cuenta#render-2 --><div class="ghost-note" style="margin-bottom:14px"><strong>Tienes una contraseña temporal.</strong> Cámbiala ahora; la nueva se pedirá en tu próximo inicio de sesión.</div><!-- SGCC:fin compartido/mi-cuenta#render-2 -->
+
+<!-- SGCC:plantilla compartido/mi-cuenta#avisar-1 -->Tu contraseña es temporal. <button type="button" class="btn btn-small" id="mc-ir">Cambiarla ahora</button><!-- SGCC:fin compartido/mi-cuenta#avisar-1 -->

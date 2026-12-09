@@ -1,0 +1,573 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Componentes compartidos: panel. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/compartido/css/panel.css
+ * Ejemplos de selectores reales: :root, *, body, button,input,select,textarea, button.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+
+/* SGCC V20.24 | ESTILOS COMPARTIDOS: ¡afectan a Administración, Jefatura, Secretaría, Docente y Alumno!
+ * Para editar título, columna o texto cambia JS/Java, NO CSS.
+ * Para editar color, tamaño o espaciado usa Inspeccionar -> Styles y busca el selector que lo controla.
+ * Ejemplos de selectores a buscar aquí: .sidebar, .nav-link, .panel, .data-table, .btn, .modal.
+ * Al editar un selector común prueba todos los roles; para un cambio exclusivo añade una regla al CSS local del portal.
+ */
+/* SGCC V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/compartido/css/panel.css
+ * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
+ * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
+ * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
+ * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
+ * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
+ * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
+ */
+
+
+
+
+
+/* Selector: :root | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#1d2939;background:#f4f6f9;font-size:14px}
+/* Selector: * | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+*{box-sizing:border-box}
+/* Selector: body | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+body{margin:0}
+/* Selector: button,input,select,textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+button,input,select,textarea{font:inherit}
+/* Selector: button | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+button{cursor:pointer}
+/* Selector: a | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+a{color:inherit}
+/* Selector: .hidden | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.hidden{display:none!important}
+/* Selector: .layout | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+/* Selector: .sidebar | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+.sidebar{background:#fff;border-right:1px solid #e4e7ec;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+/* Selector: .brand | Cabecera y marca del portal. Archivo: compartido. */
+.brand{display:flex;align-items:center;gap:12px;padding:23px 16px 18px;border-bottom:1px solid #edf0f4}
+/* Selector: .brand-emblem | Cabecera y marca del portal. Archivo: compartido. */
+.brand-emblem{background:#1d3d70;color:#fff;border-radius:9px;font-weight:800;padding:12px 7px;font-size:11px}
+/* Selector: .brand strong | Cabecera y marca del portal. Archivo: compartido. */
+.brand strong{display:block;font-size:13px}
+/* Selector: .brand small | Cabecera y marca del portal. Archivo: compartido. */
+.brand small{display:block;color:#667085;font-size:11px;margin-top:4px}
+/* Selector: .navigation | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+.navigation{overflow:auto;flex:1;padding:8px 10px}
+/* Selector: .nav-group | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+.nav-group{margin:15px 10px 7px;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:800;color:#667085}
+/* SGCC V20.19 | MENU LATERAL / DEVTOOLS
+ * .nav-link, .nav-link.selected y .nav-group se aplican a botones que crea
+ * /compartido/js/navegacion.js leyendo GRUPOS de /vistas/<rol>/js/navegacion/menu.js.
+ * Para mover un segmento: editar nombre/orden en menu.js, NO estos selectores.
+ * Para cambiar colores, fuente y márgenes del menú, editar las reglas siguientes.
+ */
+/* Selector: .nav-link | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+.nav-link{border:0;background:transparent;display:block;width:100%;text-align:left;color:#344054;padding:10px 12px;border-radius:7px;font-weight:550;font-size:13px}
+/* Selector: .nav-link:hover | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+.nav-link:hover{background:#eff3fa}
+/* Selector: .nav-link.selected | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+.nav-link.selected{color:#173a70;background:#e8eff9;font-weight:750}
+/* Selector: .sidebar-bottom | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+.sidebar-bottom{padding:14px 16px;border-top:1px solid #eaecf0;display:grid;gap:8px}
+/* Selector: .sidebar-bottom small | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+.sidebar-bottom small{overflow-wrap:anywhere;color:#667085}
+/* Selector: .main | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.main{min-width:0}
+/* Selector: .topbar | Cabecera y marca del portal. Archivo: compartido. */
+.topbar{height:66px;background:#1c3b6e;color:#fff;display:flex;align-items:center;padding:12px 32px;justify-content:space-between;gap:12px}
+/* Selector: .topbar strong | Cabecera y marca del portal. Archivo: compartido. */
+.topbar strong{font-size:15px;display:block}
+/* Selector: .topbar span | Cabecera y marca del portal. Archivo: compartido. */
+.topbar span{font-size:11px;color:#d3e1f3;display:block;margin-top:4px}
+/* Selector: .topbar>div | Cabecera y marca del portal. Archivo: compartido. */
+.topbar>div{text-align:right;margin-left:auto;min-width:0}
+/* Selector: .topbar .menu-btn | Cabecera y marca del portal. Archivo: compartido. */
+.topbar .menu-btn{color:#fff;border-color:#ffffffb3;background:transparent}
+/* Selector: .topbar .menu-btn:hover | Cabecera y marca del portal. Archivo: compartido. */
+.topbar .menu-btn:hover{background:#ffffff1f;filter:none}
+/* Selector: .topbar .menu-btn:focus-visible | Cabecera y marca del portal. Archivo: compartido. */
+.topbar .menu-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Selector: .page-content | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.page-content{max-width:1550px;padding:30px 32px;margin:auto}
+/* Selector: .page-head | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+/* Selector: .page-head h1 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.page-head h1{font-size:26px;letter-spacing:-.5px;margin:5px 0 6px}
+/* Selector: .page-head p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.page-head p{color:#667085;margin:0}
+/* Selector: .eyebrow | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#24528d;font-weight:700}
+/* Selector: .head-actions | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+/* Selector: .btn | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.btn{border:1px solid #d0d5dd;border-radius:7px;padding:9px 14px;font-weight:650;font-size:12px;background:#fff;color:#1d2939}
+/* Selector: .btn:hover | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.btn:hover{filter:brightness(.95)}
+/* Selector: .btn-primary | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.btn-primary{background:#1c3b6e;border-color:#1c3b6e;color:white}
+/* Selector: .btn-line | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.btn-line{background:transparent}
+/* Selector: .btn-danger | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.btn-danger{color:#a62f34;border-color:#ffd1d5}
+/* Selector: .btn-small | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.btn-small{padding:6px 10px;font-size:11px}
+/* Selector: .panel | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.panel{background:#fff;border:1px solid #e4e7ec;border-radius:10px;margin-bottom:16px;overflow:hidden}
+/* Selector: .panel-head | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.panel-head{padding:16px 18px;border-bottom:1px solid #eef0f3;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* Selector: .panel-head h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.panel-head h2{margin:0;font-size:15px}
+/* Selector: .panel-desc | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.panel-desc{padding:12px 18px;color:#667085;font-size:12px}
+/* Selector: .table-scroll | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+.table-scroll{overflow:auto;max-height:68vh}
+/* SGCC V20.19 | TABLAS GENERADAS: título/columnas NO están en index.html.
+ * Jefatura: 05-render-resource.js: columns()/HIDDEN_COLUMNS/ETIQUETAS,
+ * y 07-cerrar-constancias.js: tableHTML(). Etiquetas originales en
+ * JefeDepartamentoCatalogo.java: spec("reportes",...) y otros spec(...).
+ * Cambios visuales (alineación/anchos/bordes): editar aquí .data-table*.
+ */
+/* Selector: .data-table | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+.data-table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}
+/* Selector: .data-table th | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+.data-table th{background:#f8fafc;color:#5d6676;padding:12px 14px;border-bottom:1px solid #e5e7eb;font-size:11px;position:sticky;top:0;z-index:1}
+/* Selector: .data-table td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+.data-table td{border-bottom:1px solid #f0f1f3;padding:12px 14px;max-width:320px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+/* Selector: .data-table tr:hover td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+.data-table tr:hover td{background:#fafcff}
+/* Selector: .data-table .action-cell | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+.data-table .action-cell{white-space:nowrap}
+/* Selector: .empty | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.empty{padding:32px;color:#667085;text-align:center}
+/* Selector: .tool-row | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.tool-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* Selector: .tool-row input,.field input,.field select,.field textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.tool-row input,.field input,.field select,.field textarea{border:1px solid #d0d5dd;border-radius:6px;padding:10px;background:#fff;color:#1d2939;min-width:0}
+/* Selector: .tool-row input | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.tool-row input{min-width:220px}
+/* Selector: .muted | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.muted{color:#667085;font-size:12px}
+/* Selector: .notice | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.notice{padding:13px 16px;border:1px solid #c8ddf3;background:#eff6ff;border-radius:8px;margin:14px 0;color:#1c3b6e}
+/* Selector: .notice.error | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.notice.error{border-color:#fecaca;background:#fff4f4;color:#912018}
+/* Selector: .loading | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.loading{padding:50px;text-align:center;color:#667085}
+/* Selector: .cards | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 24px}
+/* Selector: .metric | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.metric{background:#fff;border:1px solid #e4e7ec;border-radius:10px;padding:20px}
+/* Selector: .metric span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.metric span{display:block;color:#667085;font-size:12px}
+/* Selector: .metric strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.metric strong{font-size:30px;display:block;margin-top:9px;color:#1c3b6e}
+/* Selector: .real-footer | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.real-footer{margin:30px 0;color:#98a2b3;border-top:1px solid #e5e7eb;padding-top:16px;font-size:11px}
+/* Selector: .modal-mask | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: compartido. */
+.modal-mask{position:fixed;inset:0;background:#11182799;z-index:20;display:grid;place-items:center;padding:20px}
+/* Selector: .editor | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: compartido. */
+.editor{background:white;border-radius:12px;width:min(760px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px #0002}
+/* Selector: .editor-head | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: compartido. */
+.editor-head{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid #eaecf0}
+/* Selector: .editor-head h2 | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: compartido. */
+.editor-head h2{margin:0;font-size:19px}
+/* Selector: .form-grid | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.form-grid{padding:22px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+/* Selector: .field label | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#344054}
+/* Selector: .field input,.field select,.field textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.field input,.field select,.field textarea{display:block;width:100%}
+/* Selector: .field textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.field textarea{min-height:78px;resize:vertical}
+/* Selector: .field.full | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.field.full{grid-column:1/-1}
+/* Selector: .form-actions | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.form-actions{padding:17px 24px;border-top:1px solid #eaecf0;display:flex;justify-content:flex-end;gap:9px}
+/* Selector: .error | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.error{color:#b42318;background:#fff1f1;padding:12px 24px}
+/* Selector: .detail | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.detail{line-height:1.7;padding:16px 20px}
+/* Selector: .detail dt | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.detail dt{font-weight:700;margin-top:10px}
+/* Selector: .detail dd | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.detail dd{margin:3px 0 6px;color:#667085}
+/* Selector: .hint | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.hint{font-size:12px;color:#667085;margin:12px 0}
+/* Selector: .inline-field | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.inline-field{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* Selector: .inline-field input | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.inline-field input{padding:10px;border:1px solid #d0d5dd;border-radius:6px}
+/* Selector: .tag | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.tag{border-radius:30px;padding:5px 9px;background:#edf3fc;color:#21466e;font-size:11px}
+/* Selector: .menu-btn | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.menu-btn{display:inline-block}
+/* Selector: .ghost-note | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.ghost-note{padding:18px;background:#fff;border-left:3px solid #1c3b6e;margin-bottom:15px}
+/* Selector: .search-counter | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.search-counter{color:#667085;font-size:11px}
+/* Selector: .warn | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.warn{color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:13px}
+/* Selector: .mono | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.mono{font-family:ui-monospace,Consolas,monospace}
+/* Selector: .sidebar-hidden>.sidebar | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+.sidebar-hidden>.sidebar{display:none}
+/* Selector: .sidebar-hidden | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+.sidebar-hidden{grid-template-columns:minmax(0,1fr)}
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:8;left:0;top:0;width:260px;transform:translateX(-110%);transition:transform .2s;box-shadow:4px 0 12px #0001}.sidebar.show{transform:translateX(0)}.layout::after{content:"";display:none;position:fixed;inset:0;z-index:7;background:#0004}.layout:has(.sidebar.show)::after{display:block}.topbar{padding:14px}.page-content{padding:22px 14px}.form-grid{grid-template-columns:1fr}}
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media print{.sidebar,.topbar,.head-actions,.tool-row,.action-cell,.real-footer{display:none!important}.layout{display:block}.page-content{padding:0}.panel{border:none}.table-scroll{max-height:none;overflow:visible}.data-table th{position:static}}
+/* Selector: .student-search | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.student-search{position:relative}
+/* Selector: .search-dropdown | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.search-dropdown{position:absolute;top:calc(100% + 2px);left:0;right:0;background:#fff;border:1px solid #d0d5dd;border-radius:6px;box-shadow:0 4px 16px #00000018;z-index:30;max-height:220px;overflow:auto}
+/* Selector: .search-dropdown-item | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.search-dropdown-item{padding:10px 12px;cursor:pointer;border-bottom:1px solid #f0f1f3;font-size:12px;line-height:1.5}
+/* Selector: .search-dropdown-item:last-child | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.search-dropdown-item:last-child{border-bottom:none}
+/* Selector: .search-dropdown-item:hover,.search-dropdown-item:focus | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.search-dropdown-item:hover,.search-dropdown-item:focus{background:#eff3fa}
+/* Selector: .search-dropdown-empty | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.search-dropdown-empty{padding:14px 12px;color:#667085;font-size:12px;text-align:center}
+/* Selector: .student-preview | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.student-preview{background:#eff6ff;border:1px solid #c8ddf3;border-radius:8px;padding:12px 14px;margin-top:8px}
+/* Selector: .student-preview .ctrl-num | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.student-preview .ctrl-num{font-size:11px;font-weight:800;color:#21466e;text-transform:uppercase;letter-spacing:.5px}
+/* Selector: .student-preview .full-name | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.student-preview .full-name{font-weight:700;font-size:14px;color:#1d2939;margin:3px 0}
+/* Selector: .student-preview .meta-row | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.student-preview .meta-row{font-size:11px;color:#667085;display:flex;gap:12px;flex-wrap:wrap;margin-top:3px}
+/* Selector: .form-section-title | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.form-section-title{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#24528d;font-weight:800;margin:14px 0 10px;display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px solid #eef0f3;grid-column:1/-1}
+/* Selector: .form-section-title::after | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.form-section-title::after{content:"";flex:1;height:1px;background:#eef0f3}
+/* Selector: .form-section-title:first-child | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.form-section-title:first-child{border-top:none;padding-top:0;margin-top:0}
+/* V20.5 · Tablas compactas: menos columnas, el detalle va en una segunda línea gris. */
+
+/* Selector: .tabla-compacta td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+.tabla-compacta td{white-space:normal;vertical-align:middle;max-width:none}
+
+/* Selector: .tabla-compacta td .sub | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+.tabla-compacta td .sub{font-size:11px;color:#667085;margin-top:3px;line-height:1.35}
+
+/* Selector: .tabla-compacta .sub-inline | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+.tabla-compacta .sub-inline{font-size:11px;color:#667085}
+
+/* Selector: .tabla-compacta th.num,.tabla-compacta td.num | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+.tabla-compacta th.num,.tabla-compacta td.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Selector: .chip | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;line-height:1.6;white-space:nowrap}
+
+/* Selector: .chip-ok | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.chip-ok{background:#e7f6ee;color:#17663f}
+/* Selector: .chip-info | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.chip-info{background:#e8eff9;color:#1c3b6e}
+
+/* Selector: .chip-aviso | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.chip-aviso{background:#fff4e0;color:#8a4b0b}
+/* Selector: .chip-alerta | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.chip-alerta{background:#fdecec;color:#a62f34}
+/* Selector: .chip-gris | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.chip-gris{background:#eef0f3;color:#556070}
+
+/* Selector: .inventario-seccion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.inventario-seccion{margin-bottom:16px}
+/* Botones de solo icono (Cuentas y accesos): el texto queda para lectores de pantalla y en el globo. */
+
+/* Selector: .icon-btn | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.icon-btn{display:inline-grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid #d0d5dd;border-radius:7px;background:#fff;color:#344054;cursor:pointer}
+
+/* Selector: .icon-btn:hover | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.icon-btn:hover{background:#eff3fa;color:#1c3b6e}
+/* Selector: .icon-btn:focus-visible | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.icon-btn:focus-visible{outline:2px solid #1c3b6e;outline-offset:2px}
+
+/* Selector: .icon-btn.peligro:hover | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.icon-btn.peligro:hover{background:#fdecec;color:#a62f34;border-color:#f3c2c4}
+/* Selector: .icon-btn.activar:hover | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.icon-btn.activar:hover{background:#e7f6ee;color:#17663f}
+
+/* Selector: .icon-btn svg | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.icon-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Selector: .icon-row | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.icon-row{display:flex;gap:6px;align-items:center}
+
+/* Selector: .sr-only | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media print{@page{size:letter portrait;margin:1.2cm}}
+/* V20.5 · Imprimir listas por sección (compartido/impresion-listas.js) */
+
+/* Selector: .sgcc-dialogo-listas | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-dialogo-listas{border:0;border-radius:12px;padding:0;width:min(760px,calc(100vw - 32px));max-height:90vh;box-shadow:0 20px 60px #0003}
+
+/* Selector: .sgcc-dialogo-listas::backdrop | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-dialogo-listas::backdrop{background:#11182799}
+
+/* Selector: .sgcc-dialogo-listas form | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.sgcc-dialogo-listas form{display:grid;gap:12px;padding:18px 22px 20px}
+
+/* Selector: .sdl-head | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+/* Selector: .sdl-head h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-head h2{margin:0;font-size:18px}
+
+/* Selector: .sdl-filtros | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-filtros{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px}
+/* Selector: .sdl-filtros label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-filtros label{display:grid;gap:4px;font-size:12px;font-weight:700;color:#344054}
+
+/* Selector: .sdl-filtros select,.sdl-filtros input | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.sdl-filtros select,.sdl-filtros input{border:1px solid #d0d5dd;border-radius:6px;padding:8px;font:inherit;font-weight:400}
+
+/* Selector: .sdl-grupos | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-grupos{max-height:42vh;overflow:auto;display:grid;gap:10px;border:1px solid #e4e7ec;border-radius:8px;padding:10px}
+
+/* Selector: .sdl-seccion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-seccion{border:0;margin:0;padding:0;display:grid;gap:4px}
+/* Selector: .sdl-seccion legend | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-seccion legend{font-weight:700;color:#1c3b6e;padding:0;margin-bottom:4px}
+
+/* Selector: .sdl-grupo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-grupo{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:6px;cursor:pointer}
+/* Selector: .sdl-grupo:hover | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-grupo:hover{background:#f4f7fb}
+
+/* Selector: .sdl-grupo small | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-grupo small{display:block;color:#667085;font-size:11px}
+
+/* Selector: .sdl-opciones | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-opciones{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+
+/* Selector: .sdl-acciones | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-acciones{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+/* Selector: .sdl-acciones .hint | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sdl-acciones .hint{margin-right:auto}
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media(max-width:640px){.sdl-filtros{grid-template-columns:1fr}}
+
+/* Selector: #sgcc-impresion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+#sgcc-impresion{display:none}
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media print{
+ body.sgcc-imprimiendo>*:not(#sgcc-impresion){display:none!important}
+ body.sgcc-imprimiendo #sgcc-impresion{display:block;font-size:11px;color:#000}
+ #sgcc-impresion header h1{font-size:18px;margin:0}#sgcc-impresion header p{margin:2px 0 12px;color:#444}
+ #sgcc-impresion h2{font-size:13px;margin:14px 0 2px}#sgcc-impresion .lista-impresion-grupo>p{margin:0 0 6px;color:#444}
+ #sgcc-impresion table{width:100%;border-collapse:collapse}
+ #sgcc-impresion th,#sgcc-impresion td{border:1px solid #999;padding:4px 6px;text-align:left}
+ #sgcc-impresion th.firma{width:28%}
+}
+
+/* Selector: .tabla-cuentas td:last-child | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+.tabla-cuentas td:last-child{width:1%}
+
+/* Selector: .icon-leyenda | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.icon-leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 14px}
+/* Selector: .icon-leyenda span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.icon-leyenda span{display:inline-flex;align-items:center;gap:5px}
+
+/* Selector: .icon-leyenda svg | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.icon-leyenda svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* V20.6 · Iconos en todas las tablas */
+
+/* Selector: .icon-btn.primario | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.icon-btn.primario{background:#1c3b6e;border-color:#1c3b6e;color:#fff}
+/* Selector: .icon-btn.primario:hover | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+.icon-btn.primario:hover{background:#163059;color:#fff}
+
+/* Selector: .icon-row | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.icon-row{flex-wrap:nowrap}
+
+/* Selector: .reset-opciones | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.reset-opciones{border:0;padding:0;margin:0;display:grid;gap:8px}
+/* Selector: .reset-opciones legend | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.reset-opciones legend{font-weight:700;font-size:12px;color:#344054;margin-bottom:6px}
+
+/* Selector: .reset-opciones label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.reset-opciones label{display:flex;gap:10px;align-items:flex-start;border:1px solid #d0d5dd;border-radius:8px;padding:10px 12px;cursor:pointer}
+
+/* Selector: .reset-opciones label:has(input:checked) | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.reset-opciones label:has(input:checked){border-color:#1c3b6e;background:#f2f6fc}
+/* Selector: .reset-opciones small | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.reset-opciones small{display:block;color:#667085;margin-top:2px}
+
+/* Selector: .reset-opciones input[type=radio] | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+.reset-opciones input[type=radio]{display:inline-block;width:auto;flex:none;margin:3px 0 0;accent-color:#1c3b6e}
+
+/* Selector: .reset-opciones label span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.reset-opciones label span{flex:1;text-align:left;font-weight:400}
+/* V20.7 · Estatus con color, siglas y mapa del lugar */
+
+/* Selector: .estatus | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.estatus{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;line-height:1.6;white-space:nowrap}
+
+/* Selector: .estatus-azul | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.estatus-azul{background:#e3edfb;color:#1d4f9a}
+/* Selector: .estatus-verde | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.estatus-verde{background:#e2f5ea;color:#17663f}
+/* Selector: .estatus-rojo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.estatus-rojo{background:#fde8e8;color:#b42318}
+
+/* Selector: .estatus-ambar | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.estatus-ambar{background:#fff2db;color:#8a4b0b}
+/* Selector: .estatus-gris | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.estatus-gris{background:#eef0f3;color:#556070}
+
+/* Selector: .leyenda-estatus | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.leyenda-estatus{gap:6px 8px}
+
+/* Selector: abbr.sigla | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+abbr.sigla{text-decoration:none;border-bottom:1px dotted #98a2b3;cursor:help;font-weight:600}
+
+/* Selector: .leyenda-siglas | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.leyenda-siglas{gap:4px 14px}
+/* Selector: .leyenda-siglas strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.leyenda-siglas strong{color:#344054}
+
+/* Selector: .mapa-insignia | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.mapa-insignia{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:50%;background:#1c3b6e;color:#fff;font-weight:800;font-size:12px;border:2px solid #fff;box-shadow:0 1px 4px #0003}
+
+/* Selector: .mapa-insignia.sin | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.mapa-insignia.sin{background:#eef0f3;color:#98a2b3;box-shadow:none}
+
+/* Selector: .sgcc-mapa | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-mapa{margin-top:6px}
+
+/* Selector: .sgcc-mapa-lienzo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-mapa-lienzo{position:relative;border-radius:8px;overflow:hidden;background:#eef3fa}
+
+/* Selector: .sgcc-mapa-lienzo img | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-mapa-lienzo img{display:block;width:100%;height:auto;user-select:none}
+
+/* Selector: .sgcc-mapa-lienzo.sin-imagen | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-mapa-lienzo.sin-imagen{aspect-ratio:4/3;border:2px dashed #cbd5e1}
+
+/* Selector: .sgcc-mapa-lienzo svg | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-mapa-lienzo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Selector: .sgcc-ruta-borde | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-ruta-borde{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Selector: .sgcc-ruta | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-ruta{fill:none;stroke:#1c3b6e;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 12;animation:sgcc-ruta 1.2s linear infinite}
+
+/* Bloque @keyframes: Animación; cambios deben respetar preferencia de movimiento. Respetar cascada y precedencia. */
+@keyframes sgcc-ruta{to{stroke-dashoffset:-14}}
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media (prefers-reduced-motion:reduce){.sgcc-ruta{animation:none}}
+
+/* Selector: .sgcc-pin | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-pin{position:absolute;width:36px;height:36px;border-radius:50% 50% 50% 0;background:#1c3b6e;border:3px solid #fff;transform:translate(-50%,-100%) rotate(-45deg);box-shadow:0 2px 6px #0004;display:grid;place-items:center}
+
+/* Selector: .sgcc-pin span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-pin span{transform:rotate(45deg);color:#fff;font-weight:800;font-size:13px}
+
+/* Selector: .sgcc-entrada | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-entrada{position:absolute;transform:translate(-50%,-50%);background:#111;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+
+/* Selector: .sgcc-mapa-pie | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-mapa-pie{font-size:12px;margin:8px 2px 0;color:#344054}
+
+/* Selector: .mapa-vacio | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.mapa-vacio{margin:6px 0 0}
+
+/* Selector: .sgcc-mapa-dialogo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-mapa-dialogo{border:0;border-radius:12px;padding:18px 22px;width:min(760px,calc(100vw - 32px));box-shadow:0 20px 60px #0003}
+
+/* Selector: .sgcc-mapa-dialogo::backdrop | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.sgcc-mapa-dialogo::backdrop{background:#11182799}
+
+/* Selector: .campo-mapa | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+.campo-mapa{grid-column:1/-1}
+
+/* SGCC V20.28 | ACCESIBILIDAD: aplica a los 5 paneles institucionales.
+   No quitar el contorno del foco: permite navegar sin ratón.
+   La preferencia de movimiento reducido es del dispositivo, no identifica al usuario. */
+:focus-visible { outline: 3px solid #225ca5; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important; scroll-behavior: auto !important;
+    transition-duration: .01ms !important; }
+}
+
+/* UI13.4 | Zoom y desplazamiento solo en Unidad Deportiva; no altera el mapa del plantel. */
+.ud-map-shell{min-width:0;width:100%}
+.ud-map-zoom{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:.8rem;color:#52616c;margin:0 0 8px}
+.ud-map-zoom select{width:auto;padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;background:white;color:#1b3868}
+.ud-map-viewport{width:100%;overflow:auto;border-radius:8px;overscroll-behavior:contain}
+.ud-map-viewport.ud-ampliado{max-height:min(70vh,720px)}
+.ud-map-viewport>.map-canvas,.ud-map-viewport>.sgcc-mapa-lienzo{max-width:none;min-width:0}
+
+/* UI13.9: mapa de selección de Lugares internos. No altera el SVG aprobado. */
+.ud-selector-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:start}
+.ud-selector-list{display:grid;gap:4px;min-width:0}
+.ud-selector-item{background:#fff;color:#173956;border:1px solid #cdd8e2;border-radius:6px;padding:7px 8px;text-align:left;font-size:12px;cursor:pointer;overflow-wrap:anywhere}
+.ud-selector-pin{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;place-items:center;width:25px;height:25px;padding:0;border:2px solid white;border-radius:50%;background:#194b80;color:#fff;font-size:10px;font-weight:800;cursor:pointer;box-shadow:0 1px 4px #0004}
+.ud-selector-pin[aria-pressed=true]{background:#a65318;outline:2px solid #a65318;z-index:3}
+.ud-selector-item[aria-pressed=true]{background:#e4eff9;border-color:#194b80;font-weight:700}
+.ud-selector-pin:focus-visible,.ud-selector-item:focus-visible{outline:3px solid #a65318;outline-offset:2px}
+@media(max-width:680px){.ud-selector-grid{grid-template-columns:1fr}.ud-selector-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* UI13.12: directorio del campus desplazable sin alargar todo el formulario. */
+.campus-selector .ud-selector-list{max-height:clamp(220px,45vh,480px);overflow-y:auto;align-content:start;padding:2px 4px 2px 2px;overscroll-behavior:contain}
+.campus-selector .ud-selector-pin{width:22px;height:22px;font-size:9px}
+.ud-selector-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-top:8px}
+.ud-selector-extra{background:white;color:#173956;border:1px solid #cdd8e2;border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer}
+.ud-selector-extra[aria-pressed=true]{background:#e4eff9;border-color:#194b80}
+.ud-selector-extra:focus-visible{outline:2px solid #a65318;outline-offset:2px}
+
+/* UI13.13 — selector de sede sin iconos; exclusivamente en el formulario de lugares. */
+.sgcc-map-type-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sgcc-map-type-buttons button{min-height:44px;padding:10px 8px;background:#fff;border:1.5px solid #1c3b6e;border-radius:7px;color:#1c3b6e;font-size:14px;font-weight:700;cursor:pointer;text-align:center;line-height:1.25;white-space:normal}
+.sgcc-map-type-buttons button[aria-pressed="true"]{background:#1c3b6e;color:#fff}
+.sgcc-map-type-buttons button:hover:not([aria-pressed="true"]):not(:disabled){background:#edf3fa}
+.sgcc-map-type-buttons button:focus-visible{outline:3px solid #a65318;outline-offset:2px}
+.sgcc-map-type-buttons button:disabled{opacity:.55;cursor:default}
+/* Encabezado y acciones visibles mientras se desplaza el formulario de lugares internos. */
+#edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)){width:min(860px,100%)}
+#edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)) .editor-head{position:sticky;top:0;background:#fff;z-index:5;border-radius:12px 12px 0 0}
+#edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)) .form-actions{position:sticky;bottom:0;background:#fff;z-index:5;border-radius:0 0 12px 12px}
+
+/* UI13.26 | Marco y límites de desplazamiento de los cinco portales.
+ * El documento no se desplaza. El contenido central termina en su pie real.
+ * Las tablas y formularios con scroll local conservan sus controles.
+ * No se aplica a acceso público, recuperación, activación ni impresión. */
+@media screen {
+  body.sgcc-portal { margin:0; overflow:hidden; }
+  .sgcc-portal #app.layout {
+    height:100vh; height:100dvh; min-height:0;
+    grid-template-rows:minmax(0,1fr);
+  }
+  .sgcc-portal #app > .sidebar { height:100%; min-height:0; }
+  .sgcc-portal #app > .sidebar > .navigation { min-height:0; overscroll-behavior:contain; }
+  .sgcc-portal #app > .sidebar > :is(.brand,.sidebar-bottom) { flex-shrink:0; }
+  .sgcc-portal #app > .main {
+    position:relative; min-height:0; min-width:0;
+    overflow:auto; overscroll-behavior:contain;
+    display:flex; flex-direction:column;
+  }
+  .sgcc-portal .main > .topbar { flex:0 0 auto; }
+  .sgcc-portal .main > .page-content {
+    display:flex; flex-direction:column; flex:1 0 auto;
+    width:100%; min-width:0; margin:0 auto; padding-bottom:20px;
+  }
+  .sgcc-portal #page-body { flex:1 0 auto; min-width:0; }
+  .sgcc-portal .real-footer { margin:18px 0 0; }
+  .sgcc-portal .modal-mask .editor { overscroll-behavior:contain; }
+  .sgcc-portal .modal-mask:not(.hidden) { overflow:auto; overscroll-behavior:contain; }
+  @media (max-width:900px) {
+    .sgcc-portal #app > .sidebar { height:100vh; height:100dvh; }
+  }
+}
+
+/* UI13.36 | Los elementos del menú son enlaces HTML reales. */
+a.nav-link{text-decoration:none;box-sizing:border-box}

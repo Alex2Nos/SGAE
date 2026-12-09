@@ -1,0 +1,92 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: altas cuentas. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: compartido/altas-cuentas#ventana-1, compartido/altas-cuentas#ventana-2, compartido/altas-cuentas#padron-1, compartido/altas-cuentas#fragmento-1, compartido/altas-cuentas#fragmento-2.
+  Identificadores de ejemplo: sgcc-ventana-form, sgcc-ven-inicio, sgcc-ven-fin, sgcc-ven-habilitado, sgcc-credenciales-cierre.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de compartido/altas-cuentas.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#ventana-1 --><div class="panel"><div class="detail">Consultando apertura…</div></div><!-- SGCC:fin compartido/altas-cuentas#ventana-1 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#ventana-2 --><div class="panel"><div class="panel-head"><h2>Periodo único de inscripción y activación</h2></div><div class="detail">
+      <p class="ghost-note"><strong>Estado actual:</strong> {{sgcc_0}}. Solo puede existir una ventana configurada a la vez.</p>
+      <form id="sgcc-ventana-form" class="sgcc-altas-grid">
+        <label>Fecha inicial <input type="date" id="sgcc-ven-inicio" value="{{sgcc_1}}" required></label>
+        <label>Fecha final <input type="date" id="sgcc-ven-fin" value="{{sgcc_2}}" required></label>
+        <label class="sgcc-altas-checkbox"><input type="checkbox" id="sgcc-ven-habilitado" {{sgcc_3}}> Habilitar inscripción ordinaria en esas fechas</label>
+        <div><button class="btn btn-primary" type="submit">Guardar apertura o cierre</button></div>
+      </form><p class="hint">La ventana habilita la inscripción presencial de nuevo ingreso. Al cerrarla, genera las credenciales de los inscritos. Los grupos deben estar activos, publicados y con cupo.</p>
+      <div><button class="btn btn-primary" id="sgcc-credenciales-cierre" {{sgcc_4}}>Generar contraseñas de inscritos</button></div><p class="hint">Entrega presencial. Se emiten hasta 25 por operación, no se regeneran cuentas existentes.</p><div id="sgcc-credenciales-salida" aria-live="polite"></div>
+    </div></div><!-- SGCC:fin compartido/altas-cuentas#ventana-2 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#padron-1 --><div class="panel"><div class="panel-head"><h2>Padrón institucional · inscripciones ordinarias</h2></div>
+    <div class="detail">
+      <p>Importa hasta 1,500 registros por lote. Usa CSV UTF-8 con Matricula o NoControl. Importa solamente datos contrastados con Admisiones/Servicios Escolares. Los aspirantes de primer semestre del periodo actual podrán inscribirse presencialmente sin contraseña durante la ventana autorizada. Después del cierre, Jefatura podrá emitir las credenciales de los inscritos.</p>
+      <p class="ghost-note"><strong>Campos:</strong> Matricula, Nombres, ApellidoPaterno, ApellidoMaterno, Correo, Carrera, Genero, Turno, Semestre, PeriodoIngreso y Situacion. Para estudiantes de continuidad nuevos en el padrón, indica el periodo de ingreso oficial. Los apellidos y género son opcionales. <strong>Matricula, Nombres, Correo, Carrera, Turno y Semestre</strong> son obligatorios.</p>
+      <div class="tool-row"><button type="button" class="btn btn-line" id="sgcc-padron-plantilla">Plantilla padrón institucional</button>
+        <input id="sgcc-padron-archivo" type="file" accept=".csv,text/csv,text/plain" aria-label="Seleccionar padrón institucional CSV">
+        <button type="button" id="sgcc-padron-previa-btn" class="btn btn-primary">1. Previsualizar padrón</button>
+        <button type="button" id="sgcc-padron-confirmar" class="btn btn-primary" disabled>2. Autorizar padrón</button></div>
+      <div class="tool-row"><button type="button" id="sgcc-padron-consultar" class="btn btn-line">Consultar padrón y cuentas</button><button type="button" id="sgcc-padron-exportar" class="btn btn-line">Exportar padrón completo CSV</button></div>
+      <div id="sgcc-padron-cuentas"></div>
+      <div class="sgcc-altas-resultado" id="sgcc-padron-resultado" role="status">Ningún archivo seleccionado.</div>
+    </div></div><!-- SGCC:fin compartido/altas-cuentas#padron-1 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-1 --><p>{{sgcc_0}} registros de padrón · {{sgcc_1}} cuentas activas.</p><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Nombre</th><th>Cuenta</th><th>Situación académica</th></tr></thead><tbody>{{sgcc_2}}</tbody></table></div><!-- SGCC:fin compartido/altas-cuentas#fragmento-1 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-2 --><h3>Vista previa SQL: {{sgcc_0}} aspirantes (sin guardar)</h3>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Nombres y apellidos</th><th>Correo autorizado</th><th>Carrera</th><th>Turno</th><th>Semestre</th></tr></thead><tbody>
+          {{sgcc_1}}
+          </tbody></table></div><p class="hint">Confirma únicamente si las matrículas, nombres y correos fueron verificados con el padrón oficial.</p><!-- SGCC:fin compartido/altas-cuentas#fragmento-2 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-3 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td></tr><!-- SGCC:fin compartido/altas-cuentas#fragmento-3 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#importar-1 --><div class="panel"><div class="panel-head"><h2>Alta masiva administrativa (contingencia)</h2></div>
+    <div class="detail">
+      <p>Guarda el archivo de Excel como <strong>CSV UTF-8</strong>. Campos requeridos: <strong>NoControl, Nombres</strong>. Para cambiar una matrícula existente, indica además <strong>MatriculaAnterior</strong>. Apellidos opcionales (NULL). Carrera, género, turno y periodo deben existir y estar activos en SQL Server; los nombres de turno pueden ser Matutino/Vespertino o M/V. Los registros existentes conservan su información anterior.</p>
+      <p class="ghost-note"><strong>Seguridad:</strong> el sistema conservará las cuentas ya activas. Creará cuentas inactivas con un código único para cada estudiante nuevo. Los códigos solo se entregan una vez a Jefatura.</p>
+      <div class="tool-row"><button class="btn btn-line" type="button" id="sgcc-plantilla">Descargar plantilla CSV</button>
+         <input type="file" id="sgcc-csv" accept=".csv,text/csv,text/plain" aria-label="Seleccionar CSV de estudiantes">
+         <button class="btn btn-primary" id="sgcc-previsualizar" type="button">1. Validar archivo</button>
+         <button class="btn btn-primary" id="sgcc-aplicar" type="button" disabled>2. Confirmar importación</button></div>
+      <div id="sgcc-previa" class="sgcc-altas-resultado" role="status">No se ha seleccionado un archivo.</div>
+    </div></div><!-- SGCC:fin compartido/altas-cuentas#importar-1 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#importar-2 --><div id="sgcc-padron-importador" style="margin-bottom:24px"></div><!-- SGCC:fin compartido/altas-cuentas#importar-2 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#importar-3 --><details style="margin-top:24px"><summary>Conciliación histórica de expedientes provisionales</summary><div id="sgcc-oficial-importador"></div></details><!-- SGCC:fin compartido/altas-cuentas#importar-3 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-4 --><h3>Vista previa · {{sgcc_0}} estudiantes (sin guardar)</h3>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th>Fila</th><th>NoControl</th><th>Matrícula anterior</th><th>Nombre</th><th>Carrera</th><th>Género</th><th>Turno</th><th>Periodo</th><th>Semestre</th><th>Situación</th><th>Acción</th></tr></thead><tbody>
+          {{sgcc_1}}
+          </tbody></table></div><p class="hint">Comprueba nombres, matrícula anterior, NoControl y catálogos antes de confirmar. Los datos de expedientes existentes no se sobrescriben.</p><!-- SGCC:fin compartido/altas-cuentas#fragmento-4 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-5 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td>{{sgcc_6}}</td><td>{{sgcc_7}}</td><td>{{sgcc_8}}</td><td>{{sgcc_9}}</td><td>{{sgcc_10}}</td></tr><!-- SGCC:fin compartido/altas-cuentas#fragmento-5 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-6 --><h3>Importación completada</h3><p>{{sgcc_0}} estudiantes nuevos · {{sgcc_1}} matrículas actualizadas · {{sgcc_2}} registros existentes.</p>
+          <p class="ghost-note"><strong>Se descargó automáticamente el comprobante con códigos de activación.</strong> Protégelo y entrégalo personalmente mediante un canal institucional seguro. No lo subas a carpetas públicas.</p>
+          <p>Los códigos no se vuelven a mostrar por consulta y se regeneran si Jefatura reimporta una cuenta pendiente.</p><!-- SGCC:fin compartido/altas-cuentas#fragmento-6 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#noControl-1 --><div class="panel"><div class="panel-head"><h2>Transición de matrícula o usuario provisional a NoControl oficial</h2></div>
+      <div class="detail">
+        <p>La conciliación conserva expedientes provisionales históricos. <strong>La inscripción ordinaria requiere NoControl oficial y expediente activo.</strong> Al cerrar el periodo, SGCC cambia el acceso a su <strong>NoControl</strong>, solamente si se cargó la equivalencia oficial de Servicios Escolares. Se conservan contraseña, expediente y constancias.</p>
+        <p class="ghost-note"><strong>Archivo:</strong> Matricula;NoControl. En Matricula coloca la matrícula previa o el identificador REG-... que generó SGCC. NoControl debe tener ocho dígitos oficiales, únicos. Puedes cargar hasta 200 equivalencias por archivo. <strong>No se generarán números ficticios.</strong></p>
+        <div class="tool-row">
+          <button class="btn btn-line" id="sgcc-nc-plantilla" type="button">Descargar plantilla NoControl</button>
+          <input type="file" id="sgcc-nc-csv" accept=".csv,text/csv,text/plain" aria-label="Cargar relación oficial del alumno provisional a NoControl">
+          <button class="btn btn-primary" type="button" id="sgcc-nc-validar">1. Verificar equivalencias</button>
+          <button class="btn btn-primary" type="button" id="sgcc-nc-cargar" disabled>2. Guardar equivalencias</button>
+          <button class="btn btn-line" type="button" id="sgcc-nc-aplicar">Aplicar NoControl (7 días después del cierre)</button>
+        </div>
+        <div class="sgcc-altas-resultado" id="sgcc-nc-resultados" role="status">No se ha validado ninguna relación oficial.</div>
+        <div id="sgcc-nc-estado" class="detail" style="margin-top:14px"></div>
+      </div></div><!-- SGCC:fin compartido/altas-cuentas#noControl-1 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#estado-1 --><p class="ghost-note">Revisa estos casos con Servicios Escolares y el expediente original. Para reintentar, corrige la causa y carga nuevamente la misma equivalencia:</p><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>NoControl</th><th>Estado</th></tr></thead><tbody>{{sgcc_0}}</tbody></table></div><!-- SGCC:fin compartido/altas-cuentas#estado-1 -->
+
+<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-7 --><h3>Equivalencias oficiales: {{sgcc_0}} (sin guardar)</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula o usuario provisional</th><th>NoControl oficial</th><th>Comprobación</th></tr></thead><tbody>{{sgcc_1}}</tbody></table></div><!-- SGCC:fin compartido/altas-cuentas#fragmento-7 -->

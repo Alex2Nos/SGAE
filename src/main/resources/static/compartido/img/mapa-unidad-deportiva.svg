@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="1135" viewBox="0 0 1170 1135" role="img" aria-labelledby="title desc">
+  <title id="title">Unidad Deportiva ITCH</title>
+  <desc id="desc">Redibujo vectorial del plano proporcionado. Sin rutas fijas. Domo como un solo recinto con dos zonas interiores esquemáticas, dos canchas con marcas de básquetbol, campo de béisbol y pista alrededor del campo de fútbol. Se asume que las dos zonas de vóleibol están dentro del domo y que el estacionamiento se ubica del lado de Av. de los Cien Metros. Los números UD son claves de referencia del SGCC.</desc>
+  <!-- UI13.4: coordenadas redibujadas sobre el plano original. No mover las instalaciones sin recalibrar config.js.
+       Las líneas azules de navegación se generan en JavaScript, no en este dibujo. Los colores son ilustrativos. -->
+  <defs>
+    <linearGradient id="grass" x2="0.9" y2="1"><stop stop-color="#dbe9ce"/><stop offset="1" stop-color="#c4dcb5"/></linearGradient>
+    <pattern id="turf" width="68" height="68" patternUnits="userSpaceOnUse"><rect width="68" height="68" fill="#83b66b"/><rect width="34" height="68" fill="#8fc077"/></pattern>
+    <g id="tree"><circle r="12" fill="#67985b"/><circle cx="-3" cy="-3" r="7" fill="#8fbd7a"/><circle r="12" fill="none" stroke="#53834c" stroke-width="1.5"/></g>
+  </defs>
+  <rect width="1170" height="1135" fill="#f5f7f8"/>
+  <!-- Calles perimetrales: misma orientación y geometría del plano, sin añadir intersecciones. -->
+  <path d="M0 0H1170V1135H0Z" fill="#e6e9ec"/>
+  <path d="M36 24L403 83L512 178L512 132L930 198L977 207L977 171L1105 196L1105 1098Q1105 1123 1080 1119L36 950Z" fill="url(#grass)" stroke="#648862" stroke-width="2.5"/>
+  <path d="M36 24L403 83M457 90L930 166M977 171L1105 196M36 24V950L1080 1119Q1105 1123 1105 1098V196" stroke="#fff" stroke-width="2.5" fill="none"/>
+  <g fill="#52616c" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3" text-anchor="middle">
+    <text transform="translate(625 80) rotate(10)">AV. DE LOS CIEN METROS</text>
+    <text transform="translate(21 490) rotate(-90)">CALLE FUTURA</text>
+    <text transform="translate(1140 640) rotate(-90)">AV. INSURGENTES</text>
+    <text transform="translate(560 1059) rotate(9)">AV. DEL MAGISTERIO</text>
+  </g>
+  <!-- Campo de béisbol: contorno curvo, diamante y franja existente. -->
+  <path d="M165 45C5 190 5 410 165 557L242 557L430 349Q472 304 430 245L257 60Z" fill="#b1c89b" stroke="#557f50" stroke-width="2.5"/>
+  <path d="M165 45C5 190 5 410 165 557L348 357L398 300L348 245Z" fill="url(#turf)" stroke="#f6faef" stroke-width="2"/>
+  <path d="M317 210C225 245 225 355 317 392L398 300Z" fill="#d7ad7b" stroke="#f5e3c9" stroke-width="2"/>
+  <path d="M348 245L398 300L348 357L299 300Z" fill="#8db979" stroke="#fff" stroke-width="2"/>
+  <g fill="#fff"><rect x="343" y="240" width="10" height="10" transform="rotate(45 348 245)"/><rect x="393" y="295" width="10" height="10" transform="rotate(45 398 300)"/><rect x="343" y="352" width="10" height="10" transform="rotate(45 348 357)"/><rect x="294" y="295" width="10" height="10" transform="rotate(45 299 300)"/></g>
+  <!-- Andadores identificables en el plano. El hueco de la parte superior es solo una referencia de acceso, por confirmar. -->
+  <path d="M403 83L512 178L556 178V225H512L430 248L440 260L512 238H556Q565 321 515 373L356 546H382L478 443H607V429H491Q552 367 569 321H606V307H572V239H606V225H574V178H606V145L584 141V178H556V140L512 132V178L457 90Z" fill="#f3eee2" stroke="#aeb6aa" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Edificaciones sin identificación y domo: no se inventa su uso. -->
+  <g fill="#d9e2e8" stroke="#8599a7" stroke-width="2"><path d="M512 132L556 140V178H512Z"/><path d="M574 178H606V225H574Z"/><rect x="330" y="546" width="54" height="31" rx="1"/><rect x="339" y="555" width="10" height="22" fill="#f5f7f8"/><rect x="365" y="555" width="10" height="22" fill="#f5f7f8"/></g>
+  <!-- UI13.8: un solo recinto techado, en vista esquemática interior. Se conserva la huella
+       606,225,68,94 del plano. Las líneas de las dos zonas son orientativas, no medidas oficiales. -->
+  <g id="domo-recinto">
+    <rect x="606" y="225" width="68" height="94" rx="5" fill="#365b71" stroke="#27465a" stroke-width="2.5"/>
+    <rect x="611" y="230" width="58" height="84" rx="3" fill="#a9cbd1" stroke="#dcebef" stroke-width="1.5"/>
+    <g fill="#80acb7" stroke="#edf6f7" stroke-width="1.4" stroke-dasharray="4 2">
+      <rect x="616" y="234" width="48" height="32" rx="2"/>
+      <rect x="616" y="278" width="48" height="32" rx="2"/>
+    </g>
+    <!-- Marca esquemática de red, sin representar muros divisorios. -->
+    <path d="M640 234V266M640 278V310" stroke="#f8ffff" stroke-width="1.5"/>
+    <path d="M612 272H668" stroke="#5e8b99" stroke-width="1" stroke-dasharray="3 3"/>
+  </g>
+  <rect x="501" y="114" width="85" height="20" rx="2" fill="#d8dde2" stroke="#8291a0" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="544" y="128" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#446077">ESTAC.</text>
+  <!-- Dos canchas con las marcas de básquetbol visibles en el plano; numeración de referencia, no oficial. -->
+  <g stroke="#f4f7fa" stroke-width="1.6" fill="none">
+    <rect x="606" y="319" width="98" height="124" rx="2" fill="#b0bfc8" stroke="#718493"/>
+    <rect x="609" y="324" width="92" height="50" fill="#7396a7"/><path d="M655 324V374M609 338L629 343V355L609 360M701 338L681 343V355L701 360"/><circle cx="655" cy="349" r="6"/><path d="M629 338Q644 349 629 360M681 338Q666 349 681 360"/>
+    <rect x="609" y="388" width="92" height="50" fill="#7396a7"/><path d="M655 388V438M609 402L629 407V419L609 424M701 402L681 407V419L701 424"/><circle cx="655" cy="413" r="6"/><path d="M629 402Q644 413 629 424M681 402Q666 413 681 424"/>
+  </g>
+  <!-- Pista y campo de fútbol: posiciones y contornos según el plano. No se inventan carriles oficiales. -->
+  <path d="M165 582H434C573 624 594 785 496 860H554V891H69V860H104C5 785 26 624 165 582Z" fill="#c68d78" stroke="#a16f5f" stroke-width="2.5"/>
+  <path d="M165 592H431C554 632 574 780 483 860M165 602H431C540 643 560 778 468 860" stroke="#f5e1d7" stroke-width="1.5" fill="none"/>
+  <path d="M169 613H430C555 662 555 813 430 860H169C45 813 45 662 169 613Z" fill="url(#turf)" stroke="#f6f8ee" stroke-width="2.5"/>
+  <path d="M181 713H169V760H181M418 713H430V760H418" fill="none" stroke="#f8fcf2" stroke-width="2.5"/>
+  <path d="M69 860H554V891H69Z" fill="#d2dce3" stroke="#9eacb7" stroke-width="1.5"/>
+  <!-- Vegetación: únicamente posiciones reconocibles del plano, sin inventar andadores. -->
+  <g><use href="#tree" x="515" y="196"/><use href="#tree" x="525" y="255"/><use href="#tree" x="905" y="253"/><use href="#tree" x="972" y="250"/><use href="#tree" x="942" y="282"/><use href="#tree" x="897" y="380"/><use href="#tree" x="872" y="407"/><use href="#tree" x="920" y="521"/><use href="#tree" x="987" y="645"/><use href="#tree" x="922" y="715"/><use href="#tree" x="956" y="768"/><use href="#tree" x="886" y="790"/></g>
+  <!-- Rótulos, no pines ni rutas fijas. UI13.6: se añaden las subzonas de vóleibol dentro del domo y el estacionamiento junto a Av. de los Cien Metros, como guía provisional sugerida por el usuario. -->
+  <g font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#234c3e" font-size="23">
+    <text x="159" y="165">UD-01 · CAMPO DE</text><text x="159" y="192">BÉISBOL</text>
+    <text x="300" y="690">UD-02 · FÚTBOL</text>
+    <text x="300" y="884" fill="#465d6b" font-size="18">UD-03 · PISTA DE ATLETISMO</text>
+  </g>
+  <g font-family="Arial,sans-serif" font-weight="700" fill="#244661" font-size="18" stroke="none">
+    <!-- UI13.8: un único rótulo jerárquico, para no confundir las subzonas con otros edificios. -->
+    <path d="M594 271H606M674 271H716" stroke="#365b71" stroke-width="2" fill="none"/>
+    <g id="domo-directorio">
+      <rect x="719" y="219" width="290" height="104" rx="8" fill="#f0f6ee" stroke="#8da8ae" stroke-width="1.4"/>
+      <rect x="719" y="219" width="290" height="34" rx="8" fill="#365b71"/>
+      <path d="M719 245H1009V253H719Z" fill="#365b71"/>
+      <text x="731" y="242" fill="#ffffff" font-size="19">UD-04 · DOMO*</text>
+      <text x="995" y="241" fill="#d8e9e9" font-size="12" text-anchor="end">TECHADO</text>
+      <path d="M736 265V307M736 271H747M736 298H747" stroke="#7396a7" stroke-width="1.6" fill="none"/>
+      <text x="755" y="277" font-size="16">UD-07 · VÓLEIBOL 1*</text>
+      <text x="755" y="304" font-size="16">UD-08 · VÓLEIBOL 2*</text>
+    </g>
+    <path d="M704 349H725M704 413H725" stroke="#7c95a8" stroke-width="1.5"/><rect x="729" y="334" width="263" height="29" rx="5" fill="#eef5e9"/><rect x="729" y="398" width="263" height="29" rx="5" fill="#eef5e9"/><text x="733" y="355">UD-05 · BÁSQUETBOL 1*</text><text x="733" y="419">UD-06 · BÁSQUETBOL 2*</text>
+    <path d="M508 136H604" stroke="#7c95a8" stroke-width="1.5"/><rect x="607" y="121" width="318" height="29" rx="5" fill="#eef5e9"/><text x="613" y="142">UD-09 · ESTACIONAMIENTO*</text>
+  </g>
+  <g font-family="Arial,sans-serif" fill="#4d6b50" text-anchor="middle"><text x="860" y="875" font-size="24" font-weight="700">UNIDAD DEPORTIVA</text><text x="860" y="904" font-size="17">ITCH · Plano de referencia</text><text x="860" y="930" font-size="13">*Ubicaciones y numeración provisionales</text></g>
+</svg>

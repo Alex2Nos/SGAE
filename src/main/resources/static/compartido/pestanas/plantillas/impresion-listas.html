@@ -1,0 +1,46 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: impresion listas. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: compartido/impresion-listas#abrir-1, compartido/impresion-listas#fragmento-1, compartido/impresion-listas#fragmento-2, compartido/impresion-listas#fragmento-3, compartido/impresion-listas#fragmento-4.
+  Identificadores de ejemplo: sdl-periodo, sdl-seccion, sdl-texto, sdl-grupos, sdl-vigentes.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de compartido/impresion-listas.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla compartido/impresion-listas#abrir-1 --><form method="dialog" novalidate>
+      <div class="sdl-head"><h2>Imprimir listas por sección</h2><button type="button" class="btn btn-line btn-small" data-cerrar>Cerrar ×</button></div>
+      <p class="hint">1) Filtra por periodo, sección o texto. 2) Marca los grupos (puedes elegir varios de cada sección). 3) Imprime: cada sección empieza en hoja nueva, en vertical.</p>
+      <div class="sdl-filtros">
+        <label>Periodo<select id="sdl-periodo"><option value="">Todos</option>{{sgcc_0}}</select></label>
+        <label>Sección<select id="sdl-seccion"><option value="">Todas</option></select></label>
+        <label class="sdl-buscar">Buscar grupo<input id="sdl-texto" type="search" placeholder="Actividad, grupo, turno o docente"></label>
+      </div>
+      <div id="sdl-grupos" class="sdl-grupos" aria-live="polite"></div>
+      <div class="sdl-opciones">
+        <label><input type="checkbox" id="sdl-vigentes" checked> Solo inscripciones vigentes</label>
+        <label><input type="checkbox" id="sdl-firma" checked> Agregar columna de firma</label>
+      </div>
+      <div id="sdl-error" class="notice error hidden" role="alert"></div>
+      <div class="sdl-acciones"><span id="sdl-cuenta" class="hint"></span><button type="button" class="btn btn-line" data-cerrar>Cancelar</button><button type="submit" class="btn btn-primary" id="sdl-imprimir">Imprimir</button></div>
+    </form><!-- SGCC:fin compartido/impresion-listas#abrir-1 -->
+
+<!-- SGCC:plantilla compartido/impresion-listas#fragmento-1 -->
+        <fieldset class="sdl-seccion"><legend><label><input type="checkbox" data-toda="{{sgcc_0}}"> {{sgcc_1}} <span class="hint">({{sgcc_2}} grupo(s))</span></label></legend>
+        {{sgcc_3}}
+        </fieldset><!-- SGCC:fin compartido/impresion-listas#fragmento-1 -->
+
+<!-- SGCC:plantilla compartido/impresion-listas#fragmento-2 --><label class="sdl-grupo"><input type="checkbox" value="{{sgcc_0}}" {{sgcc_1}}>
+          <span><strong>{{sgcc_2}}</strong> · {{sgcc_3}}<small>{{sgcc_4}}</small></span></label><!-- SGCC:fin compartido/impresion-listas#fragmento-2 -->
+
+<!-- SGCC:plantilla compartido/impresion-listas#fragmento-3 -->
+      <section class="lista-impresion-seccion"><header><h1>{{sgcc_0}}</h1><p>TecNM Campus Chetumal · Actividades Extraescolares · {{sgcc_1}} · {{sgcc_2}}</p></header>
+      {{sgcc_3}}</section><!-- SGCC:fin compartido/impresion-listas#fragmento-3 -->
+
+<!-- SGCC:plantilla compartido/impresion-listas#fragmento-4 --><div class="lista-impresion-grupo"><h2>{{sgcc_0}} · {{sgcc_1}}</h2>
+          <p>{{sgcc_2}} · {{sgcc_3}} estudiante(s)</p>
+          <table><thead><tr><th>No.</th><th>Matrícula</th><th>Estudiante</th>{{sgcc_4}}<th>Estado</th>{{sgcc_5}}</tr></thead>
+          <tbody>{{sgcc_6}}</tbody></table></div><!-- SGCC:fin compartido/impresion-listas#fragmento-4 -->

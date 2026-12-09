@@ -1,0 +1,30 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: creditos gestion. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/compartido/pestanas/plantillas/creditos-gestion.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: compartido/creditos-gestion#render-1, compartido/creditos-gestion#cargar-1, compartido/creditos-gestion#cargar-2, compartido/creditos-gestion#fragmento-1, compartido/creditos-gestion#fragmento-2.
+  Identificadores de ejemplo: creditos-buscar, creditos-q, creditos-regla, creditos-mensaje, creditos-tabla.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de compartido/creditos-gestion.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla compartido/creditos-gestion#render-1 --><div class="panel"><h2>{{sgcc_0}}</h2><p>Dos actividades aprobadas de periodos distintos por crédito. Máximo dos créditos; una actividad por semestre. Las constancias antiguas se concilian sin cambiar el folio.</p><form id="creditos-buscar" class="tool-row"><label for="creditos-q">Matrícula o nombre</label><input id="creditos-q" maxlength="100"><button class="btn btn-primary">Buscar</button></form><div id="creditos-regla"></div><div id="creditos-mensaje" role="status"></div><div id="creditos-tabla"></div></div><!-- SGCC:fin compartido/creditos-gestion#render-1 -->
+
+<!-- SGCC:plantilla compartido/creditos-gestion#cargar-1 --><button type="button" class="btn btn-line" id="creditos-cambiar-regla">Cambiar regla para nuevas acreditaciones</button><!-- SGCC:fin compartido/creditos-gestion#cargar-1 -->
+
+<!-- SGCC:plantilla compartido/creditos-gestion#cargar-2 --><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Avance</th><th>Seguimiento</th><th>Acción</th></tr></thead><tbody>{{sgcc_0}}</tbody></table></div><div class="tool-row"><button class="btn btn-line" id="creditos-prev" {{sgcc_1}}>Anterior</button><span>Página {{sgcc_2}} · {{sgcc_3}} estudiantes</span><button class="btn btn-line" id="creditos-next" {{sgcc_4}}>Siguiente</button></div><div id="creditos-conciliacion"></div><!-- SGCC:fin compartido/creditos-gestion#cargar-2 -->
+
+<!-- SGCC:plantilla compartido/creditos-gestion#fragmento-1 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>En revisión</td><td>Libro de créditos inconsistente. Solicita revisión institucional.</td><td>—</td></tr><!-- SGCC:fin compartido/creditos-gestion#fragmento-1 -->
+
+<!-- SGCC:plantilla compartido/creditos-gestion#fragmento-2 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}/2 créditos · {{sgcc_3}} aprobaciones totales · {{sgcc_4}} crédito(s) elegible(s)</td><td>{{sgcc_5}}<details><summary>Evidencias e historial</summary>{{sgcc_6}}{{sgcc_7}}{{sgcc_8}}{{sgcc_9}}{{sgcc_10}}</details></td><td>{{sgcc_11}}</td></tr><!-- SGCC:fin compartido/creditos-gestion#fragmento-2 -->
+
+<!-- SGCC:plantilla compartido/creditos-gestion#fragmento-3 --><button type="button" class="btn btn-line" data-conciliar="{{sgcc_0}}">Conciliar histórica</button><!-- SGCC:fin compartido/creditos-gestion#fragmento-3 -->
+
+<!-- SGCC:plantilla compartido/creditos-gestion#fragmento-4 --><button type="button" class="btn btn-primary" data-acreditar="{{sgcc_0}}">Validar siguiente crédito</button><!-- SGCC:fin compartido/creditos-gestion#fragmento-4 -->
+
+<!-- SGCC:plantilla compartido/creditos-gestion#fragmento-5 --><h3>Relacionar constancia anterior: {{sgcc_0}}</h3><form id="credito-conciliar-form"><label>Constancia anterior<select required name="historica">{{sgcc_1}}</select></label>{{sgcc_2}}<button class="btn btn-primary">Confirmar relación histórica</button></form><!-- SGCC:fin compartido/creditos-gestion#fragmento-5 -->
+
+<!-- SGCC:plantilla compartido/creditos-gestion#fragmento-6 --><label>Evidencia {{sgcc_0}}<select required name="ev{{sgcc_1}}"><option value="">Seleccionar</option>{{sgcc_2}}</select></label><!-- SGCC:fin compartido/creditos-gestion#fragmento-6 -->

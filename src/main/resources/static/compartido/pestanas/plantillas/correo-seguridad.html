@@ -1,0 +1,39 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: correo seguridad. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: compartido/correo-seguridad#render-1, compartido/correo-seguridad#render-2, compartido/correo-seguridad#recordarVerificacion-1, compartido/correo-seguridad#fragmento-1.
+  Identificadores de ejemplo: sgcc-correo-titulo, sgcc-correo-actual, sgcc-correo-estado, sgcc-correo-configurar, sgcc-correo-nuevo.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de compartido/correo-seguridad.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla compartido/correo-seguridad#render-1 --><div class="panel" style="padding:18px"><h2>Correo verificado y recuperación</h2><p>Consultando tu correo…</p></div><!-- SGCC:fin compartido/correo-seguridad#render-1 -->
+
+<!-- SGCC:plantilla compartido/correo-seguridad#render-2 --><section class="panel" aria-labelledby="sgcc-correo-titulo">
+      <div class="panel-head"><h2 id="sgcc-correo-titulo">Correo verificado y recuperación</h2></div>
+      <div style="padding:18px 20px">
+        <p><strong>Correo asociado:</strong> <span id="sgcc-correo-actual">{{sgcc_0}}</span></p>
+        <p id="sgcc-correo-estado" class="{{sgcc_1}}">{{sgcc_2}}</p>
+        <p class="hint">Para asociar o cambiar un correo se requiere tu contraseña actual. Enviaremos un código de 6 dígitos válido durante 10 minutos. El correo verificado no reemplaza la comprobación institucional de identidad.</p>
+        <form id="sgcc-correo-configurar" class="form-grid" autocomplete="off">
+          <div class="field"><label for="sgcc-correo-nuevo">Correo electrónico de recuperación</label>
+            <input id="sgcc-correo-nuevo" type="email" maxlength="180" required autocomplete="email" value="{{sgcc_3}}"></div>
+          <div class="field"><label for="sgcc-correo-clave">Contraseña actual</label>
+            <input id="sgcc-correo-clave" type="password" required autocomplete="current-password"></div>
+          <div class="field full"><button class="btn btn-primary" type="submit">Enviar código de verificación</button></div>
+        </form>
+        <form id="sgcc-correo-confirmar" class="form-grid" autocomplete="off" style="margin-top:14px">
+          <div class="field"><label for="sgcc-correo-codigo">Código recibido</label>
+            <input id="sgcc-correo-codigo" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" placeholder="6 dígitos" required></div>
+          <div class="field" style="align-self:end"><button class="btn btn-secondary" type="submit">Confirmar mi correo</button></div>
+        </form>
+        <p role="status" id="sgcc-correo-mensaje" aria-live="polite"></p>
+      </div></section><!-- SGCC:fin compartido/correo-seguridad#render-2 -->
+
+<!-- SGCC:plantilla compartido/correo-seguridad#recordarVerificacion-1 --><div style="flex:1;min-width:190px"><strong>Verifica tu correo de recuperación</strong><div style="font-size:.9em;margin-top:4px">Confirma personalmente tu correo para poder restablecer tu contraseña si la olvidas.</div></div><button class="btn btn-primary" type="button">Verificar mi correo</button><!-- SGCC:fin compartido/correo-seguridad#recordarVerificacion-1 -->
+
+<!-- SGCC:plantilla compartido/correo-seguridad#fragmento-1 --><div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button type="button" class="btn btn-secondary">Cerrar</button></div><div></div><!-- SGCC:fin compartido/correo-seguridad#fragmento-1 -->

@@ -1,0 +1,118 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Componentes compartidos: responsivo. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/compartido/css/responsivo.css
+ * Ejemplos de selectores reales: body.sgcc-portal, .sgcc-portal #app:not(.sidebar-hidden), .sgcc-portal #app > .main > .page-content, .sgcc-portal .topbar, .sgcc-portal .topbar > div.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+/* SGCC UI13.27 — reglas fluidas de pantalla, cargadas después de estilos locales.
+ * No alterar reglas de impresión ni ocultar datos/acciones de tablas.
+ * El scroll vertical del portal pertenece a .main (UI13.26).
+ */
+@media screen {
+  body.sgcc-portal { overflow-wrap:anywhere; }
+  .sgcc-portal #app:not(.sidebar-hidden) { grid-template-columns:clamp(220px,18vw,260px) minmax(0,1fr); }
+  .sgcc-portal #app > .main > .page-content { max-width:none; padding-inline:clamp(12px,2.1vw,32px); padding-top:clamp(16px,2vw,30px); }
+  .sgcc-portal :is(.topbar,.page-head,.panel-head,.editor-head,.form-actions,.head-actions,.filters,.student-filterbar,.teacher-selector,.sec-toolbar,.sec-tools,.programa-grupo,.programa-categorias,.context-bar) { min-width:0; max-width:100%; gap:clamp(8px,1vw,14px); flex-wrap:wrap; }
+  .sgcc-portal .topbar { height:auto; min-height:66px; padding:12px clamp(12px,2.1vw,32px); flex-wrap:nowrap; }
+  .sgcc-portal .topbar > div { flex:1; }
+  .sgcc-portal #toggle-menu { flex:0 0 auto; white-space:nowrap; }
+  .sgcc-portal :is(.panel,.field,.metric,.gcard,.activity-card,.sec-panel,.editor,.sgcc-tabla-host,.programa-actividad,.programa-grupos) { min-width:0; max-width:100%; }
+  .sgcc-portal :is(.form-grid,.cards,.gcard-grid,.activity-grid,.sgcc-altas-grid,.sgcc-datos-grid,.sgcc-externos-filtros,.programa-controles,.sec-grid,.sec-kpis,.reporte-filtros,.form-row) > * { min-width:0; }
+  .sgcc-portal .cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); }
+  .sgcc-portal :is(.gcard-grid,.activity-grid) { grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); }
+  .sgcc-portal :is(.sgcc-altas-grid,.sgcc-datos-grid,.sgcc-externos-filtros,.programa-controles) { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+  .sgcc-portal :is(.form-row) { grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); }
+  .sgcc-portal :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { min-width:0; max-width:100%; }
+  .sgcc-portal :is(.table-scroll,.sgcc-tabla-host,.sec-table-wrap,.table-wrapper,.ui6-tabla-host) { max-width:100%; overflow-x:auto; }
+  /* UI13.28: los listados del cuerpo crecen con sus filas. El único scroll
+     vertical de la página es .main. Los diálogos y selectores mantienen sus límites.
+     position:relative impide que elementos sr-only de filas ocultas por el scroll
+     local generen overflow en .main (reproducido con drawUsers). */
+  .sgcc-portal #page-body :is(.table-scroll,.sgcc-tabla-host,.sec-table-wrap,.table-wrapper,.ui6-tabla-host,.ui6-tabla-contenedor) {
+    position:relative; height:auto; max-height:none; overflow-x:auto; overflow-y:hidden;
+  }
+  .sgcc-portal :is(.table-scroll,.sgcc-tabla-host,.sec-table-wrap,.table-wrapper,.icon-btn) { position:relative; }
+  .sgcc-portal .data-table .icon-btn { flex:0 0 auto; }
+  .sgcc-portal .data-table:not(.sgcc-tabla-apilada) > tbody > tr > :is(td,th) { padding-block:9px; }
+  /* Tres acciones de cuenta en una fila; no dejar que width:1% comprima
+     la columna. En tarjetas, el mismo grupo de botones puede saltar de línea. */
+  .sgcc-portal .tabla-cuentas:not(.sgcc-tabla-apilada) :is(th,td):last-child { width:132px; min-width:132px; }
+  .sgcc-portal .tabla-cuentas:not(.sgcc-tabla-apilada) .icon-row { flex-wrap:nowrap; }
+  .sgcc-portal .data-table:not(.sgcc-tabla-apilada) .icon-row { width:max-content; max-width:100%; }
+  .sgcc-portal .sgcc-tabla-apilada .icon-row { width:100%; flex-wrap:wrap; }
+  .sgcc-portal .data-table .icon-btn .sr-only { inset:0 auto auto 0; }
+  /* Encabezados no pegados a una caja de scroll que ya no tiene scroll vertical. */
+  .sgcc-portal #page-body .data-table > thead > tr > th { position:static; }
+  @media (pointer:coarse) {
+    .sgcc-portal .data-table .icon-btn { min-width:40px; min-height:40px; }
+    .sgcc-portal .tabla-cuentas:not(.sgcc-tabla-apilada) :is(th,td):last-child { width:160px; min-width:160px; }
+  }
+  .sgcc-portal .sec-panel table.sgcc-tabla-apilada { min-width:0; }
+  .sgcc-portal :is(.icon-row,.actividad-acciones,.grupos-acciones,.ui6-acciones) { min-width:0; flex-wrap:wrap; }
+  .sgcc-portal :is(.btn,button:not(.ud-selector-pin)) { overflow-wrap:anywhere; }
+  .sgcc-portal :is(.editor,.modal-mask) { min-width:0; }
+  .sgcc-portal .modal-mask { padding:clamp(8px,2vw,20px); }
+  .sgcc-portal .modal-mask .editor { max-width:100%; max-height:calc(100vh - 2 * clamp(8px,2vw,20px)); max-height:calc(100dvh - 2 * clamp(8px,2vw,20px)); }
+  .sgcc-portal :is(.editor-head,.form-grid,.form-actions) { padding-inline:clamp(12px,2vw,24px); }
+  .sgcc-portal :is(.editor-head,.form-actions) { background:#fff; }
+  .sgcc-portal .editor-head { position:sticky; top:0; z-index:4; }
+  .sgcc-portal img { max-width:100%; height:auto; }
+  /* Las hojas tienen su tamaño original al imprimir. En pantalla no se salen del contenedor. */
+  .sgcc-portal :is(.certificate-sheet,.sec-certificate) { max-width:100%; padding-inline:clamp(12px,4vw,48px); overflow-wrap:anywhere; }
+  @media (max-width:900px) {
+    .sgcc-portal #app:not(.sidebar-hidden) { grid-template-columns:minmax(0,1fr); }
+    .sgcc-portal #app > .sidebar { width:min(280px,85vw); }
+    .sgcc-portal #app.sidebar-hidden > .sidebar { display:flex; }
+    .sgcc-portal #app > .sidebar:not(.show) { visibility:hidden; }
+    .sgcc-portal #app > .sidebar.show { visibility:visible; }
+    .sgcc-portal .nav-link { min-height:44px; }
+    .sgcc-portal :is(.btn,.menu-btn) { min-height:40px; }
+    .sgcc-portal :is(.form-grid,.form-row,.sec-grid,.reporte-filtros) { grid-template-columns:minmax(0,1fr); }
+  }
+  @media (max-width:600px) {
+    .sgcc-portal .page-head h1 { font-size:clamp(20px,5vw,26px); }
+    .sgcc-portal :is(.panel-head,.panel-desc,.programa-ui5,.detail) { padding-inline:12px; }
+    .sgcc-portal :is(.filters,.student-filterbar,.sec-tools,.grupos-lista-filtros,.actividades-filtros,.tool-row) { width:100%; }
+    .sgcc-portal :is(.filters,.student-filterbar,.sec-tools,.grupos-lista-filtros,.actividades-filtros,.tool-row) :is(input:not([type=checkbox]):not([type=radio]),select) { flex:1 1 100%; width:100%; max-width:none; }
+    .sgcc-portal :is(.kv,.programa-tipos,.ud-selector-grid) { grid-template-columns:minmax(0,1fr); }
+    .sgcc-portal .kv { padding:12px; }
+    .sgcc-portal .programa-grupo { align-items:flex-start; }
+    .sgcc-portal .form-actions > .btn { flex:1 1 120px; min-height:44px; }
+    .sgcc-portal :is(.field,.form-grid,.teacher-selector) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; min-height:40px; }
+    .sgcc-portal .editor-head h2 { font-size:16px; flex:1 1 120px; }
+    .sgcc-portal .sgcc-datos-form label { min-width:0; }
+  }
+  @media (max-width:380px) {
+    .sgcc-portal :is(.cards,.sec-kpis,.sgcc-map-type-buttons,.ud-selector-list) { grid-template-columns:minmax(0,1fr); }
+    .sgcc-portal .topbar span { font-size:10px; }
+  }
+  @media (max-height:500px) {
+    .sgcc-portal #app > .sidebar { overflow-y:auto; }
+    .sgcc-portal #app > .sidebar > .navigation { flex:1 0 100px; }
+    .sgcc-portal .brand { padding-block:10px; }
+  }
+  /* Acceso público, matrícula, registro y recuperación. Scroll natural del documento. */
+  body.sgcc-acceso :is(.auth-screen,.auth-card,.auth-brand,.auth-brand > div,.content,.app-layout,.card,.field,.form-grid > *,.modal-body) { min-width:0; }
+  body.sgcc-acceso .auth-screen { min-height:100vh; min-height:100dvh; padding:clamp(12px,3vw,32px) clamp(10px,3vw,16px); }
+  body.sgcc-acceso :is(.auth-card,.modal-body,.content) { max-inline-size:100%; overflow-wrap:anywhere; }
+  body.sgcc-acceso .auth-card { max-width:420px; }
+  body.sgcc-acceso .auth-card-wide { max-width:720px; }
+  body.sgcc-acceso .modal-body { max-width:560px; max-height:calc(100dvh - 32px); }
+  body.sgcc-acceso .modal-body.modal-lg { max-width:900px; }
+  body.sgcc-acceso :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { min-width:0; max-width:100%; }
+  body.sgcc-acceso :is(.cards-grid,.kpi-grid) > * { min-width:0; }
+  body.sgcc-acceso .table-wrapper { max-width:100%; }
+  body.sgcc-acceso img { max-width:100%; height:auto; }
+  @media(max-width:640px) {
+    body.sgcc-acceso .auth-card { padding:clamp(12px,4vw,20px); }
+    body.sgcc-acceso .auth-brand { margin-bottom:16px; }
+    body.sgcc-acceso .modal-body { max-height:92vh; max-height:92dvh; }
+    body.sgcc-acceso :is(.form-grid,.inline-form,.info-list.compact) { grid-template-columns:minmax(0,1fr); }
+    body.sgcc-acceso .input-with-action > input { min-width:0; }
+    body.sgcc-acceso :is(.auth-card,.modal-body) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; }
+  }
+  body.sgcc-cuenta-simple { box-sizing:border-box; width:100%; max-width:650px; margin:clamp(12px,5vh,48px) auto; padding:clamp(10px,3vw,25px); overflow-wrap:anywhere; }
+  body.sgcc-cuenta-simple main { box-sizing:border-box; width:100%; margin:0 auto; padding:clamp(16px,4vw,30px); }
+  body.sgcc-cuenta-simple :is(input,button) { box-sizing:border-box; max-width:100%; min-height:44px; }
+}

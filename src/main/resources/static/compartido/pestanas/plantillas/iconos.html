@@ -1,0 +1,19 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: iconos. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/compartido/pestanas/plantillas/iconos.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: compartido/iconos#svg-1, compartido/iconos#boton-1, compartido/iconos#leyendaEstatus-1, compartido/iconos#leyendaSiglas-1.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de compartido/iconos.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla compartido/iconos#svg-1 --><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{sgcc_0}}</svg><!-- SGCC:fin compartido/iconos#svg-1 -->
+
+<!-- SGCC:plantilla compartido/iconos#boton-1 --><button type="button" class="icon-btn {{sgcc_0}}" data-sgcc-archivo="/compartido/js/iconos.js" data-sgcc-funcion="SGCCIconos.boton" data-sgcc-icono="{{sgcc_1}}" data-sgcc-editar="Texto de título en llamada a SGCCIconos.boton; evento en el JS que define data-act" {{sgcc_2}} title="{{sgcc_3}}" aria-label="{{sgcc_4}}">{{sgcc_5}}<span class="sr-only">{{sgcc_6}}</span></button><!-- SGCC:fin compartido/iconos#boton-1 -->
+
+<!-- SGCC:plantilla compartido/iconos#leyendaEstatus-1 --><p class="hint icon-leyenda leyenda-estatus"><span class="estatus estatus-azul">Inscrito / Activo</span><span class="estatus estatus-verde">Acreditado</span><span class="estatus estatus-ambar">Pendiente</span><span class="estatus estatus-rojo">Cancelada / Baja</span><span class="estatus estatus-gris">No acreditado / Inactivo</span></p><!-- SGCC:fin compartido/iconos#leyendaEstatus-1 -->
+
+<!-- SGCC:plantilla compartido/iconos#leyendaSiglas-1 --><p class="hint icon-leyenda leyenda-siglas"><strong>{{sgcc_0}}:</strong>{{sgcc_1}}</p><!-- SGCC:fin compartido/iconos#leyendaSiglas-1 -->

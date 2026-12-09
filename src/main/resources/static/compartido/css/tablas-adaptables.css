@@ -1,0 +1,70 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Componentes compartidos: tablas adaptables. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/compartido/css/tablas-adaptables.css
+ * Ejemplos de selectores reales: .sgcc-tabla-host, table.data-table.sgcc-tabla-adaptable, table.data-table.sgcc-tabla-adaptable > thead > tr > th, table.data-table.sgcc-tabla-adaptable > tbody > tr > :is(td,th), table.data-table.sgcc-tabla-adaptable > tbody > tr:hover > td.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+/* UI7 | Diseño de tablas del portal basado en Grupos y cupos.
+ * Aquí se cambian colores, espaciado y comportamiento de TODOS los listados.
+ * El JS tablas-adaptables.js solo etiqueta celdas y decide cuándo apilar;
+ * no cambia datos, botones, filtros, permisos, exportaciones ni eventos.
+ * Las tablas de impresión conservan su propio formato.
+ */
+@media screen {
+  .sgcc-tabla-host { min-width:0; max-width:100%; }
+  table.data-table.sgcc-tabla-adaptable {
+    width:100%; min-width:0; max-width:100%; border-collapse:collapse;
+    table-layout:auto; white-space:normal; text-align:left;
+    overflow-wrap:anywhere; color:#344054;
+  }
+  table.data-table.sgcc-tabla-adaptable > thead > tr > th {
+    background:#f5f7fa; color:#5d6676; font-size:11px; font-weight:700;
+    line-height:1.4; padding:11px 12px; white-space:normal;
+    overflow-wrap:anywhere; border-bottom:1px solid #e5e9ef; min-width:0;
+  }
+  table.data-table.sgcc-tabla-adaptable > tbody > tr > :is(td,th) {
+    padding:12px; font-size:12px; line-height:1.5; vertical-align:middle;
+    white-space:normal; overflow-wrap:anywhere; min-width:0; max-width:none;
+    overflow:visible; text-overflow:clip; border-bottom:1px solid #edf0f4;
+  }
+  table.data-table.sgcc-tabla-adaptable > tbody > tr:hover > td {background:#fafcff}
+  .sgcc-tabla-adaptable :is(.icon-row,.actividad-acciones,.ui6-acciones) {
+    min-width:0; max-width:100%; flex-wrap:wrap; gap:5px;
+  }
+  .sgcc-tabla-adaptable :is(.btn,button,a,.chip,.tag,.estatus) {
+    max-width:100%; white-space:normal; overflow-wrap:anywhere;
+  }
+  .sgcc-tabla-adaptable :is(input,select,textarea) {min-width:0;max-width:100%;box-sizing:border-box}
+  .sgcc-tabla-adaptable :is(.hint,.sub,.muted) {overflow-wrap:anywhere;white-space:normal}
+  .sgcc-tabla-adaptable [hidden] {display:none!important}
+  /* Modo por registros: mismos nodos TR/TD, mismos controles, encabezados
+     accesibles y etiquetas visibles. No se ocultan columnas ni se clonan botones. */
+  table.data-table.sgcc-tabla-adaptable.sgcc-tabla-apilada {display:block;position:relative}
+  .sgcc-tabla-apilada > thead {
+    position:absolute!important; width:1px!important; height:1px!important;
+    overflow:hidden!important; clip-path:inset(50%); padding:0!important;
+  }
+  .sgcc-tabla-apilada > tbody {display:block;width:100%;min-width:0}
+  table.data-table.sgcc-tabla-adaptable.sgcc-tabla-apilada > tbody > tr {
+    display:grid; grid-template-columns:repeat(var(--sgcc-tabla-columnas,1),minmax(0,1fr));
+    width:100%; box-sizing:border-box; padding:8px 12px; border-bottom:1px solid #dce4ee;
+    align-items:start; background:#fff;
+  }
+  table.data-table.sgcc-tabla-adaptable.sgcc-tabla-apilada > tbody > tr > :is(td,th) {
+    display:block; width:auto!important; min-width:0!important; max-width:none!important;
+    padding:7px 8px; border:0; text-align:left; box-sizing:border-box;
+  }
+  .sgcc-tabla-apilada > tbody > tr > [data-sgcc-columna]::before {
+    content:attr(data-sgcc-columna); display:block; color:#5d6676;
+    font-size:11px; font-weight:700; line-height:1.4; margin-bottom:4px;
+  }
+  .sgcc-tabla-apilada > tbody > tr > [data-sgcc-ancho-completo] {grid-column:1/-1}
+  .sgcc-tabla-apilada > tbody > tr > :first-child {color:#1b396a;font-weight:650}
+  /* Las barras de herramientas también deben poder saltar de línea. */
+  :is(.panel-head,.page-head,.head-actions,.tool-row,.grupos-lista-filtros,.actividades-filtros,.sec-toolbar,.sec-tools) {min-width:0;max-width:100%;flex-wrap:wrap}
+  :is(.panel-head,.tool-row,.grupos-lista-filtros,.actividades-filtros,.sec-tools) :is(input,select) {min-width:0;max-width:100%}
+  .grupos-lista-filtros input[type=search] {border:1px solid #d0d5dd;border-radius:7px;padding:10px 12px;background:white;min-width:0}
+  .grupos-lista-filtros select {min-width:0}
+}

@@ -1,0 +1,57 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: mapa lugar. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: compartido/mapa-lugar#insignia-1, compartido/mapa-lugar#html-1, compartido/mapa-lugar#html-2, compartido/mapa-lugar#html-3, compartido/mapa-lugar#html-4.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de compartido/mapa-lugar.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#insignia-1 --><span class="mapa-insignia sin" title="Sin ubicar en el mapa: edítalo y elige su punto">—</span><!-- SGCC:fin compartido/mapa-lugar#insignia-1 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#html-1 --><p class="hint">El mapa no está disponible en esta vista.</p><!-- SGCC:fin compartido/mapa-lugar#html-1 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#html-2 --><p class="hint mapa-vacio">Elige un lugar para ver dónde está.</p><!-- SGCC:fin compartido/mapa-lugar#html-2 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#html-3 --><section class="sgcc-mapa sede-exterior"><p><strong>Sede externa:</strong> {{sgcc_0}}</p>
+        <p>{{sgcc_1}}</p>{{sgcc_2}}
+        <p><a href="{{sgcc_3}}" target="_blank" rel="noopener noreferrer">Consultar ubicación en mapas</a></p>
+        <p class="hint">Se abre una búsqueda o ubicación externa; SGCC no calcula ni garantiza una ruta desde el campus.</p></section><!-- SGCC:fin compartido/mapa-lugar#html-3 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#html-4 --><span class="sgcc-pin" style="left:{{sgcc_0}}%;top:{{sgcc_1}}%" title="{{sgcc_2}}"><span>{{sgcc_3}}</span></span><!-- SGCC:fin compartido/mapa-lugar#html-4 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#html-5 --><section class="sgcc-mapa"><p><strong>{{sgcc_0}} · {{sgcc_1}}</strong></p><p class="hint">Ubicación pendiente de confirmar. No hay una ruta disponible para este lugar; consulta al Departamento de Actividades Extraescolares antes de desplazarte.</p><div class="ud-map-shell">{{sgcc_2}}<div class="ud-map-viewport" tabindex="0" aria-label="Plano de referencia"><div class="sgcc-mapa-lienzo"><img src="{{sgcc_3}}" alt="Plano general de la Unidad Deportiva, sin destino marcado"></div></div></div></section><!-- SGCC:fin compartido/mapa-lugar#html-5 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#html-6 --><p class="hint mapa-vacio"><span class="mapa-insignia sin">—</span> <strong>{{sgcc_0}}</strong> no tiene punto en el mapa. Edítalo en <em>Lugares</em> y elige su ubicación.</p><!-- SGCC:fin compartido/mapa-lugar#html-6 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#html-7 --><div class="sgcc-mapa">
+      {{sgcc_0}}
+      <div class="sgcc-mapa-lienzo">
+        <img src="{{sgcc_1}}" alt="Mapa: {{sgcc_2}}" onerror="this.closest('.sgcc-mapa-lienzo').classList.add('sin-imagen');this.remove();">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{{sgcc_3}}</svg>
+        <span class="sgcc-entrada" style="left:{{sgcc_4}}%;top:{{sgcc_5}}%">{{sgcc_6}}</span>{{sgcc_7}}
+      </div>
+      {{sgcc_8}}
+      <p class="sgcc-mapa-pie">{{sgcc_9}}</p>
+    </div><!-- SGCC:fin compartido/mapa-lugar#html-7 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#html-8 --><div class="ud-map-shell">{{sgcc_0}}<div class="ud-map-viewport" tabindex="0" aria-label="Plano desplazable de la Unidad Deportiva"><!-- SGCC:fin compartido/mapa-lugar#html-8 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#abrir-1 --><div class="sdl-head"><h2>¿Dónde está?</h2><button type="button" class="btn btn-line btn-small" data-cerrar>Cerrar ×</button></div>{{sgcc_0}}<!-- SGCC:fin compartido/mapa-lugar#abrir-1 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#selectorMapaHTML-1 --><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="sgcc-ruta-borde" points="{{sgcc_0}}" vector-effect="non-scaling-stroke"/><polyline class="sgcc-ruta" points="{{sgcc_1}}" vector-effect="non-scaling-stroke"/></svg><span class="sgcc-entrada" style="left:{{sgcc_2}}%;top:{{sgcc_3}}%">{{sgcc_4}}</span><!-- SGCC:fin compartido/mapa-lugar#selectorMapaHTML-1 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#fragmento-1 --><button type="button" class="ud-selector-pin" data-ud-point="{{sgcc_0}}:{{sgcc_1}}" aria-pressed="{{sgcc_2}}" aria-label="{{sgcc_3}}" title="{{sgcc_4}}" style="left:{{sgcc_5}}%;top:{{sgcc_6}}%">{{sgcc_7}}</button><!-- SGCC:fin compartido/mapa-lugar#fragmento-1 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#fragmento-2 --><button type="button" class="ud-selector-item" data-ud-point="{{sgcc_0}}:{{sgcc_1}}" aria-pressed="{{sgcc_2}}"><strong>{{sgcc_3}}</strong> {{sgcc_4}}</button><!-- SGCC:fin compartido/mapa-lugar#fragmento-2 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#selectorMapaHTML-2 --><button type="button" class="ud-selector-extra" data-ud-point="unidad:*" aria-pressed="{{sgcc_0}}">Otro punto (sin ubicar)</button><!-- SGCC:fin compartido/mapa-lugar#selectorMapaHTML-2 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#selectorMapaHTML-3 --><section class="ud-selector {{sgcc_0}}"><p><strong>Selecciona un punto {{sgcc_1}}</strong></p><div class="ud-selector-grid"><div class="ud-map-shell">{{sgcc_2}}<div class="ud-map-viewport" tabindex="0" aria-label="Plano de selección"><div class="sgcc-mapa-lienzo"><img src="{{sgcc_3}}" alt="Plano {{sgcc_4}}">{{sgcc_5}}{{sgcc_6}}</div></div></div><div class="ud-selector-list" aria-label="Directorio de instalaciones">{{sgcc_7}}</div></div><div class="ud-selector-actions">{{sgcc_8}}<button type="button" class="ud-selector-extra" data-ud-point="" aria-pressed="{{sgcc_9}}">Quitar selección</button></div><p class="hint" aria-live="polite">{{sgcc_10}}El punto elegido se vincula al lugar al guardar. {{sgcc_11}}</p></section><!-- SGCC:fin compartido/mapa-lugar#selectorMapaHTML-3 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#pintar-1 --><p class="hint">Sede externa: se usará la dirección o enlace externo.</p><!-- SGCC:fin compartido/mapa-lugar#pintar-1 -->
+
+<!-- SGCC:plantilla compartido/mapa-lugar#pintar-2 --><p class="hint">Selecciona Campus ITCH o Unidad Deportiva para ver su mapa.</p><!-- SGCC:fin compartido/mapa-lugar#pintar-2 -->

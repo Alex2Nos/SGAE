@@ -1,0 +1,15 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Componentes compartidos: subpaginas. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/compartido/css/subpaginas.css
+ * Ejemplos de selectores reales: .sgcc-editor-pagina.modal-mask:not(.hidden), .sgcc-editor-pagina .editor, body[data-sgcc-clase="editor"] #page-body[hidden], body[data-sgcc-clase="editor"]:has(.sgcc-editor-pagina:not(.hidden)) #head-actions, .sgcc-subruta-nav.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+/* UI13.37 — el editor de una ruta propia ocupa el contenido, no un overlay. */
+.sgcc-editor-pagina.modal-mask:not(.hidden){position:static!important;inset:auto!important;display:block!important;background:none!important;padding:0!important;overflow:visible!important;z-index:auto!important;}
+.sgcc-editor-pagina .editor{width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;margin:0 auto!important;}
+body[data-sgcc-clase="editor"] #page-body[hidden]{display:none!important;}
+body[data-sgcc-clase="editor"]:has(.sgcc-editor-pagina:not(.hidden)) #head-actions{display:none!important;}
+.sgcc-subruta-nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 14px;color:#52657c;font-weight:600;}
+.sgcc-dialogo-pagina[open]{position:relative!important;inset:auto!important;display:block!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0 auto!important;box-shadow:none!important;}
+body[data-sgcc-subpagina] #page-body[hidden]{display:none!important;}
