@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/maestros.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Maestros
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `AsistenciaAcademica.java`
+
+**Archivo:** src/main/java/sgcc/modulos/maestros/AsistenciaAcademica.java [src/main/java/sgcc/modulos/maestros/AsistenciaAcademica.java]
+
+Clase o auxiliar AsistenciaAcademica del área Gestión docente. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `AsistenciaAcademica`, `tieneConflicto`.
+**Tablas referenciadas:** `dbo.asistencia`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`AsistenciaAcademica`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`tieneConflicto`** (método). Comprobación de tiene conflicto. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `SqlRepository sql, Object inscripcion`. Tipo de retorno: `boolean`. Tablas SQL citadas: asistencia. Llama a: queryForObject.
+
+---
+
+### `MaestroController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/maestros/MaestroController.java [src/main/java/sgcc/modulos/maestros/MaestroController.java]
+
+Controlador de Gestión docente: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `MaestroController`, `getMisGrupos`, `inventario`, `getAlumnos`, `getAsistencias`, `registrarAsistencia`, `getCalificaciones`, `guardarCalificacion`, `getRubrica`, `guardarRubrica`, `getEvaluables`, `crearEvaluable`, `eliminarEvaluable`, `getAllCalificacionesTarea`, `guardarCalificacionesTarea`.
+**Rutas literales encontradas:** `/api/maestro`, `/api/maestro/mis-grupos`, `/api/maestro/grupos/{idGrupo}/inventario`, `/api/maestro/grupos/{idGrupo}/alumnos`, `/api/maestro/grupos/{idGrupo}/asistencias`, `/api/maestro/grupos/{idGrupo}/calificaciones`, `/api/maestro/inscripciones/{idInscripcion}/calificacion`, `/api/maestro/grupos/{idGrupo}/rubrica`, `/api/maestro/grupos/{idGrupo}/evaluables`, `/api/maestro/evaluables/{idEvaluable}`, `/api/maestro/grupos/{idGrupo}/calificaciones-tarea`, `/api/maestro/evaluables/{idEvaluable}/calificaciones`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`MaestroController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `MaestroService service`.
+- **`getMisGrupos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.getMisGrupos; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: getMisGrupos. Ruta Spring: @GetMapping("/mis-grupos").
+- **`inventario`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.inventarioGrupo; buscar ese método en la clase del servicio. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: inventarioGrupo. Ruta Spring: @GetMapping("/grupos/{idGrupo}/inventario").
+- **`getAlumnos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.getAlumnos; buscar ese método en la clase del servicio. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: getAlumnos. Ruta Spring: @GetMapping("/grupos/{idGrupo}/alumnos").
+- **`getAsistencias`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.getAsistencias; buscar ese método en la clase del servicio. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: getAsistencias. Ruta Spring: @GetMapping("/grupos/{idGrupo}/asistencias").
+- **`registrarAsistencia`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.registrarAsistencia; buscar ese método en la clase del servicio. Entradas: `int idGrupo, Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: registrarAsistencia. Ruta Spring: @PostMapping("/grupos/{idGrupo}/asistencias").
+- **`getCalificaciones`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.getCalificaciones; buscar ese método en la clase del servicio. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: getCalificaciones. Ruta Spring: @GetMapping("/grupos/{idGrupo}/calificaciones").
+- **`guardarCalificacion`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.guardarCalificacion; buscar ese método en la clase del servicio. Entradas: `int idInscripcion, Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: guardarCalificacion. Ruta Spring: @PutMapping("/inscripciones/{idInscripcion}/calificacion").
+- **`getRubrica`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.getRubrica; buscar ese método en la clase del servicio. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: getRubrica. Ruta Spring: @GetMapping("/grupos/{idGrupo}/rubrica").
+- **`guardarRubrica`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.guardarRubrica; buscar ese método en la clase del servicio. Entradas: `int idGrupo, List<Map<String, Object>> criterios, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: guardarRubrica. Ruta Spring: @PostMapping("/grupos/{idGrupo}/rubrica").
+- **`getEvaluables`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.getEvaluables; buscar ese método en la clase del servicio. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: getEvaluables. Ruta Spring: @GetMapping("/grupos/{idGrupo}/evaluables").
+- **`crearEvaluable`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.crearEvaluable; buscar ese método en la clase del servicio. Entradas: `int idGrupo, Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: crearEvaluable. Ruta Spring: @PostMapping("/grupos/{idGrupo}/evaluables").
+- **`eliminarEvaluable`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.eliminarEvaluable; buscar ese método en la clase del servicio. Entradas: `int idEvaluable, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: eliminarEvaluable. Ruta Spring: @DeleteMapping("/evaluables/{idEvaluable}").
+- **`getAllCalificacionesTarea`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.getAllCalificacionesTarea; buscar ese método en la clase del servicio. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: getAllCalificacionesTarea. Ruta Spring: @GetMapping("/grupos/{idGrupo}/calificaciones-tarea").
+- **`guardarCalificacionesTarea`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.guardarCalificacionesTarea; buscar ese método en la clase del servicio. Entradas: `int idEvaluable, List<Map<String, Object>> registros, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: guardarCalificacionesTarea. Ruta Spring: @PostMapping("/evaluables/{idEvaluable}/calificaciones").
+
+---
+
+### `MaestroService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/maestros/MaestroService.java [src/main/java/sgcc/modulos/maestros/MaestroService.java]
+
+Servicio de Gestión docente: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `MaestroService`, `autorizado`, `denegado`, `uid`, `getEmpleadoId`, `esGrupoDelDocente`, `getMisGrupos`, `conProgramacion`, `inventarioGrupo`, `getAlumnos`, `getAsistencias`, `registrarAsistencia`, `getCalificaciones`, `plazoCerrado`, `plazoTerminado`, `numero`, `calificacionCalculada`, `resultadoValidado`, `guardarCalificacion`, `getRubrica`, `guardarRubrica`, `getEvaluables`, `grupoEditable`, `bloquearGrupoAcademico`, `grupoTieneFinal`, `crearEvaluable`, `eliminarEvaluable`, `getAllCalificacionesTarea`, `guardarCalificacionesTarea`.
+**Tablas referenciadas:** `dbo.empleado`, `dbo.grupo`, `dbo.inscripcion`, `dbo.actividad`, `dbo.lugar`, `dbo.inventario_articulo`, `dbo.estudiante`, `dbo.carrera`, `dbo.asistencia`, `dbo.periodo`, `dbo.sgcc_sesion_vigente`, `dbo.calificacion`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`MaestroService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository jdbcTemplate`.
+- **`autorizado`** (método). Comprueba el rol de la sesión antes de permitir el flujo correspondiente. Entradas: `HttpSession s`. Tipo de retorno: `boolean`.
+- **`denegado`** (método). Auxiliar de denegado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`uid`** (método). Obtiene el identificador de usuario guardado en la sesión; no toma un usuario enviado arbitrariamente por el navegador. Entradas: `HttpSession s`. Tipo de retorno: `Integer`.
+- **`getEmpleadoId`** (método). Consulta o preparación de obtener empleado identificador. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `HttpSession s`. Tipo de retorno: `Integer`. Tablas SQL citadas: empleado.
+- **`esGrupoDelDocente`** (método). Comprueba mediante SQL si el grupo pertenece al docente autenticado y activo. Entradas: `HttpSession s, int idGrupo`. Tipo de retorno: `boolean`. Tablas SQL citadas: grupo.
+- **`getMisGrupos`** (método). Consulta o preparación de obtener mis grupos. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: inscripcion, grupo, actividad, empleado, lugar.
+- **`conProgramacion`** (método). Auxiliar de con programacion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `List<Map<String, Object>> filas`. Tipo de retorno: `List<Map<String, Object>>`.
+- **`inventarioGrupo`** (método). Auxiliar de inventario grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: inventario_articulo, grupo, actividad.
+- **`getAlumnos`** (método). Consulta o preparación de obtener alumnos. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: inscripcion, estudiante, carrera.
+- **`getAsistencias`** (método). Consulta o preparación de obtener asistencias. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: asistencia, inscripcion.
+- **`registrarAsistencia`** (método). Operación de registrar asistencia. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int idGrupo, Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: grupo, periodo, sgcc_sesion_vigente, inscripcion, calificacion, sgcc_credito_evidencia, asistencia.
+- **`getCalificaciones`** (método). Consulta o preparación de obtener calificaciones. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: calificacion, inscripcion.
+- **`plazoCerrado`** (método). Auxiliar de plazo cerrado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s, int idGrupo`. Tipo de retorno: `boolean`. Tablas SQL citadas: grupo.
+- **`plazoTerminado`** (método). Auxiliar de plazo terminado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`numero`** (método). Auxiliar de numero: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object v`. Tipo de retorno: `double`.
+- **`calificacionCalculada`** (método). Auxiliar de calificacion calculada: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int idInscripcion, int idGrupo`. Tipo de retorno: `Integer`.
+- **`calificacionCalculada`** (método). Auxiliar de calificacion calculada: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `SqlRepository jdbcTemplate, int idInscripcion, int idGrupo`. Tipo de retorno: `Integer`. Tablas SQL citadas: rubrica_departamento, asistencia, inscripcion, actividad_evaluable_departamento, calificacion_tarea.
+- **`resultadoValidado`** (método). Auxiliar de resultado validado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int idInscripcion`. Tipo de retorno: `boolean`. Tablas SQL citadas: estudiante, inscripcion.
+- **`guardarCalificacion`** (método). Operación de guardar calificacion. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int idInscripcion, Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inscripcion, estudiante, grupo, sgcc_credito_evidencia, constancia, sgcc_credito_extraescolar, calificacion.
+- **`getRubrica`** (método). Consulta o preparación de obtener rubrica. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: rubrica_departamento.
+- **`guardarRubrica`** (método). Operación de guardar rubrica. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int idGrupo, List<Map<String, Object>> criterios, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: actividad_evaluable_departamento, calificacion_tarea, rubrica_departamento. Llama a: tipo, peso.
+- **`getEvaluables`** (método). Consulta o preparación de obtener evaluables. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: actividad_evaluable_departamento.
+- **`grupoEditable`** (método). Auxiliar de grupo editable: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession session, int grupo`. Tipo de retorno: `boolean`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: grupo, periodo.
+- **`bloquearGrupoAcademico`** (método). Auxiliar de bloquear grupo academico: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int grupo`. Tipo de retorno: `void`. Tablas SQL citadas: grupo.
+- **`grupoTieneFinal`** (método). Auxiliar de grupo tiene final: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int grupo`. Tipo de retorno: `boolean`. Tablas SQL citadas: calificacion, inscripcion.
+- **`crearEvaluable`** (método). Operación de crear evaluable. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int idGrupo, Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: rubrica_departamento, grupo, periodo, actividad_evaluable_departamento.
+- **`eliminarEvaluable`** (método). Operación de eliminar evaluable. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int idEvaluable, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: actividad_evaluable_departamento, calificacion_tarea.
+- **`getAllCalificacionesTarea`** (método). Consulta o preparación de obtener all calificaciones tarea. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `int idGrupo, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: calificacion_tarea, actividad_evaluable_departamento.
+- **`guardarCalificacionesTarea`** (método). Operación de guardar calificaciones tarea. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int idEvaluable, List<Map<String, Object>> registros, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: actividad_evaluable_departamento, inscripcion, estudiante, rubrica_departamento, calificacion, sgcc_credito_evidencia, constancia, grupo, sgcc_credito_extraescolar, calificacion_tarea.
+
+---
+
+### `RubricaEntrada.java`
+
+**Archivo:** src/main/java/sgcc/modulos/maestros/RubricaEntrada.java [src/main/java/sgcc/modulos/maestros/RubricaEntrada.java]
+
+Clase o auxiliar RubricaEntrada del área Gestión docente. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `RubricaEntrada`, `validar`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`RubricaEntrada`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`validar`** (método). Comprobación de validar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `List<?> filas`. Tipo de retorno: `List<Criterio>`.
+
+---
+-->
+</body>
+</html>

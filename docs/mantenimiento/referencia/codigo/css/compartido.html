@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/css/compartido.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Css · Compartido
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `formularios-simples.css`
+
+**Archivo:** src/main/resources/static/compartido/css/formularios-simples.css [src/main/resources/static/compartido/css/formularios-simples.css]
+
+Hoja de estilos de Componentes compartidos: formularios simples. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `.sgcc-switch`: dimensiones, distribución, espaciado, posición y superposición; propiedades: `display`, `align-items`, `gap`, `cursor`, `position`, `min-height`, `max-width`.
+- `.sgcc-switch input[type=checkbox]`: dimensiones, espaciado, posición y superposición, visibilidad/interacción; propiedades: `position`, `opacity`, `width`, `height`, `margin`, `cursor`, `z-index`.
+- `.sgcc-switch-track`: colores, dimensiones, distribución, posición y superposición, bordes y relieve, visibilidad/interacción; propiedades: `display`, `width`, `height`, `border-radius`, `background`, `position`, `flex`, `pointer-events`.
+- `.sgcc-switch-track:after`: colores, dimensiones, posición y superposición, bordes y relieve; propiedades: `content`, `width`, `height`, `position`, `top`, `left`, `background`, `border-radius`, `transition`.
+- `.sgcc-switch input:checked+.sgcc-switch-track`: colores; propiedades: `background`.
+- `.sgcc-switch input:checked+.sgcc-switch-track:after`: presentación específica; propiedades: `transform`.
+- `.sgcc-switch input:focus-visible+.sgcc-switch-track`: presentación específica; propiedades: `outline`, `outline-offset`.
+- `.sgcc-switch-state:before`: texto y legibilidad; propiedades: `content`, `font-size`.
+- `.sgcc-switch input:checked~.sgcc-switch-state:before`: presentación específica; propiedades: `content`.
+- `.sgcc-form-heading`: colores, texto y legibilidad, espaciado; propiedades: `grid-column`, `color`, `font-size`, `text-transform`, `margin`, `padding-top`, `border-top`, `letter-spacing`.
+- `.sgcc-optional`: dimensiones, espaciado, bordes y relieve; propiedades: `grid-column`, `border`, `border-radius`, `padding`, `min-width`.
+- `.sgcc-optional summary`: colores, texto y legibilidad; propiedades: `cursor`, `font-weight`, `color`, `overflow-wrap`.
+- `.sgcc-optional-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `margin-top`.
+- `.sgcc-profile-summary`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `overflow-wrap`.
+- `.sgcc-profile-summary dt`: texto y legibilidad; propiedades: `font-weight`.
+- `.sgcc-profile-summary dd`: espaciado; propiedades: `margin`.
+- `.sgcc-account-action`: espaciado; propiedades: `padding`.
+- `.sgcc-account-dialog`: colores, dimensiones, espaciado, desplazamiento, bordes y relieve; propiedades: `box-sizing`, `width`, `max-height`, `overflow`, `padding`, `border`, `border-radius`, `background`, `color`, `box-shadow`, `margin`.
+- `.sgcc-account-dialog::backdrop`: colores; propiedades: `background`.
+- `.sgcc-account-dialog .editor-head`: colores, distribución, espaciado, posición y superposición; propiedades: `position`, `top`, `background`, `z-index`, `padding`, `display`, `justify-content`, `align-items`, `gap`.
+- `.sgcc-account-dialog .editor-head h2`: texto y legibilidad, espaciado; propiedades: `font-size`, `margin`.
+- `.sgcc-account-dialog #cancel-own-account`: espaciado; propiedades: `padding`.
+- `.sgcc-show-password`: distribución, espaciado; propiedades: `display`, `gap`, `align-items`, `grid-column`, `padding`.
+- `.sgcc-show-password input`: dimensiones; propiedades: `width`, `accent-color`.
+- `.sgcc-dialog-notice`: colores, espaciado, bordes y relieve; propiedades: `grid-column`, `color`, `background`, `padding`, `margin`, `border-radius`, `overflow-wrap`.
+- `.sgcc-dialog-notice[hidden]`: distribución; propiedades: `display`.
+- `.sgcc-optional-grid,.sgcc-profile-summary`: distribución; propiedades: `grid-template-columns`.
+- `.sgcc-profile-summary dd`: presentación específica; propiedades: `margin-bottom`.
+- `.sgcc-account-dialog`: dimensiones; propiedades: `width`, `max-height`.
+- `.sgcc-switch`: dimensiones; propiedades: `min-height`.
+- `.sgcc-switch-track:after`: presentación específica; propiedades: `transition`.
+- `#edit-idioma_comunicacion[hidden]`: distribución; propiedades: `display`.
+
+---
+
+### `panel.css`
+
+**Archivo:** src/main/resources/static/compartido/css/panel.css [src/main/resources/static/compartido/css/panel.css]
+
+Hoja de estilos de Componentes compartidos: panel. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `:root`: colores, texto y legibilidad; propiedades: `font-family`, `color`, `background`, `font-size`.
+- `*`: presentación específica; propiedades: `box-sizing`.
+- `body`: espaciado; propiedades: `margin`.
+- `button,input,select,textarea`: presentación específica; propiedades: `font`.
+- `button`: presentación específica; propiedades: `cursor`.
+- `a`: colores; propiedades: `color`.
+- `.hidden`: distribución; propiedades: `display`.
+- `.layout`: dimensiones, distribución; propiedades: `display`, `grid-template-columns`, `min-height`.
+- `.sidebar`: colores, dimensiones, distribución, posición y superposición; propiedades: `background`, `border-right`, `position`, `top`, `height`, `display`, `flex-direction`.
+- `.brand`: distribución, espaciado; propiedades: `display`, `align-items`, `gap`, `padding`, `border-bottom`.
+- `.brand-emblem`: colores, texto y legibilidad, espaciado, bordes y relieve; propiedades: `background`, `color`, `border-radius`, `font-weight`, `padding`, `font-size`.
+- `.brand strong`: texto y legibilidad, distribución; propiedades: `display`, `font-size`.
+- `.brand small`: colores, texto y legibilidad, distribución; propiedades: `display`, `color`, `font-size`, `margin-top`.
+- `.navigation`: distribución, espaciado, desplazamiento; propiedades: `overflow`, `flex`, `padding`.
+- `.nav-group`: colores, texto y legibilidad, espaciado; propiedades: `margin`, `font-size`, `letter-spacing`, `text-transform`, `font-weight`, `color`.
+- `.nav-link`: colores, texto y legibilidad, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `border`, `background`, `display`, `width`, `text-align`, `color`, `padding`, `border-radius`, `font-weight`, `font-size`.
+- `.nav-link:hover`: colores; propiedades: `background`.
+- `.nav-link.selected`: colores, texto y legibilidad; propiedades: `color`, `background`, `font-weight`.
+- `.sidebar-bottom`: distribución, espaciado; propiedades: `padding`, `border-top`, `display`, `gap`.
+- `.sidebar-bottom small`: colores; propiedades: `overflow-wrap`, `color`.
+- `.main`: dimensiones; propiedades: `min-width`.
+- `.topbar`: colores, dimensiones, distribución, espaciado; propiedades: `height`, `background`, `color`, `display`, `align-items`, `padding`, `justify-content`, `gap`.
+- `.topbar strong`: texto y legibilidad, distribución; propiedades: `font-size`, `display`.
+- `.topbar span`: colores, texto y legibilidad, distribución; propiedades: `font-size`, `color`, `display`, `margin-top`.
+- `.topbar>div`: dimensiones; propiedades: `text-align`, `margin-left`, `min-width`.
+- `.topbar .menu-btn`: colores; propiedades: `color`, `border-color`, `background`.
+- `.topbar .menu-btn:hover`: colores; propiedades: `background`, `filter`.
+- `.topbar .menu-btn:focus-visible`: presentación específica; propiedades: `outline`, `outline-offset`.
+- `.page-content`: dimensiones, espaciado; propiedades: `max-width`, `padding`, `margin`.
+- `.page-head`: distribución, espaciado; propiedades: `display`, `align-items`, `justify-content`, `gap`, `margin-bottom`, `flex-wrap`.
+- `.page-head h1`: texto y legibilidad, espaciado; propiedades: `font-size`, `letter-spacing`, `margin`.
+- `.page-head p`: colores, espaciado; propiedades: `color`, `margin`.
+- `.eyebrow`: colores, texto y legibilidad; propiedades: `font-size`, `text-transform`, `letter-spacing`, `color`, `font-weight`.
+- `.head-actions`: distribución, espaciado; propiedades: `display`, `gap`, `flex-wrap`.
+- `.btn`: colores, texto y legibilidad, espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `font-weight`, `font-size`, `background`, `color`.
+- `.btn:hover`: presentación específica; propiedades: `filter`.
+- `.btn-primary`: colores; propiedades: `background`, `border-color`, `color`.
+- `.btn-line`: colores; propiedades: `background`.
+- `.btn-danger`: colores; propiedades: `color`, `border-color`.
+- `.btn-small`: texto y legibilidad, espaciado; propiedades: `padding`, `font-size`.
+- `.panel`: colores, desplazamiento, bordes y relieve; propiedades: `background`, `border`, `border-radius`, `margin-bottom`, `overflow`.
+- `.panel-head`: distribución, espaciado; propiedades: `padding`, `border-bottom`, `display`, `align-items`, `justify-content`, `gap`, `flex-wrap`.
+- `.panel-head h2`: texto y legibilidad, espaciado; propiedades: `margin`, `font-size`.
+- `.panel-desc`: colores, texto y legibilidad, espaciado; propiedades: `padding`, `color`, `font-size`.
+- `.table-scroll`: dimensiones, desplazamiento; propiedades: `overflow`, `max-height`.
+- `.data-table`: dimensiones; propiedades: `border-collapse`, `width`, `white-space`, `text-align`.
+- `.data-table th`: colores, texto y legibilidad, espaciado, posición y superposición; propiedades: `background`, `color`, `padding`, `border-bottom`, `font-size`, `position`, `top`, `z-index`.
+- `.data-table td`: texto y legibilidad, dimensiones, espaciado, desplazamiento; propiedades: `border-bottom`, `padding`, `max-width`, `overflow`, `text-overflow`, `font-size`.
+- `.data-table tr:hover td`: colores; propiedades: `background`.
+- `.data-table .action-cell`: presentación específica; propiedades: `white-space`.
+- `.empty`: colores, espaciado; propiedades: `padding`, `color`, `text-align`.
+- `.tool-row`: distribución, espaciado; propiedades: `display`, `align-items`, `gap`, `flex-wrap`.
+- `.tool-row input,.field input,.field select,.field textarea`: colores, dimensiones, espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `background`, `color`, `min-width`.
+- `.tool-row input`: dimensiones; propiedades: `min-width`.
+- `.muted`: colores, texto y legibilidad; propiedades: `color`, `font-size`.
+- `.notice`: colores, espaciado, bordes y relieve; propiedades: `padding`, `border`, `background`, `border-radius`, `margin`, `color`.
+- `.notice.error`: colores; propiedades: `border-color`, `background`, `color`.
+- `.loading`: colores, espaciado; propiedades: `padding`, `text-align`, `color`.
+- `.cards`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `margin`.
+- `.metric`: colores, espaciado, bordes y relieve; propiedades: `background`, `border`, `border-radius`, `padding`.
+- `.metric span`: colores, texto y legibilidad, distribución; propiedades: `display`, `color`, `font-size`.
+- `.metric strong`: colores, texto y legibilidad, distribución; propiedades: `font-size`, `display`, `margin-top`, `color`.
+- `.real-footer`: colores, texto y legibilidad, espaciado; propiedades: `margin`, `color`, `border-top`, `padding-top`, `font-size`.
+- `.modal-mask`: colores, distribución, espaciado, posición y superposición; propiedades: `position`, `inset`, `background`, `z-index`, `display`, `place-items`, `padding`.
+- `.editor`: colores, dimensiones, desplazamiento, bordes y relieve; propiedades: `background`, `border-radius`, `width`, `max-height`, `overflow-y`, `box-shadow`.
+- `.editor-head`: distribución, espaciado; propiedades: `display`, `align-items`, `justify-content`, `padding`, `border-bottom`.
+- `.editor-head h2`: texto y legibilidad, espaciado; propiedades: `margin`, `font-size`.
+- `.form-grid`: distribución, espaciado; propiedades: `padding`, `display`, `grid-template-columns`, `gap`.
+- `.field label`: colores, texto y legibilidad, distribución; propiedades: `display`, `font-size`, `font-weight`, `margin-bottom`, `color`.
+- `.field input,.field select,.field textarea`: dimensiones, distribución; propiedades: `display`, `width`.
+- `.field textarea`: dimensiones; propiedades: `min-height`, `resize`.
+- `.field.full`: presentación específica; propiedades: `grid-column`.
+- `.form-actions`: distribución, espaciado; propiedades: `padding`, `border-top`, `display`, `justify-content`, `gap`.
+- `.error`: colores, espaciado; propiedades: `color`, `background`, `padding`.
+- `.detail`: texto y legibilidad, espaciado; propiedades: `line-height`, `padding`.
+- `.detail dt`: texto y legibilidad; propiedades: `font-weight`, `margin-top`.
+- `.detail dd`: colores, espaciado; propiedades: `margin`, `color`.
+- `.hint`: colores, texto y legibilidad, espaciado; propiedades: `font-size`, `color`, `margin`.
+- `.inline-field`: distribución, espaciado; propiedades: `display`, `flex-wrap`, `gap`, `align-items`.
+- `.inline-field input`: espaciado, bordes y relieve; propiedades: `padding`, `border`, `border-radius`.
+- `.tag`: colores, texto y legibilidad, espaciado, bordes y relieve; propiedades: `border-radius`, `padding`, `background`, `color`, `font-size`.
+- `.menu-btn`: distribución; propiedades: `display`.
+- `.ghost-note`: colores, espaciado; propiedades: `padding`, `background`, `border-left`, `margin-bottom`.
+- `.search-counter`: colores, texto y legibilidad; propiedades: `color`, `font-size`.
+- `.warn`: colores, espaciado, bordes y relieve; propiedades: `color`, `background`, `border`, `border-radius`, `padding`.
+- `.mono`: texto y legibilidad; propiedades: `font-family`.
+- `.sidebar-hidden>.sidebar`: distribución; propiedades: `display`.
+- `.sidebar-hidden`: distribución; propiedades: `grid-template-columns`.
+- `.layout`: distribución; propiedades: `grid-template-columns`.
+- `.sidebar`: dimensiones, posición y superposición, bordes y relieve; propiedades: `position`, `z-index`, `left`, `top`, `width`, `transform`, `transition`, `box-shadow`.
+- `.sidebar.show`: presentación específica; propiedades: `transform`.
+- `.layout::after`: colores, distribución, posición y superposición; propiedades: `content`, `display`, `position`, `inset`, `z-index`, `background`.
+- `.layout:has(.sidebar.show)::after`: distribución; propiedades: `display`.
+- `.topbar`: espaciado; propiedades: `padding`.
+- `.page-content`: espaciado; propiedades: `padding`.
+- `.form-grid`: distribución; propiedades: `grid-template-columns`.
+- `.sidebar,.topbar,.head-actions,.tool-row,.action-cell,.real-footer`: distribución; propiedades: `display`.
+- `.layout`: distribución; propiedades: `display`.
+- `.page-content`: espaciado; propiedades: `padding`.
+- `.panel`: bordes y relieve; propiedades: `border`.
+- `.table-scroll`: dimensiones, desplazamiento; propiedades: `max-height`, `overflow`.
+- `.data-table th`: posición y superposición; propiedades: `position`.
+- `.student-search`: posición y superposición; propiedades: `position`.
+- `.search-dropdown`: colores, dimensiones, desplazamiento, posición y superposición, bordes y relieve; propiedades: `position`, `top`, `left`, `right`, `background`, `border`, `border-radius`, `box-shadow`, `z-index`, `max-height`, `overflow`.
+- `.search-dropdown-item`: texto y legibilidad, espaciado; propiedades: `padding`, `cursor`, `border-bottom`, `font-size`, `line-height`.
+- `.search-dropdown-item:last-child`: presentación específica; propiedades: `border-bottom`.
+- `.search-dropdown-item:hover,.search-dropdown-item:focus`: colores; propiedades: `background`.
+- `.search-dropdown-empty`: colores, texto y legibilidad, espaciado; propiedades: `padding`, `color`, `font-size`, `text-align`.
+- `.student-preview`: colores, espaciado, bordes y relieve; propiedades: `background`, `border`, `border-radius`, `padding`, `margin-top`.
+- `.student-preview .ctrl-num`: colores, texto y legibilidad; propiedades: `font-size`, `font-weight`, `color`, `text-transform`, `letter-spacing`.
+- `.student-preview .full-name`: colores, texto y legibilidad, espaciado; propiedades: `font-weight`, `font-size`, `color`, `margin`.
+- `.student-preview .meta-row`: colores, texto y legibilidad, distribución, espaciado; propiedades: `font-size`, `color`, `display`, `gap`, `flex-wrap`, `margin-top`.
+- `.form-section-title`: colores, texto y legibilidad, distribución, espaciado; propiedades: `font-size`, `text-transform`, `letter-spacing`, `color`, `font-weight`, `margin`, `display`, `align-items`, `gap`, `padding-top`, `border-top`, `grid-column`.
+- `.form-section-title::after`: colores, dimensiones, distribución; propiedades: `content`, `flex`, `height`, `background`.
+- `.form-section-title:first-child`: presentación específica; propiedades: `border-top`, `padding-top`, `margin-top`.
+- `.tabla-compacta td`: dimensiones; propiedades: `white-space`, `vertical-align`, `max-width`.
+- `.tabla-compacta td .sub`: colores, texto y legibilidad; propiedades: `font-size`, `color`, `margin-top`, `line-height`.
+- `.tabla-compacta .sub-inline`: colores, texto y legibilidad; propiedades: `font-size`, `color`.
+- `.tabla-compacta th.num,.tabla-compacta td.num`: presentación específica; propiedades: `text-align`, `font-variant-numeric`.
+- `.chip`: texto y legibilidad, distribución, espaciado, bordes y relieve; propiedades: `display`, `border-radius`, `padding`, `font-size`, `font-weight`, `line-height`, `white-space`.
+- `.chip-ok`: colores; propiedades: `background`, `color`.
+- `.chip-info`: colores; propiedades: `background`, `color`.
+- `.chip-aviso`: colores; propiedades: `background`, `color`.
+- `.chip-alerta`: colores; propiedades: `background`, `color`.
+- `.chip-gris`: colores; propiedades: `background`, `color`.
+- `.inventario-seccion`: presentación específica; propiedades: `margin-bottom`.
+- `.icon-btn`: colores, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `display`, `place-items`, `width`, `height`, `padding`, `border`, `border-radius`, `background`, `color`, `cursor`.
+- `.icon-btn:hover`: colores; propiedades: `background`, `color`.
+- `.icon-btn:focus-visible`: presentación específica; propiedades: `outline`, `outline-offset`.
+- `.icon-btn.peligro:hover`: colores; propiedades: `background`, `color`, `border-color`.
+- `.icon-btn.activar:hover`: colores; propiedades: `background`, `color`.
+- `.icon-btn svg`: dimensiones; propiedades: `width`, `height`, `fill`, `stroke`, `stroke-width`, `stroke-linecap`, `stroke-linejoin`.
+- `.icon-row`: distribución, espaciado; propiedades: `display`, `gap`, `align-items`.
+- `.sr-only`: dimensiones, espaciado, desplazamiento, posición y superposición, bordes y relieve; propiedades: `position`, `width`, `height`, `padding`, `margin`, `overflow`, `clip`, `white-space`, `border`.
+- `.sgcc-dialogo-listas`: dimensiones, espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `width`, `max-height`, `box-shadow`.
+- `.sgcc-dialogo-listas::backdrop`: colores; propiedades: `background`.
+- `.sgcc-dialogo-listas form`: distribución, espaciado; propiedades: `display`, `gap`, `padding`.
+- `.sdl-head`: distribución, espaciado; propiedades: `display`, `justify-content`, `align-items`, `gap`.
+- `.sdl-head h2`: texto y legibilidad, espaciado; propiedades: `margin`, `font-size`.
+- `.sdl-filtros`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`.
+- `.sdl-filtros label`: colores, texto y legibilidad, distribución, espaciado; propiedades: `display`, `gap`, `font-size`, `font-weight`, `color`.
+- `.sdl-filtros select,.sdl-filtros input`: texto y legibilidad, espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `font`, `font-weight`.
+- `.sdl-grupos`: dimensiones, distribución, espaciado, desplazamiento, bordes y relieve; propiedades: `max-height`, `overflow`, `display`, `gap`, `border`, `border-radius`, `padding`.
+- `.sdl-seccion`: distribución, espaciado, bordes y relieve; propiedades: `border`, `margin`, `padding`, `display`, `gap`.
+- `.sdl-seccion legend`: colores, texto y legibilidad, espaciado; propiedades: `font-weight`, `color`, `padding`, `margin-bottom`.
+- `.sdl-grupo`: distribución, espaciado, bordes y relieve; propiedades: `display`, `gap`, `align-items`, `padding`, `border-radius`, `cursor`.
+- `.sdl-grupo:hover`: colores; propiedades: `background`.
+- `.sdl-grupo small`: colores, texto y legibilidad, distribución; propiedades: `display`, `color`, `font-size`.
+- `.sdl-opciones`: texto y legibilidad, distribución, espaciado; propiedades: `display`, `flex-wrap`, `gap`, `font-size`.
+- `.sdl-acciones`: distribución, espaciado; propiedades: `display`, `justify-content`, `align-items`, `gap`.
+- `.sdl-acciones .hint`: presentación específica; propiedades: `margin-right`.
+- `.sdl-filtros`: distribución; propiedades: `grid-template-columns`.
+- `#sgcc-impresion`: distribución; propiedades: `display`.
+- `body.sgcc-imprimiendo>*:not(#sgcc-impresion)`: distribución; propiedades: `display`.
+- `body.sgcc-imprimiendo #sgcc-impresion`: colores, texto y legibilidad, distribución; propiedades: `display`, `font-size`, `color`.
+- `#sgcc-impresion header h1`: texto y legibilidad, espaciado; propiedades: `font-size`, `margin`.
+- `#sgcc-impresion header p`: colores, espaciado; propiedades: `margin`, `color`.
+- `#sgcc-impresion h2`: texto y legibilidad, espaciado; propiedades: `font-size`, `margin`.
+- `#sgcc-impresion .lista-impresion-grupo>p`: colores, espaciado; propiedades: `margin`, `color`.
+- `#sgcc-impresion table`: dimensiones; propiedades: `width`, `border-collapse`.
+- `#sgcc-impresion th,#sgcc-impresion td`: espaciado, bordes y relieve; propiedades: `border`, `padding`, `text-align`.
+- `#sgcc-impresion th.firma`: dimensiones; propiedades: `width`.
+- `.tabla-cuentas td:last-child`: dimensiones; propiedades: `width`.
+- `.icon-leyenda`: distribución, espaciado; propiedades: `display`, `flex-wrap`, `gap`, `margin`.
+- `.icon-leyenda span`: distribución, espaciado; propiedades: `display`, `align-items`, `gap`.
+- `.icon-leyenda svg`: dimensiones; propiedades: `width`, `height`, `fill`, `stroke`, `stroke-width`, `stroke-linecap`, `stroke-linejoin`.
+- `.icon-btn.primario`: colores; propiedades: `background`, `border-color`, `color`.
+- `.icon-btn.primario:hover`: colores; propiedades: `background`, `color`.
+- `.icon-row`: presentación específica; propiedades: `flex-wrap`.
+- `.reset-opciones`: distribución, espaciado, bordes y relieve; propiedades: `border`, `padding`, `margin`, `display`, `gap`.
+- `.reset-opciones legend`: colores, texto y legibilidad; propiedades: `font-weight`, `font-size`, `color`, `margin-bottom`.
+- `.reset-opciones label`: distribución, espaciado, bordes y relieve; propiedades: `display`, `gap`, `align-items`, `border`, `border-radius`, `padding`, `cursor`.
+- `.reset-opciones label:has(input:checked)`: colores; propiedades: `border-color`, `background`.
+- `.reset-opciones small`: colores, distribución; propiedades: `display`, `color`, `margin-top`.
+- `.reset-opciones input[type=radio]`: dimensiones, distribución, espaciado; propiedades: `display`, `width`, `flex`, `margin`, `accent-color`.
+- `.reset-opciones label span`: texto y legibilidad, distribución; propiedades: `flex`, `text-align`, `font-weight`.
+- `.estatus`: texto y legibilidad, distribución, espaciado, bordes y relieve; propiedades: `display`, `border-radius`, `padding`, `font-size`, `font-weight`, `line-height`, `white-space`.
+- `.estatus-azul`: colores; propiedades: `background`, `color`.
+- `.estatus-verde`: colores; propiedades: `background`, `color`.
+- `.estatus-rojo`: colores; propiedades: `background`, `color`.
+- `.estatus-ambar`: colores; propiedades: `background`, `color`.
+- `.estatus-gris`: colores; propiedades: `background`, `color`.
+- `.leyenda-estatus`: espaciado; propiedades: `gap`.
+- `abbr.sigla`: texto y legibilidad; propiedades: `text-decoration`, `border-bottom`, `cursor`, `font-weight`.
+- `.leyenda-siglas`: espaciado; propiedades: `gap`.
+- `.leyenda-siglas strong`: colores; propiedades: `color`.
+- `.mapa-insignia`: colores, texto y legibilidad, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `display`, `place-items`, `min-width`, `height`, `padding`, `border-radius`, `background`, `color`, `font-weight`, `font-size`, `border`, `box-shadow`.
+- `.mapa-insignia.sin`: colores, bordes y relieve; propiedades: `background`, `color`, `box-shadow`.
+- `.sgcc-mapa`: presentación específica; propiedades: `margin-top`.
+- `.sgcc-mapa-lienzo`: colores, desplazamiento, posición y superposición, bordes y relieve; propiedades: `position`, `border-radius`, `overflow`, `background`.
+- `.sgcc-mapa-lienzo img`: dimensiones, distribución; propiedades: `display`, `width`, `height`, `user-select`.
+- `.sgcc-mapa-lienzo.sin-imagen`: bordes y relieve; propiedades: `aspect-ratio`, `border`.
+- `.sgcc-mapa-lienzo svg`: dimensiones, posición y superposición, visibilidad/interacción; propiedades: `position`, `inset`, `width`, `height`, `pointer-events`.
+- `.sgcc-ruta-borde`: presentación específica; propiedades: `fill`, `stroke`, `stroke-width`, `stroke-linecap`, `stroke-linejoin`.
+- `.sgcc-ruta`: presentación específica; propiedades: `fill`, `stroke`, `stroke-width`, `stroke-linecap`, `stroke-linejoin`, `stroke-dasharray`, `animation`.
+- `to`: presentación específica; propiedades: `stroke-dashoffset`.
+- `.sgcc-ruta`: presentación específica; propiedades: `animation`.
+- `.sgcc-pin`: colores, dimensiones, distribución, posición y superposición, bordes y relieve; propiedades: `position`, `width`, `height`, `border-radius`, `background`, `border`, `transform`, `box-shadow`, `display`, `place-items`.
+- `.sgcc-pin span`: colores, texto y legibilidad; propiedades: `transform`, `color`, `font-weight`, `font-size`.
+- `.sgcc-entrada`: colores, texto y legibilidad, espaciado, posición y superposición, bordes y relieve; propiedades: `position`, `transform`, `background`, `color`, `font-size`, `font-weight`, `padding`, `border-radius`, `white-space`.
+- `.sgcc-mapa-pie`: colores, texto y legibilidad, espaciado; propiedades: `font-size`, `margin`, `color`.
+- `.mapa-vacio`: espaciado; propiedades: `margin`.
+- `.sgcc-mapa-dialogo`: dimensiones, espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `width`, `box-shadow`.
+- `.sgcc-mapa-dialogo::backdrop`: colores; propiedades: `background`.
+- `.campo-mapa`: presentación específica; propiedades: `grid-column`.
+- `:focus-visible`: presentación específica; propiedades: `outline`, `outline-offset`.
+- `*, *::before, *::after`: presentación específica; propiedades: `animation-duration`, `animation-iteration-count`, `scroll-behavior`, `transition-duration`.
+- `.ud-map-shell`: dimensiones; propiedades: `min-width`, `width`.
+- `.ud-map-zoom`: colores, texto y legibilidad, distribución, espaciado; propiedades: `display`, `align-items`, `justify-content`, `gap`, `font-size`, `color`, `margin`.
+- `.ud-map-zoom select`: colores, dimensiones, espaciado, bordes y relieve; propiedades: `width`, `padding`, `border`, `border-radius`, `background`, `color`.
+- `.ud-map-viewport`: dimensiones, desplazamiento, bordes y relieve; propiedades: `width`, `overflow`, `border-radius`, `overscroll-behavior`.
+- `.ud-map-viewport.ud-ampliado`: dimensiones; propiedades: `max-height`.
+- `.ud-map-viewport>.map-canvas,.ud-map-viewport>.sgcc-mapa-lienzo`: dimensiones; propiedades: `max-width`, `min-width`.
+- `.ud-selector-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `align-items`.
+- `.ud-selector-list`: dimensiones, distribución, espaciado; propiedades: `display`, `gap`, `min-width`.
+- `.ud-selector-item`: colores, texto y legibilidad, espaciado, bordes y relieve; propiedades: `background`, `color`, `border`, `border-radius`, `padding`, `text-align`, `font-size`, `cursor`, `overflow-wrap`.
+- `.ud-selector-pin`: colores, texto y legibilidad, dimensiones, distribución, espaciado, posición y superposición, bordes y relieve; propiedades: `position`, `z-index`, `transform`, `display`, `place-items`, `width`, `height`, `padding`, `border`, `border-radius`, `background`, `color`, `font-size`, `font-weight`, `cursor`, `box-shadow`.
+- `.ud-selector-pin[aria-pressed=true]`: colores, posición y superposición; propiedades: `background`, `outline`, `z-index`.
+- `.ud-selector-item[aria-pressed=true]`: colores, texto y legibilidad; propiedades: `background`, `border-color`, `font-weight`.
+- `.ud-selector-pin:focus-visible,.ud-selector-item:focus-visible`: presentación específica; propiedades: `outline`, `outline-offset`.
+- `.ud-selector-grid`: distribución; propiedades: `grid-template-columns`.
+- `.ud-selector-list`: distribución; propiedades: `grid-template-columns`.
+- `.campus-selector .ud-selector-list`: dimensiones, espaciado, desplazamiento; propiedades: `max-height`, `overflow-y`, `align-content`, `padding`, `overscroll-behavior`.
+- `.campus-selector .ud-selector-pin`: texto y legibilidad, dimensiones; propiedades: `width`, `height`, `font-size`.
+- `.ud-selector-actions`: distribución, espaciado; propiedades: `display`, `flex-wrap`, `justify-content`, `gap`, `margin-top`.
+- `.ud-selector-extra`: colores, texto y legibilidad, espaciado, bordes y relieve; propiedades: `background`, `color`, `border`, `border-radius`, `padding`, `font-size`, `cursor`.
+- `.ud-selector-extra[aria-pressed=true]`: colores; propiedades: `background`, `border-color`.
+- `.ud-selector-extra:focus-visible`: presentación específica; propiedades: `outline`, `outline-offset`.
+- `.sgcc-map-type-buttons`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`.
+- `.sgcc-map-type-buttons button`: colores, texto y legibilidad, dimensiones, espaciado, bordes y relieve; propiedades: `min-height`, `padding`, `background`, `border`, `border-radius`, `color`, `font-size`, `font-weight`, `cursor`, `text-align`, `line-height`, `white-space`.
+- `.sgcc-map-type-buttons button[aria-pressed="true"]`: colores; propiedades: `background`, `color`.
+- `.sgcc-map-type-buttons button:hover:not([aria-pressed="true"]):not(:disabled)`: colores; propiedades: `background`.
+- `.sgcc-map-type-buttons button:focus-visible`: presentación específica; propiedades: `outline`, `outline-offset`.
+- `.sgcc-map-type-buttons button:disabled`: visibilidad/interacción; propiedades: `opacity`, `cursor`.
+- `#edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled))`: dimensiones; propiedades: `width`.
+- `#edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)) .editor-head`: colores, posición y superposición, bordes y relieve; propiedades: `position`, `top`, `background`, `z-index`, `border-radius`.
+- `#edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)) .form-actions`: colores, posición y superposición, bordes y relieve; propiedades: `position`, `bottom`, `background`, `z-index`, `border-radius`.
+- `body.sgcc-portal`: espaciado, desplazamiento; propiedades: `margin`, `overflow`.
+- `.sgcc-portal #app.layout`: dimensiones; propiedades: `height`, `min-height`, `grid-template-rows`.
+- `.sgcc-portal #app > .sidebar`: dimensiones; propiedades: `height`, `min-height`.
+- `.sgcc-portal #app > .sidebar > .navigation`: dimensiones; propiedades: `min-height`, `overscroll-behavior`.
+- `.sgcc-portal #app > .sidebar > :is(.brand,.sidebar-bottom)`: presentación específica; propiedades: `flex-shrink`.
+- `.sgcc-portal #app > .main`: dimensiones, distribución, desplazamiento, posición y superposición; propiedades: `position`, `min-height`, `min-width`, `overflow`, `overscroll-behavior`, `display`, `flex-direction`.
+- `.sgcc-portal .main > .topbar`: distribución; propiedades: `flex`.
+- `.sgcc-portal .main > .page-content`: dimensiones, distribución, espaciado; propiedades: `display`, `flex-direction`, `flex`, `width`, `min-width`, `margin`, `padding-bottom`.
+- `.sgcc-portal #page-body`: dimensiones, distribución; propiedades: `flex`, `min-width`.
+- `.sgcc-portal .real-footer`: espaciado; propiedades: `margin`.
+- `.sgcc-portal .modal-mask .editor`: presentación específica; propiedades: `overscroll-behavior`.
+- `.sgcc-portal .modal-mask:not(.hidden)`: desplazamiento; propiedades: `overflow`, `overscroll-behavior`.
+- `.sgcc-portal #app > .sidebar`: dimensiones; propiedades: `height`.
+- `a.nav-link`: presentación específica; propiedades: `text-decoration`, `box-sizing`.
+
+---
+
+### `responsivo.css`
+
+**Archivo:** src/main/resources/static/compartido/css/responsivo.css [src/main/resources/static/compartido/css/responsivo.css]
+
+Hoja de estilos de Componentes compartidos: responsivo. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `body.sgcc-portal`: presentación específica; propiedades: `overflow-wrap`.
+- `.sgcc-portal #app:not(.sidebar-hidden)`: distribución; propiedades: `grid-template-columns`.
+- `.sgcc-portal #app > .main > .page-content`: dimensiones; propiedades: `max-width`, `padding-inline`, `padding-top`.
+- `.sgcc-portal :is(.topbar,.page-head,.panel-head,.editor-head,.form-actions,.head-actions,.filters,.student-filterbar,.teacher-selector,.sec-toolbar,.sec-tools,.programa-grupo,.programa-categorias,.con`: dimensiones, espaciado; propiedades: `min-width`, `max-width`, `gap`, `flex-wrap`.
+- `.sgcc-portal .topbar`: dimensiones, espaciado; propiedades: `height`, `min-height`, `padding`, `flex-wrap`.
+- `.sgcc-portal .topbar > div`: distribución; propiedades: `flex`.
+- `.sgcc-portal #toggle-menu`: distribución; propiedades: `flex`, `white-space`.
+- `.sgcc-portal :is(.panel,.field,.metric,.gcard,.activity-card,.sec-panel,.editor,.sgcc-tabla-host,.programa-actividad,.programa-grupos)`: dimensiones; propiedades: `min-width`, `max-width`.
+- `.sgcc-portal :is(.form-grid,.cards,.gcard-grid,.activity-grid,.sgcc-altas-grid,.sgcc-datos-grid,.sgcc-externos-filtros,.programa-controles,.sec-grid,.sec-kpis,.reporte-filtros,.form-row) > *`: dimensiones; propiedades: `min-width`.
+- `.sgcc-portal .cards`: distribución; propiedades: `grid-template-columns`.
+- `.sgcc-portal :is(.gcard-grid,.activity-grid)`: distribución; propiedades: `grid-template-columns`.
+- `.sgcc-portal :is(.sgcc-altas-grid,.sgcc-datos-grid,.sgcc-externos-filtros,.programa-controles)`: distribución; propiedades: `grid-template-columns`.
+- `.sgcc-portal :is(.form-row)`: distribución; propiedades: `grid-template-columns`.
+- `.sgcc-portal :is(input:not([type=checkbox]):not([type=radio]),select,textarea)`: dimensiones; propiedades: `min-width`, `max-width`.
+- `.sgcc-portal :is(.table-scroll,.sgcc-tabla-host,.sec-table-wrap,.table-wrapper,.ui6-tabla-host)`: dimensiones, desplazamiento; propiedades: `max-width`, `overflow-x`.
+- `.sgcc-portal #page-body :is(.table-scroll,.sgcc-tabla-host,.sec-table-wrap,.table-wrapper,.ui6-tabla-host,.ui6-tabla-contenedor)`: dimensiones, desplazamiento, posición y superposición; propiedades: `position`, `height`, `max-height`, `overflow-x`, `overflow-y`.
+- `.sgcc-portal :is(.table-scroll,.sgcc-tabla-host,.sec-table-wrap,.table-wrapper,.icon-btn)`: posición y superposición; propiedades: `position`.
+- `.sgcc-portal .data-table .icon-btn`: distribución; propiedades: `flex`.
+- `.sgcc-portal .data-table:not(.sgcc-tabla-apilada) > tbody > tr > :is(td,th)`: presentación específica; propiedades: `padding-block`.
+- `.sgcc-portal .tabla-cuentas:not(.sgcc-tabla-apilada) :is(th,td):last-child`: dimensiones; propiedades: `width`, `min-width`.
+- `.sgcc-portal .tabla-cuentas:not(.sgcc-tabla-apilada) .icon-row`: presentación específica; propiedades: `flex-wrap`.
+- `.sgcc-portal .data-table:not(.sgcc-tabla-apilada) .icon-row`: dimensiones; propiedades: `width`, `max-width`.
+- `.sgcc-portal .sgcc-tabla-apilada .icon-row`: dimensiones; propiedades: `width`, `flex-wrap`.
+- `.sgcc-portal .data-table .icon-btn .sr-only`: presentación específica; propiedades: `inset`.
+- `.sgcc-portal #page-body .data-table > thead > tr > th`: posición y superposición; propiedades: `position`.
+- `.sgcc-portal .data-table .icon-btn`: dimensiones; propiedades: `min-width`, `min-height`.
+- `.sgcc-portal .tabla-cuentas:not(.sgcc-tabla-apilada) :is(th,td):last-child`: dimensiones; propiedades: `width`, `min-width`.
+- `.sgcc-portal .sec-panel table.sgcc-tabla-apilada`: dimensiones; propiedades: `min-width`.
+- `.sgcc-portal :is(.icon-row,.actividad-acciones,.grupos-acciones,.ui6-acciones)`: dimensiones; propiedades: `min-width`, `flex-wrap`.
+- `.sgcc-portal :is(.btn,button:not(.ud-selector-pin))`: presentación específica; propiedades: `overflow-wrap`.
+- `.sgcc-portal :is(.editor,.modal-mask)`: dimensiones; propiedades: `min-width`.
+- `.sgcc-portal .modal-mask`: espaciado; propiedades: `padding`.
+- `.sgcc-portal .modal-mask .editor`: dimensiones; propiedades: `max-width`, `max-height`.
+- `.sgcc-portal :is(.editor-head,.form-grid,.form-actions)`: presentación específica; propiedades: `padding-inline`.
+- `.sgcc-portal :is(.editor-head,.form-actions)`: colores; propiedades: `background`.
+- `.sgcc-portal .editor-head`: posición y superposición; propiedades: `position`, `top`, `z-index`.
+- `.sgcc-portal img`: dimensiones; propiedades: `max-width`, `height`.
+- `.sgcc-portal :is(.certificate-sheet,.sec-certificate)`: dimensiones; propiedades: `max-width`, `padding-inline`, `overflow-wrap`.
+- `.sgcc-portal #app:not(.sidebar-hidden)`: distribución; propiedades: `grid-template-columns`.
+- `.sgcc-portal #app > .sidebar`: dimensiones; propiedades: `width`.
+- `.sgcc-portal #app.sidebar-hidden > .sidebar`: distribución; propiedades: `display`.
+- `.sgcc-portal #app > .sidebar:not(.show)`: visibilidad/interacción; propiedades: `visibility`.
+- `.sgcc-portal #app > .sidebar.show`: visibilidad/interacción; propiedades: `visibility`.
+- `.sgcc-portal .nav-link`: dimensiones; propiedades: `min-height`.
+- `.sgcc-portal :is(.btn,.menu-btn)`: dimensiones; propiedades: `min-height`.
+- `.sgcc-portal :is(.form-grid,.form-row,.sec-grid,.reporte-filtros)`: distribución; propiedades: `grid-template-columns`.
+- `.sgcc-portal .page-head h1`: texto y legibilidad; propiedades: `font-size`.
+- `.sgcc-portal :is(.panel-head,.panel-desc,.programa-ui5,.detail)`: presentación específica; propiedades: `padding-inline`.
+- `.sgcc-portal :is(.filters,.student-filterbar,.sec-tools,.grupos-lista-filtros,.actividades-filtros,.tool-row)`: dimensiones; propiedades: `width`.
+- `.sgcc-portal :is(.filters,.student-filterbar,.sec-tools,.grupos-lista-filtros,.actividades-filtros,.tool-row) :is(input:not([type=checkbox]):not([type=radio]),select)`: dimensiones, distribución; propiedades: `flex`, `width`, `max-width`.
+- `.sgcc-portal :is(.kv,.programa-tipos,.ud-selector-grid)`: distribución; propiedades: `grid-template-columns`.
+- `.sgcc-portal .kv`: espaciado; propiedades: `padding`.
+- `.sgcc-portal .programa-grupo`: distribución; propiedades: `align-items`.
+- `.sgcc-portal .form-actions > .btn`: dimensiones, distribución; propiedades: `flex`, `min-height`.
+- `.sgcc-portal :is(.field,.form-grid,.teacher-selector) :is(input:not([type=checkbox]):not([type=radio]),select,textarea)`: texto y legibilidad, dimensiones; propiedades: `font-size`, `min-height`.
+- `.sgcc-portal .editor-head h2`: texto y legibilidad, distribución; propiedades: `font-size`, `flex`.
+- `.sgcc-portal .sgcc-datos-form label`: dimensiones; propiedades: `min-width`.
+- `.sgcc-portal :is(.cards,.sec-kpis,.sgcc-map-type-buttons,.ud-selector-list)`: distribución; propiedades: `grid-template-columns`.
+- `.sgcc-portal .topbar span`: texto y legibilidad; propiedades: `font-size`.
+- `.sgcc-portal #app > .sidebar`: desplazamiento; propiedades: `overflow-y`.
+- `.sgcc-portal #app > .sidebar > .navigation`: distribución; propiedades: `flex`.
+- `.sgcc-portal .brand`: presentación específica; propiedades: `padding-block`.
+- `body.sgcc-acceso :is(.auth-screen,.auth-card,.auth-brand,.auth-brand > div,.content,.app-layout,.card,.field,.form-grid > *,.modal-body)`: dimensiones; propiedades: `min-width`.
+- `body.sgcc-acceso .auth-screen`: dimensiones, espaciado; propiedades: `min-height`, `padding`.
+- `body.sgcc-acceso :is(.auth-card,.modal-body,.content)`: presentación específica; propiedades: `max-inline-size`, `overflow-wrap`.
+- `body.sgcc-acceso .auth-card`: dimensiones; propiedades: `max-width`.
+- `body.sgcc-acceso .auth-card-wide`: dimensiones; propiedades: `max-width`.
+- `body.sgcc-acceso .modal-body`: dimensiones; propiedades: `max-width`, `max-height`.
+- `body.sgcc-acceso .modal-body.modal-lg`: dimensiones; propiedades: `max-width`.
+- `body.sgcc-acceso :is(input:not([type=checkbox]):not([type=radio]),select,textarea)`: dimensiones; propiedades: `min-width`, `max-width`.
+- `body.sgcc-acceso :is(.cards-grid,.kpi-grid) > *`: dimensiones; propiedades: `min-width`.
+- `body.sgcc-acceso .table-wrapper`: dimensiones; propiedades: `max-width`.
+- `body.sgcc-acceso img`: dimensiones; propiedades: `max-width`, `height`.
+- `body.sgcc-acceso .auth-card`: espaciado; propiedades: `padding`.
+- `body.sgcc-acceso .auth-brand`: presentación específica; propiedades: `margin-bottom`.
+- `body.sgcc-acceso .modal-body`: dimensiones; propiedades: `max-height`.
+- `body.sgcc-acceso :is(.form-grid,.inline-form,.info-list.compact)`: distribución; propiedades: `grid-template-columns`.
+- `body.sgcc-acceso .input-with-action > input`: dimensiones; propiedades: `min-width`.
+- `body.sgcc-acceso :is(.auth-card,.modal-body) :is(input:not([type=checkbox]):not([type=radio]),select,textarea)`: texto y legibilidad; propiedades: `font-size`.
+- `body.sgcc-cuenta-simple`: dimensiones, espaciado; propiedades: `box-sizing`, `width`, `max-width`, `margin`, `padding`, `overflow-wrap`.
+- `body.sgcc-cuenta-simple main`: dimensiones, espaciado; propiedades: `box-sizing`, `width`, `margin`, `padding`.
+- `body.sgcc-cuenta-simple :is(input,button)`: dimensiones; propiedades: `box-sizing`, `max-width`, `min-height`.
+
+---
+
+### `subpaginas.css`
+
+**Archivo:** src/main/resources/static/compartido/css/subpaginas.css [src/main/resources/static/compartido/css/subpaginas.css]
+
+Hoja de estilos de Componentes compartidos: subpaginas. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `.sgcc-editor-pagina.modal-mask:not(.hidden)`: colores, distribución, espaciado, desplazamiento, posición y superposición; propiedades: `position`, `inset`, `display`, `background`, `padding`, `overflow`, `z-index`.
+- `.sgcc-editor-pagina .editor`: dimensiones, espaciado, desplazamiento, bordes y relieve; propiedades: `width`, `max-width`, `max-height`, `overflow`, `box-shadow`, `margin`.
+- `body[data-sgcc-clase="editor"] #page-body[hidden]`: distribución; propiedades: `display`.
+- `body[data-sgcc-clase="editor"]:has(.sgcc-editor-pagina:not(.hidden)) #head-actions`: distribución; propiedades: `display`.
+- `.sgcc-subruta-nav`: colores, texto y legibilidad, distribución, espaciado; propiedades: `display`, `align-items`, `flex-wrap`, `gap`, `margin`, `color`, `font-weight`.
+- `.sgcc-dialogo-pagina[open]`: dimensiones, distribución, espaciado, desplazamiento, posición y superposición, bordes y relieve; propiedades: `position`, `inset`, `display`, `width`, `max-width`, `max-height`, `overflow`, `margin`, `box-shadow`.
+- `body[data-sgcc-subpagina] #page-body[hidden]`: distribución; propiedades: `display`.
+
+---
+
+### `tablas-adaptables.css`
+
+**Archivo:** src/main/resources/static/compartido/css/tablas-adaptables.css [src/main/resources/static/compartido/css/tablas-adaptables.css]
+
+Hoja de estilos de Componentes compartidos: tablas adaptables. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `.sgcc-tabla-host`: dimensiones; propiedades: `min-width`, `max-width`.
+- `table.data-table.sgcc-tabla-adaptable`: colores, dimensiones; propiedades: `width`, `min-width`, `max-width`, `border-collapse`, `table-layout`, `white-space`, `text-align`, `overflow-wrap`, `color`.
+- `table.data-table.sgcc-tabla-adaptable > thead > tr > th`: colores, texto y legibilidad, dimensiones, espaciado; propiedades: `background`, `color`, `font-size`, `font-weight`, `line-height`, `padding`, `white-space`, `overflow-wrap`, `border-bottom`, `min-width`.
+- `table.data-table.sgcc-tabla-adaptable > tbody > tr > :is(td,th)`: texto y legibilidad, dimensiones, espaciado, desplazamiento; propiedades: `padding`, `font-size`, `line-height`, `vertical-align`, `white-space`, `overflow-wrap`, `min-width`, `max-width`, `overflow`, `text-overflow`, `border-bottom`.
+- `table.data-table.sgcc-tabla-adaptable > tbody > tr:hover > td`: colores; propiedades: `background`.
+- `.sgcc-tabla-adaptable :is(.icon-row,.actividad-acciones,.ui6-acciones)`: dimensiones, espaciado; propiedades: `min-width`, `max-width`, `flex-wrap`, `gap`.
+- `.sgcc-tabla-adaptable :is(.btn,button,a,.chip,.tag,.estatus)`: dimensiones; propiedades: `max-width`, `white-space`, `overflow-wrap`.
+- `.sgcc-tabla-adaptable :is(input,select,textarea)`: dimensiones; propiedades: `min-width`, `max-width`, `box-sizing`.
+- `.sgcc-tabla-adaptable :is(.hint,.sub,.muted)`: presentación específica; propiedades: `overflow-wrap`, `white-space`.
+- `.sgcc-tabla-adaptable [hidden]`: distribución; propiedades: `display`.
+- `table.data-table.sgcc-tabla-adaptable.sgcc-tabla-apilada`: distribución, posición y superposición; propiedades: `display`, `position`.
+- `.sgcc-tabla-apilada > thead`: dimensiones, espaciado, desplazamiento, posición y superposición; propiedades: `position`, `width`, `height`, `overflow`, `clip-path`, `padding`.
+- `.sgcc-tabla-apilada > tbody`: dimensiones, distribución; propiedades: `display`, `width`, `min-width`.
+- `table.data-table.sgcc-tabla-adaptable.sgcc-tabla-apilada > tbody > tr`: colores, dimensiones, distribución, espaciado; propiedades: `display`, `grid-template-columns`, `width`, `box-sizing`, `padding`, `border-bottom`, `align-items`, `background`.
+- `table.data-table.sgcc-tabla-adaptable.sgcc-tabla-apilada > tbody > tr > :is(td,th)`: dimensiones, distribución, espaciado, bordes y relieve; propiedades: `display`, `width`, `min-width`, `max-width`, `padding`, `border`, `text-align`, `box-sizing`.
+- `.sgcc-tabla-apilada > tbody > tr > [data-sgcc-columna]::before`: colores, texto y legibilidad, distribución; propiedades: `content`, `display`, `color`, `font-size`, `font-weight`, `line-height`, `margin-bottom`.
+- `.sgcc-tabla-apilada > tbody > tr > [data-sgcc-ancho-completo]`: presentación específica; propiedades: `grid-column`.
+- `.sgcc-tabla-apilada > tbody > tr > :first-child`: colores, texto y legibilidad; propiedades: `color`, `font-weight`.
+- `:is(.panel-head,.page-head,.head-actions,.tool-row,.grupos-lista-filtros,.actividades-filtros,.sec-toolbar,.sec-tools)`: dimensiones; propiedades: `min-width`, `max-width`, `flex-wrap`.
+- `:is(.panel-head,.tool-row,.grupos-lista-filtros,.actividades-filtros,.sec-tools) :is(input,select)`: dimensiones; propiedades: `min-width`, `max-width`.
+- `.grupos-lista-filtros input[type=search]`: colores, dimensiones, espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `background`, `min-width`.
+- `.grupos-lista-filtros select`: dimensiones; propiedades: `min-width`.
+
+---
+-->
+</body>
+</html>

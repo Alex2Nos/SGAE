@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/javascript/compartido.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Javascript · Compartido
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `altas-cuentas.js`
+
+**Archivo:** src/main/resources/static/compartido/js/altas-cuentas.js [src/main/resources/static/compartido/js/altas-cuentas.js]
+
+Interfaz compartida de ventana de inscripción, padrón, importación CSV, previsualización y credenciales. No inventa columnas: coordinar la plantilla CSV con los servicios Java de alta y autorregistro.
+
+**Funciones o métodos declarados:** `E`, `key`, `csv`, `campo`, `registro`, `download`, `q`, `plantilla`, `peticion`, `ventana`, `padron`, `vigente`, `consultaPadron`, `celda`, `importar`, `noControl`, `el`, `estado`.
+**Rutas literales encontradas:** `/api/altas/gestion`, `/api/altas/gestion/estado`, `/api/altas/gestion/credenciales-cierre`, `/api/altas/gestion/ventana`, `/api/autoregistro/gestion/padron`, `/api/autoregistro/gestion/padron/previsualizar`, `/api/altas/gestion/previsualizar`, `/api/altas/gestion/importar`, `/api/numcontrol/gestion/estado`, `/api/numcontrol/gestion/resumen-provisionales`, `/api/numcontrol/gestion/previsualizar`, `/api/numcontrol/gestion/cargar`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`E`** (función). Auxiliar de e: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+- **`key`** (función). Auxiliar de key: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+- **`csv`** (función). Auxiliar de csv: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `text, requeridos=['noControl','nombres'], limite=200`.
+- **`campo`** (función). Auxiliar de campo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`registro`** (función). Auxiliar de registro: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`download`** (función). Auxiliar de descargar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `content, name`.
+- **`q`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `s`.
+- **`plantilla`** (función). Auxiliar de plantilla: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`peticion`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `url, method, body`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+- **`ventana`** (función). Auxiliar de ventana: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id, notificar, encabezado`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/altas/gestion/estado, /api/altas/gestion/credenciales-cierre, /api/altas/gestion/ventana. Llama a: render. Busca elementos: sgcc-credenciales-cierre, sgcc-credenciales-salida, sgcc-ventana-form, sgcc-ven-inicio, sgcc-ven-fin, sgcc-ven-habilitado.
+- **`padron`** (función). Auxiliar de padron: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id, notificar`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/autoregistro/gestion/padron, /api/autoregistro/gestion/padron/previsualizar. Llama a: render. Busca elementos: #sgcc-padron-archivo, sgcc-padron-consultar, #sgcc-padron-cuentas, sgcc-padron-exportar, sgcc-padron-plantilla, sgcc-padron-archivo, sgcc-padron-confirmar, sgcc-padron-resultado.
+- **`vigente`** (función). Auxiliar de vigente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: #sgcc-padron-archivo.
+- **`consultaPadron`** (función). Auxiliar de consulta padron: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Segmentos o rutas API: /api/autoregistro/gestion/padron.
+- **`celda`** (función). Auxiliar de celda: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`importar`** (función). Auxiliar de importar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id, notificar, encabezado`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/altas/gestion/previsualizar, /api/altas/gestion/importar. Llama a: render. Busca elementos: sgcc-csv, sgcc-plantilla, sgcc-aplicar, sgcc-previa, sgcc-previsualizar.
+- **`vigente`** (función). Auxiliar de vigente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: sgcc-csv.
+- **`noControl`** (función). Busca un elemento por su id HTML; si no existe, el resultado puede ser nulo. Entradas: `id, notificar`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/numcontrol/gestion/estado, /api/numcontrol/gestion/resumen-provisionales, /api/numcontrol/gestion/previsualizar, /api/numcontrol/gestion/cargar, /api/numcontrol/gestion/aplicar. Llama a: render. Busca elementos: sgcc-nc-csv, sgcc-nc-cargar, sgcc-nc-validar.
+- **`el`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `x`.
+- **`vigente`** (función). Auxiliar de vigente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: sgcc-nc-csv.
+- **`estado`** (función). Comprobación de estado. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/numcontrol/gestion/estado, /api/numcontrol/gestion/resumen-provisionales. Llama a: render.
+
+---
+
+### `anexos.js`
+
+**Archivo:** src/main/resources/static/compartido/js/anexos.js [src/main/resources/static/compartido/js/anexos.js]
+
+Módulo JavaScript de Componentes compartidos: anexos. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `cargar`, `mostrar`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`cargar`** (función). Consulta o preparación de cargar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `rol`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+- **`mostrar`** (función). Prepara la presentación de mostrar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `origen, id`. Es async: puede esperar operaciones mediante await. Busca elementos: sgcc-anexo, template[data-pestana], page-body.
+
+---
+
+### `config.js`
+
+**Archivo:** src/main/resources/static/compartido/js/config.js [src/main/resources/static/compartido/js/config.js]
+
+Configuración y utilidades compartidas de periodo y geografía del campus; incluye identificación de puntos del mapa y controles de zoom de Unidad Deportiva.
+
+**Funciones o métodos declarados:** `formatPeriod`, `getMapPointOptions`, `mapPointOptionsHTML`, `esc`, `stripLocationTag`, `mapPointValueFor`, `composeLocation`, `resolvePlaceForMap`, `normal`, `zoomUnidadDeportiva`, `controlesZoomUnidad`.
+**Rutas literales encontradas:** `/api/catalogos/carreras`, `/api/catalogos/generos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`formatPeriod`** (función). Auxiliar de formatear periodo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `code`.
+- **`getMapPointOptions`** (función). Consulta o preparación de obtener mapa point opciones. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`mapPointOptionsHTML`** (función). Auxiliar de mapa point opciones HTML: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `selected, mapKey`.
+- **`esc`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `v`.
+- **`stripLocationTag`** (función). Auxiliar de strip location tag: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `location`.
+- **`mapPointValueFor`** (función). Auxiliar de mapa point valor for: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `location`.
+- **`composeLocation`** (función). Auxiliar de compose location: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `name, pointValue`.
+- **`resolvePlaceForMap`** (función). Auxiliar de resolve place for mapa: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `location`.
+- **`normal`** (función). Auxiliar de normal: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`zoomUnidadDeportiva`** (función). Auxiliar de zoom unidad deportiva: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `select`. Busca elementos: .ud-map-shell, .ud-map-viewport.
+- **`controlesZoomUnidad`** (función). Auxiliar de controles zoom unidad: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+
+---
+
+### `correo-seguridad.js`
+
+**Archivo:** src/main/resources/static/compartido/js/correo-seguridad.js [src/main/resources/static/compartido/js/correo-seguridad.js]
+
+Módulo JavaScript de Componentes compartidos: correo seguridad. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `esc`, `api`, `render`, `$`, `aviso`, `recordarVerificacion`.
+**Rutas literales encontradas:** `/api/auth/mi-correo`, `/api/auth/mi-correo/configurar`, `/api/auth/mi-correo/confirmar`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`esc`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `valor`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `path, body`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+- **`render`** (función). Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML. Entradas: `contenedor`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/auth/mi-correo, /api/auth/mi-correo/configurar, /api/auth/mi-correo/confirmar. Llama a: render. Busca elementos: #, sgcc-ui13-correo-aviso.
+- **`$`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `id`. Busca elementos: #.
+- **`aviso`** (función). Auxiliar de aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `mensaje, error=false`.
+- **`recordarVerificacion`** (función). Auxiliar de recordar verificacion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/auth/mi-correo. Llama a: render. Busca elementos: page-body, sgcc-ui13-correo-aviso, button.
+
+---
+
+### `creditos-gestion.js`
+
+**Archivo:** src/main/resources/static/compartido/js/creditos-gestion.js [src/main/resources/static/compartido/js/creditos-gestion.js]
+
+Módulo JavaScript de Componentes compartidos: creditos gestion. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `render`, `e`, `g`, `msg`, `cargar`, `guardar`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`render`** (función). Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML. Entradas: `host, jefe, api, vigente=()=>true`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: #, [data-acreditar], [data-conciliar], form.
+- **`e`** (función). Auxiliar de e: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`g`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `id`. Busca elementos: #.
+- **`msg`** (función). Auxiliar de msg: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `m`.
+- **`cargar`** (función). Consulta o preparación de cargar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: [data-acreditar], [data-conciliar], form.
+- **`guardar`** (función). Operación de guardar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `id, body`. Es async: puede esperar operaciones mediante await.
+
+---
+
+### `excel.js`
+
+**Archivo:** src/main/resources/static/compartido/js/excel.js [src/main/resources/static/compartido/js/excel.js]
+
+Construye archivos XLSX desde el navegador: XML de hojas y estilos, referencias de columna, CRC32 y contenedor ZIP. No es un repositorio de datos.
+
+**Funciones o métodos declarados:** `xmlEscape`, `xlsxColumn`, `buildXlsxStyles`, `buildXlsxSheet`, `ref`, `crc32`, `buildZip`, `createXLSX`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`xmlEscape`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `value`.
+- **`xlsxColumn`** (función). Auxiliar de xlsx column: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `index`.
+- **`buildXlsxStyles`** (función). Auxiliar de construir xlsx styles: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`buildXlsxSheet`** (función). Auxiliar de construir xlsx sheet: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sheet`.
+- **`ref`** (función). Auxiliar de ref: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `c`.
+- **`crc32`** (función). Auxiliar de crc32: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `bytes`.
+- **`buildZip`** (función). Auxiliar de construir zip: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `files`.
+- **`createXLSX`** (función). Operación de crear xlsx. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sheets`.
+
+---
+
+### `formularios-simples.js`
+
+**Archivo:** src/main/resources/static/compartido/js/formularios-simples.js [src/main/resources/static/compartido/js/formularios-simples.js]
+
+Organiza y simplifica formularios, controla campos de fecha, idioma, eventos, clave y búsquedas. Los campos ocultos no equivalen a permisos.
+
+**Funciones o métodos declarados:** `partesFecha`, `fecha`, `fechaCampus`, `estatusEvento`, `actualizarEvento`, `organizarEvento`, `idiomaHTML`, `montarIdioma`, `organizarEstudiante`, `aviso`, `verClave`, `dialogo`, `controls`, `capturar`, `salir`, `limpiarBusqueda`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`partesFecha`** (función). Auxiliar de partes fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `d`.
+- **`fecha`** (función). Auxiliar de fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v, hora=false`.
+- **`fechaCampus`** (función). Auxiliar de fecha campus: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `d=new Date()`.
+- **`estatusEvento`** (función). Comprobación de estatus evento. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `inicio, fin, cancelado=false, ahora=fechaCampus()`.
+- **`actualizarEvento`** (función). Operación de actualizar evento. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `contenedor`. Busca elementos: #edit-estado_evento, #edit-fecha_inicio, #edit-fecha_fin.
+- **`organizarEvento`** (función). Auxiliar de organizar evento: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `contenedor, cancelado`. Conecta eventos del navegador con acciones. Busca elementos: #edit-estado_evento, [data-sgcc-campo], #mapa-lugar-form, #edit-.
+- **`idiomaHTML`** (función). Auxiliar de idioma HTML: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `valor, atributos, esc`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`montarIdioma`** (función). Auxiliar de montar idioma: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `contenedor`. Conecta eventos del navegador con acciones. Busca elementos: #sgcc-idioma-opcion, #edit-idioma_comunicacion, label[for=.
+- **`organizarEstudiante`** (función). Auxiliar de organizar estudiante: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `contenedor`. Conecta eventos del navegador con acciones. Busca elementos: [data-sgcc-campo].
+- **`aviso`** (función). Auxiliar de aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `form, mensaje`. Busca elementos: .sgcc-dialog-notice.
+- **`verClave`** (función). Auxiliar de ver clave: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `form`. Conecta eventos del navegador con acciones. Busca elementos: input[type=password].
+- **`dialogo`** (función). Auxiliar de dialogo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `form, titulo`. Conecta eventos del navegador con acciones. Busca elementos: input,select,textarea, input[autocomplete=current-password].
+- **`controls`** (función). Auxiliar de controls: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: input,select,textarea.
+- **`capturar`** (función). Auxiliar de capturar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`salir`** (función). Auxiliar de salir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`limpiarBusqueda`** (función). Auxiliar de limpiar busqueda: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `input`. Conecta eventos del navegador con acciones.
+
+---
+
+### `iconos.js`
+
+**Archivo:** src/main/resources/static/compartido/js/iconos.js [src/main/resources/static/compartido/js/iconos.js]
+
+Construye iconos, botones, colores de estatus y siglas compartidas. Los estilos no cambian el estado almacenado.
+
+**Funciones o métodos declarados:** `esc`, `svg`, `boton`, `leyenda`, `norm`, `colorEstatus`, `estatus`, `leyendaEstatus`, `sigla`, `siglaTurno`, `siglaGenero`, `leyendaSiglas`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`esc`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `v`.
+- **`svg`** (función). Auxiliar de svg: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `n`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`boton`** (función). Auxiliar de boton: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `icono, titulo, atributos = '', clase = ''`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`leyenda`** (función). Auxiliar de leyenda: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `items`.
+- **`norm`** (función). Auxiliar de norm: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+- **`colorEstatus`** (función). Auxiliar de color estatus: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`estatus`** (función). Comprobación de estatus. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `v`.
+- **`leyendaEstatus`** (función). Auxiliar de leyenda estatus: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`sigla`** (función). Auxiliar de sigla: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `corta, completa`.
+- **`siglaTurno`** (función). Auxiliar de sigla turno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `nombre, todos = []`.
+- **`siglaGenero`** (función). Auxiliar de sigla genero: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `codigo`.
+- **`leyendaSiglas`** (función). Auxiliar de leyenda siglas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `titulo, pares`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+
+---
+
+### `impresion-listas.js`
+
+**Archivo:** src/main/resources/static/compartido/js/impresion-listas.js [src/main/resources/static/compartido/js/impresion-listas.js]
+
+Módulo JavaScript de Componentes compartidos: impresion listas. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `esc`, `norm`, `VIGENTE`, `porNombre`, `abrir`, `$`, `visibles`, `pintar`, `contar`, `imprimir`, `limpiar`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`esc`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `v`.
+- **`norm`** (función). Auxiliar de norm: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+- **`VIGENTE`** (función). Auxiliar de vigente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `e`.
+- **`porNombre`** (función). Auxiliar de por nombre: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `a, b`.
+- **`abrir`** (función). Control de acceso a la interfaz o flujo: abrir. Conservar el contexto y los identificadores utilizados. Entradas: `{origen = 'SGCC', grupos = [], cargar}`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render. Busca elementos: sgcc-dialogo-listas, [data-toda], fieldset, input[value], .sdl-grupo input, [data-cerrar], form.
+- **`$`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `s`.
+- **`visibles`** (función). Auxiliar de visibles: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`pintar`** (función). Prepara la presentación de pintar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render. Busca elementos: [data-toda], fieldset, input[value], .sdl-grupo input.
+- **`contar`** (función). Auxiliar de contar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`imprimir`** (función). Auxiliar de imprimir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `origen, listas, {vigentes, firma}`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render. Busca elementos: sgcc-impresion.
+- **`limpiar`** (función). Auxiliar de limpiar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `mapa-lugar.js`
+
+**Archivo:** src/main/resources/static/compartido/js/mapa-lugar.js [src/main/resources/static/compartido/js/mapa-lugar.js]
+
+Construye selectores y vistas de mapa para ubicar lugares, enlaza botones de sede y actualiza puntos. Mantener las claves de ubicación que consume el backend.
+
+**Funciones o métodos declarados:** `esc`, `listo`, `punto`, `insignia`, `html`, `vincular`, `pintar`, `abrir`, `selectorMapaHTML`, `rotulo`, `nombre`, `selectorUnidadHTML`, `vincularSelectorLugar`, `vincularBotonesSede`, `actualizar`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`esc`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `v`.
+- **`listo`** (función). Auxiliar de listo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`punto`** (función). Auxiliar de punto: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `nombreLugar`.
+- **`insignia`** (función). Auxiliar de insignia: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `nombreLugar`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`html`** (función). Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML. Entradas: `nombreLugar`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`vincular`** (función). Auxiliar de vincular: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `select, contenedor, textoDe = s => s.selectedOptions[0]?.textContent || ''`. Actualiza el marcado del navegador. Conecta eventos del navegador con acciones.
+- **`pintar`** (función). Prepara la presentación de pintar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador.
+- **`abrir`** (función). Control de acceso a la interfaz o flujo: abrir. Conservar el contexto y los identificadores utilizados. Entradas: `nombreLugar`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render. Busca elementos: sgcc-mapa-dialogo, [data-cerrar].
+- **`selectorMapaHTML`** (función). Consulta o preparación de selector mapa HTML. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `tipo, valor`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`rotulo`** (función). Auxiliar de rotulo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `clave, b`.
+- **`nombre`** (función). Auxiliar de nombre: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `b`.
+- **`selectorUnidadHTML`** (función). Consulta o preparación de selector unidad HTML. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `valor`.
+- **`vincularSelectorLugar`** (función). Auxiliar de vincular selector lugar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `select, contenedor, nombre, ambito, tipoMapa`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render. Busca elementos: .ud-map-zoom select, .ud-map-viewport, .ud-selector-list, [data-ud-point].
+- **`pintar`** (función). Prepara la presentación de pintar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: .ud-map-zoom select, .ud-map-viewport, .ud-selector-list.
+- **`vincularBotonesSede`** (función). Auxiliar de vincular botones sede: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `tipo, grupo`. Conecta eventos del navegador con acciones. Busca elementos: [data-map-type].
+- **`actualizar`** (función). Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`.
+
+---
+
+### `mi-cuenta.js`
+
+**Archivo:** src/main/resources/static/compartido/js/mi-cuenta.js [src/main/resources/static/compartido/js/mi-cuenta.js]
+
+Módulo JavaScript de Componentes compartidos: mi cuenta. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `esc`, `enviar`, `render`, `mostrar`, `avisar`.
+**Rutas literales encontradas:** `/api/auth/mi-clave`, `/api/auth/me`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`esc`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `v`.
+- **`enviar`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `datos`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/auth/mi-clave.
+- **`render`** (función). Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML. Entradas: `contenedor, me`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, verClave, dialogo. Busca elementos: #mc-correo-seguridad, #mc-form, #mc-msg, notice.
+- **`mostrar`** (función). Prepara la presentación de mostrar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `texto, error`.
+- **`avisar`** (función). Auxiliar de avisar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `me, irACuenta`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: notice, mc-ir.
+
+---
+
+### `navegacion.js`
+
+**Archivo:** src/main/resources/static/compartido/js/navegacion.js [src/main/resources/static/compartido/js/navegacion.js]
+
+Monta la navegación compartida, marca el enlace seleccionado y controla el menú compacto. El menú de cada portal aporta sus opciones.
+
+**Funciones o métodos declarados:** `montar`, `seleccionar`, `compacto`, `sincronizar`, `cerrar`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`montar`** (función). Auxiliar de montar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `{contenedor,grupos,atributo='data-section',activo='',alSeleccionar, barra='.sidebar',boton='#toggle-menu',aplicacion='#app',origen=null}`. Conecta eventos del navegador con acciones. Busca elementos: .nav-link.
+- **`seleccionar`** (función). Auxiliar de seleccionar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`. Busca elementos: .nav-link.
+- **`compacto`** (función). Auxiliar de compacto: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`sincronizar`** (función). Auxiliar de sincronizar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`cerrar`** (función). Control de acceso a la interfaz o flujo: cerrar. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`.
+
+---
+
+### `paginas-rutas.js`
+
+**Archivo:** src/main/resources/static/compartido/js/paginas-rutas.js [src/main/resources/static/compartido/js/paginas-rutas.js]
+
+Manifiesto generado de apartados principales por rol. No editar a mano: modificar los menús y ejecutar tools/generar-paginas.cjs.
+
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+
+---
+
+### `paginas.js`
+
+**Archivo:** src/main/resources/static/compartido/js/paginas.js [src/main/resources/static/compartido/js/paginas.js]
+
+Resuelve la página y subpágina actuales mediante atributos del body y los manifiestos de rutas. Construye enlaces, conserva parámetros de consulta e identifica acciones y filtros de la subpágina. No concede permisos de servidor.
+
+**Funciones o métodos declarados:** `actual`, `url`, `ir`, `inicio`, `permitido`, `cambio`, `sub`, `suburl`, `abrir`, `volver`, `parametros`, `id`, `filtro`, `filtrar`, `seleccionar`, `dialogo`, `editor`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`actual`** (función). Auxiliar de actual: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol`.
+- **`url`** (función). Auxiliar de url: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol, id, parametros={}`.
+- **`ir`** (función). Control de acceso a la interfaz o flujo: ir. Conservar el contexto y los identificadores utilizados. Entradas: `rol, id, parametros={}, reemplazar=false`. Puede cambiar la dirección del navegador.
+- **`inicio`** (función). Auxiliar de inicio: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol, forzado=null, permitidos=null`.
+- **`permitido`** (función). Auxiliar de permitido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+- **`cambio`** (función). Auxiliar de cambio: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol, id, parametros={}`.
+- **`sub`** (función). Auxiliar de sub: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol`.
+- **`suburl`** (función). Auxiliar de suburl: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol, parent, id, params={}`.
+- **`abrir`** (función). Control de acceso a la interfaz o flujo: abrir. Conservar el contexto y los identificadores utilizados. Entradas: `rol, parent, id, params={}`. Puede cambiar la dirección del navegador.
+- **`volver`** (función). Control de acceso a la interfaz o flujo: volver. Conservar el contexto y los identificadores utilizados. Entradas: `rol`.
+- **`parametros`** (función). Auxiliar de parametros: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`id`** (función). Auxiliar de identificador: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`filtro`** (función). Auxiliar de filtro: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol, parent`.
+- **`filtrar`** (función). Aplica criterios de selección al conjunto de datos o elementos del módulo. Comprueba qué criterios utiliza antes de cambiarlo. Entradas: `rol, parent, cat='', tipo='', contexto={}`.
+- **`seleccionar`** (función). Auxiliar de seleccionar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `select, valor`.
+- **`dialogo`** (función). Auxiliar de dialogo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol, dlg`. Busca elementos: page-body.
+- **`editor`** (función). Auxiliar de editor: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rol`. Busca elementos: edit-overlay, page-body.
+
+---
+
+### `plantillas.js`
+
+**Archivo:** src/main/resources/static/compartido/js/plantillas.js [src/main/resources/static/compartido/js/plantillas.js]
+
+Carga y rellena fragmentos HTML con espacios nombrados. Es un mecanismo distinto de vistas-html.js (espacios numerados). No confundir ambos formatos al editar plantillas.
+
+**Funciones o métodos declarados:** `cargar`, `rellenar`, `render`, `renderPortal`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`cargar`** (función). Consulta o preparación de cargar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `nombre`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+- **`rellenar`** (función). Auxiliar de rellenar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `plantilla, espacios`.
+- **`render`** (función). Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML. Entradas: `nombre, espacios`. Es async: puede esperar operaciones mediante await.
+- **`renderPortal`** (función). Prepara la presentación de portal. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `rol, nombre, espacios`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+
+---
+
+### `prefijos-telefonicos.js`
+
+**Archivo:** src/main/resources/static/compartido/js/prefijos-telefonicos.js [src/main/resources/static/compartido/js/prefijos-telefonicos.js]
+
+Normaliza y separa texto telefónico y prefijos de país; monta el selector de prefijos. Coordinar con validación de teléfono en Java.
+
+**Funciones o métodos declarados:** `limpiarTexto`, `normalizar`, `separar`, `listaHtml`, `renderControl`, `montar`, `ocultar`, `sugerir`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`limpiarTexto`** (función). Auxiliar de limpiar texto: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+- **`normalizar`** (función). Auxiliar de normalizar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `pais, numero`.
+- **`separar`** (función). Auxiliar de separar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `numero`.
+- **`listaHtml`** (función). Auxiliar de lista HTML: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `filtro, actual`.
+- **`renderControl`** (función). Prepara la presentación de control. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `inputHtml`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`montar`** (función). Auxiliar de montar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `raiz`. Conecta eventos del navegador con acciones. Busca elementos: [data-sgcc-phone-picker], #edit-telefono-prefijo, #edit-telefono_internacional, #edit-telefono-sugerencias, button.
+- **`ocultar`** (función). Auxiliar de ocultar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`sugerir`** (función). Auxiliar de sugerir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Conecta eventos del navegador con acciones.
+
+---
+
+### `subpaginas-rutas.js`
+
+**Archivo:** src/main/resources/static/compartido/js/subpaginas-rutas.js [src/main/resources/static/compartido/js/subpaginas-rutas.js]
+
+Manifiesto generado de subapartados, filtros y acciones. Su fuente es tools/generar-subpaginas.cjs; coordinar cambios con el HTML generado y paginas.js.
+
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+
+---
+
+### `tablas-adaptables.js`
+
+**Archivo:** src/main/resources/static/compartido/js/tablas-adaptables.js [src/main/resources/static/compartido/js/tablas-adaptables.js]
+
+Módulo JavaScript de Componentes compartidos: tablas adaptables. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `programar`, `actualizar`, `iniciar`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`programar`** (función). Auxiliar de programar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`actualizar`** (función). Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`.
+- **`iniciar`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `sin parámetros declarados`. Conecta eventos del navegador con acciones. Busca elementos: table.data-table.
+
+---
+
+### `trazabilidad-codigo.js`
+
+**Archivo:** src/main/resources/static/compartido/js/trazabilidad-codigo.js [src/main/resources/static/compartido/js/trazabilidad-codigo.js]
+
+Módulo JavaScript de Componentes compartidos: trazabilidad codigo. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `marcar`, `contexto`, `anotar`, `donde`, `menu`, `buscarTexto`, `programar`, `iniciar`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`marcar`** (función). Auxiliar de marcar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `el, info`.
+- **`contexto`** (función). Auxiliar de contexto: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: .nav-link.selected, .nav-link.active, [aria-current=, page-body.
+- **`anotar`** (función). Auxiliar de anotar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: #app, #page-body, #main-content, main, .sidebar, #toggle-menu, .sidebar,#toggle-menu, .nav-group,.nav-link.
+- **`donde`** (función). Auxiliar de donde: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `nodo`. Busca elementos: [data-sgcc-archivo], page-body, main.
+- **`menu`** (función). Auxiliar de menú: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`. Busca elementos: .nav-link.
+- **`buscarTexto`** (función). Consulta o preparación de buscar texto. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `texto`. Busca elementos: h1,h2,h3,th,label,button,.nav-link, [data-sgcc-archivo].
+- **`programar`** (función). Auxiliar de programar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`iniciar`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `sin parámetros declarados`.
+
+---
+
+### `validacion-campos.js`
+
+**Archivo:** src/main/resources/static/compartido/js/validacion-campos.js [src/main/resources/static/compartido/js/validacion-campos.js]
+
+Reglas de validación visual, fechas, números y mensajes antes de enviar formularios. Mantener las comprobaciones del servidor aunque la interfaz ya valide.
+
+**Funciones o métodos declarados:** `esClaveNueva`, `fechaCampus`, `hoy`, `horaAhora`, `editando`, `fechaNueva`, `regla`, `configurar`, `aplicarMinFecha`, `vecino`, `error`, `mostrar`, `validar`, `decorar`, `limitarEdicion`, `limpiarNumerico`, `validarFormulario`, `iniciar`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`esClaveNueva`** (función). Comprobación de es clave nueva. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `input`.
+- **`fechaCampus`** (función). Auxiliar de fecha campus: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`hoy`** (función). Auxiliar de hoy: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`horaAhora`** (función). Auxiliar de hora ahora: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`editando`** (función). Auxiliar de editando: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `input`. Busca elementos: form, #per-id, editor-title.
+- **`fechaNueva`** (función). Auxiliar de fecha nueva: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `input`. Busca elementos: editor-title.
+- **`regla`** (función). Auxiliar de regla: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `input`.
+- **`configurar`** (función). Auxiliar de configurar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `input`.
+- **`aplicarMinFecha`** (función). Auxiliar de aplicar min fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `input`.
+- **`vecino`** (función). Auxiliar de vecino: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `input`.
+- **`error`** (función). Auxiliar de error: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `input`.
+- **`mostrar`** (función). Prepara la presentación de mostrar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `input, mensaje`.
+- **`validar`** (función). Comprobación de validar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `input, visible=false`.
+- **`decorar`** (función). Auxiliar de decorar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `root=document`.
+- **`limitarEdicion`** (función). Auxiliar de limitar edicion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `e`.
+- **`limpiarNumerico`** (función). Auxiliar de limpiar numerico: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `input`.
+- **`validarFormulario`** (función). Comprobación de validar formulario. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `form`. Busca elementos: input,textarea,select.
+- **`iniciar`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `sin parámetros declarados`. Conecta eventos del navegador con acciones.
+
+---
+
+### `vistas-html.js`
+
+**Archivo:** src/main/resources/static/compartido/js/vistas-html.js [src/main/resources/static/compartido/js/vistas-html.js]
+
+Carga los archivos HTML declarados en sgcc-html-archivos, registra sus bloques y sustituye los espacios numerados con los valores que prepara JS. Después carga los scripts en el orden declarado; si falta una plantilla deja un aviso en vez de iniciar una interfaz incompleta.
+
+**Funciones o métodos declarados:** `registrar`, `render`, `alListo`, `cargarScript`, `iniciar`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`registrar`** (función). Registra los bloques delimitados de una plantilla en la colección interna. Entradas: `texto`.
+- **`render`** (función). Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML. Entradas: `id, valores=[]`.
+- **`alListo`** (función). Auxiliar de al listo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `callback`.
+- **`cargarScript`** (función). Consulta o preparación de cargar script. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `nodo`.
+- **`iniciar`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Busca elementos: sgcc-html-archivos, script[type=.
+
+---
+-->
+</body>
+</html>

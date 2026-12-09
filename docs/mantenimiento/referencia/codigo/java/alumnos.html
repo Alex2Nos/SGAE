@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/alumnos.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Alumnos
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `DatosPersonalesAlumnoService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/alumnos/DatosPersonalesAlumnoService.java [src/main/java/sgcc/modulos/alumnos/DatosPersonalesAlumnoService.java]
+
+Servicio de Expediente estudiantil: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `DatosPersonalesAlumnoService`, `usuario`, `propios`, `solicitarTelefono`, `confirmarTelefono`.
+**Rutas literales encontradas:** `/api/auth/mi-correo`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Tablas referenciadas:** `dbo.estudiante`, `dbo.usuario`, `dbo.carrera`, `dbo.genero_catalogo`, `dbo.turno`, `dbo.periodo`, `dbo.sgcc_usuario_recuperacion`, `dbo.sgcc_telefono_verificado`, `dbo.sgcc_telefono_pendiente`, `dbo.sgcc_telefono_cuota`, `dbo.auditoria`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`DatosPersonalesAlumnoService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `JdbcTemplate jdbc, SgccSmsGateway sms, String secret, org.springframework.transaction.PlatformTransactionManager gestor`.
+- **`usuario`** (método). Auxiliar de usuario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `int`.
+- **`propios`** (método). Auxiliar de propios: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: estudiante, usuario, carrera, genero_catalogo, turno, periodo, sgcc_usuario_recuperacion, sgcc_telefono_verificado, sgcc_telefono_pendiente. Llama a: queryForList.
+- **`solicitarTelefono`** (método). Auxiliar de solicitar telefono: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s, Map<String, String> datos`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: usuario, estudiante, sgcc_telefono_pendiente, sgcc_telefono_cuota. Llama a: isBlank, queryForList, queryForObject, update.
+- **`confirmarTelefono`** (método). Operación de confirmar telefono. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `HttpSession sesion, String codigo`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: usuario, estudiante, sgcc_telefono_pendiente, sgcc_telefono_verificado, auditoria. Llama a: queryForObject, queryForList, update. Busca elementos: [0-9]{6}.
+
+---
+
+### `EstudianteController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/alumnos/EstudianteController.java [src/main/java/sgcc/modulos/alumnos/EstudianteController.java]
+
+Controlador de Expediente estudiantil: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `EstudianteController`, `listar`, `crear`, `editar`, `baja`.
+**Rutas literales encontradas:** `/api/estudiantes`, `/api/estudiantes/{id}`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`EstudianteController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `EstudianteService service`.
+- **`listar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.listar; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: listar. Ruta Spring: @GetMapping.
+- **`crear`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.crear; buscar ese método en la clase del servicio. Entradas: `Alumno a, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: crear. Ruta Spring: @PostMapping.
+- **`editar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.editar; buscar ese método en la clase del servicio. Entradas: `int id, Alumno a, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: editar. Ruta Spring: @PutMapping("/{id}").
+- **`baja`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.baja; buscar ese método en la clase del servicio. Entradas: `int id, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: baja. Ruta Spring: @DeleteMapping("/{id}").
+
+---
+
+### `EstudianteRepository.java`
+
+**Archivo:** src/main/java/sgcc/modulos/alumnos/EstudianteRepository.java [src/main/java/sgcc/modulos/alumnos/EstudianteRepository.java]
+
+Repositorio de Expediente estudiantil: consulta o persiste información mediante JDBC. Revisar los parámetros y las tablas referenciadas.
+
+**Funciones o métodos declarados:** `EstudianteRepository`, `carreraExiste`, `generoExiste`, `listar`, `crear`, `existe`, `modificar`, `darDeBaja`, `texto`.
+**Tablas referenciadas:** `dbo.carrera`, `dbo.genero_catalogo`, `dbo.estudiante`, `dbo.turno`, `dbo.periodo`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`EstudianteRepository`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql`.
+- **`carreraExiste`** (método). Auxiliar de carrera existe: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String clave`. Tipo de retorno: `boolean`. Tablas SQL citadas: carrera. Llama a: queryForObject.
+- **`generoExiste`** (método). Auxiliar de genero existe: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String codigo`. Tipo de retorno: `boolean`. Tablas SQL citadas: genero_catalogo. Llama a: queryForObject.
+- **`listar`** (método). Consulta o preparación de listar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: estudiante, turno, periodo. Llama a: queryForList.
+- **`crear`** (método). Operación de crear. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Alumno a`. Tipo de retorno: `int`. Tablas SQL citadas: estudiante. Llama a: update.
+- **`existe`** (método). Auxiliar de existe: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id`. Tipo de retorno: `boolean`. Tablas SQL citadas: estudiante. Llama a: queryForObject.
+- **`modificar`** (método). Operación de modificar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Alumno a`. Tipo de retorno: `int`. Tablas SQL citadas: estudiante. Llama a: update.
+- **`darDeBaja`** (método). Auxiliar de dar de baja: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id`. Tipo de retorno: `int`. Tablas SQL citadas: estudiante. Llama a: update.
+- **`texto`** (método). Auxiliar de texto: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String s`. Tipo de retorno: `String`.
+
+---
+
+### `EstudianteService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/alumnos/EstudianteService.java [src/main/java/sgcc/modulos/alumnos/EstudianteService.java]
+
+Servicio de Expediente estudiantil: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `EstudianteService`, `autorizado`, `puedeEscribir`, `puedeDarBaja`, `denegado`, `valido`, `generoValido`, `listar`, `validarContenido`, `crear`, `editar`, `baja`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`EstudianteService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `EstudianteRepository repo`.
+- **`autorizado`** (método). Comprueba el rol de la sesión antes de permitir el flujo correspondiente. Entradas: `HttpSession s`. Tipo de retorno: `boolean`.
+- **`puedeEscribir`** (método). Comprobación de puede escribir. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `HttpSession s`. Tipo de retorno: `boolean`.
+- **`puedeDarBaja`** (método). Comprobación de puede dar baja. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `HttpSession s`. Tipo de retorno: `boolean`.
+- **`denegado`** (método). Auxiliar de denegado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`valido`** (método). Auxiliar de valido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Alumno a`. Tipo de retorno: `boolean`. Llama a: carreraExiste. Busca elementos: \\d{8}.
+- **`generoValido`** (método). Auxiliar de genero valido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String value`. Tipo de retorno: `boolean`. Llama a: generoExiste.
+- **`listar`** (método). Consulta o preparación de listar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: listar.
+- **`validarContenido`** (método). Comprobación de validar contenido. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `Alumno a`. Tipo de retorno: `void`.
+- **`crear`** (método). Operación de crear. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Alumno a, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: crear.
+- **`editar`** (método). Auxiliar de editar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Alumno a, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: modificar, existe.
+- **`baja`** (método). Operación de baja. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente.
+
+---
+
+### `PortalAlumnoController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/alumnos/PortalAlumnoController.java [src/main/java/sgcc/modulos/alumnos/PortalAlumnoController.java]
+
+Controlador de Expediente estudiantil: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `PortalAlumnoController`, `misDatos`, `solicitarTelefono`, `confirmarTelefono`, `expediente`.
+**Rutas literales encontradas:** `/api/alumno`, `/api/alumno/expediente`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`PortalAlumnoController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `PortalAlumnoService service, DatosPersonalesAlumnoService datos`.
+- **`misDatos`** (método). Auxiliar de mis datos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Ruta Spring: @GetMapping("/mis-datos").
+- **`solicitarTelefono`** (método). Auxiliar de solicitar telefono: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `java.util.Map<String, String> body, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Ruta Spring: @org.springframework.web.bind.annotation.PostMapping("/mis-datos/telefono/solicitar").
+- **`confirmarTelefono`** (método). Operación de confirmar telefono. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `java.util.Map<String, String> body, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Ruta Spring: @org.springframework.web.bind.annotation.PostMapping("/mis-datos/telefono/confirmar").
+- **`expediente`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.expediente; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: expediente. Ruta Spring: @GetMapping("/expediente").
+
+---
+
+### `PortalAlumnoService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/alumnos/PortalAlumnoService.java [src/main/java/sgcc/modulos/alumnos/PortalAlumnoService.java]
+
+Servicio de Expediente estudiantil: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `PortalAlumnoService`, `expediente`.
+**Tablas referenciadas:** `dbo.usuario`, `dbo.estudiante`, `dbo.carrera`, `dbo.turno`, `dbo.periodo`, `dbo.asistencia`, `dbo.inscripcion`, `dbo.grupo`, `dbo.actividad`, `dbo.calificacion`, `dbo.constancia`, `dbo.sgcc_revision_constancia_historica`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`PortalAlumnoService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql, sgcc.modulos.creditos.CreditoService creditos`.
+- **`expediente`** (método). Auxiliar de expediente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: usuario, estudiante, carrera, turno, periodo, asistencia, inscripcion, grupo, actividad, calificacion, constancia, sgcc_revision_constancia_historica. Llama a: queryForList, resumen.
+
+---
+-->
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/errores.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Errores
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `ApiErrorHandler.java`
+
+**Archivo:** src/main/java/sgcc/comun/errores/ApiErrorHandler.java [src/main/java/sgcc/comun/errores/ApiErrorHandler.java]
+
+Centraliza respuestas de error de la API; conservar la separación entre mensajes útiles y detalles internos del servidor.
+
+**Funciones o métodos declarados:** `causaSql`, `objetoFaltante`, `nombreRestriccion`, `restriccion`, `errorSql`, `servicioVerificacion`, `errorInterno`, `libroInconsistente`, `errorAutorizacion`, `errorValidacion`, `errorFormato`.
+**Rutas literales encontradas:** `/api/jefe/diagnostico`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`causaSql`** (método). Auxiliar de causa SQL: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Throwable ex`. Tipo de retorno: `SQLException`.
+- **`objetoFaltante`** (método). Auxiliar de objeto faltante: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `SQLException ex`. Tipo de retorno: `String`. Busca elementos: [A-Za-z_][A-Za-z_0-9.]{0,127}.
+- **`nombreRestriccion`** (método). Auxiliar de nombre restriccion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `SQLException sql`. Tipo de retorno: `String`. Llama a: getMessage.
+- **`restriccion`** (método). Auxiliar de restriccion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `DataIntegrityViolationException ex`. Tipo de retorno: `ResponseEntity<?>`. Llama a: getErrorCode.
+- **`errorSql`** (método). Auxiliar de error SQL: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `DataAccessException ex`. Tipo de retorno: `ResponseEntity<?>`. Segmentos o rutas API: /api/jefe/diagnostico. Llama a: getErrorCode.
+- **`servicioVerificacion`** (método). Auxiliar de servicio verificacion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sgcc.modulos.autenticacion.ServicioVerificacionException ex`. Tipo de retorno: `ResponseEntity<?>`.
+- **`errorInterno`** (método). Auxiliar de error interno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `RuntimeException ex`. Tipo de retorno: `ResponseEntity<?>`. Llama a: getErrorCode.
+- **`libroInconsistente`** (método). Auxiliar de libro inconsistente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sgcc.modulos.creditos.CreditoService.LibroInconsistente ex`. Tipo de retorno: `ResponseEntity<?>`.
+- **`errorAutorizacion`** (método). Auxiliar de error autorizacion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `SecurityException ex`. Tipo de retorno: `ResponseEntity<?>`.
+- **`errorValidacion`** (método). Auxiliar de error validacion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `IllegalArgumentException ex`. Tipo de retorno: `ResponseEntity<?>`.
+- **`errorFormato`** (método). Auxiliar de error formato: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Exception ex`. Tipo de retorno: `ResponseEntity<?>`.
+
+---
+-->
+</body>
+</html>

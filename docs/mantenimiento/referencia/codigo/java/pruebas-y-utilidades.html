@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/pruebas-y-utilidades.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Pruebas Y Utilidades
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `AccesoMatriculaLocalTests.java`
+
+**Archivo:** src/test/java/sgcc/AccesoMatriculaLocalTests.java [src/test/java/sgcc/AccesoMatriculaLocalTests.java]
+
+Prueba o simulación Java de acceso matricula local tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `local`, `alumno`, `controlador`, `deshabilitadoOProxificadoNoConsulta`, `consultaSinCuentaNiRol`, `identidadNoPermitidaOAmbigua`, `noReemplazaUnaSesionDelPersonal`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`local`** (método). Auxiliar de local: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `MockHttpServletRequest`.
+- **`alumno`** (método). Auxiliar de alumno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int permitido`. Tipo de retorno: `Map<String, Object>`.
+- **`controlador`** (método). Auxiliar de controlador: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `SqlRepository sql, boolean habilitado`. Tipo de retorno: `AccesoMatriculaLocalController`. Llama a: abierta, localizarOCrear, elegible, sello.
+- **`deshabilitadoOProxificadoNoConsulta`** (método). Auxiliar de deshabilitado o proxificado no consulta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`consultaSinCuentaNiRol`** (método). Auxiliar de consulta sin cuenta ni rol: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: queryForList.
+- **`identidadNoPermitidaOAmbigua`** (método). Auxiliar de identidad no permitida o ambigua: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`. Llama a: queryForList.
+- **`noReemplazaUnaSesionDelPersonal`** (método). Auxiliar de no reemplaza una sesion del personal: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente.
+
+---
+
+### `CabecerasSeguridadTests.java`
+
+**Archivo:** src/test/java/sgcc/CabecerasSeguridadTests.java [src/test/java/sgcc/CabecerasSeguridadTests.java]
+
+Prueba o simulación Java de cabeceras seguridad tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `apisSinCacheYProtegidas`, `hstsSoloSiEsConexionHttps`.
+**Rutas literales encontradas:** `/api/jefe/meta`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`apisSinCacheYProtegidas`** (método). Auxiliar de apis sin cache y protegidas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`. Segmentos o rutas API: /api/jefe/meta.
+- **`hstsSoloSiEsConexionHttps`** (método). Auxiliar de hsts solo si es conexion https: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `ClaveBcryptTests.java`
+
+**Archivo:** src/test/java/sgcc/ClaveBcryptTests.java [src/test/java/sgcc/ClaveBcryptTests.java]
+
+Prueba o simulación Java de clave bcrypt tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `limiteEnBytesNoEnCaracteres`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`limiteEnBytesNoEnCaracteres`** (método). Auxiliar de limite en bytes no en caracteres: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `HorarioPlaneacionTests.java`
+
+**Archivo:** src/test/java/sgcc/HorarioPlaneacionTests.java [src/test/java/sgcc/HorarioPlaneacionTests.java]
+
+Prueba o simulación Java de horario planeacion tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `horasDecimalesIguales`, `horariosSolapadosSeDetectan`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`horasDecimalesIguales`** (método). Auxiliar de horas decimales iguales: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`horariosSolapadosSeDetectan`** (método). Auxiliar de horarios solapados se detectan: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `IdentidadInclusivaTests.java`
+
+**Archivo:** src/test/java/sgcc/IdentidadInclusivaTests.java [src/test/java/sgcc/IdentidadInclusivaTests.java]
+
+Prueba o simulación Java de identidad inclusiva tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `paisesISO`, `telefonosInternacionales`, `normalizarTelefonoMexicanoSinCambiarExtranjeros`, `idiomasIETF`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`paisesISO`** (método). Auxiliar de paises iso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`telefonosInternacionales`** (método). Auxiliar de telefonos internacionales: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`normalizarTelefonoMexicanoSinCambiarExtranjeros`** (método). Auxiliar de normalizar telefono mexicano sin cambiar extranjeros: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`idiomasIETF`** (método). Auxiliar de idiomas ietf: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `InventarioModuloTests.java`
+
+**Archivo:** src/test/java/sgcc/InventarioModuloTests.java [src/test/java/sgcc/InventarioModuloTests.java]
+
+Prueba o simulación Java de inventario modulo tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `bloqueaOperacionesInventario`, `conservaLosDemasModulos`.
+**Rutas literales encontradas:** `/api/jefe/inventario/prestamos/3/devolver`, `/api/maestro/inventario/solicitudes`, `/api/articulos`, `/api/maestro/grupos/3/inventario`, `/api/jefe/datos/inventario/5/definitivo`, `/api/jefe/datos/movimientos`, `/api/jefe/datos`, `/api/jefe/datos/{key}/{id}`, `/api/maestro/grupos/3`, `/api/maestro/grupos/{idGrupo}/inventario`, `/api/jefe/datos/grupos`, `/api/jefe/datos/actividades`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`bloqueaOperacionesInventario`** (método). Auxiliar de bloquea operaciones inventario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`. Segmentos o rutas API: /api/jefe/inventario/prestamos/3/devolver, /api/maestro/inventario/solicitudes, /api/articulos, /api/maestro/grupos/3/inventario, /api/jefe/datos/inventario/5/definitivo, /api/jefe/datos/movimientos, /api/jefe/datos, /api/jefe/datos/{key}/{id}, /api/maestro/grupos/3, /api/maestro/grupos/{idGrupo}/inventario.
+- **`conservaLosDemasModulos`** (método). Auxiliar de conserva los demas modulos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`. Segmentos o rutas API: /api/jefe/datos/grupos, /api/jefe/datos/actividades, /api/maestro/grupos/3/asistencias, /api/jefe/resumen, /api/admin/actualizaciones/inventario-v20-5, /api/auth/me.
+
+---
+
+### `InvitacionExcepcionalAltaTests.java`
+
+**Archivo:** src/test/java/sgcc/InvitacionExcepcionalAltaTests.java [src/test/java/sgcc/InvitacionExcepcionalAltaTests.java]
+
+Prueba o simulación Java de invitacion excepcional alta tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `queryForList`, `queryForObject`, `update`, `comprobar`, `sinConfiguracionSeConservaCuentaPendiente`, `smsRechazadoVenceAmbosCodigos`, `ambosEnviosAceptadosSinActivarCuenta`.
+**Tablas referenciadas:** `dbo.estudiante`, `dbo.sgcc_invitacion_excepcional`, `dbo.rol`, `dbo.usuario`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`queryForList`** (método). Auxiliar de query for lista: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql, Object[] args`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: estudiante, sgcc_invitacion_excepcional. Llama a: contains.
+- **`queryForList`** (método). Auxiliar de query for lista: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql, Class<T> tipo, Object[] args`. Tipo de retorno: `List<T>`. Tablas SQL citadas: rol. Llama a: contains.
+- **`queryForObject`** (método). Auxiliar de query for object: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql, Class<T> tipo, Object[] args`. Tipo de retorno: `T`. Tablas SQL citadas: usuario, estudiante. Llama a: contains.
+- **`update`** (método). Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `String sql, Object[] args`. Tipo de retorno: `int`. Tablas SQL citadas: sgcc_invitacion_excepcional. Llama a: contains.
+- **`comprobar`** (método). Comprobación de comprobar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `String secreto, boolean fallaSms, String esperado`. Tipo de retorno: `void`.
+- **`sinConfiguracionSeConservaCuentaPendiente`** (método). Auxiliar de sin configuracion se conserva cuenta pendiente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`smsRechazadoVenceAmbosCodigos`** (método). Auxiliar de sms rechazado vence ambos codigos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`ambosEnviosAceptadosSinActivarCuenta`** (método). Auxiliar de ambos envios aceptados sin activar cuenta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `NombresGrupoTests.java`
+
+**Archivo:** src/test/java/sgcc/NombresGrupoTests.java [src/test/java/sgcc/NombresGrupoTests.java]
+
+Prueba o simulación Java de nombres grupo tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `asignaLosDoceNombresSinRepetir`, `aceptaSoloElCatalogoYRespetaOcupados`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`asignaLosDoceNombresSinRepetir`** (método). Auxiliar de asigna los doce nombres sin repetir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`aceptaSoloElCatalogoYRespetaOcupados`** (método). Auxiliar de acepta solo el catalogo y respeta ocupados: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `PaginacionConsultaTests.java`
+
+**Archivo:** src/test/java/sgcc/PaginacionConsultaTests.java [src/test/java/sgcc/PaginacionConsultaTests.java]
+
+Prueba o simulación Java de paginacion consulta tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `paginaYLargoLimitados`, `escapedWildcardIsLiteralNotAnUnrestrictedFilter`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`paginaYLargoLimitados`** (método). Auxiliar de pagina y largo limitados: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`escapedWildcardIsLiteralNotAnUnrestrictedFilter`** (método). Comprobación de escaped wildcard comprobar si literal not an unrestricted filtrar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `PlazoValidacionInstitucionalTests.java`
+
+**Archivo:** src/test/java/sgcc/PlazoValidacionInstitucionalTests.java [src/test/java/sgcc/PlazoValidacionInstitucionalTests.java]
+
+Prueba o simulación Java de plazo validacion institucional tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `exigeSieteDiasDesdeFinDelPeriodo`, `elCruceDeAnioEsCorrecto`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`exigeSieteDiasDesdeFinDelPeriodo`** (método). Auxiliar de exige siete dias desde fin del periodo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`elCruceDeAnioEsCorrecto`** (método). Auxiliar de el cruce de anio es correcto: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `RutasUnicasTests.java`
+
+**Archivo:** src/test/java/sgcc/RutasUnicasTests.java [src/test/java/sgcc/RutasUnicasTests.java]
+
+Prueba o simulación Java de rutas unicas tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `endpointsDeControladoresNoSeDuplican`, `first`, `paths`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`endpointsDeControladoresNoSeDuplican`** (método). Auxiliar de endpoints de controladores no se duplican: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`first`** (método). Auxiliar de first: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] path, String[] value`. Tipo de retorno: `String`.
+- **`paths`** (método). Auxiliar de paths: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] path, String[] value`. Tipo de retorno: `String[]`.
+
+---
+
+### `SedeGeograficaTests.java`
+
+**Archivo:** src/test/java/sgcc/SedeGeograficaTests.java [src/test/java/sgcc/SedeGeograficaTests.java]
+
+Prueba o simulación Java de sede geografica tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `estadoYClaveOficial`, `lugaresNoAdmitenCodigoHTML`, `enlacesSoloMapasHttpsConocidos`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`estadoYClaveOficial`** (método). Comprobación de estado y clave oficial. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`lugaresNoAdmitenCodigoHTML`** (método). Auxiliar de lugares no admiten codigo HTML: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`enlacesSoloMapasHttpsConocidos`** (método). Auxiliar de enlaces solo mapas https conocidos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `SgccApplicationTests.java`
+
+**Archivo:** src/test/java/sgcc/SgccApplicationTests.java [src/test/java/sgcc/SgccApplicationTests.java]
+
+Prueba o simulación Java de sgcc application tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `rutasYPaquetesDeLaAplicacion`, `capasSeparadasYCatalogoDisponible`.
+**Rutas literales encontradas:** `/api/estudiantes`, `/api/actividades`, `/api/catalogos`, `/api/jefe`, `/api/secretaria`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`rutasYPaquetesDeLaAplicacion`** (método). Auxiliar de rutas y paquetes de la aplicacion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`. Segmentos o rutas API: /api/estudiantes, /api/actividades, /api/catalogos, /api/jefe, /api/secretaria.
+- **`capasSeparadasYCatalogoDisponible`** (método). Auxiliar de capas separadas y catalogo disponible: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `ValidacionesEntradaTests.java`
+
+**Archivo:** src/test/java/sgcc/ValidacionesEntradaTests.java [src/test/java/sgcc/ValidacionesEntradaTests.java]
+
+Prueba o simulación Java de validaciones entrada tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `aceptaNombresRealesConAcentos`, `rechazaBasuraEnNombresYMatriculas`, `validaCorreosYTelefonos`, `inventarioSoloEnteros`, `respetaRangosAcademicos`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`aceptaNombresRealesConAcentos`** (método). Auxiliar de acepta nombres reales con acentos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`rechazaBasuraEnNombresYMatriculas`** (método). Auxiliar de rechaza basura en nombres y matriculas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`validaCorreosYTelefonos`** (método). Auxiliar de valida correos y telefonos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`inventarioSoloEnteros`** (método). Auxiliar de inventario solo enteros: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`respetaRangosAcademicos`** (método). Auxiliar de respeta rangos academicos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `VistasWebControllerTests.java`
+
+**Archivo:** src/test/java/sgcc/VistasWebControllerTests.java [src/test/java/sgcc/VistasWebControllerTests.java]
+
+Prueba o simulación Java de vistas web controller tests. Sirve para verificar comportamiento, no es una página del sistema.
+
+**Funciones o métodos declarados:** `acceso`, `jefatura`, `administracion`, `docente`, `secretaria`, `alumno`, `recuperar`, `verificar`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`acceso`** (método). Auxiliar de acceso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`jefatura`** (método). Auxiliar de jefatura: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`administracion`** (método). Auxiliar de administracion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`docente`** (método). Auxiliar de docente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`secretaria`** (método). Auxiliar de secretaria: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`alumno`** (método). Auxiliar de alumno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`recuperar`** (método). Auxiliar de recuperar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`verificar`** (método). Auxiliar de verificar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `TestHorarioUI5.java`
+
+**Archivo:** tests/ui5-java-simulacion/TestHorarioUI5.java [tests/ui5-java-simulacion/TestHorarioUI5.java]
+
+Clase o auxiliar TestHorarioUI5 del área ui5-java-simulacion. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `ok`, `no`, `main`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ok`** (método). Auxiliar de ok: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String h, boolean s`. Tipo de retorno: `void`.
+- **`no`** (método). Auxiliar de no: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String h, boolean s`. Tipo de retorno: `void`.
+- **`main`** (método). Auxiliar de main: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] args`. Tipo de retorno: `void`.
+
+---
+
+### `HttpSession.java`
+
+**Archivo:** tests/ui5-java-simulacion/jakarta/servlet/http/HttpSession.java [tests/ui5-java-simulacion/jakarta/servlet/http/HttpSession.java]
+
+Clase o auxiliar HttpSession del área http. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `getAttribute`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`getAttribute`** (método). Consulta o preparación de obtener attribute. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `String s`. Tipo de retorno: `Object`.
+
+---
+
+### `Service.java`
+
+**Archivo:** tests/ui5-java-simulacion/org/springframework/stereotype/Service.java [tests/ui5-java-simulacion/org/springframework/stereotype/Service.java]
+
+Servicio de stereotype: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+
+---
+
+### `Transactional.java`
+
+**Archivo:** tests/ui5-java-simulacion/org/springframework/transaction/annotation/Transactional.java [tests/ui5-java-simulacion/org/springframework/transaction/annotation/Transactional.java]
+
+Clase o auxiliar Transactional del área annotation. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+
+---
+
+### `SqlRepository.java`
+
+**Archivo:** tests/ui5-java-simulacion/sgcc/comun/persistencia/SqlRepository.java [tests/ui5-java-simulacion/sgcc/comun/persistencia/SqlRepository.java]
+
+Capa compartida de acceso a SQL mediante JDBC. Centraliza consultas y escrituras; conservar parámetros enlazados en lugar de concatenar valores del usuario.
+
+**Funciones o métodos declarados:** `queryForObject`, `queryForList`, `queryForMap`, `update`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`queryForObject`** (método). Auxiliar de query for object: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String s, Class<T> t, Object[] a`. Tipo de retorno: `T`.
+- **`queryForList`** (método). Auxiliar de query for lista: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String s, Object[] a`. Tipo de retorno: `List<Map<String, Object>>`.
+- **`queryForMap`** (método). Auxiliar de query for mapa: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String s, Object[] a`. Tipo de retorno: `Map<String, Object>`.
+- **`update`** (método). Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `String s, Object[] a`. Tipo de retorno: `int`.
+
+---
+
+### `PruebaProgramacion.java`
+
+**Archivo:** tests/ui5-java-simulacion/sgcc/modulos/jefatura/PruebaProgramacion.java [tests/ui5-java-simulacion/sgcc/modulos/jefatura/PruebaProgramacion.java]
+
+Clase o auxiliar PruebaProgramacion del área Gestión de Jefatura. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `grupo`, `queryForObject`, `queryForList`, `update`, `req`, `rechaza`, `verifica`, `main`.
+**Tablas referenciadas:** `dbo.usuario`, `dbo.lugar`, `dbo.calificacion`, `dbo.asistencia`, `dbo.sgcc_sesion_vigente`, `dbo.sgcc_ajuste_sesion`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`grupo`** (método). Auxiliar de grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id`. Tipo de retorno: `Map<String, Object>`.
+- **`queryForObject`** (método). Auxiliar de query for object: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String s, Class<T> t, Object[] a`. Tipo de retorno: `T`. Tablas SQL citadas: usuario, lugar, calificacion, asistencia, sgcc_sesion_vigente.
+- **`queryForList`** (método). Auxiliar de query for lista: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String s, Object[] a`. Tipo de retorno: `List<Map<String, Object>>`. Tablas SQL citadas: sgcc_sesion_vigente.
+- **`update`** (método). Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `String s, Object[] a`. Tipo de retorno: `int`. Tablas SQL citadas: sgcc_ajuste_sesion.
+- **`req`** (método). Auxiliar de req: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String m, String i, String f, String dest`. Tipo de retorno: `ProgramacionService.Solicitud`.
+- **`rechaza`** (método). Auxiliar de rechaza: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `DB db, ProgramacionService.Solicitud r, HttpSession s`. Tipo de retorno: `void`.
+- **`verifica`** (método). Auxiliar de verifica: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `boolean b`. Tipo de retorno: `void`.
+- **`main`** (método). Auxiliar de main: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] args`. Tipo de retorno: `void`.
+
+---
+
+### `ParseSGCC.java`
+
+**Archivo:** tools/qa/ParseSGCC.java [tools/qa/ParseSGCC.java]
+
+Utilidad Java de verificación: parse sgcc. Se ejecuta aparte del servidor; consultar tools/README.md.
+
+**Funciones o métodos declarados:** `main`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`main`** (método). Auxiliar de main: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] args`. Tipo de retorno: `void`.
+
+---
+
+### `TestHorarioUI3.java`
+
+**Archivo:** tools/qa/TestHorarioUI3.java [tools/qa/TestHorarioUI3.java]
+
+Utilidad Java de verificación: test horario ui3. Se ejecuta aparte del servidor; consultar tools/README.md.
+
+**Funciones o métodos declarados:** `check`, `throwsError`, `main`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`check`** (método). Comprobación de comprobar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `boolean value`. Tipo de retorno: `void`.
+- **`throwsError`** (método). Auxiliar de throws error: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Runnable action, String contains`. Tipo de retorno: `void`.
+- **`main`** (método). Auxiliar de main: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] args`. Tipo de retorno: `void`.
+
+---
+
+### `VerificarCreditosV2029.java`
+
+**Archivo:** tools/verificacion/VerificarCreditosV2029.java [tools/verificacion/VerificarCreditosV2029.java]
+
+Utilidad Java de verificación: verificar creditos v2029. Se ejecuta aparte del servidor; consultar tools/README.md.
+
+**Funciones o métodos declarados:** `a`, `eq`, `main`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`a`** (método). Auxiliar de a: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int i, int p, int d`. Tipo de retorno: `Aprobacion`.
+- **`eq`** (método). Auxiliar de eq: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int actual, int esperado, String caso`. Tipo de retorno: `void`.
+- **`main`** (método). Auxiliar de main: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] args`. Tipo de retorno: `void`.
+
+---
+
+### `VerificarNombresGrupo.java`
+
+**Archivo:** tools/verificacion/VerificarNombresGrupo.java [tools/verificacion/VerificarNombresGrupo.java]
+
+Utilidad Java de verificación: verificar nombres grupo. Se ejecuta aparte del servidor; consultar tools/README.md.
+
+**Funciones o métodos declarados:** `eq`, `rechazo`, `main`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`eq`** (método). Auxiliar de eq: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String esperado, String real`. Tipo de retorno: `void`.
+- **`rechazo`** (método). Auxiliar de rechazo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Runnable r`. Tipo de retorno: `void`.
+- **`main`** (método). Auxiliar de main: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] args`. Tipo de retorno: `void`.
+
+---
+
+### `VerificarReglasV20288.java`
+
+**Archivo:** tools/verificacion/VerificarReglasV20288.java [tools/verificacion/VerificarReglasV20288.java]
+
+Utilidad Java de verificación: verificar reglas v20288. Se ejecuta aparte del servidor; consultar tools/README.md.
+
+**Funciones o métodos declarados:** `verificar`, `main`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`verificar`** (método). Auxiliar de verificar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `boolean ok`. Tipo de retorno: `void`.
+- **`main`** (método). Auxiliar de main: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] args`. Tipo de retorno: `void`. Busca elementos: [0-9]{6}.
+
+---
+
+### `VerificarSesionesConjuntas.java`
+
+**Archivo:** tools/verificacion/VerificarSesionesConjuntas.java [tools/verificacion/VerificarSesionesConjuntas.java]
+
+Utilidad Java de verificación: verificar sesiones conjuntas. Se ejecuta aparte del servidor; consultar tools/README.md.
+
+**Funciones o métodos declarados:** `g`, `v`, `verificar`, `main`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`g`** (método). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `String actividad, int lugar, int docente, String horario, boolean permiso, int cupo, int capacidad, String nombreLugar`. Tipo de retorno: `Map<String, Object>`.
+- **`v`** (método). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `String act, int lugar, int maestro, String h, boolean permiso, int cupo`. Tipo de retorno: `Map<String, Object>`.
+- **`verificar`** (método). Auxiliar de verificar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `boolean esperado, String nombre, Map<String, Object> a, Map<String, Object>[] otros`. Tipo de retorno: `void`.
+- **`main`** (método). Auxiliar de main: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] args`. Tipo de retorno: `void`.
+
+---
+
+### `VerificarSintaxisJava.java`
+
+**Archivo:** tools/verificacion/VerificarSintaxisJava.java [tools/verificacion/VerificarSintaxisJava.java]
+
+Utilidad Java de verificación: verificar sintaxis java. Se ejecuta aparte del servidor; consultar tools/README.md.
+
+**Funciones o métodos declarados:** `main`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`main`** (método). Auxiliar de main: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] args`. Tipo de retorno: `void`.
+
+---
+
+### `VerificarTelefonoUnico.java`
+
+**Archivo:** tools/verificacion/VerificarTelefonoUnico.java [tools/verificacion/VerificarTelefonoUnico.java]
+
+Utilidad Java de verificación: verificar telefono unico. Se ejecuta aparte del servidor; consultar tools/README.md.
+
+**Funciones o métodos declarados:** `main`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`main`** (método). Auxiliar de main: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] args`. Tipo de retorno: `void`.
+
+---
+
+### `VerificarV20291.java`
+
+**Archivo:** tools/verificacion/VerificarV20291.java [tools/verificacion/VerificarV20291.java]
+
+Utilidad Java de verificación: verificar v20291. Se ejecuta aparte del servidor; consultar tools/README.md.
+
+**Funciones o métodos declarados:** `ok`, `main`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ok`** (método). Auxiliar de ok: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `boolean x, String caso`. Tipo de retorno: `void`.
+- **`main`** (método). Auxiliar de main: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] args`. Tipo de retorno: `void`.
+
+---
+
+### `VerificarV20304.java`
+
+**Archivo:** tools/verificacion/VerificarV20304.java [tools/verificacion/VerificarV20304.java]
+
+Utilidad Java de verificación: verificar v20304. Se ejecuta aparte del servidor; consultar tools/README.md.
+
+**Funciones o métodos declarados:** `ok`, `falla`, `fila`, `grupo`, `main`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ok`** (método). Auxiliar de ok: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `boolean b, String m`. Tipo de retorno: `void`.
+- **`falla`** (método). Auxiliar de falla: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Runnable r, String m`. Tipo de retorno: `void`.
+- **`fila`** (método). Auxiliar de fila: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object id, Object peso, Object tipo, Object descripcion`. Tipo de retorno: `Map<String, Object>`.
+- **`grupo`** (método). Auxiliar de grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String h`. Tipo de retorno: `Map<String, Object>`.
+- **`main`** (método). Auxiliar de main: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String[] args`. Tipo de retorno: `void`.
+
+---
+-->
+</body>
+</html>

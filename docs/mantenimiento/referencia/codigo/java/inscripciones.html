@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/inscripciones.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Inscripciones
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `IdentidadInscripcion.java`
+
+**Archivo:** src/main/java/sgcc/modulos/inscripciones/IdentidadInscripcion.java [src/main/java/sgcc/modulos/inscripciones/IdentidadInscripcion.java]
+
+Clase o auxiliar IdentidadInscripcion del área Inscripciones. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `IdentidadInscripcion`, `tipoValido`, `valida`.
+**Tablas referenciadas:** `dbo.estudiante`, `dbo.usuario`, `dbo.rol`, `dbo.empleado`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`IdentidadInscripcion`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`tipoValido`** (método). Auxiliar de tipo valido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object tipo`. Tipo de retorno: `boolean`.
+- **`valida`** (método). Auxiliar de valida: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `SqlRepository sql, int estudiante`. Tipo de retorno: `boolean`. Tablas SQL citadas: estudiante, usuario, rol, empleado. Llama a: queryForObject.
+
+---
+
+### `InscripcionController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/inscripciones/InscripcionController.java [src/main/java/sgcc/modulos/inscripciones/InscripcionController.java]
+
+Expone las rutas HTTP de inscripciones, baja, cambio de grupo y consultas. Delega el procesamiento en InscripcionService; no es el lugar para dibujar la interfaz.
+
+**Funciones o métodos declarados:** `InscripcionController`, `periodoActual`, `listar`, `inscribir`, `baja`, `cambiarGrupo`, `grupoInscritos`, `inscribirExcepcional`, `articulosLectura`, `inscritosPorGrupo`.
+**Rutas literales encontradas:** `/api/periodo-actual`, `/api/mis-inscripciones`, `/api/mis-inscripciones/{id}/baja`, `/api/mis-inscripciones/{id}/grupo`, `/api/grupos/{id}/inscritos`, `/api/grupos/{id}/inscribir-excepcional`, `/api/articulos`, `/api/secretaria/inscritos-por-grupo`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`InscripcionController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `InscripcionService service`.
+- **`periodoActual`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.periodoActual; buscar ese método en la clase del servicio. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`. Llama a: periodoActual. Ruta Spring: @GetMapping("/api/periodo-actual").
+- **`listar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.listar; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: listar. Ruta Spring: @GetMapping("/api/mis-inscripciones").
+- **`inscribir`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.inscribir; buscar ese método en la clase del servicio. Entradas: `Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: inscribir. Ruta Spring: @PostMapping("/api/mis-inscripciones").
+- **`baja`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.baja; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: baja. Ruta Spring: @PutMapping("/api/mis-inscripciones/{id}/baja").
+- **`cambiarGrupo`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.cambiarGrupo; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: cambiarGrupo. Ruta Spring: @PutMapping("/api/mis-inscripciones/{id}/grupo").
+- **`grupoInscritos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.grupoInscritos; buscar ese método en la clase del servicio. Entradas: `int id, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: grupoInscritos. Ruta Spring: @GetMapping("/api/grupos/{id}/inscritos").
+- **`inscribirExcepcional`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.inscribirExcepcional; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: inscribirExcepcional. Ruta Spring: @PostMapping("/api/grupos/{id}/inscribir-excepcional").
+- **`articulosLectura`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.articulosLectura; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: articulosLectura. Ruta Spring: @GetMapping("/api/articulos").
+- **`inscritosPorGrupo`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.inscritosPorGrupo; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: inscritosPorGrupo. Ruta Spring: @GetMapping("/api/secretaria/inscritos-por-grupo").
+
+---
+
+### `InscripcionService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/inscripciones/InscripcionService.java [src/main/java/sgcc/modulos/inscripciones/InscripcionService.java]
+
+Aplica las reglas institucionales de inscripción: identidad, autorización, expediente, cupos, periodos y actualización de inscripciones. Usa SQL y servicios de créditos y nuevo ingreso; conservar transacciones y verificaciones.
+
+**Funciones o métodos declarados:** `InscripcionService`, `uid`, `autorizado`, `esGrupoDelDocente`, `getIdEstudiantePropio`, `getIdEstudiante`, `denegado`, `invalido`, `recontarGrupo`, `periodoActual`, `listar`, `listarNuevoIngreso`, `listarExpediente`, `inscribir`, `inscribirNuevoIngreso`, `inscribirComun`, `baja`, `cambiarGrupo`, `grupoInscritos`, `inscribirExcepcional`, `articulosLectura`, `esSecretariaOJefe`, `inscritosPorGrupo`.
+**Rutas literales encontradas:** `/api/mis-inscripciones`, `/api/mis-inscripciones/{id}/baja`, `/api/mis-inscripciones/{id}/grupo`, `/api/periodo-actual`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Tablas referenciadas:** `dbo.grupo`, `dbo.empleado`, `dbo.estudiante`, `dbo.usuario`, `dbo.inscripcion`, `dbo.periodo`, `dbo.actividad`, `dbo.lugar`, `dbo.sgcc_ventana_activacion`, `dbo.auditoria`, `dbo.asistencia`, `dbo.calificacion`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`InscripcionService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository jdbc, sgcc.modulos.creditos.CreditoService creditos, sgcc.modulos.autenticacion.NuevoIngresoLocalService nuevo, sgcc.modulos.autenticacion.CredencialesInscripcionService credenciales`.
+- **`uid`** (método). Obtiene el identificador de usuario guardado en la sesión; no toma un usuario enviado arbitrariamente por el navegador. Entradas: `HttpSession s`. Tipo de retorno: `Integer`.
+- **`autorizado`** (método). Comprueba el rol de la sesión antes de permitir el flujo correspondiente. Entradas: `HttpSession s`. Tipo de retorno: `boolean`.
+- **`esGrupoDelDocente`** (método). Comprueba mediante SQL si el grupo pertenece al docente autenticado y activo. Entradas: `HttpSession s, int grupo`. Tipo de retorno: `boolean`. Tablas SQL citadas: grupo, empleado. Llama a: queryForObject.
+- **`getIdEstudiantePropio`** (método). Resuelve el expediente del alumno a partir de la cuenta de su sesión; evita elegir otro expediente por matrícula introducida en el navegador. Entradas: `HttpSession s`. Tipo de retorno: `Integer`. Tablas SQL citadas: estudiante, usuario. Llama a: query.
+- **`getIdEstudiante`** (método). Busca un expediente por número de control y devuelve su identificador solo cuando la consulta permite identificarlo sin ambigüedad. Entradas: `String nc`. Tipo de retorno: `Integer`. Tablas SQL citadas: estudiante. Llama a: queryForList.
+- **`denegado`** (método). Auxiliar de denegado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`invalido`** (método). Auxiliar de invalido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String m`. Tipo de retorno: `ResponseEntity<?>`.
+- **`recontarGrupo`** (método). Auxiliar de recontar grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int idGrupo`. Tipo de retorno: `void`. Tablas SQL citadas: grupo, inscripcion. Llama a: update.
+- **`periodoActual`** (método). Auxiliar de periodo actual: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: periodo. Llama a: queryForList.
+- **`listar`** (método). Consulta o preparación de listar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente.
+- **`listarNuevoIngreso`** (método). Consulta o preparación de listar nuevo ingreso. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `int idEst`. Tipo de retorno: `ResponseEntity<?>`. Llama a: elegible.
+- **`listarExpediente`** (método). Consulta o preparación de listar expediente. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `int idEst, boolean provisional`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inscripcion, estudiante, grupo, actividad, periodo, lugar, empleado. Llama a: queryForList.
+- **`inscribir`** (método). Operación de inscribir. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método.
+- **`inscribirNuevoIngreso`** (método). Operación de inscribir nuevo ingreso. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Map<String, Object> body, int idEst`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método.
+- **`inscribirComun`** (método). Operación de inscribir comun. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Map<String, Object> body, Integer idEst, Integer actor, boolean provisional`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: sgcc_ventana_activacion, estudiante, grupo, actividad, periodo, inscripcion, auditoria. Llama a: queryForList, elegible, permiteInscripcion, queryForObject, update. Busca elementos: [0-9]{8}.
+- **`baja`** (método). Operación de baja. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inscripcion, grupo, periodo. Llama a: query, queryForObject, update.
+- **`cambiarGrupo`** (método). Auxiliar de cambiar grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inscripcion, grupo, periodo, asistencia, calificacion, evaluacion_departamento, calificacion_tarea. Llama a: query, queryForObject, queryForList, update.
+- **`grupoInscritos`** (método). Auxiliar de grupo inscritos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: inscripcion, estudiante. Llama a: queryForList.
+- **`inscribirExcepcional`** (método). Operación de inscribir excepcional. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: estudiante, grupo, actividad, periodo, sgcc_ventana_activacion, inscripcion. Llama a: queryForList, permiteInscripcion, query, queryForObject, emitir. Busca elementos: [0-9]{8}.
+- **`articulosLectura`** (método). Auxiliar de articulos lectura: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: inventario_articulo. Llama a: queryForList.
+- **`esSecretariaOJefe`** (método). Comprobación de es secretaria o jefe. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `HttpSession session`. Tipo de retorno: `boolean`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente.
+- **`inscritosPorGrupo`** (método). Auxiliar de inscritos por grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: inscripcion, estudiante, grupo, actividad, periodo. Llama a: queryForList.
+
+---
+-->
+</body>
+</html>

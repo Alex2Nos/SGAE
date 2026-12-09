@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/actividades.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Actividades
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `ActividadController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/actividades/ActividadController.java [src/main/java/sgcc/modulos/actividades/ActividadController.java]
+
+Controlador de Actividades, oferta y grupos: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `ActividadController`, `listar`, `crear`, `editar`, `baja`.
+**Rutas literales encontradas:** `/api/actividades`, `/api/actividades/{id}`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ActividadController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `ActividadService service`.
+- **`listar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.listar; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: listar. Ruta Spring: @GetMapping.
+- **`crear`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.crear; buscar ese método en la clase del servicio. Entradas: `Actividad a, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: crear. Ruta Spring: @PostMapping.
+- **`editar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.editar; buscar ese método en la clase del servicio. Entradas: `int id, Actividad a, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: editar. Ruta Spring: @PutMapping("/{id}").
+- **`baja`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.baja; buscar ese método en la clase del servicio. Entradas: `int id, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: baja. Ruta Spring: @DeleteMapping("/{id}").
+
+---
+
+### `ActividadService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/actividades/ActividadService.java [src/main/java/sgcc/modulos/actividades/ActividadService.java]
+
+Servicio de Actividades, oferta y grupos: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `ActividadService`, `jefe`, `puedeListar`, `denegado`, `listar`, `crear`, `editar`, `baja`.
+**Tablas referenciadas:** `dbo.inscripcion`, `dbo.grupo`, `dbo.actividad`, `dbo.periodo`, `dbo.categoria_actividad`, `dbo.actividad_extraescolar`, `dbo.lugar`, `dbo.turno`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ActividadService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository jdbc, NotificacionService avisos`.
+- **`jefe`** (método). Auxiliar de jefe: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `boolean`.
+- **`puedeListar`** (método). Comprobación de puede listar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `HttpSession s`. Tipo de retorno: `boolean`.
+- **`denegado`** (método). Auxiliar de denegado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`listar`** (método). Consulta o preparación de listar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: inscripcion, grupo, actividad, periodo, categoria_actividad, actividad_extraescolar, lugar, turno. Llama a: queryForList.
+- **`crear`** (método). Operación de crear. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Actividad a, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente.
+- **`editar`** (método). Auxiliar de editar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Actividad a, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente.
+- **`baja`** (método). Operación de baja. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: grupo. Llama a: query, update.
+
+---
+
+### `AsignacionNombreGrupo.java`
+
+**Archivo:** src/main/java/sgcc/modulos/actividades/AsignacionNombreGrupo.java [src/main/java/sgcc/modulos/actividades/AsignacionNombreGrupo.java]
+
+Reglas de asignación de nombres de grupo; mantener separación por tipo y ámbito institucional al generar los identificadores.
+
+**Funciones o métodos declarados:** `AsignacionNombreGrupo`, `usados`, `asignar`.
+**Tablas referenciadas:** `dbo.grupo`, `dbo.periodo`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`AsignacionNombreGrupo`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`usados`** (método). Auxiliar de usados: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `SqlRepository jdbc, int actividad, int periodo, String tipo, Integer excluir`. Tipo de retorno: `List<String>`. Tablas SQL citadas: grupo. Llama a: queryForList.
+- **`asignar`** (método). Auxiliar de asignar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `SqlRepository jdbc, int actividad, int periodo, String tipo, Integer excluir`. Tipo de retorno: `String`. Tablas SQL citadas: periodo, grupo. Llama a: query, queryForList.
+
+---
+
+### `NombresGrupo.java`
+
+**Archivo:** src/main/java/sgcc/modulos/actividades/NombresGrupo.java [src/main/java/sgcc/modulos/actividades/NombresGrupo.java]
+
+Auxiliares de nombres de grupo. Mantener coherencia con la asignación automática y con el tipo de grupo.
+
+**Funciones o métodos declarados:** `NombresGrupo`, `normalizar`, `elegir`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`NombresGrupo`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`normalizar`** (método). Auxiliar de normalizar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String valor`. Tipo de retorno: `String`.
+- **`elegir`** (método). Auxiliar de elegir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String solicitado, Collection<String> usados`. Tipo de retorno: `String`.
+
+---
+
+### `OfertaGestionController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/actividades/OfertaGestionController.java [src/main/java/sgcc/modulos/actividades/OfertaGestionController.java]
+
+Controlador de Actividades, oferta y grupos: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `OfertaGestionController`, `grupos`, `horario`, `publico`, `eventosPublicos`.
+**Rutas literales encontradas:** `/api/jefe/actividades/{id}/grupos`, `/api/jefe/actividades/{id}/grupos/{grupo}/horario`, `/api/oferta-publica`, `/api/eventos-publicos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`OfertaGestionController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `OfertaGestionService service`.
+- **`grupos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.grupos; buscar ese método en la clase del servicio. Entradas: `int id, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: grupos. Ruta Spring: @GetMapping("/api/jefe/actividades/{id}/grupos").
+- **`horario`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.actualizar; buscar ese método en la clase del servicio. Entradas: `int id, int grupo, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: actualizar. Ruta Spring: @PutMapping("/api/jefe/actividades/{id}/grupos/{grupo}/horario").
+- **`publico`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.catalogoPublico; buscar ese método en la clase del servicio. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`. Llama a: catalogoPublico. Ruta Spring: @GetMapping("/api/oferta-publica").
+- **`eventosPublicos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.eventosPublicos; buscar ese método en la clase del servicio. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`. Llama a: eventosPublicos. Ruta Spring: @GetMapping("/api/eventos-publicos").
+
+---
+
+### `OfertaGestionService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/actividades/OfertaGestionService.java [src/main/java/sgcc/modulos/actividades/OfertaGestionService.java]
+
+Consulta y gestiona la oferta; prepara la información de actividades y grupos para los consumidores públicos y del departamento. Conservar las restricciones de publicación, estado y ubicación.
+
+**Funciones o métodos declarados:** `OfertaGestionService`, `jefe`, `grupos`, `actualizar`, `lugarPublicoSQL`, `catalogoPublico`, `eventosPublicos`.
+**Tablas referenciadas:** `dbo.usuario`, `dbo.rol`, `dbo.grupo`, `dbo.lugar`, `dbo.periodo`, `dbo.TR_sgcc_sesion_conjunta_ui1324`, `dbo.auditoria`, `dbo.inscripcion`, `dbo.actividad`, `dbo.categoria_actividad`, `dbo.actividad_extraescolar`, `dbo.evento_departamento`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`OfertaGestionService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql`.
+- **`jefe`** (método). Auxiliar de jefe: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `boolean`. Tablas SQL citadas: usuario, rol. Llama a: queryForObject.
+- **`grupos`** (método). Auxiliar de grupos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int actividad, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: grupo, lugar, periodo. Llama a: queryForList.
+- **`actualizar`** (método). Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int actividad, int grupo, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: grupo, TR_sgcc_sesion_conjunta_ui1324, lugar, periodo, auditoria. Llama a: queryForObject, query, queryForList, queryForMap, update.
+- **`lugarPublicoSQL`** (método). Auxiliar de lugar publico SQL: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `String`. Tablas SQL citadas: lugar. Llama a: queryForObject.
+- **`catalogoPublico`** (método). Auxiliar de catalogo publico: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inscripcion, actividad, grupo, periodo, categoria_actividad, actividad_extraescolar, lugar. Llama a: queryForList.
+- **`eventosPublicos`** (método). Auxiliar de eventos publicos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: evento_departamento, lugar. Llama a: queryForList.
+
+---
+-->
+</body>
+</html>

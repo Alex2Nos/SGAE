@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/catalogos.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Catalogos
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `CatalogoController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/catalogos/CatalogoController.java [src/main/java/sgcc/modulos/catalogos/CatalogoController.java]
+
+Controlador de Catálogos institucionales: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `CatalogoController`, `carreras`, `generos`, `periodos`, `crearPeriodo`, `cambiarPeriodo`, `eliminarPeriodo`, `turnos`, `crearTurno`, `editarTurno`, `borrarTurno`.
+**Rutas literales encontradas:** `/api/catalogos`, `/api/catalogos/carreras`, `/api/catalogos/generos`, `/api/catalogos/periodos`, `/api/catalogos/periodos/{id}`, `/api/catalogos/turnos`, `/api/catalogos/turnos/{id}`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`CatalogoController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `CatalogoService service`.
+- **`carreras`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.carrerasPublicas; buscar ese método en la clase del servicio. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`. Llama a: carrerasPublicas. Ruta Spring: @GetMapping("/carreras").
+- **`generos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.generosPublicos; buscar ese método en la clase del servicio. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`. Llama a: generosPublicos. Ruta Spring: @GetMapping("/generos").
+- **`periodos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.periodos; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: periodos. Ruta Spring: @GetMapping("/periodos").
+- **`crearPeriodo`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.crearPeriodo; buscar ese método en la clase del servicio. Entradas: `Periodo d, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: crearPeriodo. Ruta Spring: @PostMapping("/periodos").
+- **`cambiarPeriodo`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.cambiarPeriodo; buscar ese método en la clase del servicio. Entradas: `int id, Periodo d, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: cambiarPeriodo. Ruta Spring: @PutMapping("/periodos/{id}").
+- **`eliminarPeriodo`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.eliminarPeriodo; buscar ese método en la clase del servicio. Entradas: `int id, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: eliminarPeriodo. Ruta Spring: @DeleteMapping("/periodos/{id}").
+- **`turnos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.turnos; buscar ese método en la clase del servicio. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: turnos. Ruta Spring: @GetMapping("/turnos").
+- **`crearTurno`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.crearTurno; buscar ese método en la clase del servicio. Entradas: `Turno d, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: crearTurno. Ruta Spring: @PostMapping("/turnos").
+- **`editarTurno`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.editarTurno; buscar ese método en la clase del servicio. Entradas: `int id, Turno d, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: editarTurno. Ruta Spring: @PutMapping("/turnos/{id}").
+- **`borrarTurno`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.borrarTurno; buscar ese método en la clase del servicio. Entradas: `int id, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Llama a: borrarTurno. Ruta Spring: @DeleteMapping("/turnos/{id}").
+
+---
+
+### `CatalogoService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/catalogos/CatalogoService.java [src/main/java/sgcc/modulos/catalogos/CatalogoService.java]
+
+Servicio de Catálogos institucionales: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `CatalogoService`, `jefe`, `denegado`, `carrerasPublicas`, `generosPublicos`, `periodos`, `datosPeriodo`, `periodoValido`, `crearPeriodo`, `cambiarPeriodo`, `eliminarPeriodo`, `turnos`, `horarioTurnoValido`, `datosTurno`, `crearTurno`, `editarTurno`, `borrarTurno`.
+**Tablas referenciadas:** `dbo.carrera`, `dbo.genero_catalogo`, `dbo.periodo`, `dbo.turno`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`CatalogoService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository jdbc, sgcc.modulos.jefatura.JefeDepartamentoService jefatura`.
+- **`jefe`** (método). Auxiliar de jefe: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `boolean`.
+- **`denegado`** (método). Auxiliar de denegado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`carrerasPublicas`** (método). Auxiliar de carreras publicas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: carrera. Llama a: queryForList.
+- **`generosPublicos`** (método). Auxiliar de generos publicos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: genero_catalogo. Llama a: queryForList.
+- **`periodos`** (método). Auxiliar de periodos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: periodo. Llama a: queryForList.
+- **`datosPeriodo`** (método). Auxiliar de datos periodo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Periodo d`. Tipo de retorno: `Map<String, Object>`.
+- **`periodoValido`** (método). Auxiliar de periodo valido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Periodo d`. Tipo de retorno: `boolean`.
+- **`crearPeriodo`** (método). Operación de crear periodo. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Periodo d, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+- **`cambiarPeriodo`** (método). Auxiliar de cambiar periodo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Periodo d, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+- **`eliminarPeriodo`** (método). Operación de eliminar periodo. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: periodo. Llama a: queryForObject.
+- **`turnos`** (método). Auxiliar de turnos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: turno. Llama a: queryForList.
+- **`horarioTurnoValido`** (método). Auxiliar de horario turno valido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Turno d`. Tipo de retorno: `boolean`.
+- **`datosTurno`** (método). Auxiliar de datos turno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Turno d`. Tipo de retorno: `Map<String, Object>`.
+- **`crearTurno`** (método). Operación de crear turno. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Turno d, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: turno. Llama a: queryForList.
+- **`editarTurno`** (método). Auxiliar de editar turno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Turno d, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+- **`borrarTurno`** (método). Auxiliar de borrar turno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+
+---
+-->
+</body>
+</html>

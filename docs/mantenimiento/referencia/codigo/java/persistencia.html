@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/persistencia.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Persistencia
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `SqlRepository.java`
+
+**Archivo:** src/main/java/sgcc/comun/persistencia/SqlRepository.java [src/main/java/sgcc/comun/persistencia/SqlRepository.java]
+
+Capa compartida de acceso a SQL mediante JDBC. Centraliza consultas y escrituras; conservar parámetros enlazados en lugar de concatenar valores del usuario.
+
+**Funciones o métodos declarados:** `SqlRepository`, `queryForList`, `queryForObject`, `query`, `queryForMap`, `update`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`SqlRepository`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `JdbcTemplate jdbc`.
+- **`queryForList`** (método). Auxiliar de query for lista: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql, Object[] args`. Tipo de retorno: `List<Map<String, Object>>`. Llama a: queryForList.
+- **`queryForList`** (método). Auxiliar de query for lista: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql, Class<T> type, Object[] args`. Tipo de retorno: `List<T>`. Llama a: queryForList.
+- **`queryForObject`** (método). Auxiliar de query for object: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql, Class<T> type, Object[] args`. Tipo de retorno: `T`. Llama a: queryForObject.
+- **`query`** (método). Auxiliar de query: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql, ResultSetExtractor<T> extractor, Object[] args`. Tipo de retorno: `T`. Llama a: query.
+- **`queryForMap`** (método). Auxiliar de query for mapa: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql, Object[] args`. Tipo de retorno: `Map<String, Object>`. Llama a: queryForMap.
+- **`update`** (método). Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `String sql, Object[] args`. Tipo de retorno: `int`. Llama a: update.
+
+---
+-->
+</body>
+</html>

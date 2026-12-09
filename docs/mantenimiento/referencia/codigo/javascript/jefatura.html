@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/javascript/jefatura.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Javascript · Jefatura
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `actividades-lista.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js [src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js]
+
+Módulo JavaScript de Jefatura: actividades lista. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `categoriaActividad`, `estadoActividad`, `filaActividad`, `renderActividades`, `aplicarFiltros`.
+**Rutas literales encontradas:** `/api/jefe/datos/actividades`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`categoriaActividad`** (función). Auxiliar de categoria actividad: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `item`.
+- **`estadoActividad`** (función). Comprobación de estado actividad. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `item`.
+- **`filaActividad`** (función). Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML. Entradas: `item, meta, columnas, plantilla`. Llama a: rellenar, boton.
+- **`renderActividades`** (función). Prepara la presentación de actividades. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/datos/actividades. Llama a: cargar, rellenar, leyenda. Busca elementos: #result-table .actividades-tipo, tr[data-actividad-id], [data-contador-tipo].
+- **`aplicarFiltros`** (función). Auxiliar de aplicar filtros: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: #result-table .actividades-tipo, tr[data-actividad-id], [data-contador-tipo].
+
+---
+
+### `05-render-resource.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js [src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js]
+
+Renderizador genérico de catálogos de Jefatura: etiquetas, columnas, referencias, filtros, listado y paginación de estudiantes e inscritos por grupo.
+
+**Funciones o métodos declarados:** `isIdColumn`, `etiqueta`, `columns`, `enriquecer`, `unir`, `nombresTurno`, `leyendasTabla`, `renderResource`, `iniciarPaginacionEstudiantes`, `cargar`, `mostrarControles`, `renderGroupStudents`, `vigente`, `elegible`, `mostrar`, `solicitar`, `renderInscripcionesDelPeriodo`.
+**Rutas literales encontradas:** `/api/jefe/meta`, `/api/jefe/datos/{key}`, `/api/jefe/generos`, `/api/jefe/datos/alumnos/pagina`, `/api/jefe/lugares/por-ambito`, `/api/jefe/datos`, `/api/jefe/grupos`, `/api/jefe/datos/inscripciones`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`isIdColumn`** (función). Comprobación de comprobar si identificador column. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `name`.
+- **`etiqueta`** (función). Auxiliar de etiqueta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `name, label`.
+- **`columns`** (función). Auxiliar de columns: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rows, metaFields, key=null`.
+- **`enriquecer`** (función). Auxiliar de enriquecer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `key, rows`.
+- **`unir`** (función). Auxiliar de unir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `...p`.
+- **`nombresTurno`** (función). Auxiliar de nombres turno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`leyendasTabla`** (función). Auxiliar de leyendas tabla: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rows, cols`.
+- **`renderResource`** (función). Prepara la presentación de resource. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `key`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/generos, /api/jefe/datos/alumnos/pagina, /api/jefe/lugares/por-ambito, /api/jefe/datos, /api/jefe/meta. Llama a: render.
+- **`iniciarPaginacionEstudiantes`** (función). Auxiliar de iniciar paginacion estudiantes: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `inicial, meta`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/datos/alumnos/pagina. Llama a: render. Busca elementos: .sgcc-pagina-anterior, .sgcc-pagina-siguiente.
+- **`cargar`** (función). Consulta o preparación de cargar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `numero, buscar=busqueda.value`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Segmentos o rutas API: /api/jefe/datos/alumnos/pagina.
+- **`mostrarControles`** (función). Prepara la presentación de controles. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render. Busca elementos: .sgcc-pagina-anterior, .sgcc-pagina-siguiente.
+- **`renderGroupStudents`** (función). Prepara la presentación de grupo students. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `id, nombre, historial=false`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/grupos. Llama a: render, estatus. Busca elementos: [data-baja-id], [data-baja-uno].
+- **`vigente`** (función). Auxiliar de vigente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`elegible`** (función). Auxiliar de elegible: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `r`.
+- **`mostrar`** (función). Prepara la presentación de mostrar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, estatus.
+- **`solicitar`** (función). Auxiliar de solicitar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `ids`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/grupos.
+- **`renderInscripcionesDelPeriodo`** (función). Prepara la presentación de inscripciones del periodo. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/datos/inscripciones. Llama a: render.
+
+---
+
+### `07-cerrar-constancias.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js [src/main/resources/static/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js]
+
+Auxiliares de Jefatura para cierre de constancias, carga de referencias, presentación de valores y construcción de tablas y opciones.
+
+**Funciones o métodos declarados:** `cerrarConstancias`, `preloadReferences`, `refLabel`, `fechaLocalHoy`, `fechaLimiteDosAnios`, `fechaSoloDia`, `esCampoFecha`, `displayValue`, `tablaPeriodosCompacta`, `fecha`, `si`, `tableHTML`, `filter`, `loadReference`, `optionLabel`.
+**Rutas literales encontradas:** `/api/jefe/carreras`, `/api/jefe/datos/{key}`, `/api/jefe/datos/eventos`, `/api/jefe/estudiantes`, `/api/jefe/datos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`cerrarConstancias`** (función). Control de acceso a la interfaz o flujo: cerrar constancias. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Llama a: volver.
+- **`preloadReferences`** (función). Auxiliar de preload references: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `cols`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/carreras.
+- **`refLabel`** (función). Auxiliar de ref etiqueta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `ref, value`.
+- **`fechaLocalHoy`** (función). Auxiliar de fecha local hoy: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`fechaLimiteDosAnios`** (función). Auxiliar de fecha limite dos anios: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`fechaSoloDia`** (función). Auxiliar de fecha solo dia: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `valor`.
+- **`esCampoFecha`** (función). Comprobación de es campo fecha. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `nombre, tipo`.
+- **`displayValue`** (función). Auxiliar de display valor: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `value, field`. Llama a: insignia.
+- **`tablaPeriodosCompacta`** (función). Auxiliar de tabla periodos compacta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rows, meta`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, boton.
+- **`fecha`** (función). Auxiliar de fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `r, k`.
+- **`si`** (función). Auxiliar de si: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`tableHTML`** (función). Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML. Entradas: `rows, cols, key, meta=null`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, boton, leyenda.
+- **`filter`** (función). Consulta o preparación de filtrar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `query, cols, key, meta`. Actualiza el marcado del navegador.
+- **`loadReference`** (función). Consulta o preparación de cargar reference. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `ref`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/datos.
+- **`optionLabel`** (función). Auxiliar de option etiqueta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `item, meta`.
+
+---
+
+### `08-open-form.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js [src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js]
+
+Prepara el formulario genérico de altas y modificaciones a partir de metadatos, referencias y valores del registro. Coordina campos especiales (horarios, nombres y teléfonos) con sus módulos auxiliares.
+
+**Funciones o métodos declarados:** `normalizarTelefonos`, `atributosCampo`, `openForm`, `limiteHorario`, `actualizarNombres`.
+**Rutas literales encontradas:** `/api/jefe/datos/${key}/${id}`, `/api/jefe/inventario/opciones`, `/api/jefe/lugares/por-ambito`, `/api/jefe/carreras`, `/api/jefe/generos`, `/api/jefe/meta`, `/api/jefe/grupos/nombres-disponibles`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`normalizarTelefonos`** (función). Auxiliar de normalizar telefonos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `raiz`. Busca elementos: [data-solo-digitos].
+- **`atributosCampo`** (función). Auxiliar de atributos campo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `f`.
+- **`openForm`** (función). Prepara o abre un formulario; inspecciona los parámetros para distinguir registro y edición y conservar el identificador si corresponde. Entradas: `key, id=null, preset={}`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/datos/${key}/${id}, /api/jefe/inventario/opciones, /api/jefe/lugares/por-ambito, /api/jefe/carreras, /api/jefe/generos, /api/jefe/meta, /api/jefe/grupos/nombres-disponibles. Llama a: render, idiomaHTML, renderControl, organizarEstudiante, montarIdioma, organizarEvento, vincular, vincularSelectorLugar, vincularBotonesSede. Busca elementos: .field.
+- **`limiteHorario`** (función). Auxiliar de limite horario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`actualizarNombres`** (función). Operación de actualizar nombres. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/grupos/nombres-disponibles.
+
+---
+
+### `06-render-constancias.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js [src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js]
+
+Módulo JavaScript de Jefatura: mostrar constancias. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderConstancias`, `est`, `dibujar`, `abrirConstanciasGlobal`.
+**Rutas literales encontradas:** `/api/jefe/datos/grupos`, `/api/jefe/grupos`, `/api/jefe/datos/constancias`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderConstancias`** (función). Prepara la presentación de constancias. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/datos/grupos. Llama a: render. Busca elementos: #result-table .gcard.
+- **`est`** (función). Comprobación de est. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `s`.
+- **`dibujar`** (función). Prepara la presentación de dibujar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`abrirConstanciasGlobal`** (función). Control de acceso a la interfaz o flujo: abrir constancias global. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/jefe/datos/constancias. Llama a: render.
+- **`dibujar`** (función). Prepara la presentación de dibujar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+
+---
+
+### `constancias-historicas.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/constancias/constancias-historicas.js [src/main/resources/static/vistas/jefatura/js/constancias/constancias-historicas.js]
+
+Módulo JavaScript de Jefatura: constancias historicas. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderHistoricasPendientes`.
+**Rutas literales encontradas:** `/api/constancias-historicas/pendientes`, `/api/constancias-historicas/${id}/autorizar`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderHistoricasPendientes`** (función). Prepara la presentación de historicas pendientes. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/constancias-historicas/pendientes, /api/constancias-historicas/${id}/autorizar. Llama a: render, boton. Busca elementos: [data-autorizar-hist].
+
+---
+
+### `12-render-maestros-modales.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js [src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js]
+
+Módulo JavaScript de Jefatura: mostrar maestros modales. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderMaestrosModales`, `cerrarModalMaestro`, `submitNuevoMaestro`, `abrirAsignarGrupo`, `cerrarModalGrupo`, `renderAccesosDocentes`.
+**Rutas literales encontradas:** `/api/jefe/maestros`, `/api/jefe/datos/grupos`, `/api/jefe/datos/actividades`, `/api/jefe/maestros/${_asignarGrupoEmpleadoId}/grupo`, `/api/jefe/docentes/accesos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderMaestrosModales`** (función). Prepara la presentación de maestros modales. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: maestro-modal.
+- **`cerrarModalMaestro`** (función). Control de acceso a la interfaz o flujo: cerrar modal maestro. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Busca elementos: maestro-modal.
+- **`submitNuevoMaestro`** (función). Auxiliar de enviar nuevo maestro: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `e`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/maestros. Busca elementos: maestro-submit-btn, maestro-form-msg, maestro-form.
+- **`abrirAsignarGrupo`** (función). Control de acceso a la interfaz o flujo: abrir asignar grupo. Conservar el contexto y los identificadores utilizados. Entradas: `id, nombre`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/jefe/datos/grupos, /api/jefe/datos/actividades, /api/jefe/maestros, /api/jefe/maestros/${_asignarGrupoEmpleadoId}/grupo. Llama a: render. Busca elementos: grupo-assign-desc, grupo-assign-msg, grupo-assign-select, grupo-assign-modal, grupo-assign-btn.
+- **`cerrarModalGrupo`** (función). Control de acceso a la interfaz o flujo: cerrar modal grupo. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Llama a: volver. Busca elementos: grupo-assign-modal.
+- **`renderAccesosDocentes`** (función). Prepara la presentación de accesos docentes. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/docentes/accesos. Llama a: render. Busca elementos: [data-habilitar-docente].
+
+---
+
+### `13-guardar-acceso-docente.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js [src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js]
+
+Módulo JavaScript de Jefatura: guardar acceso docente. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `abrirAccesoDocente`, `guardarAccesoDocente`.
+**Rutas literales encontradas:** `/api/jefe/docentes/${id}/acceso`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`abrirAccesoDocente`** (función). Control de acceso a la interfaz o flujo: abrir acceso docente. Conservar el contexto y los identificadores utilizados. Entradas: `persona`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`guardarAccesoDocente`** (función). Operación de guardar acceso docente. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/docentes/${id}/acceso.
+
+---
+
+### `11-render-export.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js [src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js]
+
+Módulo JavaScript de Jefatura: mostrar exportar. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `downloadXLSX`, `quotedCSV`, `downloadCSV`, `exportarEstudiantesCompletos`, `renderExport`, `doExport`, `renderAccount`, `renderMaestros`.
+**Rutas literales encontradas:** `/api/jefe/datos/alumnos/pagina`, `/api/jefe/datos`, `/api/jefe/vistas`, `/api/jefe/yo`, `/api/jefe/yo/clave`, `/api/jefe/yo/cancelar`, `/api/jefe/maestros`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`downloadXLSX`** (función). Auxiliar de descargar xlsx: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rows, cols, name`.
+- **`quotedCSV`** (función). Auxiliar de quoted csv: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `x`.
+- **`downloadCSV`** (función). Auxiliar de descargar csv: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rows, cols, name`.
+- **`exportarEstudiantesCompletos`** (función). Auxiliar de exportar estudiantes completos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/datos/alumnos/pagina.
+- **`renderExport`** (función). Prepara la presentación de exportar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/jefe/datos, /api/jefe/vistas. Llama a: render.
+- **`doExport`** (función). Auxiliar de do exportar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `format`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/datos, /api/jefe/vistas.
+- **`renderAccount`** (función). Prepara la presentación de cuenta. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Puede cambiar la dirección del navegador. Segmentos o rutas API: /api/jefe/yo, /api/jefe/yo/clave, /api/jefe/yo/cancelar. Llama a: render, fecha, dialogo, verClave, aviso. Busca elementos: .sgcc-profile-summary, dd, dialog.
+- **`renderMaestros`** (función). Prepara la presentación de maestros. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/maestros. Llama a: render, boton. Busca elementos: [data-asignar-grupo].
+
+---
+
+### `10-render-inscripcion-form.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js [src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js]
+
+Presenta el formulario de inscripción y contiene las acciones de guardado y eliminación del formulario común de Jefatura. La decisión final sobre una inscripción corresponde a Java.
+
+**Funciones o métodos declarados:** `renderInscripcionForm`, `incompatible`, `closeForm`, `saveForm`, `eliminarRegistro`, `exportValue`.
+**Rutas literales encontradas:** `/api/jefe/datos/grupos`, `/api/jefe/datos/alumnos`, `/api/jefe/datos/alumnos/pagina`, `/api/jefe/datos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderInscripcionForm`** (función). Prepara la presentación de inscripcion formulario. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `m, id, preset, existing`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/datos/grupos, /api/jefe/datos/alumnos, /api/jefe/datos/alumnos/pagina. Llama a: render. Busca elementos: ctrl-search, ctrl-dropdown, edit-id_estudiante, student-preview, [data-id].
+- **`incompatible`** (función). Auxiliar de incompatible: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+- **`closeForm`** (función). Control de acceso a la interfaz o flujo: cerrar formulario. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Llama a: volver.
+- **`saveForm`** (función). Recoge los datos del formulario, aplica comprobaciones de interfaz y envía la operación al servidor; no sustituye las reglas de Java. Entradas: `e`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/datos. Llama a: actualizarEvento, ir, url, cambio. Busca elementos: [data-sgcc-phone-picker].
+- **`eliminarRegistro`** (función). Operación de eliminar registro. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `key, id`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/datos.
+- **`exportValue`** (función). Auxiliar de exportar valor: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `value, c`.
+
+---
+
+### `grupos-horarios.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js [src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js]
+
+Editor del horario semanal: interpreta textos, presenta días y horas, calcula duración y valida intervalos. Conserva el texto original si no se modifica; no resuelve por sí solo empalmes institucionales.
+
+**Funciones o métodos declarados:** `normalizarDia`, `hora`, `escape`, `interpretar`, `opcionesLegadas`, `crear`, `html`, `cargar`, `inhabilitarFin`, `totalHoras`, `actualizarAviso`, `montar`, `actualizar`, `valor`, `tipoGrupo`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`normalizarDia`** (función). Auxiliar de normalizar dia: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`.
+- **`hora`** (función). Auxiliar de hora: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `text`.
+- **`escape`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `s`.
+- **`interpretar`** (función). Convierte el texto de horario en días e intervalos estructurados; devuelve un resultado nulo si no puede interpretarlo de forma válida. Entradas: `texto`.
+- **`opcionesLegadas`** (función). Propone interpretaciones de un rango antiguo de días sin elegir ni guardar automáticamente ninguna. Entradas: `original`.
+- **`crear`** (función). Operación de crear. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `indices`.
+- **`html`** (función). Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML. Entradas: `inputId='edit-horario_texto', original=''`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`cargar`** (función). Consulta o preparación de cargar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `raiz, original`. Busca elementos: [data-horario-editor], [name=.
+- **`inhabilitarFin`** (función). Ajusta las restricciones de la hora final tomando como referencia la hora inicial. Entradas: `desde, hasta`.
+- **`totalHoras`** (función). Auxiliar de total horas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `editor`.
+- **`actualizarAviso`** (función). Operación de actualizar aviso. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `editor, legado=false`. Conecta eventos del navegador con acciones. Busca elementos: .horario-leyenda.
+- **`montar`** (función). Auxiliar de montar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `raiz`. Conecta eventos del navegador con acciones. Busca elementos: [data-horario-editor], [data-horario-activo],[data-horario-inicio],[data-horario-fin].
+- **`actualizar`** (función). Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `e`. Busca elementos: [data-horario-activo],[data-horario-inicio],[data-horario-fin].
+- **`valor`** (función). Auxiliar de valor: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `raiz, {obligatorio=false}={}`. Busca elementos: [data-horario-editor].
+- **`tipoGrupo`** (función). Auxiliar de tipo grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `raiz, tipo`. Busca elementos: [data-horario-editor], [data-horario-inicio], [data-horario-fin].
+
+---
+
+### `grupos-lista.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js [src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js]
+
+Presenta grupos separados por tipo y categoría, filtros, ocupación y acciones. El HTML de filas y categorías se comparte con Horarios y lugares; las operaciones de cambio de estado deben pasar por la API.
+
+**Funciones o métodos declarados:** `renderGrupos`, `prioridad`, `filtrar`, `cambiar`, `cambiarEstadoOBorrarGrupo`.
+**Rutas literales encontradas:** `/api/jefe/grupos/clasificados`, `/api/jefe/datos/grupos/${id}`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderGrupos`** (función). Presenta los grupos y sus cupos separados por tipo y categoría; conserva sus acciones y filtros. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/grupos/clasificados. Llama a: cargar, boton, render, rellenar, estatus, leyenda. Busca elementos: #grupos-secciones .categoria-grupo, tbody tr, #grupos-secciones .grupos-tipo-seccion, .categoria-grupo, [data-grupo-accion], tr.
+- **`prioridad`** (función). Auxiliar de prioridad: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `c`.
+- **`filtrar`** (función). Aplica criterios de selección al conjunto de datos o elementos del módulo. Comprueba qué criterios utiliza antes de cambiarlo. Entradas: `sin parámetros declarados`. Busca elementos: #grupos-secciones .categoria-grupo, tbody tr, #grupos-secciones .grupos-tipo-seccion, .categoria-grupo.
+- **`cambiar`** (función). Auxiliar de cambiar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`cambiarEstadoOBorrarGrupo`** (función). Comprueba permisos del recurso y estado del grupo; solicita confirmación distinta para desactivar o eliminar definitivamente, y envía DELETE con el identificador. Entradas: `grupo, definitivo`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/datos/grupos/${id}.
+
+---
+
+### `09-render-horarios-ylugares.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js [src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js]
+
+Presenta horarios y lugares de grupos, filtros y administración de programación; también contiene auxiliares de formularios para sedes y otros campos. Conservar la relación con el grupo y las peticiones de programación.
+
+**Funciones o métodos declarados:** `limitarConstanciasElegibles`, `configurarCamposVestuario`, `actualizar`, `configurarMunicipiosINEGI`, `pintarLocalidades`, `cargarLocalidades`, `cargar`, `configurarLugarInternoExterno`, `mostrar`, `renderHorariosYLugares`, `nombre`, `categoria`, `tipoDe`, `docente`, `periodoDe`, `lugarDe`, `nombreLugar`, `prioridad`, `normalizar`, `pintar`, `fila`, `cambiar`, `abrirProgramacion`, `configurar`, `historial`, `studentCardHTMLFor`.
+**Rutas literales encontradas:** `/api/jefe/geografia/localidades`, `/api/jefe/geografia/municipios`, `/api/jefe/datos/grupos`, `/api/jefe/datos/actividades`, `/api/jefe/datos/lugares`, `/api/jefe/datos/categorias`, `/api/jefe/datos/periodos`, `/api/jefe/programacion`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`limitarConstanciasElegibles`** (función). Auxiliar de limitar constancias elegibles: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `preset={}`. Es async: puede esperar operaciones mediante await. Busca elementos: .field.
+- **`configurarCamposVestuario`** (función). Auxiliar de configurar campos vestuario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Conecta eventos del navegador con acciones. Busca elementos: .field.
+- **`actualizar`** (función). Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Busca elementos: .field.
+- **`configurarMunicipiosINEGI`** (función). Auxiliar de configurar municipios inegi: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/geografia/localidades, /api/jefe/geografia/municipios. Busca elementos: .field.
+- **`pintarLocalidades`** (función). Prepara la presentación de localidades. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`cargarLocalidades`** (función). Consulta o preparación de cargar localidades. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/geografia/localidades.
+- **`cargar`** (función). Consulta o preparación de cargar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/geografia/municipios.
+- **`configurarLugarInternoExterno`** (función). Auxiliar de configurar lugar interno externo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render, html. Busca elementos: .field.
+- **`mostrar`** (función). Prepara la presentación de mostrar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, html. Busca elementos: .field.
+- **`renderHorariosYLugares`** (función). Carga y presenta los grupos y su programación, con filtros de periodo, tipo y categoría; enlaza el lugar y la administración de horarios. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/jefe/datos/grupos, /api/jefe/datos/actividades, /api/jefe/datos/lugares, /api/jefe/datos/categorias, /api/jefe/datos/periodos. Llama a: cargar, renderPortal, rellenar, render, insignia, estatus, abrir. Busca elementos: [data-programa-grupo], [data-programa-mapa].
+- **`nombre`** (función). Auxiliar de nombre: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `g`.
+- **`categoria`** (función). Auxiliar de categoria: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `g`.
+- **`tipoDe`** (función). Auxiliar de tipo de: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `g`.
+- **`docente`** (función). Auxiliar de docente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `g`.
+- **`periodoDe`** (función). Auxiliar de periodo de: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `g`.
+- **`lugarDe`** (función). Auxiliar de lugar de: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `g`.
+- **`nombreLugar`** (función). Auxiliar de nombre lugar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `g`.
+- **`prioridad`** (función). Auxiliar de prioridad: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `c`.
+- **`normalizar`** (función). Auxiliar de normalizar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`pintar`** (función). Prepara la presentación de pintar. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: rellenar, render, insignia, estatus, abrir. Busca elementos: [data-programa-grupo], [data-programa-mapa].
+- **`fila`** (función). Auxiliar de fila: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `g`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: rellenar, render, insignia, estatus.
+- **`cambiar`** (función). Auxiliar de cambiar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`abrirProgramacion`** (función). Abre la administración de la programación de un grupo; conserva su identificador al consultar o aplicar ajustes. Entradas: `g, nombre, lugares`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/jefe/programacion. Llama a: renderPortal, render. Busca elementos: programacion-ui5-dialog, form, #prog-modo, #, input,select, #prog-explica, #prog-cerrar, #prog-habitual.
+- **`configurar`** (función). Auxiliar de configurar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: #, input,select, #prog-explica.
+- **`historial`** (función). Auxiliar de historial: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/jefe/programacion. Llama a: render. Busca elementos: #prog-historial.
+- **`studentCardHTMLFor`** (función). Auxiliar de estudiante card HTML for: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `s`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+
+---
+
+### `inicializacion.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/inicializacion.js [src/main/resources/static/vistas/jefatura/js/inicializacion.js]
+
+Módulo JavaScript de Jefatura: inicializacion. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+
+---
+
+### `02-render-home.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js [src/main/resources/static/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js]
+
+Módulo JavaScript de Jefatura: mostrar home. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderHome`, `archiveReport`, `renderView`, `abrirImpresionPorSecciones`, `cargar`, `renderListasView`, `invSeccion`, `invDetalle`, `invActivo`, `invTablaHTML`.
+**Rutas literales encontradas:** `/api/jefe/resumen`, `/api/jefe/datos/reportes`, `/api/jefe/vistas`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderHome`** (función). Prepara la presentación de home. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/jefe/resumen. Llama a: render.
+- **`archiveReport`** (función). Auxiliar de archive reporte: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `d, rows`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/datos/reportes.
+- **`renderView`** (función). Prepara la presentación de view. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `key`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/vistas. Llama a: render.
+- **`abrirImpresionPorSecciones`** (función). Control de acceso a la interfaz o flujo: abrir impresion por secciones. Conservar el contexto y los identificadores utilizados. Entradas: `rows`. Llama a: abrir.
+- **`cargar`** (función). Consulta o preparación de cargar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `id`. Es async: puede esperar operaciones mediante await.
+- **`renderListasView`** (función). Prepara la presentación de listas view. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `activeTab='listas'`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/vistas. Llama a: render. Busca elementos: [data-tab].
+- **`invSeccion`** (función). Auxiliar de inv seccion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `r`.
+- **`invDetalle`** (función). Auxiliar de inv detalle: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `r`.
+- **`invActivo`** (función). Auxiliar de inv activo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `a`.
+- **`invTablaHTML`** (función). Auxiliar de inv tabla HTML: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rows, meta`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, boton.
+
+---
+
+### `03-render-inventario.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js [src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js]
+
+Módulo JavaScript de Jefatura: mostrar inventario. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `paginaSolicitudesInventario`, `renderInventario`, `chipEstado`, `paginador`, `abrirVentana`, `errorVentana`.
+**Rutas literales encontradas:** `/api/jefe/datos/inventario`, `/api/jefe/datos/movimientos`, `/api/jefe/inventario/detalles`, `/api/jefe/inventario/prestamos`, `/api/jefe/inventario/solicitudes`, `/api/jefe/inventario/devoluciones-solicitadas`, `/api/jefe/inventario/estado`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`paginaSolicitudesInventario`** (función). Auxiliar de pagina solicitudes inventario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `filas, pagina, tamano=50`.
+- **`renderInventario`** (función). Prepara la presentación de inventario. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/datos/inventario, /api/jefe/datos/movimientos, /api/jefe/inventario/detalles, /api/jefe/inventario/prestamos, /api/jefe/inventario/solicitudes, /api/jefe/inventario/devoluciones-solicitadas, /api/jefe/inventario/estado. Llama a: render, boton, leyenda. Busca elementos: [data-inv-pagina], .inventario-seccion, tbody tr, [data-devolver], [data-conf-devolucion], [data-rech-devolucion], [data-sol-autorizar], [data-sol-rechazar].
+- **`chipEstado`** (función). Auxiliar de chip estado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `e`.
+- **`paginador`** (función). Auxiliar de paginador: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `p, t`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`abrirVentana`** (función). Control de acceso a la interfaz o flujo: abrir ventana. Conservar el contexto y los identificadores utilizados. Entradas: `recurso, titulo, html, textoBoton`. Actualiza el marcado del navegador.
+- **`errorVentana`** (función). Auxiliar de error ventana: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `msg`.
+
+---
+
+### `04-open-prestamo-form.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/inventario/04-open-prestamo-form.js [src/main/resources/static/vistas/jefatura/js/inventario/04-open-prestamo-form.js]
+
+Módulo JavaScript de Jefatura: abrir prestamo formulario. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `openPrestamoForm`, `limitar`, `savePrestamoForm`, `enviarVentana`, `abrirDevolucion`, `actualizar`, `guardarDevolucion`, `abrirSolicitudDevolucion`, `guardarSolicitudDevolucion`, `abrirSolicitud`, `guardarSolicitud`.
+**Rutas literales encontradas:** `/api/jefe/inventario/prestatarios`, `/api/jefe/inventario/prestamos`, `/api/jefe/inventario/prestamos/${id}/devolver`, `/api/jefe/inventario/devoluciones-solicitadas/${id}/confirmar`, `/api/jefe/inventario/devoluciones-solicitadas/${id}/rechazar`, `/api/jefe/inventario/solicitudes/${id}/autorizar`, `/api/jefe/inventario/solicitudes/${id}/rechazar`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`openPrestamoForm`** (función). Control de acceso a la interfaz o flujo: abrir prestamo formulario. Conservar el contexto y los identificadores utilizados. Entradas: `articulos`. Es async: puede esperar operaciones mediante await. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/inventario/prestatarios. Llama a: render.
+- **`limitar`** (función). Auxiliar de limitar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`savePrestamoForm`** (función). Operación de guardar prestamo formulario. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/inventario/prestamos.
+- **`enviarVentana`** (función). Auxiliar de enviar ventana: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `url, data, exito`. Es async: puede esperar operaciones mediante await. Llama a: volver.
+- **`abrirDevolucion`** (función). Control de acceso a la interfaz o flujo: abrir devolucion. Conservar el contexto y los identificadores utilizados. Entradas: `id`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Llama a: render. Busca elementos: [data-dev-rapido].
+- **`actualizar`** (función). Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`.
+- **`guardarDevolucion`** (función). Operación de guardar devolucion. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/inventario/prestamos/${id}/devolver.
+- **`abrirSolicitudDevolucion`** (función). Control de acceso a la interfaz o flujo: abrir solicitud devolucion. Conservar el contexto y los identificadores utilizados. Entradas: `id, accion`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`guardarSolicitudDevolucion`** (función). Operación de guardar solicitud devolucion. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/inventario/devoluciones-solicitadas/${id}/confirmar, /api/jefe/inventario/devoluciones-solicitadas/${id}/rechazar.
+- **`abrirSolicitud`** (función). Control de acceso a la interfaz o flujo: abrir solicitud. Conservar el contexto y los identificadores utilizados. Entradas: `id, accion`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`guardarSolicitud`** (función). Operación de guardar solicitud. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/inventario/solicitudes/${id}/autorizar, /api/jefe/inventario/solicitudes/${id}/rechazar.
+
+---
+
+### `jefe.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/jefe.js [src/main/resources/static/vistas/jefatura/js/jefe.js]
+
+Coordina el portal de Jefatura: sesión, metadatos del catálogo, solicitudes al servidor, navegación, avisos y arranque de subpáginas. Los módulos especializados se encargan de dibujar tablas y formularios.
+
+**Funciones o métodos declarados:** `el`, `escapeH`, `notify`, `clearNotice`, `api`, `startup`, `logout`, `setHeading`, `button`, `findMeta`, `navigate`, `navigateUna`, `renderDiagnostic`, `metrics`, `iniciarSubpaginaJefatura`.
+**Rutas literales encontradas:** `/api/jefe/meta`, `/api/auth/me`, `/api/jefe/yo`, `/api/jefe/diagnostico`, `/api/auth/logout`, `/api/jefe/datos/grupos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`el`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `id`.
+- **`escapeH`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `value`.
+- **`notify`** (función). Presenta un mensaje al usuario; no confirma por sí mismo que una operación haya sido guardada. Entradas: `message, isError=false`.
+- **`clearNotice`** (función). Auxiliar de limpiar aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `url, options={}`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+- **`startup`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Puede cambiar la dirección del navegador. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/auth/me, /api/jefe/yo, /api/jefe/meta, /api/jefe/diagnostico. Llama a: iniciar, render.
+- **`logout`** (función). Auxiliar de logout: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Puede cambiar la dirección del navegador. Segmentos o rutas API: /api/auth/logout.
+- **`setHeading`** (función). Auxiliar de establecer heading: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `title, subtitle, description`.
+- **`button`** (función). Auxiliar de button: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `text, method='primary', fn`. Conecta eventos del navegador con acciones.
+- **`findMeta`** (función). Consulta o preparación de buscar meta. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `key`.
+- **`navigate`** (función). Control de acceso a la interfaz o flujo: navigate. Conservar el contexto y los identificadores utilizados. Entradas: `key`.
+- **`navigateUna`** (función). Control de acceso a la interfaz o flujo: navigate una. Conservar el contexto y los identificadores utilizados. Entradas: `key`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: seleccionar, importar, ventana, render, etiqueta. Busca elementos: #app > .main, .sidebar.
+- **`renderDiagnostic`** (función). Prepara la presentación de diagnostic. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/jefe/diagnostico. Llama a: render.
+- **`metrics`** (función). Auxiliar de metrics: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `items`.
+- **`iniciarSubpaginaJefatura`** (función). Auxiliar de iniciar subpagina jefatura: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/datos/grupos. Busca elementos: [data-programa-grupo], [data-asignar-grupo].
+
+---
+
+### `lugares-externos.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js [src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js]
+
+Módulo JavaScript de Jefatura: lugares externos. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderLugaresExternos`, `consultar`.
+**Rutas literales encontradas:** `/api/jefe/lugares/por-ambito`, `/api/jefe/geografia/tecnm`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderLugaresExternos`** (función). Prepara la presentación de lugares externos. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/lugares/por-ambito, /api/jefe/geografia/tecnm. Llama a: render. Busca elementos: div, button.
+- **`consultar`** (función). Consulta o preparación de consultar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/geografia/tecnm. Llama a: render.
+
+---
+
+### `menu.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/navegacion/menu.js [src/main/resources/static/vistas/jefatura/js/navegacion/menu.js]
+
+Define los nombres visibles, identificadores y agrupaciones de opciones del menú del portal. El identificador conecta con la ruta y el renderizador; cambiar el texto no requiere renombrarlo.
+
+**Funciones o métodos declarados:** `iniciar`, `seleccionar`, `cerrar`, `etiqueta`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`iniciar`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `alSeleccionar, inventarioHabilitado=false`. Llama a: montar.
+- **`seleccionar`** (función). Auxiliar de seleccionar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+- **`cerrar`** (función). Control de acceso a la interfaz o flujo: cerrar. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`.
+- **`etiqueta`** (función). Auxiliar de etiqueta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+
+---
+
+### `reportes-personalizados.js`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js [src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js]
+
+Módulo JavaScript de Jefatura: reportes personalizados. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `reporteValores`, `reporteSelect`, `abrirConfiguracionReporte`, `reporteFiltros`, `agrupacionDeFila`, `mostrarReporteConfigurado`, `detalleEstudiante`, `clase`, `renderReports`, `iniciarReportesPersonalizados`.
+**Rutas literales encontradas:** `/api/jefe/resumen`, `/api/jefe/reportes/datos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`reporteValores`** (función). Auxiliar de reporte valores: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `field`.
+- **`reporteSelect`** (función). Auxiliar de reporte seleccionar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id, field, title`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`abrirConfiguracionReporte`** (función). Control de acceso a la interfaz o flujo: abrir configuracion reporte. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: reporte-config-modal.
+- **`reporteFiltros`** (función). Auxiliar de reporte filtros: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: #reporte-campos input[name=.
+- **`agrupacionDeFila`** (función). Auxiliar de agrupacion de fila: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `fila, dims`.
+- **`mostrarReporteConfigurado`** (función). Prepara la presentación de reporte configurado. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`detalleEstudiante`** (función). Auxiliar de detalle estudiante: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `r`.
+- **`clase`** (función). Auxiliar de clase: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `r`.
+- **`renderReports`** (función). Prepara la presentación de reportes. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/jefe/resumen, /api/jefe/reportes/datos. Llama a: render.
+- **`iniciarReportesPersonalizados`** (función). Auxiliar de iniciar reportes personalizados: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Conecta eventos del navegador con acciones.
+
+---
+-->
+</body>
+</html>

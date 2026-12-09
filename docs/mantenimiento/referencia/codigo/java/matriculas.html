@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/matriculas.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Matriculas
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `NoControlController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/matriculas/NoControlController.java [src/main/java/sgcc/modulos/matriculas/NoControlController.java]
+
+Controlador de Números de control: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `NoControlController`, `previsualizar`, `cargar`, `aplicar`, `resumenProvisionales`, `estado`.
+**Rutas literales encontradas:** `/api/numcontrol/gestion`, `/api/numcontrol/gestion/previsualizar`, `/api/numcontrol/gestion/cargar`, `/api/numcontrol/gestion/aplicar`, `/api/numcontrol/gestion/estado`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`NoControlController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `NoControlService service`.
+- **`previsualizar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.previsualizar; buscar ese método en la clase del servicio. Entradas: `Map<String, Object> body, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Llama a: previsualizar. Ruta Spring: @PostMapping("/previsualizar").
+- **`cargar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.cargar; buscar ese método en la clase del servicio. Entradas: `Map<String, Object> body, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Llama a: cargar. Ruta Spring: @PostMapping("/cargar").
+- **`aplicar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.aplicar; buscar ese método en la clase del servicio. Entradas: `HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Llama a: aplicar. Ruta Spring: @PostMapping("/aplicar").
+- **`resumenProvisionales`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.resumenProvisionales; buscar ese método en la clase del servicio. Entradas: `HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Llama a: resumenProvisionales. Ruta Spring: @GetMapping("/resumen-provisionales").
+- **`estado`** (método). Comprobación de estado. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Llama a: estado. Ruta Spring: @GetMapping("/estado").
+
+---
+
+### `NoControlService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/matriculas/NoControlService.java [src/main/java/sgcc/modulos/matriculas/NoControlService.java]
+
+Servicio de Números de control: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `NoControlService`, `campo`, `migracion`, `autorizado`, `leer`, `comprobar`, `comprobarLibre`, `cargarLibre`, `aplicarUnoLibre`, `previsualizar`, `cargar`, `cerrado`, `aplicarUno`, `resumenProvisionales`, `programado`, `procesar`, `posponer`, `aplicar`, `estado`.
+**Tablas referenciadas:** `dbo.sgcc_asignacion_no_control`, `dbo.usuario`, `dbo.rol`, `dbo.sgcc_padron_aspirante`, `dbo.estudiante`, `dbo.sgcc_asignacion_no_control_libre`, `dbo.sgcc_autoregistro_libre`, `dbo.auditoria`, `dbo.sgcc_ventana_activacion`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`NoControlService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `JdbcTemplate jdbc, PlatformTransactionManager tm`.
+- **`campo`** (método). Auxiliar de campo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> f, String nombre`. Tipo de retorno: `String`.
+- **`migracion`** (método). Auxiliar de migracion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`. Tablas SQL citadas: sgcc_asignacion_no_control. Llama a: queryForObject.
+- **`autorizado`** (método). Comprueba el rol de la sesión antes de permitir el flujo correspondiente. Entradas: `HttpSession sesion`. Tipo de retorno: `int`. Tablas SQL citadas: usuario, rol. Llama a: queryForObject.
+- **`leer`** (método). Auxiliar de leer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> cuerpo`. Tipo de retorno: `List<Fila>`.
+- **`comprobar`** (método). Comprobación de comprobar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `Fila f, boolean bloquear`. Tipo de retorno: `String`. Tablas SQL citadas: sgcc_padron_aspirante, estudiante, usuario, rol, sgcc_asignacion_no_control, sgcc_asignacion_no_control_libre. Llama a: queryForList, queryForObject.
+- **`comprobarLibre`** (método). Comprobación de comprobar libre. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `Fila f, boolean bloquear`. Tipo de retorno: `String`. Tablas SQL citadas: sgcc_autoregistro_libre, estudiante, usuario, rol, sgcc_asignacion_no_control, sgcc_asignacion_no_control_libre. Llama a: queryForList, queryForObject.
+- **`cargarLibre`** (método). Consulta o preparación de cargar libre. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `Fila f, String estado, int actor`. Tipo de retorno: `void`. Tablas SQL citadas: sgcc_asignacion_no_control_libre. Llama a: queryForList, update.
+- **`aplicarUnoLibre`** (método). Auxiliar de aplicar uno libre: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String provisional`. Tipo de retorno: `String`. Tablas SQL citadas: sgcc_asignacion_no_control_libre, sgcc_autoregistro_libre, estudiante, usuario, auditoria. Llama a: queryForList, queryForMap, update.
+- **`previsualizar`** (método). Auxiliar de previsualizar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> cuerpo, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`.
+- **`cargar`** (método). Consulta o preparación de cargar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `Map<String, Object> cuerpo, HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: sgcc_asignacion_no_control, auditoria. Llama a: queryForList, update.
+- **`cerrado`** (método). Auxiliar de cerrado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `boolean`. Tablas SQL citadas: sgcc_ventana_activacion. Llama a: queryForList.
+- **`aplicarUno`** (método). Auxiliar de aplicar uno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String matricula`. Tipo de retorno: `String`. Tablas SQL citadas: sgcc_asignacion_no_control, estudiante, usuario, auditoria. Llama a: queryForList, queryForMap, update.
+- **`resumenProvisionales`** (método). Auxiliar de resumen provisionales: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: sgcc_autoregistro_libre, sgcc_asignacion_no_control_libre, sgcc_ventana_activacion. Llama a: queryForObject, queryForMap, queryForList.
+- **`programado`** (método). Auxiliar de programado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`. Tablas SQL citadas: sgcc_asignacion_no_control. Llama a: queryForObject.
+- **`procesar`** (método). Auxiliar de procesar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `Map<String, Integer>`. Tablas SQL citadas: sgcc_asignacion_no_control, estudiante, sgcc_asignacion_no_control_libre. Llama a: queryForList, update, queryForObject.
+- **`posponer`** (método). Auxiliar de posponer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `boolean libre, String identificador`. Tipo de retorno: `void`. Tablas SQL citadas: sgcc_asignacion_no_control_libre, sgcc_asignacion_no_control. Llama a: update.
+- **`aplicar`** (método). Auxiliar de aplicar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`.
+- **`estado`** (método). Comprobación de estado. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: sgcc_asignacion_no_control, sgcc_asignacion_no_control_libre. Llama a: queryForList, queryForObject.
+
+---
+
+### `PlazoValidacionInstitucional.java`
+
+**Archivo:** src/main/java/sgcc/modulos/matriculas/PlazoValidacionInstitucional.java [src/main/java/sgcc/modulos/matriculas/PlazoValidacionInstitucional.java]
+
+Clase o auxiliar PlazoValidacionInstitucional del área Números de control. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `PlazoValidacionInstitucional`, `primeraFecha`, `puedeAplicar`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`PlazoValidacionInstitucional`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`primeraFecha`** (método). Auxiliar de primera fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `LocalDate ultimoDiaInscripcion`. Tipo de retorno: `LocalDate`.
+- **`puedeAplicar`** (método). Comprobación de puede aplicar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `LocalDate hoy, LocalDate ultimoDiaInscripcion`. Tipo de retorno: `boolean`.
+
+---
+-->
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/javascript/acceso.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Javascript · Acceso
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `acceso-matricula-local.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/acceso-matricula-local.js [src/main/resources/static/vistas/acceso/js/acceso-matricula-local.js]
+
+Módulo JavaScript de Acceso e Invitados: acceso matricula local. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `iniciar`, `mostrarCuenta`, `consultarEstado`.
+**Rutas literales encontradas:** `/api/acceso-matricula/estado`, `/api/acceso-matricula/entrar`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`iniciar`** (función). Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Puede cambiar la dirección del navegador. Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/acceso-matricula/estado, /api/acceso-matricula/entrar. Busca elementos: acceso-matricula-local, acceso-con-cuenta, abrir-matricula-local, volver-acceso-cuenta, acceso-matricula-estado-aviso, form-matricula-local, matricula-local-aviso, matricula-local-entrar.
+- **`mostrarCuenta`** (función). Prepara la presentación de cuenta. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `enfocar=false`. Busca elementos: login-user.
+- **`consultarEstado`** (función). Consulta o preparación de consultar estado. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/acceso-matricula/estado.
+
+---
+
+### `activacion.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/activacion.js [src/main/resources/static/vistas/acceso/js/activacion.js]
+
+Módulo JavaScript de Acceso e Invitados: activacion. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `consultar`.
+**Rutas literales encontradas:** `/api/altas/estado`, `/api/altas/activar`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`consultar`** (función). Consulta o preparación de consultar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/altas/estado. Busca elementos: register-window-message.
+
+---
+
+### `app.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/app.js [src/main/resources/static/vistas/acceso/js/app.js]
+
+Constantes y auxiliares de Acceso: permisos de interfaz, páginas permitidas y funciones básicas. Los permisos visibles no sustituyen los controles de Java.
+
+**Funciones o métodos declarados:** `hasPermission`, `requirePermission`, `getAllowedPages`, `escapeHTML`, `toISODate`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`hasPermission`** (función). Comprobación de comprobar si tiene permiso. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `permission`.
+- **`requirePermission`** (función). Auxiliar de require permiso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `permission`.
+- **`getAllowedPages`** (función). Consulta o preparación de obtener permitido pages. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `role`.
+- **`escapeHTML`** (función). Escapa caracteres especiales para que el texto se represente sin confundirse con marcado. Entradas: `value`.
+- **`toISODate`** (función). Auxiliar de to iso fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `date`.
+
+---
+
+### `autoregistro.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/autoregistro.js [src/main/resources/static/vistas/acceso/js/autoregistro.js]
+
+Módulo JavaScript de Acceso e Invitados: autoregistro. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `e`, `aviso`, `estado`, `abrir`, `api`, `identidad`, `enviar`, `confirmar`, `consultar`, `reenviar`.
+**Rutas literales encontradas:** `/api/autoregistro`, `/api/altas/estado`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`e`** (función). Auxiliar de e: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`.
+- **`aviso`** (función). Auxiliar de aviso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `m, error=false`.
+- **`estado`** (función). Comprobación de estado. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `sin parámetros declarados`.
+- **`abrir`** (función). Control de acceso a la interfaz o flujo: abrir. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`.
+- **`api`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `ruta, payload`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/autoregistro.
+- **`identidad`** (función). Auxiliar de identidad: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`enviar`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `ev`. Es async: puede esperar operaciones mediante await.
+- **`confirmar`** (función). Operación de confirmar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `ev`. Es async: puede esperar operaciones mediante await.
+- **`consultar`** (función). Consulta o preparación de consultar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/altas/estado.
+- **`reenviar`** (función). Auxiliar de reenviar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `datos.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/datos.js [src/main/resources/static/vistas/acceso/js/datos.js]
+
+Mantiene catálogos, estructuras de estado y auxiliares de Acceso; UI13.38 eliminó las filas de demostración. No almacenar expedientes ficticios o reales como datos iniciales.
+
+**Funciones o métodos declarados:** `getActivityMedia`, `slugify`, `createEnrollmentRecord`, `findUser`, `findActivity`, `findStudent`, `findEnrollment`, `getAttendancePct`, `getGroupRoster`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`getActivityMedia`** (función). Consulta o preparación de obtener actividad media. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `name`.
+- **`slugify`** (función). Auxiliar de slugify: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `text`.
+- **`createEnrollmentRecord`** (función). Operación de crear inscripción record. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `data`.
+- **`findUser`** (función). Consulta o preparación de buscar usuario. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `id`.
+- **`findActivity`** (función). Consulta o preparación de buscar actividad. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `id`.
+- **`findStudent`** (función). Consulta o preparación de buscar estudiante. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `nc`.
+- **`findEnrollment`** (función). Consulta o preparación de buscar inscripción. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `id`.
+- **`getAttendancePct`** (función). Consulta o preparación de obtener asistencia pct. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `enr`.
+- **`getGroupRoster`** (función). Consulta o preparación de obtener grupo roster. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `activityId`.
+
+---
+
+### `02-show-screen.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js [src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js]
+
+Módulo JavaScript de Acceso e Invitados: mostrar pantalla. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `todayISO`, `parseISODate`, `formatDate`, `formatLongDate`, `daysBetween`, `generateNextId`, `downloadBlob`, `downloadExcel`, `notify`, `formatDateTime`, `getCurrentStudentNc`, `getCurrentTeacherName`, `showScreen`, `showLoginAlert`, `handleLogin`, `peticionSQL`, `cargarAlumnosSQL`, `cargarActividadesSQL`, `normalizarInscripcionSQL`, `cargarInscripcionesSQL`, `cargarPeriodoActualSQL`, `cargarCatalogosSQL`.
+**Rutas literales encontradas:** `/api/auth/login`, `/api/estudiantes`, `/api/actividades`, `/api/mis-inscripciones`, `/api/periodo-actual`, `/api/catalogos/periodos`, `/api/catalogos/turnos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`todayISO`** (función). Auxiliar de today iso: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`parseISODate`** (función). Auxiliar de parse iso fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `iso`.
+- **`formatDate`** (función). Auxiliar de formatear fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `iso`.
+- **`formatLongDate`** (función). Auxiliar de formatear long fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `iso`.
+- **`daysBetween`** (función). Auxiliar de days between: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `fromIso, toIso`.
+- **`generateNextId`** (función). Auxiliar de generate next identificador: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `list, prefix, width`.
+- **`downloadBlob`** (función). Auxiliar de descargar blob: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `blob, filename`.
+- **`downloadExcel`** (función). Auxiliar de descargar excel: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `filename, headers, rows, title`.
+- **`notify`** (función). Presenta un mensaje al usuario; no confirma por sí mismo que una operación haya sido guardada. Entradas: `message`. Busca elementos: toast.
+- **`formatDateTime`** (función). Auxiliar de formatear fecha hora: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `isoDateTime`.
+- **`getCurrentStudentNc`** (función). Consulta o preparación de obtener actual estudiante nc. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`getCurrentTeacherName`** (función). Consulta o preparación de obtener actual docente nombre. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`showScreen`** (función). Auxiliar de mostrar pantalla: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `name`.
+- **`showLoginAlert`** (función). Auxiliar de mostrar login alert: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `message`. Busca elementos: login-alert.
+- **`handleLogin`** (función). Auxiliar de procesar login: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Puede cambiar la dirección del navegador. Segmentos o rutas API: /api/auth/login. Busca elementos: login-alert, login-user, login-password.
+- **`peticionSQL`** (función). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `url, options = {}`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+- **`cargarAlumnosSQL`** (función). Consulta o preparación de cargar alumnos SQL. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/estudiantes.
+- **`cargarActividadesSQL`** (función). Consulta o preparación de cargar actividades SQL. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/actividades.
+- **`normalizarInscripcionSQL`** (función). Auxiliar de normalizar inscripcion SQL: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `row`.
+- **`cargarInscripcionesSQL`** (función). Consulta o preparación de cargar inscripciones SQL. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/mis-inscripciones.
+- **`cargarPeriodoActualSQL`** (función). Consulta o preparación de cargar periodo actual SQL. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/periodo-actual.
+- **`cargarCatalogosSQL`** (función). Consulta o preparación de cargar catalogos SQL. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/catalogos/periodos, /api/catalogos/turnos.
+
+---
+
+### `03-cargar-catalogos-persona-sql.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js [src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js]
+
+Conecta catálogos y formularios de Acceso con API Java; loginAsGuest obtiene oferta y eventos públicos. El código no se conecta directamente a SQL Server.
+
+**Funciones o métodos declarados:** `fillCatalogoSelects`, `cargarCatalogosPersonaSQL`, `openRegistroAlumno`, `editarAlumnoSQL`, `bajaAlumnoSQL`, `datosActividadForm`, `openRegistroActividad`, `editarActividadSQL`, `renderCatalogosSQL`, `guardarPeriodoSQL`, `editarPeriodoSQL`, `eliminarPeriodoSQL`, `guardarTurnoSQL`, `editarTurnoSQL`, `eliminarTurnoSQL`, `loginAsGuest`.
+**Rutas literales encontradas:** `/api/jefe/carreras`, `/api/jefe/generos`, `/api/estudiantes`, `/api/catalogos/periodos`, `/api/catalogos/turnos`, `/api/oferta-publica`, `/api/eventos-publicos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`fillCatalogoSelects`** (función). Auxiliar de fill catalogo selects: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador.
+- **`cargarCatalogosPersonaSQL`** (función). Consulta o preparación de cargar catalogos persona SQL. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Segmentos o rutas API: /api/jefe/carreras, /api/jefe/generos. Busca elementos: stu-career, stu-gender.
+- **`openRegistroAlumno`** (función). Control de acceso a la interfaz o flujo: abrir registro alumno. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Busca elementos: form-student, modal-student-title.
+- **`editarAlumnoSQL`** (función). Auxiliar de editar alumno SQL: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`. Es async: puede esperar operaciones mediante await. Busca elementos: stu-nc, stu-name, stu-paterno, stu-materno, stu-career, stu-gender, stu-turno, stu-periodo.
+- **`bajaAlumnoSQL`** (función). Operación de baja alumno SQL. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `id`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/estudiantes.
+- **`datosActividadForm`** (función). Auxiliar de datos actividad formulario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: act-name, act-category, act-discipline, act-teacher, act-group, act-schedule, act-location, act-map-point.
+- **`openRegistroActividad`** (función). Control de acceso a la interfaz o flujo: abrir registro actividad. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Puede cambiar la dirección del navegador.
+- **`editarActividadSQL`** (función). Auxiliar de editar actividad SQL: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`. Es async: puede esperar operaciones mediante await. Puede cambiar la dirección del navegador.
+- **`renderCatalogosSQL`** (función). Prepara la presentación de catalogos SQL. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: dept-periodos-tbody, dept-turnos-tbody.
+- **`guardarPeriodoSQL`** (función). Operación de guardar periodo SQL. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `event`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/catalogos/periodos. Busca elementos: per-id, per-name, per-start, per-end, per-current.
+- **`editarPeriodoSQL`** (función). Auxiliar de editar periodo SQL: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`. Busca elementos: per-id, per-name, per-start, per-end, per-current.
+- **`eliminarPeriodoSQL`** (función). Operación de eliminar periodo SQL. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `id`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/catalogos/periodos.
+- **`guardarTurnoSQL`** (función). Operación de guardar turno SQL. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `event`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/catalogos/turnos. Busca elementos: tur-id, tur-name, tur-start, tur-end.
+- **`editarTurnoSQL`** (función). Auxiliar de editar turno SQL: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `id`. Busca elementos: tur-id, tur-name, tur-start, tur-end.
+- **`eliminarTurnoSQL`** (función). Operación de eliminar turno SQL. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `id`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/catalogos/turnos.
+- **`loginAsGuest`** (función). Inicia la sesión de invitado y solicita oferta y eventos públicos. Si falla la petición, informa del error sin reconstruir datos ficticios. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/oferta-publica, /api/eventos-publicos. Llama a: actual, ir.
+
+---
+
+### `04-render-topbar.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js [src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js]
+
+Módulo JavaScript de Acceso e Invitados: mostrar barra superior. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `startSession`, `logout`, `renderTopbar`, `renderSidebar`, `navigate`, `renderAll`, `getEventTemporalStatus`, `getVisibleEvents`, `renderEventsBoard`, `selectEventsTab`, `buildEventCard`, `populateDisciplineOptions`, `renderAdminActivitiesTable`.
+**Rutas literales encontradas:** `/api/auth/logout`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`startSession`** (función). Auxiliar de iniciar session: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `user`. Busca elementos: toast, login-form.
+- **`logout`** (función). Auxiliar de logout: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Utiliza fetch para comunicarse por HTTP. Puede cambiar la dirección del navegador. Segmentos o rutas API: /api/auth/logout. Busca elementos: .modal-overlay.
+- **`renderTopbar`** (función). Prepara la presentación de barra superior. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Busca elementos: topbar-user-name, topbar-user-role, topbar-session-btn.
+- **`renderSidebar`** (función). Prepara la presentación de barra lateral. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: url, render. Busca elementos: sidebar-nav.
+- **`navigate`** (función). Control de acceso a la interfaz o flujo: navigate. Conservar el contexto y los identificadores utilizados. Entradas: `pageId`. Busca elementos: .page, .nav-item, teacher-toolbar.
+- **`renderAll`** (función). Prepara la presentación de all. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Busca elementos: public-activities-grid, public-events-board, map-places.
+- **`getEventTemporalStatus`** (función). Consulta o preparación de obtener evento temporal estado. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `ev, today`.
+- **`getVisibleEvents`** (función). Consulta o preparación de obtener visible eventos. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `viewerRole`.
+- **`renderEventsBoard`** (función). Prepara la presentación de eventos board. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `containerId, viewerRole`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`selectEventsTab`** (función). Consulta o preparación de seleccionar eventos tab. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `containerId, status`.
+- **`buildEventCard`** (función). Auxiliar de construir evento card: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `ev, status, today`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`populateDisciplineOptions`** (función). Auxiliar de populate discipline opciones: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Busca elementos: discipline-options, inv-discipline.
+- **`renderAdminActivitiesTable`** (función). Prepara la presentación de admin actividades tabla. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: admin-activities-tbody, kpi-total-activities, kpi-open-groups, kpi-total-enrolled.
+
+---
+
+### `05-render-admin-requests-tables.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js [src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js]
+
+Módulo JavaScript de Acceso e Invitados: mostrar admin requests tables. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderAdminRequestsTables`, `actionsFor`, `getStatusActionLabel`, `changeEnrollmentStatus`, `approveStudentRegistration`, `rejectStudentRegistration`, `renderInventoryTable`, `renderAdminEventsTable`, `handleCreateEvent`, `deleteEvent`, `handleCreateActivity`, `handleCreateInventory`, `deleteActivity`.
+**Rutas literales encontradas:** `/api/actividades`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderAdminRequestsTables`** (función). Prepara la presentación de admin requests tables. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: kpi-pending-requests, admin-recent-requests-tbody, admin-requests-tbody.
+- **`actionsFor`** (función). Auxiliar de actions for: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `enr`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`getStatusActionLabel`** (función). Consulta o preparación de obtener estado action etiqueta. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `enr, status`.
+- **`changeEnrollmentStatus`** (función). Auxiliar de change inscripción estado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `enrollmentId, newStatus`.
+- **`approveStudentRegistration`** (función). Auxiliar de approve estudiante registration: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `enrollmentId`.
+- **`rejectStudentRegistration`** (función). Auxiliar de reject estudiante registration: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `enrollmentId`.
+- **`renderInventoryTable`** (función). Prepara la presentación de inventario tabla. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: inventory-tbody.
+- **`renderAdminEventsTable`** (función). Prepara la presentación de admin eventos tabla. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: admin-events-tbody.
+- **`handleCreateEvent`** (función). Auxiliar de procesar crear evento: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Busca elementos: evt-start, evt-end, evt-title, evt-category, evt-audience, evt-time, evt-location, evt-description.
+- **`deleteEvent`** (función). Operación de eliminar evento. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `eventId`.
+- **`handleCreateActivity`** (función). Auxiliar de procesar crear actividad: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/actividades.
+- **`handleCreateInventory`** (función). Auxiliar de procesar crear inventario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Busca elementos: inv-name, inv-category, inv-discipline, inv-qty, inv-status.
+- **`deleteActivity`** (función). Operación de eliminar actividad. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `id`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/actividades.
+
+---
+
+### `06-render-secretaria-certificates-table.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js [src/main/resources/static/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js]
+
+Módulo JavaScript de Acceso e Invitados: mostrar secretaria constancias tabla. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `getMissingData`, `renderSecretariaCertificatesTable`, `renderSecretariaValidationTable`, `renderSecretariaStudentsTable`, `viewCertificate`, `handleCreateStudent`, `exportHistoryExcel`, `exportCertificatesExcel`.
+**Rutas literales encontradas:** `/api/estudiantes`, `/api/estudiantes/${id}`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`getMissingData`** (función). Consulta o preparación de obtener faltantes datos. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `enr`.
+- **`renderSecretariaCertificatesTable`** (función). Prepara la presentación de secretaria constancias tabla. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: sec-certificates-tbody, sec-kpi-certificates.
+- **`renderSecretariaValidationTable`** (función). Prepara la presentación de secretaria validation tabla. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: sec-validation-tbody.
+- **`renderSecretariaStudentsTable`** (función). Prepara la presentación de secretaria students tabla. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/estudiantes. Llama a: render. Busca elementos: sec-students-tbody.
+- **`viewCertificate`** (función). Auxiliar de view constancia: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `enrollmentId`. Puede cambiar la dirección del navegador.
+- **`handleCreateStudent`** (función). Auxiliar de procesar crear estudiante: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/estudiantes/${id}, /api/estudiantes. Busca elementos: stu-nc, stu-name, stu-paterno, stu-materno, stu-career, stu-gender, stu-turno, stu-periodo.
+- **`exportHistoryExcel`** (función). Auxiliar de exportar historial excel: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Puede cambiar la dirección del navegador.
+- **`exportCertificatesExcel`** (función). Auxiliar de exportar constancias excel: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Puede cambiar la dirección del navegador.
+
+---
+
+### `07-render-student-view.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/07-render-student-view.js [src/main/resources/static/vistas/acceso/js/secciones/07-render-student-view.js]
+
+Módulo JavaScript de Acceso e Invitados: mostrar estudiante view. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderStudentView`, `renderStudentActivitiesGrid`, `renderStudentHistory`, `isGradePublished`, `renderStudentCertificate`, `resetSqlTeacherState`, `loadTeacherGroups`, `loadTeacherGroupData`, `calcAttendancePct`, `getTeacherGroups`, `initTeacherGroup`, `switchTeacherGroup`, `renderTeacherView`.
+**Rutas literales encontradas:** `/api/maestro/mis-grupos`, `/api/maestro/grupos/${idGrupo}/alumnos`, `/api/maestro/grupos/${idGrupo}/asistencias`, `/api/maestro/grupos/${idGrupo}/calificaciones`, `/api/maestro/grupos/${idGrupo}/rubrica`, `/api/maestro/grupos/${idGrupo}/evaluables`, `/api/maestro/grupos/${idGrupo}/calificaciones-tarea`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderStudentView`** (función). Prepara la presentación de estudiante view. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Busca elementos: student-welcome, student-subtitle, student-credits.
+- **`renderStudentActivitiesGrid`** (función). Prepara la presentación de estudiante actividades grid. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: student-activities-grid.
+- **`renderStudentHistory`** (función). Prepara la presentación de estudiante historial. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: student-history-tbody.
+- **`isGradePublished`** (función). Comprobación de comprobar si calificación published. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `enr`.
+- **`renderStudentCertificate`** (función). Prepara la presentación de estudiante constancia. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: student-certificate-toolbar, student-certificate-container.
+- **`resetSqlTeacherState`** (función). Auxiliar de restablecer SQL docente state: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`loadTeacherGroups`** (función). Consulta o preparación de cargar docente groups. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/maestro/mis-grupos.
+- **`loadTeacherGroupData`** (función). Consulta o preparación de cargar docente grupo datos. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `idGrupo`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/maestro/grupos/${idGrupo}/alumnos, /api/maestro/grupos/${idGrupo}/asistencias, /api/maestro/grupos/${idGrupo}/calificaciones, /api/maestro/grupos/${idGrupo}/rubrica, /api/maestro/grupos/${idGrupo}/evaluables, /api/maestro/grupos/${idGrupo}/calificaciones-tarea.
+- **`calcAttendancePct`** (función). Auxiliar de calcular asistencia pct: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `idGrupo, idInscripcion`.
+- **`getTeacherGroups`** (función). Consulta o preparación de obtener docente groups. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`initTeacherGroup`** (función). Auxiliar de iniciar docente grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`switchTeacherGroup`** (función). Auxiliar de cambiar docente grupo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `groupId`.
+- **`renderTeacherView`** (función). Prepara la presentación de docente view. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Busca elementos: teacher-group-selector, teacher-session-title, teacher-group-info.
+
+---
+
+### `08-render-teacher-students-table.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js [src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js]
+
+Módulo JavaScript de Acceso e Invitados: mostrar docente students tabla. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `computeFinalGrade`, `renderTeacherStudentsTable`, `renderAttendanceRecorder`, `renderAttendanceRows`, `updateAttendanceTableForDate`, `formatGradeBadge`, `saveAttendanceAndGrades`, `saveAttendanceToAPI`, `resetRubricDraft`.
+**Rutas literales encontradas:** `/api/maestro/inscripciones/{id}/calificacion`, `/api/maestro/inscripciones/${v.id_inscripcion}/calificacion`, `/api/maestro/grupos/${groupId}/asistencias`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`computeFinalGrade`** (función). Auxiliar de calcular final calificación: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `groupId, enr`.
+- **`renderTeacherStudentsTable`** (función). Prepara la presentación de docente students tabla. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: teacher-students-tbody.
+- **`renderAttendanceRecorder`** (función). Prepara la presentación de asistencia recorder. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `roster`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: teacher-attendance-recorder.
+- **`renderAttendanceRows`** (función). Prepara la presentación de asistencia filas. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `roster, fecha`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`updateAttendanceTableForDate`** (función). Operación de actualizar asistencia tabla for fecha. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Busca elementos: att-date-input, att-roster-tbody.
+- **`formatGradeBadge`** (función). Auxiliar de formatear calificación badge: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `value`.
+- **`saveAttendanceAndGrades`** (función). Operación de guardar asistencia and calificaciones. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/maestro/inscripciones/${v.id_inscripcion}/calificacion.
+- **`saveAttendanceToAPI`** (función). Operación de guardar asistencia to API. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/maestro/grupos/${groupId}/asistencias. Busca elementos: att-date-input.
+- **`resetRubricDraft`** (función). Auxiliar de restablecer rúbrica draft: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `silent`.
+
+---
+
+### `09-render-teacher-rubric.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js [src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js]
+
+Módulo JavaScript de Acceso e Invitados: mostrar docente rúbrica. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderTeacherRubric`, `updateRubricTotal`, `updateRubricDraft`, `getTasksForCriterion`, `addRubricCriterion`, `removeRubricCriterion`, `saveRubric`, `renderTeacherTasks`, `handleCreateTask`, `deleteTask`.
+**Rutas literales encontradas:** `/api/maestro/grupos/${currentTeacherGroupId}/rubrica`, `/api/maestro/grupos/${currentTeacherGroupId}/evaluables`, `/api/maestro/evaluables/${taskId}`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderTeacherRubric`** (función). Prepara la presentación de docente rúbrica. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: teacher-rubric-tbody.
+- **`updateRubricTotal`** (función). Operación de actualizar rúbrica total. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Busca elementos: teacher-rubric-bar, teacher-rubric-status, teacher-rubric-total.
+- **`updateRubricDraft`** (función). Operación de actualizar rúbrica draft. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `idx, field, value`.
+- **`getTasksForCriterion`** (función). Consulta o preparación de obtener tasks for criterion. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `criterionId`.
+- **`addRubricCriterion`** (función). Auxiliar de add rúbrica criterion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`removeRubricCriterion`** (función). Auxiliar de retirar rúbrica criterion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `idx`.
+- **`saveRubric`** (función). Operación de guardar rúbrica. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/maestro/grupos/${currentTeacherGroupId}/rubrica.
+- **`renderTeacherTasks`** (función). Prepara la presentación de docente tasks. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: task-criterion, teacher-tasks-tbody.
+- **`handleCreateTask`** (función). Auxiliar de procesar crear tarea: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/maestro/grupos/${currentTeacherGroupId}/evaluables. Busca elementos: task-name, task-criterion.
+- **`deleteTask`** (función). Operación de eliminar tarea. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `taskId`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/maestro/evaluables/${taskId}.
+
+---
+
+### `10-open-task-grading.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js [src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js]
+
+Módulo JavaScript de Acceso e Invitados: abrir tarea grading. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `openTaskGrading`, `closeTaskGrading`, `renderTaskGradingPanel`, `saveTaskGrades`, `renderTeacherGradesTable`, `renderTeacherInventory`, `renderPublicActivitiesGrid`, `buildCertificateHTML`, `openModal`, `closeModal`, `getPasswordIssues`.
+**Rutas literales encontradas:** `/api/maestro/evaluables/${task.id_evaluable}/calificaciones`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`openTaskGrading`** (función). Control de acceso a la interfaz o flujo: abrir tarea grading. Conservar el contexto y los identificadores utilizados. Entradas: `taskId`. Busca elementos: teacher-task-grading-panel.
+- **`closeTaskGrading`** (función). Control de acceso a la interfaz o flujo: cerrar tarea grading. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`.
+- **`renderTaskGradingPanel`** (función). Prepara la presentación de tarea grading panel. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: teacher-task-grading-panel, teacher-task-grading-title, teacher-task-grading-tbody.
+- **`saveTaskGrades`** (función). Operación de guardar tarea calificaciones. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/maestro/evaluables/${task.id_evaluable}/calificaciones.
+- **`renderTeacherGradesTable`** (función). Prepara la presentación de docente calificaciones tabla. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: teacher-grades-thead, teacher-grades-tbody.
+- **`renderTeacherInventory`** (función). Prepara la presentación de docente inventario. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: teacher-inventory-tbody, teacher-inventory-title.
+- **`renderPublicActivitiesGrid`** (función). Prepara la presentación de público actividades grid. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`.
+- **`buildCertificateHTML`** (función). Auxiliar de construir constancia HTML: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `enr`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`openModal`** (función). Control de acceso a la interfaz o flujo: abrir modal. Conservar el contexto y los identificadores utilizados. Entradas: `modalId`.
+- **`closeModal`** (función). Control de acceso a la interfaz o flujo: cerrar modal. Conservar el contexto y los identificadores utilizados. Entradas: `modalId`.
+- **`getPasswordIssues`** (función). Consulta o preparación de obtener contraseña issues. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `password`.
+
+---
+
+### `11-cargar-opciones-publicas.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js [src/main/resources/static/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js]
+
+Módulo JavaScript de Acceso e Invitados: cargar opciones publicas. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `required`, `name`, `surname`, `email`, `nc`, `username`, `password`, `setFieldError`, `checkField`, `clearFormErrors`, `focusFirstInvalid`, `updatePasswordMeter`, `togglePasswordVisibility`, `isUsernameTaken`, `isEmailTaken`, `isNcTakenByAccount`, `cargarOpcionesPublicas`, `populateTeacherOptions`, `reg-nc`, `reg-codigo`, `reg-password`, `reg-password2`, `reg-terms`, `resetRegisterForm`, `handleRegister`, `openForgotPassword`, `handleForgotPassword`, `handleForgotCode`.
+**Rutas literales encontradas:** `/api/catalogos/carreras`, `/api/catalogos/generos`, `/api/auth/recuperacion/solicitar`, `/api/auth/recuperacion/restablecer`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`required`** (función). Auxiliar de required: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`name`** (función). Auxiliar de nombre: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`surname`** (función). Auxiliar de surname: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`email`** (función). Auxiliar de email: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`nc`** (función). Auxiliar de nc: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`username`** (función). Auxiliar de username: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`password`** (función). Auxiliar de contraseña: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`setFieldError`** (función). Auxiliar de establecer campo error: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `inputId, message, markValid = true`.
+- **`checkField`** (función). Comprobación de comprobar campo. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `inputId, rules, extraCheck`.
+- **`clearFormErrors`** (función). Auxiliar de limpiar formulario errors: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `formId`. Busca elementos: .form-control, input[type=checkbox], .field-error.
+- **`focusFirstInvalid`** (función). Auxiliar de focus first invalid: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `formId`.
+- **`updatePasswordMeter`** (función). Operación de actualizar contraseña meter. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `inputId, listId`.
+- **`togglePasswordVisibility`** (función). Auxiliar de alternar contraseña visibility: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `inputId, button`.
+- **`isUsernameTaken`** (función). Comprobación de comprobar si username taken. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `username, exceptId`.
+- **`isEmailTaken`** (función). Comprobación de comprobar si email taken. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `email, exceptId`.
+- **`isNcTakenByAccount`** (función). Comprobación de comprobar si nc taken by cuenta. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `nc, exceptId`.
+- **`cargarOpcionesPublicas`** (función). Consulta o preparación de cargar opciones publicas. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Segmentos o rutas API: /api/catalogos/carreras, /api/catalogos/generos. Busca elementos: reg-career, reg-gender, user-gender.
+- **`populateTeacherOptions`** (función). Auxiliar de populate docente opciones: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Busca elementos: teacher-options.
+- **`reg-nc`** (función). Auxiliar de reg nc: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`reg-codigo`** (función). Auxiliar de reg codigo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`reg-password`** (función). Auxiliar de reg contraseña: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`reg-password2`** (función). Auxiliar de reg password2: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`reg-terms`** (función). Auxiliar de reg terms: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: reg-terms.
+- **`resetRegisterForm`** (función). Auxiliar de restablecer register formulario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: register-form.
+- **`handleRegister`** (función). Auxiliar de procesar register: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`.
+- **`openForgotPassword`** (función). Control de acceso a la interfaz o flujo: abrir forgot contraseña. Conservar el contexto y los identificadores utilizados. Entradas: `sin parámetros declarados`. Busca elementos: forgot-form, forgot-result.
+- **`handleForgotPassword`** (función). Auxiliar de procesar forgot contraseña: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/auth/recuperacion/solicitar. Busca elementos: forgot-result, forgot-user, forgot-codigo-seccion.
+- **`handleForgotCode`** (función). Auxiliar de procesar forgot código: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP. Segmentos o rutas API: /api/auth/recuperacion/restablecer. Busca elementos: forgot-user, forgot-code, forgot-new-password, forgot-confirm-password, forgot-result.
+
+---
+
+### `12-render-account-info.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/12-render-account-info.js [src/main/resources/static/vistas/acceso/js/secciones/12-render-account-info.js]
+
+Módulo JavaScript de Acceso e Invitados: mostrar cuenta info. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderAccountInfo`, `getPermissionLabels`, `fillAccountEditForm`, `handleAccountEdit`, `resetCancelForm`, `countActiveAdmins`, `handleAccountCancel`, `renderAdminUsersTable`, `openUserForm`, `toggleUserRoleFields`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderAccountInfo`** (función). Prepara la presentación de cuenta info. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Busca elementos: account-info-list, account-permissions-list.
+- **`getPermissionLabels`** (función). Consulta o preparación de obtener permiso labels. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `role`.
+- **`fillAccountEditForm`** (función). Auxiliar de fill cuenta edit formulario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: account-edit-form, acc-name, acc-email, acc-username, acc-career-field, acc-career.
+- **`handleAccountEdit`** (función). Auxiliar de procesar cuenta edit: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Busca elementos: acc-current-password, acc-new-password, acc-new-password2, acc-name, acc-email, acc-career.
+- **`resetCancelForm`** (función). Auxiliar de restablecer cancel formulario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Busca elementos: account-cancel-form, account-cancel-consequences.
+- **`countActiveAdmins`** (función). Auxiliar de contar activo admins: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`handleAccountCancel`** (función). Auxiliar de procesar cuenta cancel: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Busca elementos: cancel-password, cancel-confirm, cancel-reason.
+- **`renderAdminUsersTable`** (función). Prepara la presentación de admin usuarios tabla. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: admin-users-tbody, users-role-filter, admin-user-kpis, users-search, users-status-filter.
+- **`openUserForm`** (función). Control de acceso a la interfaz o flujo: abrir usuario formulario. Conservar el contexto y los identificadores utilizados. Entradas: `userId`. Actualiza el marcado del navegador. Busca elementos: user-form, user-form-title, user-role, user-password-hint, user-name, user-email, user-username, user-nc.
+- **`toggleUserRoleFields`** (función). Auxiliar de alternar usuario rol fields: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: user-role, user-student-fields, user-teacher-field.
+
+---
+
+### `13-handle-user-form-submit.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js [src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js]
+
+Módulo JavaScript de Acceso e Invitados: procesar usuario formulario enviar. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `handleUserFormSubmit`, `value`, `canManageAccount`, `viewUser`, `cancelUser`, `reactivateUser`, `getActivityFamilies`, `buildGroupTypeBadge`, `getInitials`, `buildActivityLogo`, `buildCatalogSections`, `buildActivityFamilyCard`, `filterActivityCards`, `filterStudentCards`, `filterCatalogCards`, `normalizar`, `cambiarCatalogoPublico`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`handleUserFormSubmit`** (función). Auxiliar de procesar usuario formulario enviar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Busca elementos: user-role, user-password, user-career, user-gender.
+- **`value`** (función). Auxiliar de valor: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `fieldId`.
+- **`canManageAccount`** (función). Comprobación de comprobar si puede manage cuenta. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `user`.
+- **`viewUser`** (función). Auxiliar de view usuario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `userId`. Actualiza el marcado del navegador. Busca elementos: user-detail-list.
+- **`cancelUser`** (función). Comprobación de cancel usuario. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `userId`.
+- **`reactivateUser`** (función). Auxiliar de reactivate usuario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `userId`.
+- **`getActivityFamilies`** (función). Consulta o preparación de obtener actividad families. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`buildGroupTypeBadge`** (función). Auxiliar de construir grupo type badge: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `act`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`getInitials`** (función). Consulta o preparación de obtener initials. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `name`.
+- **`buildActivityLogo`** (función). Auxiliar de construir actividad logo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `name, size = ''`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`buildCatalogSections`** (función). Auxiliar de construir catalog sections: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `families, mode`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`buildActivityFamilyCard`** (función). Auxiliar de construir actividad family card: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `family, mode`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`filterActivityCards`** (función). Consulta o preparación de filtrar actividad cards. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `gridId, searchId, filterId`.
+- **`filterStudentCards`** (función). Consulta o preparación de filtrar estudiante cards. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`filterCatalogCards`** (función). Consulta o preparación de filtrar catalog cards. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Busca elementos: public-activities-grid, catalog-filter-type, catalog-filter-group, catalog-search, .filter-empty.
+- **`normalizar`** (función). Auxiliar de normalizar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `v`.
+- **`cambiarCatalogoPublico`** (función). Auxiliar de cambiar catalogo publico: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: catalog-filter-type, catalog-filter-group.
+
+---
+
+### `14-open-gallery.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/14-open-gallery.js [src/main/resources/static/vistas/acceso/js/secciones/14-open-gallery.js]
+
+Galería y medios en Acceso y mapa público. Selecciona actividades con ubicación y representa los elementos visibles del mapa; no reintroducir instalaciones fijas como oferta registrada.
+
+**Funciones o métodos declarados:** `openGallery`, `openEventGallery`, `openGalleryView`, `openMediaForm`, `previewMediaLogo`, `handleMediaSubmit`, `removeMediaLogo`, `clearMediaPhotos`, `resolvePlace`, `getMapActivities`, `getCurrentMap`, `switchMap`, `getVisibleMapItems`, `renderMapPage`, `renderMapCanvas`, `selectMapActivity`, `handleMapCalibrationClick`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`openGallery`** (función). Control de acceso a la interfaz o flujo: abrir gallery. Conservar el contexto y los identificadores utilizados. Entradas: `name`.
+- **`openEventGallery`** (función). Control de acceso a la interfaz o flujo: abrir evento gallery. Conservar el contexto y los identificadores utilizados. Entradas: `eventId`.
+- **`openGalleryView`** (función). Control de acceso a la interfaz o flujo: abrir gallery view. Conservar el contexto y los identificadores utilizados. Entradas: `title, media, emptyText`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: gallery-title, gallery-grid, gallery-note, gallery-album.
+- **`openMediaForm`** (función). Control de acceso a la interfaz o flujo: abrir media formulario. Conservar el contexto y los identificadores utilizados. Entradas: `activityId`. Actualiza el marcado del navegador. Busca elementos: media-form, media-title, media-logo-preview, media-album, media-photo-count, media-clear-photos.
+- **`previewMediaLogo`** (función). Auxiliar de preview media logo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `input`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: media-logo-preview.
+- **`handleMediaSubmit`** (función). Auxiliar de procesar media enviar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Busca elementos: media-album, media-logo, media-cover, media-photos.
+- **`removeMediaLogo`** (función). Auxiliar de retirar media logo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Busca elementos: media-logo, media-logo-preview.
+- **`clearMediaPhotos`** (función). Auxiliar de limpiar media photos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: media-photo-count, media-clear-photos.
+- **`resolvePlace`** (función). Auxiliar de resolve place: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `location`.
+- **`getMapActivities`** (función). Consulta o preparación de obtener mapa actividades. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`getCurrentMap`** (función). Consulta o preparación de obtener actual mapa. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`switchMap`** (función). Auxiliar de cambiar mapa: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `mapKey`.
+- **`getVisibleMapItems`** (función). Selecciona los elementos visibles de la sede actual a partir de las actividades del mapa. No agrega un directorio de instalaciones por defecto. Entradas: `sin parámetros declarados`.
+- **`renderMapPage`** (función). Prepara la presentación de mapa página. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: map-institution, map-address, map-directions, map-tabs, map-places-title, map-places.
+- **`renderMapCanvas`** (función). Prepara la presentación de mapa canvas. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `activities`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: map-frame.
+- **`selectMapActivity`** (función). Consulta o preparación de seleccionar mapa actividad. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `index, fromList`. Busca elementos: map-frame.
+- **`handleMapCalibrationClick`** (función). Auxiliar de procesar mapa calibration click: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Busca elementos: map-canvas.
+
+---
+
+### `15-render-contact-links.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/15-render-contact-links.js [src/main/resources/static/vistas/acceso/js/secciones/15-render-contact-links.js]
+
+Módulo JavaScript de Acceso e Invitados: mostrar contact links. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `renderContactLinks`, `renderPermissionsMatrix`, `isEnrollmentWindowOpen`, `isGradeCaptureOpen`, `requireCaptureOpen`, `renderCalendarForm`, `savePeriodCalendar`, `v`, `parseSchedule`, `schedulesOverlap`, `getStudentActiveEnrollments`, `getEnrollmentBlock`, `getActiveEnrollment`, `buildScheduleChip`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`renderContactLinks`** (función). Prepara la presentación de contact links. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `containerId`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`renderPermissionsMatrix`** (función). Prepara la presentación de permisos matrix. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `containerId, highlightRole`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`isEnrollmentWindowOpen`** (función). Comprobación de comprobar si inscripción ventana abrir. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `sin parámetros declarados`.
+- **`isGradeCaptureOpen`** (función). Comprobación de comprobar si calificación capture abrir. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `sin parámetros declarados`.
+- **`requireCaptureOpen`** (función). Auxiliar de require capture abrir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`renderCalendarForm`** (función). Prepara la presentación de calendar formulario. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Busca elementos: cal-enroll-start, cal-enroll-end, cal-grades-start, cal-grades-end.
+- **`savePeriodCalendar`** (función). Operación de guardar periodo calendar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `event`.
+- **`v`** (función). Auxiliar breve utilizado por las funciones cercanas; revisar sus parámetros y el valor que obtiene o transforma. Entradas: `id`.
+- **`parseSchedule`** (función). Auxiliar de parse schedule: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `text`.
+- **`schedulesOverlap`** (función). Auxiliar de schedules overlap: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `a, b`.
+- **`getStudentActiveEnrollments`** (función). Consulta o preparación de obtener estudiante activo inscripciones. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `nc, exceptId`.
+- **`getEnrollmentBlock`** (función). Consulta o preparación de obtener inscripción block. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `nc, act, exceptId`.
+- **`getActiveEnrollment`** (función). Consulta o preparación de obtener activo inscripción. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `nc, activityId`.
+- **`buildScheduleChip`** (función). Auxiliar de construir schedule chip: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `schedule, large`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+
+---
+
+### `16-open-change-group-form.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js [src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js]
+
+Módulo JavaScript de Acceso e Invitados: abrir change grupo formulario. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `enrollInActivity`, `confirmEnrollment`, `printEnrollmentReceipt`, `openChangeGroupForm`, `handleChangeGroupSubmit`, `canManageEnrollment`, `openDropForm`, `handleDropSubmit`, `printDocument`, `cleanup`.
+**Rutas literales encontradas:** `/api/mis-inscripciones`, `/api/mis-inscripciones/${enr.idSql}/grupo`, `/api/mis-inscripciones/${enr.idSql}/baja`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`enrollInActivity`** (función). Auxiliar de enroll in actividad: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `activityId`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: enroll-summary, enroll-email, enroll-email-label.
+- **`confirmEnrollment`** (función). Auxiliar de confirm inscripción: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/mis-inscripciones. Llama a: render. Busca elementos: enroll-email, enroll-done-content.
+- **`printEnrollmentReceipt`** (función). Auxiliar de imprimir inscripción receipt: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`openChangeGroupForm`** (función). Control de acceso a la interfaz o flujo: abrir change grupo formulario. Conservar el contexto y los identificadores utilizados. Entradas: `enrollmentId`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: change-group-summary, change-group-options.
+- **`handleChangeGroupSubmit`** (función). Auxiliar de procesar change grupo enviar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/mis-inscripciones/${enr.idSql}/grupo. Busca elementos: input[name=, change-group-error.
+- **`canManageEnrollment`** (función). Comprobación de comprobar si puede manage inscripción. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `enr`.
+- **`openDropForm`** (función). Control de acceso a la interfaz o flujo: abrir drop formulario. Conservar el contexto y los identificadores utilizados. Entradas: `enrollmentId`. Actualiza el marcado del navegador. Busca elementos: drop-form, drop-summary, drop-reason.
+- **`handleDropSubmit`** (función). Auxiliar de procesar drop enviar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/mis-inscripciones/${enr.idSql}/baja. Busca elementos: drop-reason, drop-note.
+- **`printDocument`** (función). Auxiliar de imprimir document: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `html`. Actualiza el marcado del navegador. Conecta eventos del navegador con acciones. Busca elementos: print-root.
+- **`cleanup`** (función). Auxiliar de cleanup: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador.
+
+---
+
+### `17-render-secretaria-lists.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/17-render-secretaria-lists.js [src/main/resources/static/vistas/acceso/js/secciones/17-render-secretaria-lists.js]
+
+Módulo JavaScript de Acceso e Invitados: mostrar secretaria lists. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `buildPrintHeader`, `printAttendanceList`, `downloadGroupList`, `renderSecretariaLists`, `apply`, `check`, `openMovementForm`, `handleMovementSubmit`, `renderInventoryMovements`, `getCurrentPeriodEnrollments`, `countByGender`, `sumRows`, `buildCategoryTable`.
+**Rutas literales encontradas:** `/api/secretaria/grupos`, `/api/secretaria/listas/${idGrupo}`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`buildPrintHeader`** (función). Auxiliar de construir imprimir header: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `title`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`printAttendanceList`** (función). Auxiliar de imprimir asistencia lista: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `activityId`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`downloadGroupList`** (función). Auxiliar de descargar grupo lista: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `activityId`.
+- **`renderSecretariaLists`** (función). Prepara la presentación de secretaria lists. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/secretaria/grupos, /api/secretaria/listas/${idGrupo}. Llama a: render. Busca elementos: sec-list-group, sec-list-tbody, sec-list-info.
+- **`apply`** (función). Auxiliar de apply: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `item, n`.
+- **`check`** (función). Comprobación de comprobar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `item, n`.
+- **`apply`** (función). Auxiliar de apply: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `item, n`.
+- **`check`** (función). Comprobación de comprobar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `item, n`.
+- **`apply`** (función). Auxiliar de apply: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `item, n`.
+- **`check`** (función). Comprobación de comprobar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `item, n`.
+- **`apply`** (función). Auxiliar de apply: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `item, n`.
+- **`openMovementForm`** (función). Control de acceso a la interfaz o flujo: abrir movement formulario. Conservar el contexto y los identificadores utilizados. Entradas: `itemId`. Actualiza el marcado del navegador. Busca elementos: movement-form, movement-title, movement-stock, movement-type.
+- **`handleMovementSubmit`** (función). Auxiliar de procesar movement enviar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `event`. Busca elementos: movement-type, movement-qty, movement-note.
+- **`renderInventoryMovements`** (función). Prepara la presentación de inventario movements. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: inventory-moves-tbody.
+- **`getCurrentPeriodEnrollments`** (función). Consulta o preparación de obtener actual periodo inscripciones. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`countByGender`** (función). Auxiliar de contar by gender: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `list`.
+- **`sumRows`** (función). Auxiliar de sum filas: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `rows, label`.
+- **`buildCategoryTable`** (función). Auxiliar de construir category tabla: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `columns, rowFor`.
+
+---
+
+### `18-render-report-tables.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/18-render-report-tables.js [src/main/resources/static/vistas/acceso/js/secciones/18-render-report-tables.js]
+
+Módulo JavaScript de Acceso e Invitados: mostrar reporte tables. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `build`, `count`, `getAbandonData`, `reportCell`, `buildReportTableHTML`, `renderReportTables`, `exportReporteGenero`, `buildReportSheet`, `downloadReport`, `buildReportPrintHTML`, `toggleAllCertificates`, `getSelectedCertificateIds`.
+**Rutas literales encontradas:** `/api/secretaria/reportes/genero`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`build`** (función). Auxiliar de construir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`build`** (función). Auxiliar de construir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`count`** (función). Auxiliar de contar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `st`.
+- **`build`** (función). Auxiliar de construir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`build`** (función). Auxiliar de construir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`getAbandonData`** (función). Consulta o preparación de obtener abandon datos. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`.
+- **`reportCell`** (función). Auxiliar de reporte cell: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `value, tag = 'td'`.
+- **`buildReportTableHTML`** (función). Auxiliar de construir reporte tabla HTML: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `table, forPrint`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`renderReportTables`** (función). Prepara la presentación de reporte tables. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Segmentos o rutas API: /api/secretaria/reportes/genero. Llama a: render. Busca elementos: report-cards.
+- **`exportReporteGenero`** (función). Auxiliar de exportar reporte genero: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/secretaria/reportes/genero.
+- **`buildReportSheet`** (función). Auxiliar de construir reporte sheet: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `report`.
+- **`downloadReport`** (función). Auxiliar de descargar reporte: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `format, key`.
+- **`buildReportPrintHTML`** (función). Auxiliar de construir reporte imprimir HTML: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `reports`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`toggleAllCertificates`** (función). Auxiliar de alternar all constancias: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `checked`. Busca elementos: .cert-check.
+- **`getSelectedCertificateIds`** (función). Consulta o preparación de obtener seleccionados constancia ids. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `sin parámetros declarados`. Busca elementos: .cert-check:checked.
+
+---
+
+### `19-render-activity-log.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/19-render-activity-log.js [src/main/resources/static/vistas/acceso/js/secciones/19-render-activity-log.js]
+
+Módulo JavaScript de Acceso e Invitados: mostrar actividad bitácora. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `getCertificateProblems`, `issueCertificate`, `generateSelectedCertificates`, `printSelectedCertificates`, `printCertificate`, `printViewedCertificate`, `applySectionBanners`, `applyCaptureLock`, `toggleSidebar`, `labelResponsiveTables`, `logEvent`, `renderActivityLog`, `exportActivityLog`, `renderSupervision`, `bar`, `renderBackupPage`, `downloadBackup`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`getCertificateProblems`** (función). Consulta o preparación de obtener constancia problems. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `enr`.
+- **`issueCertificate`** (función). Comprobación de issue constancia. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `enr`.
+- **`generateSelectedCertificates`** (función). Auxiliar de generate seleccionados constancias: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`printSelectedCertificates`** (función). Auxiliar de imprimir seleccionados constancias: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`printCertificate`** (función). Auxiliar de imprimir constancia: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `enrollmentId`.
+- **`printViewedCertificate`** (función). Auxiliar de imprimir viewed constancia: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Busca elementos: sec-certificate-container.
+- **`applySectionBanners`** (función). Auxiliar de apply section banners: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: [data-banner].
+- **`applyCaptureLock`** (función). Auxiliar de apply capture lock: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: teacher-capture-status.
+- **`toggleSidebar`** (función). Auxiliar de alternar barra lateral: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `open`. Busca elementos: menu-toggle.
+- **`labelResponsiveTables`** (función). Auxiliar de etiqueta responsive tables: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Busca elementos: #screen-app table.data-table, thead th, tbody tr.
+- **`logEvent`** (función). Auxiliar de bitácora evento: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `action, detail`.
+- **`renderActivityLog`** (función). Prepara la presentación de actividad bitácora. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: log-tbody, log-role-filter, log-search.
+- **`exportActivityLog`** (función). Auxiliar de exportar actividad bitácora: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+- **`renderSupervision`** (función). Prepara la presentación de supervision. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: supervision-progress, supervision-log.
+- **`bar`** (función). Auxiliar de bar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `label, done, total, hint`. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+- **`renderBackupPage`** (función). Prepara la presentación de respaldo página. Los cambios visuales deben respetar identificadores y datos recibidos. Entradas: `sin parámetros declarados`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: backup-tbody, backup-last.
+- **`downloadBackup`** (función). Auxiliar de descargar respaldo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`.
+
+---
+
+### `20-view-certificate.js`
+
+**Archivo:** src/main/resources/static/vistas/acceso/js/secciones/20-view-certificate.js [src/main/resources/static/vistas/acceso/js/secciones/20-view-certificate.js]
+
+Módulo JavaScript de Acceso e Invitados: view constancia. Contiene las funciones de interacción y preparación de datos descritas debajo.
+
+**Funciones o métodos declarados:** `viewCertificate`.
+**Cómo leer:** `const` declara una referencia, `let` permite reasignarla; `function` o `=>` definen acciones. `await` espera una operación asíncrona.
+- **`viewCertificate`** (función). Auxiliar de view constancia: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `datos`. Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render. Busca elementos: sec-certificate-container.
+
+---
+-->
+</body>
+</html>

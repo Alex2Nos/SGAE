@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/recuperacion.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Recuperacion
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `RecuperacionController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java [src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java]
+
+Controlador de Recuperación de acceso: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `RecuperacionController`, `verificar`, `miCorreo`, `configurarPropio`, `confirmarCorreo`, `solicitar`, `restablecer`.
+**Rutas literales encontradas:** `/api/auth`, `/api/auth/correo/verificar`, `/api/auth/mi-correo`, `/api/auth/mi-correo/configurar`, `/api/auth/mi-correo/confirmar`, `/api/auth/recuperacion/solicitar`, `/api/auth/recuperacion/restablecer`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`RecuperacionController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `RecuperacionService servicio`.
+- **`verificar`** (método). Auxiliar de verificar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, String> body`. Tipo de retorno: `ResponseEntity<?>`. Ruta Spring: @PostMapping("/correo/verificar").
+- **`miCorreo`** (método). Auxiliar de mi correo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @GetMapping("/mi-correo").
+- **`configurarPropio`** (método). Auxiliar de configurar propio: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, String> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @PostMapping("/mi-correo/configurar").
+- **`confirmarCorreo`** (método). Operación de confirmar correo. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Map<String, String> body, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @PostMapping("/mi-correo/confirmar").
+- **`solicitar`** (método). Auxiliar de solicitar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, String> body, HttpServletRequest request`. Tipo de retorno: `ResponseEntity<?>`. Ruta Spring: @PostMapping("/recuperacion/solicitar").
+- **`restablecer`** (método). Auxiliar de restablecer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, String> body`. Tipo de retorno: `ResponseEntity<?>`. Ruta Spring: @PostMapping("/recuperacion/restablecer").
+
+---
+
+### `RecuperacionService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/recuperacion/RecuperacionService.java [src/main/java/sgcc/modulos/recuperacion/RecuperacionService.java]
+
+Servicio de Recuperación de acceso: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `nuevoCodigo`, `verificado`, `idSesion`, `RecuperacionService`, `smtpListo`, `normalizarCorreo`, `validarMetodo`, `enviar`, `sha256`, `hashCodigo`, `string`, `configurar`, `configurarPendienteAlta`, `guardarConfiguracion`, `enviarVerificacion`, `miCorreo`, `configurarPropio`, `confirmarCorreo`, `verificar`, `solicitar`, `restablecer`.
+**Tablas referenciadas:** `dbo.sgcc_usuario_recuperacion`, `dbo.sgcc_token_recuperacion`, `dbo.usuario`, `dbo.estudiante`, `dbo.auditoria`, `dbo.rol`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`nuevoCodigo`** (método). Auxiliar de nuevo codigo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `String`.
+- **`verificado`** (método). Auxiliar de verificado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object valor`. Tipo de retorno: `boolean`.
+- **`idSesion`** (método). Auxiliar de identificador sesion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession sesion`. Tipo de retorno: `int`.
+- **`RecuperacionService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `JdbcTemplate jdbc, ObjectProvider<JavaMailSender> mail, String remitente, String smtpHost, String publicUrl, String secreto`.
+- **`smtpListo`** (método). Auxiliar de smtp listo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`normalizarCorreo`** (método). Auxiliar de normalizar correo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String correo`. Tipo de retorno: `String`.
+- **`validarMetodo`** (método). Comprobación de validar metodo. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `String metodo`. Tipo de retorno: `String`.
+- **`enviar`** (método). Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores. Entradas: `String correo, String asunto, String cuerpo`. Tipo de retorno: `void`.
+- **`sha256`** (método). Auxiliar de sha256: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String s`. Tipo de retorno: `byte[]`.
+- **`hashCodigo`** (método). Comprobación de hash codigo. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `int id, String codigo`. Tipo de retorno: `byte[]`.
+- **`string`** (método). Auxiliar de string: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object o`. Tipo de retorno: `String`.
+- **`configurar`** (método). Auxiliar de configurar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, String correo, String metodo`. Tipo de retorno: `void`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método.
+- **`configurarPendienteAlta`** (método). Auxiliar de configurar pendiente alta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, String correo, String metodo`. Tipo de retorno: `void`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método.
+- **`guardarConfiguracion`** (método). Operación de guardar configuracion. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, String normal, String modo, boolean enviarAhora`. Tipo de retorno: `void`. Tablas SQL citadas: sgcc_usuario_recuperacion, sgcc_token_recuperacion. Llama a: queryForObject, queryForList, update.
+- **`enviarVerificacion`** (método). Auxiliar de enviar verificacion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, String correo, boolean correoCambiado`. Tipo de retorno: `void`. Tablas SQL citadas: sgcc_token_recuperacion. Llama a: queryForObject, update.
+- **`miCorreo`** (método). Auxiliar de mi correo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession sesion`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: usuario, sgcc_usuario_recuperacion. Llama a: queryForList.
+- **`configurarPropio`** (método). Auxiliar de configurar propio: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession sesion, String correo, String claveActual`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: usuario, sgcc_usuario_recuperacion. Llama a: query, queryForList, queryForObject.
+- **`confirmarCorreo`** (método). Operación de confirmar correo. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `HttpSession sesion, String codigo`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: sgcc_usuario_recuperacion, sgcc_token_recuperacion, estudiante, auditoria. Llama a: queryForList, update, queryForObject. Busca elementos: \\d{6}.
+- **`verificar`** (método). Auxiliar de verificar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String token`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método.
+- **`solicitar`** (método). Auxiliar de solicitar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String identificador, String ip`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: sgcc_token_recuperacion, usuario, sgcc_usuario_recuperacion, rol. Llama a: queryForObject, queryForList, update.
+- **`restablecer`** (método). Auxiliar de restablecer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String identificador, String token, String codigo, String nueva`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: usuario, sgcc_usuario_recuperacion, rol, sgcc_token_recuperacion, auditoria. Llama a: queryForList, update. Busca elementos: (?s).*[A-Za-z].*, (?s).*\\d.*, \\d{6}.
+
+---
+-->
+</body>
+</html>

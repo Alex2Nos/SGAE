@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/inventario.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Inventario
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `EsquemaInventario.java`
+
+**Archivo:** src/main/java/sgcc/modulos/inventario/EsquemaInventario.java [src/main/java/sgcc/modulos/inventario/EsquemaInventario.java]
+
+Verificaciones de esquema de inventario. No confundir disponibilidad de tablas con habilitación del módulo; se conserva aunque inventario esté suspendido.
+
+**Funciones o métodos declarados:** `EsquemaInventario`, `actualizado`, `piezasOtroActualizado`, `marcarActualizado`.
+**Tablas referenciadas:** `dbo.inventario_prestamo`, `dbo.inventario_detalle`, `dbo.inventario_devolucion`, `dbo.inventario_solicitud_prestamo`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`EsquemaInventario`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql`.
+- **`actualizado`** (método). Auxiliar de actualizado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `boolean`. Llama a: queryForObject.
+- **`piezasOtroActualizado`** (método). Auxiliar de piezas otro actualizado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `boolean`. Tablas SQL citadas: inventario_detalle. Llama a: queryForObject.
+- **`marcarActualizado`** (método). Auxiliar de marcar actualizado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+
+---
+
+### `InventarioPrestamosController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/inventario/InventarioPrestamosController.java [src/main/java/sgcc/modulos/inventario/InventarioPrestamosController.java]
+
+Controlador de Inventario y préstamos: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `InventarioPrestamosController`, `detalles`, `prestatarios`, `prestamos`, `prestar`, `devolver`, `estado`, `opciones`, `solicitudes`, `autorizar`, `rechazar`, `devoluciones`, `confirmarDevolucion`, `rechazarDevolucion`.
+**Rutas literales encontradas:** `/api/jefe/inventario`, `/api/jefe/inventario/detalles`, `/api/jefe/inventario/prestatarios`, `/api/jefe/inventario/prestamos`, `/api/jefe/inventario/prestamos/{id}/devolver`, `/api/jefe/inventario/estado`, `/api/jefe/inventario/opciones`, `/api/jefe/inventario/solicitudes`, `/api/jefe/inventario/solicitudes/{id}/autorizar`, `/api/jefe/inventario/solicitudes/{id}/rechazar`, `/api/jefe/inventario/devoluciones-solicitadas`, `/api/jefe/inventario/devoluciones-solicitadas/{id}/confirmar`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`InventarioPrestamosController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `InventarioPrestamosService service, SolicitudDevolucionService devoluciones`.
+- **`detalles`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.detalles; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: detalles. Ruta Spring: @GetMapping("/detalles").
+- **`prestatarios`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.prestatarios; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: prestatarios. Ruta Spring: @GetMapping("/prestatarios").
+- **`prestamos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.prestamos; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: prestamos. Ruta Spring: @GetMapping("/prestamos").
+- **`prestar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.prestar; buscar ese método en la clase del servicio. Entradas: `Map<String, Object> datos, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: prestar. Ruta Spring: @PostMapping("/prestamos").
+- **`devolver`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.devolver; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> datos, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: devolver. Ruta Spring: @PostMapping("/prestamos/{id}/devolver").
+- **`estado`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.estado; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: estado. Ruta Spring: @GetMapping("/estado").
+- **`opciones`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.opciones; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: opciones. Ruta Spring: @GetMapping("/opciones").
+- **`solicitudes`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.solicitudes; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: solicitudes. Ruta Spring: @GetMapping("/solicitudes").
+- **`autorizar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.autorizarSolicitud; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> datos, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: autorizarSolicitud. Ruta Spring: @PostMapping("/solicitudes/{id}/autorizar").
+- **`rechazar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.rechazarSolicitud; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> datos, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: rechazarSolicitud. Ruta Spring: @PostMapping("/solicitudes/{id}/rechazar").
+- **`devoluciones`** (método). Auxiliar de devoluciones: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @GetMapping("/devoluciones-solicitadas").
+- **`confirmarDevolucion`** (método). Operación de confirmar devolucion. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> datos, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @PostMapping("/devoluciones-solicitadas/{id}/confirmar").
+- **`rechazarDevolucion`** (método). Operación de rechazar devolucion. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> datos, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @PostMapping("/devoluciones-solicitadas/{id}/rechazar").
+
+---
+
+### `InventarioPrestamosService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/inventario/InventarioPrestamosService.java [src/main/java/sgcc/modulos/inventario/InventarioPrestamosService.java]
+
+Servicio de Inventario y préstamos: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `InventarioPrestamosService`, `v205`, `estado`, `clave`, `catalogoAbierto`, `valoresEscritos`, `opciones`, `unir`, `usuario`, `cadena`, `entero`, `opcion`, `fecha`, `extraerDetalle`, `guardarDetalle`, `guardarDetalleV205`, `guardarDetalleAnterior`, `detalles`, `prestatarios`, `prestamos`, `prestar`, `registrarPrestamo`, `devolver`, `devolverDesdeSolicitud`, `devolverInterno`, `devolverTodoAnterior`, `solicitudes`, `autorizarSolicitud`, `rechazarSolicitud`.
+**Tablas referenciadas:** `dbo.inventario_detalle`, `dbo.usuario`, `dbo.rol`, `dbo.inventario_prestamo`, `dbo.empleado`, `dbo.inventario_articulo`, `dbo.inventario_movimiento`, `dbo.auditoria`, `dbo.inventario_devolucion`, `dbo.inventario_solicitud_devolucion`, `dbo.inventario_solicitud_prestamo`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`InventarioPrestamosService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql, EsquemaInventario esquema`.
+- **`v205`** (método). Auxiliar de v205: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `boolean`.
+- **`estado`** (método). Comprobación de estado. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+- **`clave`** (método). Auxiliar de clave: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String s`. Tipo de retorno: `String`.
+- **`catalogoAbierto`** (método). Auxiliar de catalogo abierto: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object valor, Object escrito, String campo, boolean requerido, List<String> base, String columna`. Tipo de retorno: `String`.
+- **`valoresEscritos`** (método). Auxiliar de valores escritos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String columna`. Tipo de retorno: `List<String>`. Tablas SQL citadas: inventario_detalle. Llama a: queryForObject, queryForList.
+- **`opciones`** (método). Auxiliar de opciones: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+- **`unir`** (método). Auxiliar de unir: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `List<String> base, List<String> extra`. Tipo de retorno: `List<String>`.
+- **`usuario`** (método). Auxiliar de usuario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `int`. Tablas SQL citadas: usuario, rol. Llama a: queryForObject.
+- **`cadena`** (método). Auxiliar de cadena: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object value, int max, String campo, boolean requerido`. Tipo de retorno: `String`.
+- **`entero`** (método). Auxiliar de entero: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object value, String campo, int minimo, int maximo`. Tipo de retorno: `int`. Busca elementos: [0-9]+.
+- **`opcion`** (método). Auxiliar de opcion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object value, String campo, boolean requerida, String[] opciones`. Tipo de retorno: `String`.
+- **`fecha`** (método). Auxiliar de fecha: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object valor, String campo`. Tipo de retorno: `LocalDate`.
+- **`extraerDetalle`** (método). Auxiliar de extraer detalle: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> entrada, boolean nuevo`. Tipo de retorno: `Map<String, Object>`.
+- **`guardarDetalle`** (método). Operación de guardar detalle. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> detalle`. Tipo de retorno: `void`. Tablas SQL citadas: inventario_detalle. Llama a: update.
+- **`guardarDetalleV205`** (método). Operación de guardar detalle v205. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> d`. Tipo de retorno: `void`. Tablas SQL citadas: inventario_detalle. Llama a: update.
+- **`guardarDetalleAnterior`** (método). Operación de guardar detalle anterior. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> d`. Tipo de retorno: `void`. Tablas SQL citadas: inventario_detalle. Llama a: update.
+- **`detalles`** (método). Auxiliar de detalles: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inventario_detalle, inventario_prestamo. Llama a: queryForList.
+- **`prestatarios`** (método). Auxiliar de prestatarios: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: empleado, usuario. Llama a: queryForList.
+- **`prestamos`** (método). Auxiliar de prestamos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inventario_prestamo, inventario_articulo, inventario_detalle. Llama a: queryForList.
+- **`prestar`** (método). Auxiliar de prestar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método.
+- **`registrarPrestamo`** (método). Operación de registrar prestamo. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int usuario, int articulo, int cantidad, int empleado, LocalDate prevista, String observaciones`. Tipo de retorno: `Number`. Tablas SQL citadas: empleado, usuario, inventario_articulo, inventario_movimiento, inventario_prestamo, auditoria. Llama a: query, update, queryForObject.
+- **`devolver`** (método). Auxiliar de devolver: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método.
+- **`devolverDesdeSolicitud`** (método). Auxiliar de devolver desde solicitud: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método.
+- **`devolverInterno`** (método). Auxiliar de devolver interno: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Map<String, Object> body, HttpSession s, boolean desdeSolicitud`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inventario_prestamo, inventario_articulo, inventario_movimiento, inventario_devolucion, auditoria, inventario_solicitud_devolucion. Llama a: query, update, queryForObject.
+- **`devolverTodoAnterior`** (método). Auxiliar de devolver todo anterior: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Map<String, Object> body, int usuario`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inventario_prestamo, inventario_articulo, inventario_movimiento, auditoria. Llama a: query, update, queryForObject.
+- **`solicitudes`** (método). Auxiliar de solicitudes: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inventario_solicitud_prestamo, inventario_articulo, empleado. Llama a: queryForList.
+- **`autorizarSolicitud`** (método). Operación de autorizar solicitud. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inventario_solicitud_prestamo. Llama a: query, update.
+- **`rechazarSolicitud`** (método). Operación de rechazar solicitud. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inventario_solicitud_prestamo. Llama a: update.
+
+---
+
+### `SolicitudDevolucionService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/inventario/SolicitudDevolucionService.java [src/main/java/sgcc/modulos/inventario/SolicitudDevolucionService.java]
+
+Servicio de Inventario y préstamos: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `SolicitudDevolucionService`, `error`, `disponible`, `noDisponible`, `docente`, `jefe`, `nota`, `entero`, `misSolicitudes`, `solicitar`, `cancelar`, `pendientes`, `confirmar`, `rechazar`.
+**Tablas referenciadas:** `dbo.inventario_solicitud_devolucion`, `dbo.empleado`, `dbo.usuario`, `dbo.rol`, `dbo.inventario_prestamo`, `dbo.inventario_articulo`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`SolicitudDevolucionService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql, InventarioPrestamosService prestamos, EsquemaInventario esquema`.
+- **`error`** (método). Auxiliar de error: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int status, String mensaje`. Tipo de retorno: `ResponseEntity<?>`.
+- **`disponible`** (método). Auxiliar de disponible: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `boolean`. Tablas SQL citadas: inventario_solicitud_devolucion. Llama a: queryForObject.
+- **`noDisponible`** (método). Auxiliar de no disponible: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`docente`** (método). Auxiliar de docente: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `int`. Tablas SQL citadas: empleado, usuario, rol. Llama a: query.
+- **`jefe`** (método). Auxiliar de jefe: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `int`. Tablas SQL citadas: usuario, rol. Llama a: queryForObject.
+- **`nota`** (método). Auxiliar de nota: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object o, String campo, boolean requerida`. Tipo de retorno: `String`.
+- **`entero`** (método). Auxiliar de entero: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object o, String campo`. Tipo de retorno: `int`. Busca elementos: [0-9]{1,7}.
+- **`misSolicitudes`** (método). Auxiliar de mis solicitudes: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inventario_solicitud_devolucion, inventario_prestamo, inventario_articulo. Llama a: queryForList.
+- **`solicitar`** (método). Auxiliar de solicitar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inventario_prestamo, inventario_solicitud_devolucion. Llama a: query, queryForObject.
+- **`cancelar`** (método). Comprobación de cancelar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `int id, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inventario_solicitud_devolucion. Llama a: update.
+- **`pendientes`** (método). Auxiliar de pendientes: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inventario_solicitud_devolucion, inventario_prestamo, inventario_articulo, empleado. Llama a: queryForList.
+- **`confirmar`** (método). Operación de confirmar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inventario_solicitud_devolucion, inventario_prestamo. Llama a: query, update.
+- **`rechazar`** (método). Operación de rechazar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inventario_solicitud_devolucion. Llama a: update.
+
+---
+
+### `SolicitudPrestamoDocenteController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/inventario/SolicitudPrestamoDocenteController.java [src/main/java/sgcc/modulos/inventario/SolicitudPrestamoDocenteController.java]
+
+Controlador de Inventario y préstamos: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `SolicitudPrestamoDocenteController`, `articulos`, `solicitudes`, `solicitar`, `cancelar`, `misDevoluciones`, `solicitarDevolucion`, `cancelarDevolucion`.
+**Rutas literales encontradas:** `/api/maestro/inventario`, `/api/maestro/inventario/articulos`, `/api/maestro/inventario/solicitudes`, `/api/maestro/inventario/solicitudes/{id}/cancelar`, `/api/maestro/inventario/devoluciones`, `/api/maestro/inventario/devoluciones/{id}/cancelar`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`SolicitudPrestamoDocenteController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SolicitudPrestamoDocenteService service, SolicitudDevolucionService devoluciones`.
+- **`articulos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.articulos; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: articulos. Ruta Spring: @GetMapping("/articulos").
+- **`solicitudes`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.misSolicitudes; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: misSolicitudes. Ruta Spring: @GetMapping("/solicitudes").
+- **`solicitar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.solicitar; buscar ese método en la clase del servicio. Entradas: `Map<String, Object> datos, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: solicitar. Ruta Spring: @PostMapping("/solicitudes").
+- **`cancelar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.cancelar; buscar ese método en la clase del servicio. Entradas: `int id, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: cancelar. Ruta Spring: @PostMapping("/solicitudes/{id}/cancelar").
+- **`misDevoluciones`** (método). Auxiliar de mis devoluciones: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @GetMapping("/devoluciones").
+- **`solicitarDevolucion`** (método). Auxiliar de solicitar devolucion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> datos, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @PostMapping("/devoluciones").
+- **`cancelarDevolucion`** (método). Comprobación de cancelar devolucion. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `int id, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @PostMapping("/devoluciones/{id}/cancelar").
+
+---
+
+### `SolicitudPrestamoDocenteService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/inventario/SolicitudPrestamoDocenteService.java [src/main/java/sgcc/modulos/inventario/SolicitudPrestamoDocenteService.java]
+
+Servicio de Inventario y préstamos: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `SolicitudPrestamoDocenteService`, `sinActualizar`, `empleado`, `error`, `articulos`, `misSolicitudes`, `solicitar`, `cancelar`.
+**Tablas referenciadas:** `dbo.empleado`, `dbo.usuario`, `dbo.rol`, `dbo.inventario_articulo`, `dbo.inventario_detalle`, `dbo.inventario_solicitud_prestamo`, `dbo.inventario_prestamo`, `dbo.auditoria`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`SolicitudPrestamoDocenteService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql, EsquemaInventario esquema`.
+- **`sinActualizar`** (método). Auxiliar de sin actualizar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`empleado`** (método). Auxiliar de empleado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `int`. Tablas SQL citadas: empleado, usuario, rol. Llama a: query.
+- **`error`** (método). Auxiliar de error: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int status, String mensaje`. Tipo de retorno: `ResponseEntity<?>`.
+- **`articulos`** (método). Auxiliar de articulos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inventario_articulo, inventario_detalle. Llama a: queryForList.
+- **`misSolicitudes`** (método). Auxiliar de mis solicitudes: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: inventario_solicitud_prestamo, inventario_articulo, inventario_prestamo. Llama a: queryForList.
+- **`solicitar`** (método). Auxiliar de solicitar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> body, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inventario_articulo, inventario_solicitud_prestamo, auditoria. Llama a: query, queryForObject, update. Busca elementos: [0-9]{1,7}.
+- **`cancelar`** (método). Comprobación de cancelar. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `int id, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inventario_solicitud_prestamo. Llama a: update.
+
+---
+-->
+</body>
+</html>

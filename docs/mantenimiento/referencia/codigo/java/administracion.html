@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/administracion.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Administracion
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `ActualizacionBaseService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/administracion/ActualizacionBaseService.java [src/main/java/sgcc/modulos/administracion/ActualizacionBaseService.java]
+
+Servicio de Administración: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `ActualizacionBaseService`, `adminId`, `prohibido`, `estado`, `aplicarInventarioV205`, `cuenta`, `columnaFalta`.
+**Tablas referenciadas:** `dbo.usuario`, `dbo.rol`, `dbo.sgcc_plantel_destino`, `dbo.lugar`, `dbo.inventario_detalle`, `dbo.inventario_prestamo`, `dbo.inventario_articulo`, `dbo.empleado`, `dbo.inventario_devolucion`, `dbo.inventario_solicitud_prestamo`, `dbo.auditoria`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`ActualizacionBaseService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `SqlRepository sql, EsquemaInventario esquema`.
+- **`adminId`** (método). Auxiliar de admin identificador: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `Integer`. Tablas SQL citadas: usuario, rol. Llama a: queryForObject.
+- **`prohibido`** (método). Auxiliar de prohibido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`estado`** (método). Comprobación de estado. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: sgcc_plantel_destino, lugar, inventario_detalle. Llama a: queryForObject.
+- **`aplicarInventarioV205`** (método). Auxiliar de aplicar inventario v205: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s, HttpServletRequest req`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: inventario_detalle, inventario_prestamo, inventario_articulo, empleado, inventario_devolucion, usuario, inventario_solicitud_prestamo, auditoria. Llama a: queryForObject, queryForList, update.
+- **`cuenta`** (método). Auxiliar de cuenta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String q`. Tipo de retorno: `int`. Llama a: queryForObject.
+- **`columnaFalta`** (método). Auxiliar de columna falta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String tabla, String columna`. Tipo de retorno: `boolean`.
+
+---
+
+### `AdministracionController.java`
+
+**Archivo:** src/main/java/sgcc/modulos/administracion/AdministracionController.java [src/main/java/sgcc/modulos/administracion/AdministracionController.java]
+
+Controlador de Administración: recibe solicitudes HTTP y las dirige a las operaciones de esta área. Las anotaciones Mapping definen sus rutas.
+
+**Funciones o métodos declarados:** `AdministracionController`, `actualizaciones`, `aplicarInventario`, `usuarios`, `empleadosSinCuenta`, `roles`, `crear`, `editar`, `relevo`, `restablecer`, `bitacora`, `filtros`, `estado`, `servicios`, `comprobarServicios`, `estadoServicios`, `respaldos`, `respaldar`, `cuenta`, `cambiarClave`, `catalogoPermisos`, `permisosUsuario`, `guardarPermisos`, `actualizarRecuperacion`, `permisos`.
+**Rutas literales encontradas:** `/api/admin`, `/api/admin/actualizaciones`, `/api/admin/actualizaciones/inventario-v20-5`, `/api/admin/usuarios`, `/api/admin/usuarios/empleados-sin-cuenta`, `/api/admin/roles`, `/api/admin/usuarios/{id}`, `/api/admin/usuarios/{id}/relevo`, `/api/admin/usuarios/{id}/contrasena`, `/api/admin/bitacora`, `/api/admin/bitacora/filtros`, `/api/admin/estado`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`AdministracionController`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `AdministracionService service, PermisosServicio permisos, ActualizacionBaseService actualizaciones, sgcc.modulos.autenticacion.EstadoVerificacionService estadoVerificacion`.
+- **`actualizaciones`** (método). Auxiliar de actualizaciones: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @GetMapping("/actualizaciones").
+- **`aplicarInventario`** (método). Auxiliar de aplicar inventario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession session, jakarta.servlet.http.HttpServletRequest request`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @PostMapping("/actualizaciones/inventario-v20-5").
+- **`usuarios`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.usuarios; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: usuarios. Ruta Spring: @GetMapping("/usuarios").
+- **`empleadosSinCuenta`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.empleadosSinCuenta; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: empleadosSinCuenta. Ruta Spring: @GetMapping("/usuarios/empleados-sin-cuenta").
+- **`roles`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.roles; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: roles. Ruta Spring: @GetMapping("/roles").
+- **`crear`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.crearUsuario; buscar ese método en la clase del servicio. Entradas: `Map<String, Object> body, HttpSession session, HttpServletRequest request`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: crearUsuario. Ruta Spring: @PostMapping("/usuarios").
+- **`editar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.modificarUsuario; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> body, HttpSession session, HttpServletRequest request`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: modificarUsuario. Ruta Spring: @PutMapping("/usuarios/{id}").
+- **`relevo`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.relevo; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> body, HttpSession session, HttpServletRequest request`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: relevo. Ruta Spring: @PostMapping("/usuarios/{id}/relevo").
+- **`restablecer`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.restablecer; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> body, HttpSession session, HttpServletRequest request`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: restablecer. Ruta Spring: @PostMapping("/usuarios/{id}/contrasena").
+- **`bitacora`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.bitacora; buscar ese método en la clase del servicio. Entradas: `String usuario, String accion, String tabla, String desde, String hasta, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: bitacora. Ruta Spring: @GetMapping("/bitacora").
+- **`filtros`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.filtrosBitacora; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: filtrosBitacora. Ruta Spring: @GetMapping("/bitacora/filtros").
+- **`estado`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.estado; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: estado. Ruta Spring: @GetMapping("/estado").
+- **`servicios`** (método). Auxiliar de servicios: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @GetMapping("/servicios").
+- **`comprobarServicios`** (método). Comprobación de comprobar servicios. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @PostMapping("/servicios/comprobar").
+- **`estadoServicios`** (método). Comprobación de estado servicios. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `HttpSession session, boolean probar`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: adminId.
+- **`respaldos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.respaldos; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: respaldos. Ruta Spring: @GetMapping("/respaldos").
+- **`respaldar`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.respaldar; buscar ese método en la clase del servicio. Entradas: `HttpSession session, HttpServletRequest request`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: respaldar. Ruta Spring: @PostMapping("/respaldos").
+- **`cuenta`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.cuenta; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: cuenta. Ruta Spring: @GetMapping("/cuenta").
+- **`cambiarClave`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.cambiarMiClave; buscar ese método en la clase del servicio. Entradas: `Map<String, Object> body, HttpSession session, HttpServletRequest request`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: cambiarMiClave. Ruta Spring: @PostMapping("/cuenta/contrasena").
+- **`catalogoPermisos`** (método). Auxiliar de catalogo permisos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @GetMapping("/permisos/catalogo").
+- **`permisosUsuario`** (método). Auxiliar de permisos usuario: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @GetMapping("/usuarios/{id}/permisos").
+- **`guardarPermisos`** (método). Operación de guardar permisos. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> body, HttpSession session, HttpServletRequest request`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Ruta Spring: @PutMapping("/usuarios/{id}/permisos").
+- **`actualizarRecuperacion`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.actualizarRecuperacion; buscar ese método en la clase del servicio. Entradas: `int id, Map<String, Object> body, HttpSession session, HttpServletRequest request`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: actualizarRecuperacion. Ruta Spring: @PutMapping("/usuarios/{id}/recuperacion").
+- **`permisos`** (método). Recibe la solicitud de la ruta anotada y delega la operación a service.permisos; buscar ese método en la clase del servicio. Entradas: `HttpSession session`. Tipo de retorno: `ResponseEntity<?>`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Llama a: permisos. Ruta Spring: @GetMapping("/permisos").
+
+---
+
+### `AdministracionRepository.java`
+
+**Archivo:** src/main/java/sgcc/modulos/administracion/AdministracionRepository.java [src/main/java/sgcc/modulos/administracion/AdministracionRepository.java]
+
+Repositorio de Administración: consulta o persiste información mediante JDBC. Revisar los parámetros y las tablas referenciadas.
+
+**Funciones o métodos declarados:** `AdministracionRepository`, `queryForList`, `queryForMap`, `queryForObject`, `update`, `execute`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`AdministracionRepository`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `JdbcTemplate jdbc`.
+- **`queryForList`** (método). Auxiliar de query for lista: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql, Object[] args`. Tipo de retorno: `List<Map<String, Object>>`. Llama a: queryForList.
+- **`queryForList`** (método). Auxiliar de query for lista: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql, Class<T> type, Object[] args`. Tipo de retorno: `List<T>`. Llama a: queryForList.
+- **`queryForMap`** (método). Auxiliar de query for mapa: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql, Object[] args`. Tipo de retorno: `Map<String, Object>`. Llama a: queryForMap.
+- **`queryForObject`** (método). Auxiliar de query for object: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql, Class<T> type, Object[] args`. Tipo de retorno: `T`. Llama a: queryForObject.
+- **`update`** (método). Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `String sql, Object[] args`. Tipo de retorno: `int`. Llama a: update.
+- **`execute`** (método). Auxiliar de execute: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String sql`. Tipo de retorno: `void`. Llama a: execute.
+
+---
+
+### `AdministracionService.java`
+
+**Archivo:** src/main/java/sgcc/modulos/administracion/AdministracionService.java [src/main/java/sgcc/modulos/administracion/AdministracionService.java]
+
+Servicio de Administración: contiene las operaciones y reglas que se ejecutan en el servidor. Revisar validaciones, consultas y métodos que lo invocan.
+
+**Funciones o métodos declarados:** `claveSegura`, `AdministracionService`, `adminId`, `prohibido`, `invalido`, `auditar`, `causa`, `adminsActivos`, `nombreRol`, `entero`, `texto`, `empleadosSinCuenta`, `booleano`, `usuarios`, `roles`, `crearUsuario`, `modificarUsuario`, `relevo`, `restablecer`, `actualizarRecuperacion`, `bitacora`, `filtrosBitacora`, `estado`, `respaldos`, `respaldar`, `cuenta`, `cambiarMiClave`, `afterCommit`, `permisos`.
+**Tablas referenciadas:** `dbo.usuario`, `dbo.rol`, `dbo.auditoria`, `dbo.empleado`, `dbo.estudiante`, `dbo.sgcc_usuario_recuperacion`, `dbo.backupset`, `dbo.backupmediafamily`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`claveSegura`** (método). Auxiliar de clave segura: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String clave`. Tipo de retorno: `boolean`. Busca elementos: (?s).*[A-Za-z].*, (?s).*\\d.*.
+- **`AdministracionService`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `AdministracionRepository jdbc, sgcc.modulos.recuperacion.RecuperacionService recuperacion`.
+- **`adminId`** (método). Auxiliar de admin identificador: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `Integer`. Tablas SQL citadas: usuario, rol. Llama a: queryForObject.
+- **`prohibido`** (método). Auxiliar de prohibido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`invalido`** (método). Auxiliar de invalido: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String m`. Tipo de retorno: `ResponseEntity<?>`.
+- **`auditar`** (método). Auxiliar de auditar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int idUsuario, String accion, String tabla, Object idRegistro, String detalle, HttpServletRequest req`. Tipo de retorno: `void`. Tablas SQL citadas: auditoria. Llama a: update.
+- **`causa`** (método). Auxiliar de causa: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Throwable e`. Tipo de retorno: `String`.
+- **`adminsActivos`** (método). Auxiliar de admins activos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `int`. Tablas SQL citadas: usuario, rol. Llama a: queryForObject.
+- **`nombreRol`** (método). Auxiliar de nombre rol: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object idRol`. Tipo de retorno: `String`. Tablas SQL citadas: rol. Llama a: queryForList.
+- **`entero`** (método). Auxiliar de entero: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object v`. Tipo de retorno: `Integer`.
+- **`texto`** (método). Auxiliar de texto: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object v, int max`. Tipo de retorno: `String`.
+- **`empleadosSinCuenta`** (método). Auxiliar de empleados sin cuenta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: empleado. Llama a: queryForList.
+- **`booleano`** (método). Auxiliar de booleano: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object v`. Tipo de retorno: `Boolean`.
+- **`usuarios`** (método). Auxiliar de usuarios: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: usuario, rol, empleado, estudiante, sgcc_usuario_recuperacion. Llama a: queryForList.
+- **`roles`** (método). Auxiliar de roles: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: usuario, rol. Llama a: queryForList.
+- **`crearUsuario`** (método). Operación de crear usuario. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `Map<String, Object> body, HttpSession s, HttpServletRequest req`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: rol, usuario, empleado. Llama a: queryForObject, update.
+- **`modificarUsuario`** (método). Operación de modificar usuario. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> body, HttpSession s, HttpServletRequest req`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: rol, usuario, empleado. Llama a: queryForList, queryForObject, update.
+- **`relevo`** (método). Auxiliar de relevo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Map<String, Object> body, HttpSession s, HttpServletRequest req`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: rol, usuario, empleado. Llama a: queryForList, queryForObject, update.
+- **`restablecer`** (método). Auxiliar de restablecer: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, Map<String, Object> body, HttpSession s, HttpServletRequest req`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: usuario, sgcc_usuario_recuperacion. Llama a: queryForList, update.
+- **`actualizarRecuperacion`** (método). Operación de actualizar recuperacion. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> body, HttpSession s, HttpServletRequest req`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: usuario. Llama a: queryForObject.
+- **`bitacora`** (método). Auxiliar de bitacora: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String usuario, String accion, String tabla, String desde, String hasta, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: auditoria, usuario, rol. Llama a: append, queryForList, toString.
+- **`filtrosBitacora`** (método). Auxiliar de filtros bitacora: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: auditoria. Llama a: queryForList.
+- **`estado`** (método). Comprobación de estado. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: rol, usuario, backupset. Llama a: queryForMap, queryForList.
+- **`respaldos`** (método). Auxiliar de respaldos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: backupset, backupmediafamily. Llama a: queryForObject, queryForList.
+- **`respaldar`** (método). Auxiliar de respaldar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s, HttpServletRequest req`. Tipo de retorno: `ResponseEntity<?>`. Llama a: queryForObject, execute. Busca elementos: ^[A-Za-z0-9_]+$.
+- **`cuenta`** (método). Auxiliar de cuenta: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: usuario, rol. Llama a: queryForMap.
+- **`cambiarMiClave`** (método). Auxiliar de cambiar mi clave: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Map<String, Object> body, HttpSession s, HttpServletRequest req`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: usuario, sgcc_usuario_recuperacion. Llama a: queryForObject, update. Busca elementos: .*[A-Za-z].*, .*\\d.*.
+- **`afterCommit`** (método). Auxiliar de after commit: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `void`.
+- **`permisos`** (método). Auxiliar de permisos: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+
+---
+
+### `PermisosServicio.java`
+
+**Archivo:** src/main/java/sgcc/modulos/administracion/PermisosServicio.java [src/main/java/sgcc/modulos/administracion/PermisosServicio.java]
+
+Clase o auxiliar PermisosServicio del área Administración. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `PermisosServicio`, `admin`, `forbidden`, `catalogo`, `listar`, `guardar`, `denegado`.
+**Tablas referenciadas:** `dbo.usuario`, `dbo.rol`, `dbo.sgcc_permiso_usuario`, `dbo.auditoria`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`PermisosServicio`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `JdbcTemplate jdbc`.
+- **`admin`** (método). Auxiliar de admin: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `Integer`. Tablas SQL citadas: usuario, rol. Llama a: queryForObject.
+- **`forbidden`** (método). Auxiliar de forbidden: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `sin parámetros declarados`. Tipo de retorno: `ResponseEntity<?>`.
+- **`catalogo`** (método). Auxiliar de catalogo: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpSession s`. Tipo de retorno: `ResponseEntity<?>`.
+- **`listar`** (método). Consulta o preparación de listar. Revisar los criterios de selección y el resultado que usa la función llamadora. Entradas: `int id, HttpSession s`. Tipo de retorno: `ResponseEntity<?>`. Tablas SQL citadas: usuario, rol, sgcc_permiso_usuario. Llama a: queryForList.
+- **`guardar`** (método). Operación de guardar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `int id, Map<String, Object> body, HttpSession s, HttpServletRequest req`. Tipo de retorno: `ResponseEntity<?>`. Tiene @Transactional: Spring agrupa las operaciones de base de datos de este método. Tablas SQL citadas: usuario, sgcc_permiso_usuario, auditoria. Llama a: queryForObject, queryForList, update.
+- **`denegado`** (método). Auxiliar de denegado: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `int id, String recurso, String accion`. Tipo de retorno: `boolean`. Tablas SQL citadas: sgcc_permiso_usuario. Llama a: queryForObject.
+
+---
+-->
+</body>
+</html>

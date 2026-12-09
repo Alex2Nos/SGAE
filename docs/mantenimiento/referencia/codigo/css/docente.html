@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/css/docente.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Css · Docente
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `estilos-locales.css`
+
+**Archivo:** src/main/resources/static/vistas/docente/css/estilos-locales.css [src/main/resources/static/vistas/docente/css/estilos-locales.css]
+
+Hoja de estilos de Docente: estilos locales. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `body`: visibilidad/interacción; propiedades: `visibility`.
+
+---
+
+### `personalizacion.css`
+
+**Archivo:** src/main/resources/static/vistas/docente/css/personalizacion.css [src/main/resources/static/vistas/docente/css/personalizacion.css]
+
+Hoja de estilos de Docente: personalizacion. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `#sgcc-anexo`: espaciado; propiedades: `margin-top`, `padding`.
+
+---
+
+### `portal.css`
+
+**Archivo:** src/main/resources/static/vistas/docente/css/portal.css [src/main/resources/static/vistas/docente/css/portal.css]
+
+Hoja de estilos de Docente: portal. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `.teacher-selector`: colores, distribución, espaciado, bordes y relieve; propiedades: `display`, `align-items`, `justify-content`, `gap`, `background`, `border`, `padding`, `border-radius`, `margin-bottom`, `flex-wrap`.
+- `.teacher-selector label`: colores, texto y legibilidad, distribución; propiedades: `display`, `font-size`, `font-weight`, `color`, `margin-bottom`.
+- `.teacher-selector select`: colores, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `display`, `min-width`, `max-width`, `background`, `border`, `padding`, `border-radius`.
+- `.teacher-banner`: colores, espaciado, bordes y relieve; propiedades: `background`, `color`, `border-radius`, `padding`, `margin-bottom`.
+- `.teacher-banner h1`: texto y legibilidad, espaciado; propiedades: `font-size`, `margin`.
+- `.teacher-banner p`: colores, texto y legibilidad, espaciado; propiedades: `margin`, `color`, `font-size`.
+- `.pill`: colores, texto y legibilidad, distribución, espaciado, bordes y relieve; propiedades: `display`, `align-items`, `border-radius`, `padding`, `background`, `color`, `font-weight`, `font-size`.
+- `.pill.good`: colores; propiedades: `background`, `color`.
+- `.pill.warn`: colores; propiedades: `background`, `color`.
+- `.capture-tools`: distribución, espaciado; propiedades: `display`, `gap`, `flex-wrap`, `align-items`, `margin-bottom`.
+- `.capture-tools label`: colores, texto y legibilidad, distribución; propiedades: `font-size`, `color`, `display`, `font-weight`, `margin-bottom`.
+- `.capture-tools input,.capture-tools select,.capture-tools textarea`: colores, espaciado, bordes y relieve; propiedades: `padding`, `border`, `border-radius`, `background`.
+- `.capture-tools input[type=number]`: dimensiones; propiedades: `width`.
+- `.grade-input`: dimensiones, espaciado, bordes y relieve; propiedades: `width`, `padding`, `border-radius`, `border`, `text-align`.
+- `.panel-padded`: espaciado; propiedades: `padding`.
+- `.flow-end`: distribución, espaciado; propiedades: `display`, `justify-content`, `gap`, `flex-wrap`, `margin-top`.
+- `.rubric-summary`: texto y legibilidad, espaciado; propiedades: `font-weight`, `margin`.
+- `.rubric-summary.good`: colores; propiedades: `color`.
+- `.rubric-summary.bad`: colores; propiedades: `color`.
+- `.form-row`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `align-items`.
+- `.form-row label`: colores, texto y legibilidad, distribución; propiedades: `display`, `font-size`, `font-weight`, `color`, `margin-bottom`.
+- `.form-row select,.form-row input`: dimensiones; propiedades: `width`.
+- `.tiny-note`: colores, texto y legibilidad, espaciado; propiedades: `color`, `font-size`, `margin`.
+- `.small-heading`: espaciado; propiedades: `margin`.
+- `#notice:not(.hidden)`: posición y superposición; propiedades: `position`, `margin-bottom`.
+- `.form-row`: distribución; propiedades: `grid-template-columns`.
+- `.teacher-selector`: distribución; propiedades: `display`.
+- `.teacher-selector select`: dimensiones; propiedades: `min-width`, `width`.
+- `.teacher-selector button`: presentación específica; propiedades: `margin-top`.
+- `.capture-tools`: distribución; propiedades: `display`.
+- `.teacher-selector`: distribución; propiedades: `display`.
+- `.teacher-banner`: distribución; propiedades: `display`.
+- `.btn`: distribución; propiedades: `display`.
+- `.inv-dialogo`: dimensiones, espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `width`, `box-shadow`.
+- `.inv-dialogo::backdrop`: colores; propiedades: `background`.
+- `.inv-dialogo form`: distribución, espaciado; propiedades: `display`, `gap`, `padding`.
+- `.inv-dialogo label`: colores, texto y legibilidad; propiedades: `font-weight`, `font-size`, `color`, `margin-top`.
+- `.inv-dialogo input,.inv-dialogo select,.inv-dialogo textarea`: dimensiones, espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `font`, `width`.
+- `.inv-dialogo-head`: distribución, espaciado; propiedades: `display`, `justify-content`, `align-items`, `gap`, `margin-bottom`.
+- `.inv-dialogo-head h2`: texto y legibilidad, espaciado; propiedades: `margin`, `font-size`.
+- `.inv-dialogo-acciones`: distribución, espaciado; propiedades: `display`, `justify-content`, `gap`, `margin-top`.
+- `.inv-dialogo .hint`: colores, texto y legibilidad, espaciado; propiedades: `margin`, `font-size`, `color`.
+
+---
+-->
+</body>
+</html>

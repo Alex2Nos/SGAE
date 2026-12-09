@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/java/seguridad.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Java · Seguridad
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `CabecerasSeguridadFilter.java`
+
+**Archivo:** src/main/java/sgcc/comun/seguridad/CabecerasSeguridadFilter.java [src/main/java/sgcc/comun/seguridad/CabecerasSeguridadFilter.java]
+
+Filtro de cabeceras HTTP de seguridad. Actúa antes de la interfaz; revisar efectos globales antes de tocar políticas del navegador.
+
+**Funciones o métodos declarados:** `doFilterInternal`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`doFilterInternal`** (método). Auxiliar de do filtrar internal: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpServletRequest solicitud, HttpServletResponse respuesta, FilterChain cadena`. Tipo de retorno: `void`.
+
+---
+
+### `CredencialesSesion.java`
+
+**Archivo:** src/main/java/sgcc/comun/seguridad/CredencialesSesion.java [src/main/java/sgcc/comun/seguridad/CredencialesSesion.java]
+
+Clase o auxiliar CredencialesSesion del área Seguridad del servidor. Sus métodos y dependencias definen su responsabilidad concreta.
+
+**Funciones o métodos declarados:** `CredencialesSesion`, `huella`, `registrar`, `corresponde`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`CredencialesSesion`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`huella`** (método). Auxiliar de huella: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String hashBCrypt`. Tipo de retorno: `String`.
+- **`registrar`** (método). Operación de registrar. Revisar sus entradas y las comprobaciones que preceden a la operación. Entradas: `HttpSession sesion, String hashBCrypt`. Tipo de retorno: `void`.
+- **`corresponde`** (método). Auxiliar de corresponde: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `Object valorSesion, String hashBCrypt`. Tipo de retorno: `boolean`.
+
+---
+
+### `CuentaActivaInterceptor.java`
+
+**Archivo:** src/main/java/sgcc/comun/seguridad/CuentaActivaInterceptor.java [src/main/java/sgcc/comun/seguridad/CuentaActivaInterceptor.java]
+
+Controla el acceso en función del estado de la cuenta. Conservar las verificaciones de sesión y cuenta activa.
+
+**Funciones o métodos declarados:** `CuentaActivaInterceptor`, `preHandle`.
+**Rutas literales encontradas:** `/api/acceso-matricula/estado`, `/api/acceso-matricula/entrar`, `/api/acceso-matricula/avisos`, `/api/acceso-matricula/perfil`, `/api/auth/me`, `/api/oferta-publica`, `/api/eventos-publicos`, `/api/periodo-actual`, `/api/acceso-matricula/inscripciones`, `/api/auth/logout`, `/api/auth/mi-clave`, `/api/admin/cuenta`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Tablas referenciadas:** `dbo.usuario`, `dbo.rol`, `dbo.sgcc_usuario_recuperacion`.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`CuentaActivaInterceptor`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `JdbcTemplate jdbc`.
+- **`preHandle`** (método). Auxiliar de pre procesar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpServletRequest request, HttpServletResponse response, Object handler`. Tipo de retorno: `boolean`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Tablas SQL citadas: usuario, rol, sgcc_usuario_recuperacion. Segmentos o rutas API: /api/acceso-matricula/estado, /api/acceso-matricula/entrar, /api/acceso-matricula/avisos, /api/acceso-matricula/perfil, /api/auth/me, /api/oferta-publica, /api/eventos-publicos, /api/periodo-actual, /api/acceso-matricula/inscripciones, /api/auth/logout, /api/auth/mi-clave, /api/admin/cuenta. Llama a: queryForList.
+
+---
+
+### `InventarioModulo.java`
+
+**Archivo:** src/main/java/sgcc/comun/seguridad/InventarioModulo.java [src/main/java/sgcc/comun/seguridad/InventarioModulo.java]
+
+Control de habilitación del módulo de inventario. No eliminarlo por estar deshabilitado; su configuración es independiente del diseño HTML.
+
+**Funciones o métodos declarados:** `InventarioModulo`, `esRutaOperativa`, `directa`.
+**Rutas literales encontradas:** `/api/jefe/datos`, `/api/jefe/inventario`, `/api/maestro/inventario`, `/api/articulos`, `/api/jefe/datos/inventario`, `/api/jefe/datos/movimientos`, `/api/maestro/grupos`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`InventarioModulo`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `sin parámetros declarados`.
+- **`esRutaOperativa`** (método). Comprobación de es ruta operativa. Revisar qué condición permite o impide continuar antes de modificarla. Entradas: `String ruta, String patron, Object clave`. Tipo de retorno: `boolean`. Segmentos o rutas API: /api/jefe/datos.
+- **`directa`** (método). Auxiliar de directa: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String ruta`. Tipo de retorno: `boolean`. Segmentos o rutas API: /api/jefe/inventario, /api/maestro/inventario, /api/articulos, /api/jefe/datos/inventario, /api/jefe/datos/movimientos, /api/maestro/grupos. Busca elementos: /api/maestro/grupos/[^/]+/inventario/?.
+
+---
+
+### `PermisosInterceptor.java`
+
+**Archivo:** src/main/java/sgcc/comun/seguridad/PermisosInterceptor.java [src/main/java/sgcc/comun/seguridad/PermisosInterceptor.java]
+
+Intercepta solicitudes y comprueba permisos antes de que lleguen a los controladores. Ocultar un botón en HTML no reemplaza esta protección.
+
+**Funciones o métodos declarados:** `PermisosInterceptor`, `accion`, `recursoJefe`, `resolver`, `preHandle`.
+**Rutas literales encontradas:** `/api/auth`, `/api/health`, `/api/autoregistro/abierto`, `/api/autoregistro/solicitar-codigo`, `/api/autoregistro/confirmar`, `/api/autoregistro/gestion`, `/api/altas/estado`, `/api/altas/activar`, `/api/numcontrol/gestion`, `/api/altas/gestion`, `/api/admin`, `/api/admin/usuarios`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`PermisosInterceptor`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `PermisosServicio permisos`.
+- **`accion`** (método). Auxiliar de accion: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String metodo`. Tipo de retorno: `String`.
+- **`recursoJefe`** (método). Auxiliar de recurso jefe: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String key`. Tipo de retorno: `String`.
+- **`resolver`** (método). Auxiliar de resolver: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `String ruta, String metodo`. Tipo de retorno: `Acceso`. Segmentos o rutas API: /api/auth, /api/health, /api/autoregistro/abierto, /api/autoregistro/solicitar-codigo, /api/autoregistro/confirmar, /api/autoregistro/gestion, /api/altas/estado, /api/altas/activar, /api/numcontrol/gestion, /api/altas/gestion, /api/admin, /api/admin/usuarios. Busca elementos: /api/jefe/estudiantes/[0-9]+/reenviar-invitacion, /api/jefe/actividades/[0-9]+/grupos(?:/[0-9]+/horario)?.
+- **`preHandle`** (método). Auxiliar de pre procesar: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `HttpServletRequest req, HttpServletResponse res, Object handler`. Tipo de retorno: `boolean`. Utiliza el contexto de sesión; no sustituirlo por una identidad enviada por el cliente. Segmentos o rutas API: /api/admin/actualizaciones/inventario-v20-5, /api/jefe/actividades, /api/jefe/maestros, /api/actividades, /api/catalogos/periodos. Busca elementos: /api/jefe/actividades/[0-9]+/grupos/[0-9]+/horario, /api/jefe/maestros/[0-9]+/grupo.
+
+---
+
+### `WebConfig.java`
+
+**Archivo:** src/main/java/sgcc/comun/seguridad/WebConfig.java [src/main/java/sgcc/comun/seguridad/WebConfig.java]
+
+Configuración web de Spring: registro de interceptores y comportamiento de rutas. Cambios aquí afectan a más de un portal.
+
+**Funciones o métodos declarados:** `WebConfig`, `addResourceHandlers`, `addInterceptors`.
+**Rutas literales encontradas:** `/api/auth/login`, `/api/auth/logout`, `/api/auth/recuperacion`, `/api/auth/correo/verificar`, `/api/activacion-excepcional/confirmar`. Las rutas pueden estar formadas por segmentos o variables; consultar el método.
+**Cómo leer:** `public` permite invocar desde otras clases; `private` limita el uso a la clase; `return` devuelve un resultado. `?` en JDBC es un parámetro enlazado, no un valor a sustituir manualmente.
+- **`WebConfig`** (constructor). Constructor: prepara una instancia de la clase y recibe las dependencias o valores necesarios para utilizarla. Entradas: `CuentaActivaInterceptor cuentaActiva, PermisosInterceptor permisos`.
+- **`addResourceHandlers`** (método). Auxiliar de add resource handlers: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `ResourceHandlerRegistry registry`. Tipo de retorno: `void`.
+- **`addInterceptors`** (método). Auxiliar de add interceptors: revisar la transformación de entradas y el resultado utilizado por el módulo. Entradas: `InterceptorRegistry registry`. Tipo de retorno: `void`. Segmentos o rutas API: /api/auth/login, /api/auth/logout, /api/auth/recuperacion, /api/auth/correo/verificar, /api/activacion-excepcional/confirmar.
+
+---
+-->
+</body>
+</html>

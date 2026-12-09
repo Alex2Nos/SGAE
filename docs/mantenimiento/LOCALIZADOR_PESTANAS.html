@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de LOCALIZADOR_PESTANAS.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Localizador de páginas — UI13.38
+
+Raíz: `src/main/resources/static/vistas/`. Cada ruta listada es un documento independiente. Las pantallas de acceso y recuperación conservan sus `index.html`.
+
+## Jefatura
+
+**28 apartados, 96 subapartados.**
+
+- `jefatura/inicio.html`
+- `jefatura/reportes-vivo.html`
+  - `jefatura/reportes-vivo/configurar.html` — Configurar reporte
+- `jefatura/actividades.html`
+  - `jefatura/actividades/deportivas.html` — Deportiva
+  - `jefatura/actividades/culturales.html` — Cultural
+  - `jefatura/actividades/civicas.html` — Cívica
+  - `jefatura/actividades/academicas.html` — Académica
+  - `jefatura/actividades/otra-categoria.html` — Otra categoría
+  - `jefatura/actividades/registrar.html` — Registrar · actividades
+  - `jefatura/actividades/editar.html` — Editar · actividades
+- `jefatura/grupos.html`
+  - `jefatura/grupos/deportivas.html` — Deportiva
+  - `jefatura/grupos/culturales.html` — Cultural
+  - `jefatura/grupos/civicas.html` — Cívica
+  - `jefatura/grupos/academicas.html` — Académica
+  - `jefatura/grupos/otra-categoria.html` — Otra categoría
+  - `jefatura/grupos/extraescolares.html` — Extraescolar
+  - `jefatura/grupos/extraescolares-deportivas.html` — Extraescolar · Deportiva
+  - `jefatura/grupos/extraescolares-culturales.html` — Extraescolar · Cultural
+  - `jefatura/grupos/extraescolares-civicas.html` — Extraescolar · Cívica
+  - `jefatura/grupos/extraescolares-academicas.html` — Extraescolar · Académica
+  - `jefatura/grupos/extraescolares-otra-categoria.html` — Extraescolar · Otra categoría
+  - `jefatura/grupos/selectivos.html` — Selectivo
+  - `jefatura/grupos/selectivos-deportivas.html` — Selectivo · Deportiva
+  - `jefatura/grupos/selectivos-culturales.html` — Selectivo · Cultural
+  - `jefatura/grupos/selectivos-civicas.html` — Selectivo · Cívica
+  - `jefatura/grupos/selectivos-academicas.html` — Selectivo · Académica
+  - `jefatura/grupos/selectivos-otra-categoria.html` — Selectivo · Otra categoría
+  - `jefatura/grupos/otro-tipo.html` — Otro tipo
+  - `jefatura/grupos/otro-tipo-deportivas.html` — Otro tipo · Deportiva
+  - `jefatura/grupos/otro-tipo-culturales.html` — Otro tipo · Cultural
+  - `jefatura/grupos/otro-tipo-civicas.html` — Otro tipo · Cívica
+  - `jefatura/grupos/otro-tipo-academicas.html` — Otro tipo · Académica
+  - `jefatura/grupos/otro-tipo-otra-categoria.html` — Otro tipo · Otra categoría
+  - `jefatura/grupos/registrar.html` — Registrar · grupos
+  - `jefatura/grupos/editar.html` — Editar · grupos
+  - `jefatura/grupos/cupos.html` — Administrar cupos
+  - `jefatura/grupos/estudiantes.html` — Estudiantes inscritos
+  - `jefatura/grupos/historial.html` — Historial de inscripciones
+  - `jefatura/grupos/inscripciones-periodo.html` — Inscripciones del periodo
+- `jefatura/periodos.html`
+  - `jefatura/periodos/registrar.html` — Registrar · periodos
+  - `jefatura/periodos/editar.html` — Editar · periodos
+- `jefatura/horarios-lugares.html`
+  - `jefatura/horarios-lugares/deportivas.html` — Deportiva
+  - `jefatura/horarios-lugares/culturales.html` — Cultural
+  - `jefatura/horarios-lugares/civicas.html` — Cívica
+  - `jefatura/horarios-lugares/academicas.html` — Académica
+  - `jefatura/horarios-lugares/otra-categoria.html` — Otra categoría
+  - `jefatura/horarios-lugares/extraescolares.html` — Extraescolar
+  - `jefatura/horarios-lugares/extraescolares-deportivas.html` — Extraescolar · Deportiva
+  - `jefatura/horarios-lugares/extraescolares-culturales.html` — Extraescolar · Cultural
+  - `jefatura/horarios-lugares/extraescolares-civicas.html` — Extraescolar · Cívica
+  - `jefatura/horarios-lugares/extraescolares-academicas.html` — Extraescolar · Académica
+  - `jefatura/horarios-lugares/extraescolares-otra-categoria.html` — Extraescolar · Otra categoría
+  - `jefatura/horarios-lugares/selectivos.html` — Selectivo
+  - `jefatura/horarios-lugares/selectivos-deportivas.html` — Selectivo · Deportiva
+  - `jefatura/horarios-lugares/selectivos-culturales.html` — Selectivo · Cultural
+  - `jefatura/horarios-lugares/selectivos-civicas.html` — Selectivo · Cívica
+  - `jefatura/horarios-lugares/selectivos-academicas.html` — Selectivo · Académica
+  - `jefatura/horarios-lugares/selectivos-otra-categoria.html` — Selectivo · Otra categoría
+  - `jefatura/horarios-lugares/otro-tipo.html` — Otro tipo
+  - `jefatura/horarios-lugares/otro-tipo-deportivas.html` — Otro tipo · Deportiva
+  - `jefatura/horarios-lugares/otro-tipo-culturales.html` — Otro tipo · Cultural
+  - `jefatura/horarios-lugares/otro-tipo-civicas.html` — Otro tipo · Cívica
+  - `jefatura/horarios-lugares/otro-tipo-academicas.html` — Otro tipo · Académica
+  - `jefatura/horarios-lugares/otro-tipo-otra-categoria.html` — Otro tipo · Otra categoría
+  - `jefatura/horarios-lugares/administrar.html` — Administrar horario
+- `jefatura/turnos.html`
+  - `jefatura/turnos/registrar.html` — Registrar · turnos
+  - `jefatura/turnos/editar.html` — Editar · turnos
+- `jefatura/categorias.html`
+  - `jefatura/categorias/registrar.html` — Registrar · categorias
+  - `jefatura/categorias/editar.html` — Editar · categorias
+- `jefatura/lugares.html`
+  - `jefatura/lugares/registrar.html` — Registrar · lugares
+  - `jefatura/lugares/editar.html` — Editar · lugares
+- `jefatura/planteles.html`
+  - `jefatura/planteles/registrar.html` — Registrar · planteles
+  - `jefatura/planteles/editar.html` — Editar · planteles
+  - `jefatura/planteles/lugar-registrar.html` — Registrar sede externa
+  - `jefatura/planteles/lugar-editar.html` — Editar sede externa
+- `jefatura/eventos.html`
+  - `jefatura/eventos/registrar.html` — Registrar · eventos
+  - `jefatura/eventos/editar.html` — Editar · eventos
+- `jefatura/inventario.html`
+  - `jefatura/inventario/registrar.html` — Registrar · inventario
+  - `jefatura/inventario/editar.html` — Editar · inventario
+  - `jefatura/inventario/prestar.html` — Registrar préstamo
+  - `jefatura/inventario/devolver.html` — Registrar devolución
+  - `jefatura/inventario/autorizar-solicitud.html` — Autorizar solicitud
+  - `jefatura/inventario/rechazar-solicitud.html` — Rechazar solicitud
+  - `jefatura/inventario/confirmar-devolucion.html` — Confirmar devolución
+  - `jefatura/inventario/rechazar-devolucion.html` — Rechazar devolución
+- `jefatura/alumnos.html`
+  - `jefatura/alumnos/registrar.html` — Registrar · alumnos
+  - `jefatura/alumnos/editar.html` — Editar · alumnos
+- `jefatura/altas-masivas.html`
+- `jefatura/ventana-cuentas.html`
+- `jefatura/listas.html`
+- `jefatura/creditos.html`
+- `jefatura/constancias.html`
+  - `jefatura/constancias/registrar.html` — Registrar · constancias
+  - `jefatura/constancias/editar.html` — Editar · constancias
+  - `jefatura/constancias/consulta-general.html` — Consulta general de constancias
+  - `jefatura/constancias/por-grupo.html` — Constancias por grupo
+- `jefatura/historicas.html`
+- `jefatura/exportar.html`
+- `jefatura/docentes.html`
+  - `jefatura/docentes/registrar.html` — Registrar · docentes
+  - `jefatura/docentes/editar.html` — Editar · docentes
+- `jefatura/maestros.html`
+  - `jefatura/maestros/asignar-grupo.html` — Asignar grupo
+- `jefatura/micuenta.html`
+- `jefatura/diagnostico.html`
+- `jefatura/porgrupo.html`
+- `jefatura/inscripciones.html`
+  - `jefatura/inscripciones/registrar.html` — Registrar · inscripciones
+  - `jefatura/inscripciones/editar.html` — Editar · inscripciones
+- `jefatura/movimientos.html`
+  - `jefatura/movimientos/registrar.html` — Registrar · movimientos
+  - `jefatura/movimientos/editar.html` — Editar · movimientos
+- `jefatura/reportes.html`
+
+## Administración
+
+**8 apartados, 8 subapartados.**
+
+- `administracion/usuarios.html`
+  - `administracion/usuarios/registrar.html` — Registrar cuenta
+  - `administracion/usuarios/editar-rol.html` — Cambiar rol
+  - `administracion/usuarios/correo.html` — Cambiar correo
+  - `administracion/usuarios/restablecer.html` — Restablecer contraseña
+  - `administracion/usuarios/relevo.html` — Relevo de cuenta
+- `administracion/activacion.html`
+  - `administracion/activacion/ventana.html` — Periodo de inscripciones
+  - `administracion/activacion/padron.html` — Padrón institucional
+  - `administracion/activacion/sin-control.html` — Acceso sin número de control
+- `administracion/permisos.html`
+- `administracion/bitacora.html`
+- `administracion/estado.html`
+- `administracion/servicios.html`
+- `administracion/respaldos.html`
+- `administracion/cuenta.html`
+
+## Estudiante
+
+**9 apartados, 9 subapartados.**
+
+- `alumno/oferta.html`
+  - `alumno/oferta/deportivas.html` — Deportiva
+  - `alumno/oferta/culturales.html` — Cultural
+  - `alumno/oferta/civicas.html` — Cívica
+  - `alumno/oferta/academicas.html` — Académica
+  - `alumno/oferta/otra-categoria.html` — Otra categoría
+- `alumno/inscripciones.html`
+- `alumno/creditos.html`
+- `alumno/historial.html`
+- `alumno/constancias.html`
+  - `alumno/constancias/consultar.html` — Consultar constancia
+- `alumno/eventos.html`
+  - `alumno/eventos/futuros.html` — futuros
+  - `alumno/eventos/presentes.html` — presentes
+  - `alumno/eventos/pasados.html` — pasados
+- `alumno/avisos.html`
+- `alumno/mis-datos.html`
+- `alumno/cuenta.html`
+
+## Docente
+
+**7 apartados, 2 subapartados.**
+
+- `docente/alumnos.html`
+- `docente/rubrica.html`
+- `docente/evaluables.html`
+- `docente/calificaciones.html`
+- `docente/eventos.html`
+- `docente/inventario.html`
+  - `docente/inventario/solicitar.html` — Solicitar material
+  - `docente/inventario/devolver.html` — Solicitar devolución
+- `docente/cuenta.html`
+
+## Secretaría
+
+**9 apartados, 2 subapartados.**
+
+- `secretaria/creditos.html`
+- `secretaria/constancias.html`
+- `secretaria/validaciones.html`
+- `secretaria/listas.html`
+- `secretaria/padron.html`
+  - `secretaria/padron/registrar.html` — Registrar estudiante
+  - `secretaria/padron/editar.html` — Modificar estudiante
+- `secretaria/sin-inscripcion.html`
+- `secretaria/actividades.html`
+- `secretaria/exportar.html`
+- `secretaria/cuenta.html`
+
+## Invitados / Acceso
+
+**3 apartados, 28 subapartados.**
+
+- `acceso/page-guest-events.html`
+  - `acceso/page-guest-events/futuro.html` — futuro
+  - `acceso/page-guest-events/presente.html` — presente
+  - `acceso/page-guest-events/pasado.html` — pasado
+- `acceso/page-guest-catalog.html`
+  - `acceso/page-guest-catalog/deportivas.html` — Deportiva
+  - `acceso/page-guest-catalog/culturales.html` — Cultural
+  - `acceso/page-guest-catalog/civicas.html` — Cívica
+  - `acceso/page-guest-catalog/academicas.html` — Académica
+  - `acceso/page-guest-catalog/otra-categoria.html` — Otra categoría
+  - `acceso/page-guest-catalog/extraescolares.html` — Extraescolar
+  - `acceso/page-guest-catalog/extraescolares-deportivas.html` — Extraescolar · Deportiva
+  - `acceso/page-guest-catalog/extraescolares-culturales.html` — Extraescolar · Cultural
+  - `acceso/page-guest-catalog/extraescolares-civicas.html` — Extraescolar · Cívica
+  - `acceso/page-guest-catalog/extraescolares-academicas.html` — Extraescolar · Académica
+  - `acceso/page-guest-catalog/extraescolares-otra-categoria.html` — Extraescolar · Otra categoría
+  - `acceso/page-guest-catalog/selectivos.html` — Selectivo
+  - `acceso/page-guest-catalog/selectivos-deportivas.html` — Selectivo · Deportiva
+  - `acceso/page-guest-catalog/selectivos-culturales.html` — Selectivo · Cultural
+  - `acceso/page-guest-catalog/selectivos-civicas.html` — Selectivo · Cívica
+  - `acceso/page-guest-catalog/selectivos-academicas.html` — Selectivo · Académica
+  - `acceso/page-guest-catalog/selectivos-otra-categoria.html` — Selectivo · Otra categoría
+  - `acceso/page-guest-catalog/otro-tipo.html` — Otro tipo
+  - `acceso/page-guest-catalog/otro-tipo-deportivas.html` — Otro tipo · Deportiva
+  - `acceso/page-guest-catalog/otro-tipo-culturales.html` — Otro tipo · Cultural
+  - `acceso/page-guest-catalog/otro-tipo-civicas.html` — Otro tipo · Cívica
+  - `acceso/page-guest-catalog/otro-tipo-academicas.html` — Otro tipo · Académica
+  - `acceso/page-guest-catalog/otro-tipo-otra-categoria.html` — Otro tipo · Otra categoría
+- `acceso/page-map.html`
+  - `acceso/page-map/campus.html` — Plantel
+  - `acceso/page-map/unidad-deportiva.html` — Unidad Deportiva
+-->
+</body>
+</html>

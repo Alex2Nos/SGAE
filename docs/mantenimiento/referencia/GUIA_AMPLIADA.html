@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/GUIA_DESDE_CERO.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Aprende a mantener el SGCC desde cero
+
+**UI13.39 · Guía de trabajo para una persona que no ha programado en HTML, CSS, JavaScript ni Java.**
+
+Esta versión se construye sobre UI13.38. No se modifican las operaciones ni la base de datos. La documentación nueva está identificada con `GUÍA SGCC UI13.39` y `GUÍA:`. Los comentarios anteriores se conservan como antecedentes; pueden mencionar versiones, rutas o documentos históricos. Para la organización actual, utiliza esta guía y el localizador de código (consulta docs/mantenimiento/referencia/codigo/README.html).
+
+## 1. Por dónde empezar
+
+Abre la carpeta **sgcc** en tu editor (por ejemplo, Visual Studio Code). No abras únicamente el ZIP. La carpeta `src` contiene el código que se construye y se ejecuta. No edites una copia dentro de `target`: Maven la vuelve a generar. Conserva un respaldo antes de hacer cambios.
+
+| Quiero cambiar… | Empieza por | Lenguaje |
+|---|---|---|
+| Texto de una etiqueta o botón | HTML en `pestanas/` o JS del módulo que lo crea | HTML/JS |
+| Color, letra, tamaño o espaciado | `css/` del portal; estilos generales en `compartido/css/` | CSS |
+| Qué ocurre al pulsar un botón | `js/` del apartado | JavaScript |
+| Nombre de una opción del menú | `js/navegacion/menu.js` del portal | JavaScript |
+| Reglas de registro, cupo, créditos, permisos | `src/main/java/sgcc/modulos/` y `comun/` | Java |
+| Datos reales del sistema | SQL Server; el servidor accede mediante JDBC | SQL |
+| Puerto, conexión o correo | `src/main/resources/application.properties` y variables de entorno | Configuración |
+
+Los archivos se explican individualmente en el índice de código (consulta docs/mantenimiento/referencia/codigo/README.html). Las rutas que se pueden abrir en el navegador se enumeran en docs/mantenimiento/LOCALIZADOR_PESTANAS.html (consulta docs/mantenimiento/LOCALIZADOR_PESTANAS.html).
+
+## 2. Cómo se relacionan los cuatro lenguajes
+
+```text
+NAVEGADOR (HTML = estructura; CSS = apariencia)
+    ↓ el usuario pulsa un botón o cambia un campo
+JavaScript (lee el formulario, envía la petición y presenta la respuesta)
+    ↓ HTTP / JSON, con la sesión del usuario
+Java Controller (recibe la ruta y los parámetros)
+    ↓ llama al método correspondiente
+Java Service (reglas, permisos, validación y operación)
+    ↓ utiliza el repositorio o el acceso JDBC
+SQL Server (consulta o modifica registros autorizados)
+    ↑ devuelve el resultado a Java, después al navegador
+```
+
+Java y JavaScript son lenguajes diferentes. Java no se ejecuta directamente dentro del botón HTML; el navegador puede enviar una petición a Java mediante JavaScript. Los enlaces HTML permiten navegar sin construir una nueva página entera con JS. En UI13.39 se mantienen las 209 rutas principales y subrutas de UI13.38. Los documentos HTML siguen usando plantillas y carga de datos con JS: no son 209 implementaciones completamente aisladas ni un sistema Thymeleaf.
+
+## 3. HTML: estructura y textos
+
+HTML emplea etiquetas. Una etiqueta de apertura como `<div>` y una de cierre `</div>` delimitan un contenido. `input` es un campo y `button` una acción. `id` identifica un elemento, `class` permite aplicarle estilos y `name` identifica un campo que se envía al servidor. Los atributos `data-*` conservan información que JavaScript puede leer.
+
+**Ejemplo real:** en `src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html` encontrarás:
+
+```html
+<input type="search" class="input" id="grupos-buscar" placeholder="Buscar grupo, actividad, docente o periodo…" aria-label="Buscar grupo">
+```
+
+- `type="search"`: campo de búsqueda, no una conexión a SQL.
+- `class="input"`: estilo aplicado desde CSS.
+- `id="grupos-buscar"`: identificador que utiliza `renderGrupos()`; no renombrarlo solo por cambiar el texto.
+- `placeholder`: texto que aparece cuando el campo está vacío.
+- `aria-label`: nombre accesible para tecnologías de asistencia.
+
+Para cambiar únicamente el mensaje de búsqueda, edita `placeholder`. No cambies `id` ni el tipo de campo. Guarda, recarga y comprueba que la búsqueda sigue funcionando. El comentario HTML se escribe `< ! -- texto explicativo - - >`; no aparece como texto de la página. No introduzcas datos institucionales dentro de comentarios.
+
+### Páginas y plantillas: no son lo mismo
+
+- `vistas/jefatura/grupos.html`: documento que se abre como apartado.
+- `vistas/jefatura/grupos/editar.html`: documento de edición con atributos `data-sgcc-pagina`, `data-sgcc-subpagina` y `data-sgcc-clase`. El identificador del registro se conserva mediante la navegación.
+- `vistas/jefatura/pestanas/grupos/listado.html`: fragmento que contiene filtros y contenedor de resultados.
+- `vistas/jefatura/pestanas/grupos/fila.html`: estructura repetida para cada fila. `{{nombre}}`, `{{docente}}`, `{{horario}}` y `{{acciones}}` se rellenan con los datos de JS mediante `SGCCPlantillas.rellenar`.
+- `pestanas/plantillas/`: bloques reutilizables delimitados por `SGCC:plantilla` y `SGCC:fin`. `{{sgcc_0}}`, `{{sgcc_1}}`, etc. se rellenan por posición mediante `SGCCVistaHTML.render`. No borres delimitadores, cambies índices ni dupliques identificadores de bloques.
+
+Las páginas generadas contienen un marco común. Si cambias el encabezado de todo un portal, edita su `index.html` y regenera los documentos. Si cambias una fila reutilizada, edita su fragmento. Algunos títulos de catálogos los proporciona `JefeDepartamentoCatalogo.java`; cambiar un texto estático no garantiza que un renderizador no lo sustituya.
+
+## 4. CSS: apariencia, sin modificar las reglas de negocio
+
+CSS tiene selectores y declaraciones. Un selector identifica los elementos; dentro de `{ }` cada declaración tiene una propiedad, dos puntos, un valor y punto y coma. Los comentarios se escriben `/* texto */`.
+
+**Ejemplo real:** en `vistas/jefatura/css/grupos.css`:
+
+```css
+.grupos-tipo-seccion>h2{font-size:1.15rem;margin:0 0 12px;padding:10px 12px;background:#eef4fa;border-left:4px solid #315a86;border-radius:5px;color:#18364f}
+```
+
+| Parte | Significado |
+|---|---|
+| `.grupos-tipo-seccion>h2` | Selecciona un encabezado h2 que es hijo directo de esa sección |
+| `font-size:1.15rem` | Tamaño de letra relativo al tamaño base |
+| `margin:0 0 12px` | Espacio exterior: arriba, lados y abajo |
+| `padding:10px 12px` | Espacio interior vertical y horizontal |
+| `background:#eef4fa` | Color del fondo |
+| `border-left:4px solid #315a86` | Línea del borde izquierdo |
+| `border-radius:5px` | Redondeado de esquinas |
+| `color:#18364f` | Color del texto |
+
+Para practicar en una copia, cambia `background` a `#e3edf9`. No cambies el nombre de la clase, porque la utilizan las plantillas. Comprueba también Horarios y lugares: comparte componentes de Grupos y cupos. Si quieres que un cambio afecte solo una vista, utiliza su CSS específico y un selector limitado a esa vista. Evita modificar `panel.css` sin revisar los portales que lo comparten.
+
+`display:grid` y `display:flex` distribuyen elementos; `gap` separa elementos; `overflow` controla el desplazamiento; `@media` aplica reglas según una condición de pantalla. Para un problema responsivo, prueba escritorio y celular antes de añadir anchos fijos o `!important`.
+
+## 5. JavaScript: interacción y comunicación
+
+`const` crea una referencia que no se reasigna; `let` permite reasignarla; `function` define una función; `return` devuelve un resultado; `if` decide según una condición; `async` y `await` permiten esperar una operación. Un arreglo contiene varios valores (`[]`); un objeto agrupa propiedades (`{}`). Una función flecha `()=>...` define una acción breve. `//` comenta una línea y `/* ... */` un bloque.
+
+**Ejemplo real:** en `vistas/jefatura/js/grupos/grupos-lista.js`, dentro de `renderGrupos()`:
+
+```javascript
+const rows=await api('/api/jefe/grupos/clasificados');
+state.rows=rows; state.displayRows=rows;
+```
+
+La primera línea pide los grupos al servidor; `await` espera la respuesta. `rows` recibe los datos. La segunda conserva esos datos en el estado de la vista. Más adelante se utiliza `SGCCPlantillas.cargar` para obtener el HTML de las tablas y `SGCCPlantillas.rellenar` para preparar su contenido. No se debe añadir una fila fija aquí para simular que un registro existe en SQL Server.
+
+El mismo archivo conecta el campo de búsqueda con la función `filtrar`:
+
+```javascript
+buscar.addEventListener('input',filtrar);
+```
+
+`addEventListener` asocia una acción al evento. `input` se dispara cuando cambia el campo. `filtrar` calcula qué filas mostrar; no borra registros de la base de datos. En la vista también hay botones con `data-grupo-accion`; el código examina el atributo y decide si debe abrir la edición, consultar alumnos o realizar otra operación.
+
+### Seguir el botón Nuevo grupo
+
+En `renderGrupos()` se encuentra `button('+ Nuevo grupo','primary',()=>openForm('grupos'));`, condicionado a que los metadatos permitan editar. El texto visible es `+ Nuevo grupo`. El tercer argumento indica qué se hará al pulsarlo. `openForm` está en `vistas/jefatura/js/catalogos-comunes/08-open-form.js`; utiliza `SGCCPaginas.abrir` para abrir la ruta correspondiente y prepara el formulario según el contexto. `saveForm`, en `formularios-comunes/10-render-inscripcion-form.js`, recoge valores, valida la interfaz y envía la solicitud al servidor.
+
+**No confundir:** cambiar el texto del botón no requiere cambiar `openForm`, la clave `grupos` o la ruta. Si el botón no hace nada, primero comprueba si la consola tiene un error; luego si la acción dispara una solicitud en Network.
+
+## 6. Java: procesamiento en el servidor
+
+Una `class` agrupa datos y métodos. `public` permite el acceso a otras clases; `private` limita el acceso a la clase. `String` representa texto, `int` un entero, `boolean` verdadero o falso y `List` una lista. Un constructor prepara la clase con sus dependencias. Las anotaciones (`@`) indican a Spring cómo utilizar el código. `@RestController` expone operaciones HTTP; `@Service` identifica un servicio; `@Transactional` agrupa operaciones de base de datos bajo una transacción. No confundir una transacción con una autorización: ambas deben conservarse cuando correspondan.
+
+**Ejemplo real:** `src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java` tiene la ruta base `/api/jefe` y este método:
+
+```java
+@GetMapping("/grupos/clasificados")
+public ResponseEntity<?> grupos(HttpSession s) { return service.gruposClasificados(s); }
+```
+
+- `@GetMapping`: acepta una petición GET a la ruta indicada, combinada con el prefijo de la clase.
+- `ResponseEntity<?>`: respuesta HTTP que puede incluir estado y contenido.
+- `grupos`: nombre del método Java; no es necesariamente el nombre de la ruta.
+- `HttpSession s`: contexto de sesión utilizado por el servidor.
+- `service.gruposClasificados(s)`: delega a `ReporteDepartamentoService.java`. Sigue ese método para localizar la consulta y sus comprobaciones.
+
+En el CRUD de Jefatura, `JefeDepartamentoController.java` define las rutas `/api/jefe/datos/{key}` y `/api/jefe/datos/{key}/{id}`. `key` representa un recurso (por ejemplo `grupos`), e `id` representa el registro. El controlador delega a `JefeDepartamentoService`, que se apoya en el catálogo y repositorio. Si falla una validación, identifica la condición que la provocó; no elimines la validación para hacer que el formulario acepte cualquier valor.
+
+| HTTP | Uso habitual | Precaución |
+|---|---|---|
+| GET | Consultar | No debe sustituir una autorización |
+| POST | Crear o ejecutar una acción | Puede registrar información |
+| PUT | Actualizar | Mantener identificador y campos esperados |
+| DELETE | Desactivar o eliminar según el endpoint | Leer la ruta y el método; DELETE no siempre implica borrado físico |
+
+No modifiques código de sesión, roles, contraseñas, validaciones o SQL hasta comprender sus efectos. El servidor es el que debe proteger datos y permisos; un botón oculto no protege un endpoint.
+
+## 7. SQL Server: datos, no apariencia
+
+SQL se encarga de la información persistente. `SELECT` consulta, `INSERT` inserta, `UPDATE` modifica, `DELETE` elimina, `JOIN` relaciona tablas, `WHERE` limita filas y una clave foránea vincula registros entre tablas. En Java se utiliza JDBC; un signo `?` dentro de una consulta parametrizada se enlaza mediante la llamada Java, no se reemplaza concatenando texto del usuario.
+
+No ejecutes un archivo de `database/` solo por cambiar un color, una página o un botón. La base actual se conserva por separado. Los 41 SQL del proyecto no se modifican en UI13.39; su índice explicado (consulta docs/mantenimiento/referencia/codigo/otros/sql.html) incluye los tipos de instrucciones y tablas citadas. Consulta también database/README.md [database/README.md]. Prueba migraciones únicamente después de respaldar y verificar la base de destino.
+
+## 8. Cómo encontrar y diagnosticar cualquier elemento
+
+1. Abre el portal y la pestaña donde ocurre el problema.
+2. Presiona F12 → Elements (Elementos). Inspecciona el botón o campo, busca `id`, `class`, `data-sgcc-archivo`, `data-sgcc-funcion` o `data-sgcc-campo` si aparecen. No todos los elementos incluyen las pistas de trazabilidad.
+3. Para un problema visual, usa Styles (Estilos); copia el selector y búscalo con Ctrl+Shift+F en el editor.
+4. Para un texto, busca el texto visible exacto. Si no aparece en HTML, busca JS y el catálogo Java. Algunos textos se componen con variables.
+5. Para un botón, localiza `addEventListener`, `onclick` o la función que abre su formulario. Sigue el nombre con Ctrl+F o Ctrl+Shift+F.
+6. En Network (Red), filtra Fetch/XHR y reproduce el problema. Observa ruta, método y código HTTP. No compartas cookies, credenciales, tokens ni información personal.
+7. Busca el segmento de la ruta en Java: puede estar dividido entre `@RequestMapping` de clase y `@GetMapping`, `@PostMapping` u otras anotaciones de método. Lee el servicio al que delega.
+8. No cambies más de una cosa a la vez. Prueba la modificación y anota qué archivos tocaste.
+
+| Síntoma | Qué revisar primero |
+|---|---|
+| El texto reaparece después de modificar HTML | Plantilla, renderizador JS o metadatos Java |
+| El estilo no cambia | Selector, regla posterior, CSS cargado y Ctrl+F5 |
+| Botón no responde | Console, evento JS, identificador del botón, carga de plantillas |
+| HTTP 400 | Datos o validación del servidor |
+| HTTP 401 / 403 | Sesión, cuenta o permiso; no eliminar controles de acceso |
+| HTTP 404 | Ruta, prefijo, método o documento que no existe |
+| HTTP 500 | Registro del servidor y excepción; revisar causa antes de cambiar código |
+| Página en «Cargando interfaz…» | `vistas-html.js`, archivos declarados, errores de red o de scripts |
+| Cambié un HTML generado y luego se perdió | Editar el marco `index.html`, menú, generador o fragmento correspondiente |
+
+## 9. Rutina segura de mantenimiento
+
+- Conserva UI13.38 como referencia y trabaja en una carpeta nueva. En esta entrega el código ejecutable es equivalente al anterior, incluidos los parámetros y las versiones de caché.
+- Para cambios de marcos/menús/rutas generadas, ejecuta desde la raíz (Node solo se necesita para desarrollo):
+
+```powershell
+node tools/generar-paginas.cjs
+node tools/generar-subpaginas.cjs
+node --test tests/*.test.cjs
+```
+
+La regeneración puede reemplazar comentarios específicos añadidos a los documentos derivados; los comentarios de sus fuentes y el índice de documentación siguen disponibles. No ejecutes los generadores si solo editaste el texto de una plantilla reutilizable o el CSS.
+
+- Inicia el sistema como de costumbre en Windows, conservando la configuración del servidor:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\INICIAR_SGCC_CORREO.ps1
+```
+
+- Para código Java, compila y ejecuta las pruebas mediante `mvnw.cmd clean test` en un entorno configurado. Después verifica con una base de prueba y las cuentas autorizadas. Las pruebas Node no sustituyen la prueba real en SQL Server.
+- Para cambios de interfaz, prueba la página, el botón, los filtros y sus páginas relacionadas en escritorio y móvil. Comprueba que los permisos no hayan variado.
+
+## 10. Siguiente lectura
+
+1. Recorrido por los seis portales y flujos institucionales (consulta docs/mantenimiento/RECORRIDOS_REALES.html).
+2. Índice completo de código explicado (consulta docs/mantenimiento/referencia/codigo/README.html).
+3. Localizador de pestañas (consulta docs/mantenimiento/LOCALIZADOR_PESTANAS.html).
+4. Comprobación técnica de UI13.39 (consulta docs/mantenimiento/historial/DOCUMENTACION_UI13_39.html).
+
+No necesitas estudiar los cuatro lenguajes a la vez. Empieza por los cambios de texto en HTML y de apariencia en CSS; luego aprende a seguir un evento JavaScript y finalmente una operación Java.
+-->
+</body>
+</html>

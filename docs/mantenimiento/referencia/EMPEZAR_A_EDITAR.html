@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de EMPEZAR_A_EDITAR.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Edición y mantenimiento — UI13.39
+
+**Si nunca has programado, abre primero docs/mantenimiento/referencia/GUIA_AMPLIADA.html (consulta docs/mantenimiento/referencia/GUIA_AMPLIADA.html).** Para seguir un botón hasta Java, usa docs/mantenimiento/RECORRIDOS_REALES.html (consulta docs/mantenimiento/RECORRIDOS_REALES.html). Para identificar funciones de un archivo consulta el índice explicado (consulta docs/mantenimiento/referencia/codigo/README.html).
+
+1. Consulta `docs/mantenimiento/LOCALIZADOR_PESTANAS.html` para encontrar la ruta.
+2. Abre `src/main/resources/static/vistas/<portal>/`. Los HTML del apartado y sus subpáginas son documentos reales.
+3. Para cambios compartidos en cabeceras o estructura, modifica `index.html`; para contenido reutilizado, `pestanas/` y `pestanas/plantillas/`. Para el diseño, consulta `css/`; para filtros, eventos y carga de datos, `js/`.
+4. Los documentos generados se regeneran con `node tools/generar-paginas.cjs` y `node tools/generar-subpaginas.cjs`. No editar solo una copia generada si el cambio debe permanecer tras regenerar.
+5. Para modificar reglas de negocio, consulta el módulo Java correspondiente bajo `src/main/java/sgcc/modulos/`. No cambiar permisos, identificadores o validaciones sin pruebas.
+6. Ejecuta `node --test tests/*.test.cjs`, recarga con Ctrl+F5 y verifica el flujo con datos de prueba.
+
+Los fragmentos HTML pueden contener marcadores `{{sgcc_N}}` y comentarios `SGCC:plantilla` / `SGCC:fin`: forman parte del contrato de renderizado y deben conservarse.
+
+La lista por portal está en Índice de archivos (consulta docs/mantenimiento/referencia/INDICE_ARCHIVOS.html). No ejecutar SQL para una modificación de presentación.
+-->
+</body>
+</html>

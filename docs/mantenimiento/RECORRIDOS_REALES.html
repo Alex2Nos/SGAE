@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/RECORRIDOS_REALES.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Recorridos reales del SGCC
+
+Estos recorridos sirven para encontrar el archivo que debes modificar según lo que haces en el sistema. No son flujos simulados nuevos ni sustituyen las reglas de negocio. Las rutas completas parten de sgcc. Para abreviar: vistas/ y compartido/ están dentro de src/main/resources/static/; las rutas js/, css/ y pestanas/ corresponden al portal del recorrido. Los módulos Java están en src/main/java/sgcc/modulos/.
+
+## Jefatura: Grupos y cupos
+
+1. Documento: `src/main/resources/static/vistas/jefatura/grupos.html`; subpáginas en `grupos/`.
+2. Presentación: `pestanas/grupos/listado.html`, `categoria.html`, `fila.html` y `formulario.html`. Diseño: `css/grupos.css`.
+3. JS: `js/grupos/grupos-lista.js` → `renderGrupos()` consulta `/api/jefe/grupos/clasificados`; para editar llama a `openForm('grupos',id)`. `js/grupos/grupos-horarios.js` maneja la captura semanal.
+4. Java: `ReporteDepartamentoController.grupos()` → `ReporteDepartamentoService.gruposClasificados()`. Las altas y cambios del catálogo se reciben en `JefeDepartamentoController.crear/modificar` → `JefeDepartamentoService` → `JefeDepartamentoRepository`. Las reglas de nombres están en `actividades/AsignacionNombreGrupo.java` y `NombresGrupo.java`.
+5. Prueba: listar, filtrar ambos tipos, abrir un registro y revisar que conserva ID, docente, horario, lugar y estado. No activar ni borrar grupos reales solo para probar.
+
+## Jefatura: Horarios y lugares
+
+- Entrada: `vistas/jefatura/horarios-lugares.html` y subpáginas `horarios-lugares/`.
+- HTML: `pestanas/horarios-lugares/listado.html` y fragmentos compartidos de `pestanas/grupos/`.
+- CSS: `css/horarios-lugares.css` y `css/grupos.css`.
+- JS: `js/horarios-lugares/09-render-horarios-ylugares.js` (`renderHorariosYLugares`, `abrirProgramacion`) y `js/grupos/grupos-horarios.js`.
+- Java: `jefatura/ProgramacionController.java`, `ProgramacionService.java` y `HorarioSemanal.java`; selector geográfico compartido en `compartido/js/mapa-lugar.js`.
+- Precaución: una modificación puntual de una sesión no equivale a cambiar el horario habitual. Conserva los parámetros que distinguen el grupo y alcance.
+
+## Padrón de nuevo ingreso y cuentas
+
+- Entrada: `vistas/jefatura/altas-masivas.html`, `ventana-cuentas.html`; `vistas/administracion/activacion/padron.html`.
+- HTML compartido: las plantillas declaradas por `compartido/js/altas-cuentas.js` (consulta el índice de JS compartido (consulta docs/mantenimiento/referencia/codigo/javascript/compartido.html)).
+- JS: `altas-cuentas.js` analiza el CSV, llama a `/api/autoregistro/gestion/padron/previsualizar` (POST) y `/api/autoregistro/gestion/padron` (POST) al importar el padrón. `/api/altas/gestion/credenciales-cierre` (POST) solicita las credenciales.
+- Java: `autenticacion/AutorregistroController.java` → `AutorregistroService.previsualizarPadron/cargarPadron`; `AltaMasivaController.java` → `CredencialesInscripcionService.lote`. `NuevoIngresoLocalService` se utiliza para el proceso local de nuevo ingreso.
+- Diferencia: previsualizar no es importar; importar el padrón no es generar todas las cuentas. Conserva el flujo previo a la ventana y el expediente. La incorporación de teléfono, nacionalidad e idioma al importador sigue siendo una mejora pendiente, no incluida en esta entrega documental.
+
+## Invitados: actividades, eventos y mapa
+
+- Entrada: `vistas/acceso/page-guest-catalog.html`, `page-guest-events.html`, `page-map.html` y subpáginas.
+- JS: `vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js` → `loginAsGuest()` solicita `/api/oferta-publica` y `/api/eventos-publicos`. `13-handle-user-form-submit.js` contiene las funciones del catálogo, `14-open-gallery.js` contiene `getVisibleMapItems()` y el mapa.
+- Java: `actividades/OfertaGestionController.publico/eventosPublicos` → `OfertaGestionService.catalogoPublico/eventosPublicos`.
+- Precaución: no volver a agregar datos de ejemplo como si fueran publicados. Si faltan actividades en un mapa, revisa la publicación, estado y ubicación del grupo, además de la respuesta real.
+
+## Estudiante: expediente, oferta, inscripción y constancias
+
+- Entrada: `vistas/alumno/oferta.html`, `inscripciones.html`, `mis-datos.html`, `historial.html`, `constancias.html`, `creditos.html`.
+- JS: `alumno.js` → `cargarDatos` y `renderSection`; `secciones/02-render-oferta.js` → `renderOferta/renderInscripciones`; `expediente.js`, `mis-datos.js`, `creditos.js` según el apartado.
+- Java: `alumnos/PortalAlumnoController.java` y `PortalAlumnoService.java`; `inscripciones/InscripcionController.java` y `InscripcionService.java` para `/api/mis-inscripciones`; `creditos/CreditoService.java` para reglas y consultas de crédito.
+- Precaución: la identidad debe obtenerse de la sesión y no de una matrícula arbitraria que el navegador envíe. No uses una cuenta de alumno para modificar expedientes de otras personas.
+
+## Docente: asistencia, rúbrica y calificaciones
+
+- Entrada: `vistas/docente/alumnos.html` y demás pestañas del portal; ver el localizador de páginas (consulta docs/mantenimiento/LOCALIZADOR_PESTANAS.html).
+- JS: `js/maestro.js` carga grupo y coordina pestañas. `js/pestanas/asistencia.js` → `renderAsistencia/guardar`. El guardado envía POST a `/api/maestro/grupos/{idGrupo}/asistencias` (el auxiliar de `js/comun.js` antepone `/api`). `rubrica.js`, `evaluables.js`, `calificaciones.js` separan otras operaciones.
+- Java: `maestros/MaestroController.java` y `MaestroService.java`; auxiliares `AsistenciaAcademica` y `RubricaEntrada`.
+- Precaución: verifica grupo asignado, fechas y plazos de captura. Guardar asistencia no es lo mismo que publicar una calificación.
+
+## Secretaría: padrón, listas, validación y constancias
+
+- Entrada: `vistas/secretaria/padron.html`, `listas.html`, `constancias.html` y subpáginas.
+- JS: `secretaria.js` → `secApi` añade el prefijo `/api`; `secciones/03-sec-generate.js` → `secGenerate`, `secLoadGroup`, `secValidate`, `secRenderPadron`; `secciones/04-sec-fila-estudiante.js` → `secStudentDialog/secSaveStudent`.
+- Java: `secretaria/SecretariaController.java` y `SecretariaService.java`; `constancias/ConstanciaHistoricaController.java` para emitir constancias históricas. Ejemplo de solicitud: POST `/api/secretaria/generar-constancia/{id}`.
+- Precaución: no emitir constancias reales como prueba. Comprueba elegibilidad, permisos y resultado de la validación antes de confirmar.
+
+## Administración: usuarios, roles y servicios
+
+- Entrada: `vistas/administracion/usuarios.html`, `usuarios/registrar.html`, `usuarios/editar-rol.html`, `activacion.html`, `permisos.html`, `servicios.html`.
+- JS: `admin.js` contiene API y navegación; `secciones/02-render-users.js` → `renderUsers` consulta `/api/admin/usuarios` y `/api/admin/roles`; `03-open-user-form.js` y `04-open-relevo-form.js` manejan formularios y acciones.
+- Java: `administracion/AdministracionController.java`, `AdministracionService.java`, `AdministracionRepository.java`, `PermisosServicio.java`. Los interceptores en `comun/seguridad/` protegen peticiones.
+- Precaución: cambiar un rol no debe conceder más permisos de los previstos. No pruebes el bloqueo o eliminación sobre la única cuenta administrativa disponible.
+
+## Inventario (reservado)
+
+El módulo permanece conservado aunque su habilitación predeterminada es falsa. Consulta `InventarioModulo.java`, `application.properties`, `docs/UI13_21_INVENTARIO.md` y los módulos `inventario/`. No retires su código por no verlo en el menú; no lo actives por cambiar comentarios.
+
+## Rutas y consultas adicionales
+
+En el índice por módulo se enumeran las funciones y los segmentos detectados, incluidos los auxiliares pequeños. La siguiente lista de rutas Java (consulta docs/mantenimiento/RUTAS_API.html) ayuda a localizar los métodos que reciben peticiones HTTP. No presupone que todas las rutas estén habilitadas para tu usuario ni que cada una sea consumida por el frontend actual.
+-->
+</body>
+</html>

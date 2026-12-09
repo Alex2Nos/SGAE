@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/otros/sql.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Otros · Sql
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `00_DIAGNOSTICO_PREVIO_SOLO_LECTURA.sql`
+
+**Archivo:** database/00_DIAGNOSTICO_PREVIO_SOLO_LECTURA.sql [database/00_DIAGNOSTICO_PREVIO_SOLO_LECTURA.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.estudiante`, `dbo.lugar`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `05_SEDES_EXTERNAS_V20_9_PRERREQUISITO.sql`
+
+**Archivo:** database/05_SEDES_EXTERNAS_V20_9_PRERREQUISITO.sql [database/05_SEDES_EXTERNAS_V20_9_PRERREQUISITO.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `CREATE TABLE`, `SELECT`, `ALTER TABLE`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.lugar`, `dbo.inventario_detalle`, `dbo.sgcc_plantel_destino`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `06_ALTAS_MASIVAS_Y_ACTIVACION_V20_12.sql`
+
+**Archivo:** database/06_ALTAS_MASIVAS_Y_ACTIVACION_V20_12.sql [database/06_ALTAS_MASIVAS_Y_ACTIVACION_V20_12.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `CREATE TABLE`, `SELECT`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.estudiante`, `dbo.usuario`, `dbo.rol`, `dbo.auditoria`, `dbo.sgcc_ventana_activacion`, `dbo.sgcc_codigo_activacion`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `07_AUTOREGISTRO_CORREO_V20_13.sql`
+
+**Archivo:** database/07_AUTOREGISTRO_CORREO_V20_13.sql [database/07_AUTOREGISTRO_CORREO_V20_13.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `CREATE TABLE`, `COMMIT`, `ROLLBACK`, `SELECT`.
+**Tablas citadas (muestra):** `dbo.sgcc_ventana_activacion`, `dbo.sgcc_padron_aspirante`, `dbo.usuario`, `dbo.estudiante`, `dbo.turno`, `dbo.periodo`, `dbo.sgcc_autoregistro_codigo`, `dbo.sgcc_autoregistro_limite_ip`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `09_TRANSICION_MATRICULA_NOCONTROL_V20_15.sql`
+
+**Archivo:** database/09_TRANSICION_MATRICULA_NOCONTROL_V20_15.sql [database/09_TRANSICION_MATRICULA_NOCONTROL_V20_15.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `ALTER TABLE`, `CREATE TABLE`, `COMMIT`, `ROLLBACK`, `SELECT`.
+**Tablas citadas (muestra):** `dbo.sgcc_padron_aspirante`, `dbo.sgcc_ventana_activacion`, `dbo.usuario`, `dbo.estudiante`, `dbo.sgcc_asignacion_no_control`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `10_AUTORREGISTRO_SIN_PADRON_V20_20.sql`
+
+**Archivo:** database/10_AUTORREGISTRO_SIN_PADRON_V20_20.sql [database/10_AUTORREGISTRO_SIN_PADRON_V20_20.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `CREATE TABLE`, `COMMIT`, `ROLLBACK`, `SELECT`.
+**Tablas citadas (muestra):** `dbo.sgcc_ventana_activacion`, `dbo.sgcc_autoregistro_limite_ip`, `dbo.sgcc_asignacion_no_control`, `dbo.estudiante`, `dbo.usuario`, `dbo.sgcc_autoregistro_libre`, `dbo.sgcc_asignacion_no_control_libre`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `11_LUGARES_EXTERNOS_V20_26.sql`
+
+**Archivo:** database/11_LUGARES_EXTERNOS_V20_26.sql [database/11_LUGARES_EXTERNOS_V20_26.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `CREATE TABLE`, `ALTER TABLE`, `SELECT`, `INSERT INTO`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.sgcc_plantel_destino`, `dbo.lugar`, `dbo.sgcc_directorio_tecnm_2026`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `12_DIAGNOSTICO_SOLO_LECTURA_V20_27.sql`
+
+**Archivo:** database/12_DIAGNOSTICO_SOLO_LECTURA_V20_27.sql [database/12_DIAGNOSTICO_SOLO_LECTURA_V20_27.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `UPDATE`, `SELECT`.
+**Tablas citadas (muestra):** `dbo.estudiante`, `dbo.sgcc_plantel_destino`, `dbo.lugar`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `13_INCLUSION_MOVILIDAD_V20_28.sql`
+
+**Archivo:** database/13_INCLUSION_MOVILIDAD_V20_28.sql [database/13_INCLUSION_MOVILIDAD_V20_28.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`, `BEGIN TRANSACTION`, `ALTER TABLE`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.estudiante`, `dbo.genero_catalogo`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `14_CONSULTAR_GENEROS_SOLO_LECTURA_V20_28_1.sql`
+
+**Archivo:** database/14_CONSULTAR_GENEROS_SOLO_LECTURA_V20_28_1.sql [database/14_CONSULTAR_GENEROS_SOLO_LECTURA_V20_28_1.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.genero_catalogo`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `15_INVITACIONES_Y_TELEFONO_VERIFICADO_V20_28_3.sql`
+
+**Archivo:** database/15_INVITACIONES_Y_TELEFONO_VERIFICADO_V20_28_3.sql [database/15_INVITACIONES_Y_TELEFONO_VERIFICADO_V20_28_3.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `CREATE TABLE`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.sgcc_invitacion_excepcional`, `dbo.estudiante`, `dbo.usuario`, `dbo.sgcc_telefono_pendiente`, `dbo.sgcc_telefono_verificado`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `16_AUTOREGISTRO_ORDINARIO_DOBLE_VERIFICACION_V20_28_4.sql`
+
+**Archivo:** database/16_AUTOREGISTRO_ORDINARIO_DOBLE_VERIFICACION_V20_28_4.sql [database/16_AUTOREGISTRO_ORDINARIO_DOBLE_VERIFICACION_V20_28_4.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `ALTER TABLE`, `SELECT`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.sgcc_autoregistro_libre`, `dbo.sgcc_telefono_verificado`, `dbo.estudiante`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `17_DIAGNOSTICO_ALTA_ESTUDIANTE_SOLO_LECTURA.sql`
+
+**Archivo:** database/17_DIAGNOSTICO_ALTA_ESTUDIANTE_SOLO_LECTURA.sql [database/17_DIAGNOSTICO_ALTA_ESTUDIANTE_SOLO_LECTURA.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.estudiante`, `dbo.usuario`, `dbo.sgcc_invitacion_excepcional`, `dbo.auditoria`, `dbo.rol`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `18_DIAGNOSTICO_INTEGRAL_SOLO_LECTURA.sql`
+
+**Archivo:** database/18_DIAGNOSTICO_INTEGRAL_SOLO_LECTURA.sql [database/18_DIAGNOSTICO_INTEGRAL_SOLO_LECTURA.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.estudiante`, `dbo.rol`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `19_PADRON_CONTINUIDAD_CREDITOS_V20_29.sql`
+
+**Archivo:** database/19_PADRON_CONTINUIDAD_CREDITOS_V20_29.sql [database/19_PADRON_CONTINUIDAD_CREDITOS_V20_29.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `SELECT`, `CREATE TABLE`, `CREATE OR ALTER`, `UPDATE`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.sgcc_padron_aspirante`, `dbo.sgcc_autoregistro_codigo`, `dbo.sgcc_autoregistro_limite_ip`, `dbo.sgcc_revision_constancia_historica`, `dbo.sgcc_ventana_activacion`, `dbo.sgcc_codigo_activacion`, `dbo.sgcc_usuario_recuperacion`, `dbo.asistencia`, `dbo.calificacion_tarea`, `dbo.evaluacion_departamento`, `dbo.estudiante`, `dbo.inscripcion`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `20_DIAGNOSTICO_CREDITOS_V20_29.sql`
+
+**Archivo:** database/20_DIAGNOSTICO_CREDITOS_V20_29.sql [database/20_DIAGNOSTICO_CREDITOS_V20_29.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.inscripcion`, `dbo.sgcc_padron_aspirante`, `dbo.sgcc_autoregistro_codigo`, `dbo.sgcc_credito_extraescolar`, `dbo.sgcc_credito_evidencia`, `dbo.grupo`, `dbo.calificacion`, `dbo.sgcc_notificacion`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `21_VERIFICACION_ENTREGA_SOLO_LECTURA.sql`
+
+**Archivo:** database/21_VERIFICACION_ENTREGA_SOLO_LECTURA.sql [database/21_VERIFICACION_ENTREGA_SOLO_LECTURA.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.inscripcion`, `dbo.periodo`, `dbo.grupo`, `dbo.calificacion`, `dbo.sgcc_credito_extraescolar`, `dbo.sgcc_credito_evidencia`, `dbo.sgcc_regla_credito`, `dbo.sgcc_ventana_activacion`, `dbo.sgcc_notificacion`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `22_INTEGRIDAD_ACADEMICA_V20_30.sql`
+
+**Archivo:** database/22_INTEGRIDAD_ACADEMICA_V20_30.sql [database/22_INTEGRIDAD_ACADEMICA_V20_30.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `ALTER TABLE`, `CREATE OR ALTER`, `UPDATE`, `SELECT`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.sgcc_credito_evidencia`, `dbo.validacion_departamento`, `dbo.sgcc_invitacion_excepcional`, `dbo.evaluacion_departamento`, `dbo.calificacion_tarea`, `dbo.asistencia`, `dbo.inscripcion`, `dbo.TR_sgcc_validado_calificacion_v30`, `dbo.calificacion`, `dbo.TR_sgcc_validado_tarea_v30`, `dbo.TR_sgcc_validado_asistencia_v30`, `dbo.TR_sgcc_validado_evaluacion_v30`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `23_DIAGNOSTICO_V20_30_SOLO_LECTURA.sql`
+
+**Archivo:** database/23_DIAGNOSTICO_V20_30_SOLO_LECTURA.sql [database/23_DIAGNOSTICO_V20_30_SOLO_LECTURA.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.inscripcion`, `dbo.calificacion`, `dbo.asistencia`, `dbo.calificacion_tarea`, `dbo.sgcc_notificacion`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `24_SGCC_DB_V20_30_6_ACTUALIZACION.sql`
+
+**Archivo:** database/24_SGCC_DB_V20_30_6_ACTUALIZACION.sql [database/24_SGCC_DB_V20_30_6_ACTUALIZACION.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `SELECT`, `CREATE TABLE`, `CREATE OR ALTER`, `UPDATE`, `COMMIT`, `ALTER TABLE`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.sgcc_padron_aspirante`, `dbo.sgcc_autoregistro_codigo`, `dbo.sgcc_autoregistro_limite_ip`, `dbo.sgcc_revision_constancia_historica`, `dbo.sgcc_ventana_activacion`, `dbo.sgcc_codigo_activacion`, `dbo.sgcc_usuario_recuperacion`, `dbo.asistencia`, `dbo.calificacion_tarea`, `dbo.evaluacion_departamento`, `dbo.estudiante`, `dbo.inscripcion`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `25_SGCC_DB_V20_30_7_ACTUALIZACION.sql`
+
+**Archivo:** database/25_SGCC_DB_V20_30_7_ACTUALIZACION.sql [database/25_SGCC_DB_V20_30_7_ACTUALIZACION.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`, `BEGIN TRANSACTION`, `CREATE TABLE`, `CREATE OR ALTER`, `UPDATE`, `COMMIT`, `ALTER TABLE`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.sgcc_padron_aspirante`, `dbo.sgcc_autoregistro_codigo`, `dbo.sgcc_autoregistro_limite_ip`, `dbo.sgcc_revision_constancia_historica`, `dbo.sgcc_ventana_activacion`, `dbo.sgcc_codigo_activacion`, `dbo.sgcc_usuario_recuperacion`, `dbo.asistencia`, `dbo.calificacion_tarea`, `dbo.evaluacion_departamento`, `dbo.estudiante`, `dbo.inscripcion`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `26_DIAGNOSTICO_V20_30_7_SOLO_LECTURA.sql`
+
+**Archivo:** database/26_DIAGNOSTICO_V20_30_7_SOLO_LECTURA.sql [database/26_DIAGNOSTICO_V20_30_7_SOLO_LECTURA.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.inscripcion`, `dbo.grupo`, `dbo.inventario_solicitud_prestamo`, `dbo.calificacion`, `dbo.asistencia`, `dbo.sgcc_credito_extraescolar`, `dbo.sgcc_credito_evidencia`, `dbo.estudiante`, `dbo.sgcc_usuario_recuperacion`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `27_SGCC_DB_V20_30_8_ACTUALIZACION.sql`
+
+**Archivo:** database/27_SGCC_DB_V20_30_8_ACTUALIZACION.sql [database/27_SGCC_DB_V20_30_8_ACTUALIZACION.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`, `BEGIN TRANSACTION`, `CREATE TABLE`, `CREATE OR ALTER`, `UPDATE`, `COMMIT`, `ALTER TABLE`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.sgcc_padron_aspirante`, `dbo.sgcc_autoregistro_codigo`, `dbo.sgcc_autoregistro_limite_ip`, `dbo.sgcc_revision_constancia_historica`, `dbo.sgcc_ventana_activacion`, `dbo.sgcc_codigo_activacion`, `dbo.sgcc_usuario_recuperacion`, `dbo.asistencia`, `dbo.calificacion_tarea`, `dbo.evaluacion_departamento`, `dbo.estudiante`, `dbo.inscripcion`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `28_DIAGNOSTICO_V20_30_8_SOLO_LECTURA.sql`
+
+**Archivo:** database/28_DIAGNOSTICO_V20_30_8_SOLO_LECTURA.sql [database/28_DIAGNOSTICO_V20_30_8_SOLO_LECTURA.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.inscripcion`, `dbo.grupo`, `dbo.inventario_solicitud_prestamo`, `dbo.calificacion`, `dbo.asistencia`, `dbo.sgcc_credito_extraescolar`, `dbo.sgcc_credito_evidencia`, `dbo.estudiante`, `dbo.sgcc_usuario_recuperacion`, `dbo.validacion_departamento`, `dbo.usuario`, `dbo.sgcc_asignacion_no_control`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `29_SGCC_DB_V20_30_9_ACTUALIZACION.sql`
+
+**Archivo:** database/29_SGCC_DB_V20_30_9_ACTUALIZACION.sql [database/29_SGCC_DB_V20_30_9_ACTUALIZACION.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`, `BEGIN TRANSACTION`, `CREATE TABLE`, `CREATE OR ALTER`, `UPDATE`, `COMMIT`, `ALTER TABLE`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.sgcc_padron_aspirante`, `dbo.sgcc_autoregistro_codigo`, `dbo.sgcc_autoregistro_limite_ip`, `dbo.sgcc_revision_constancia_historica`, `dbo.sgcc_ventana_activacion`, `dbo.sgcc_codigo_activacion`, `dbo.sgcc_usuario_recuperacion`, `dbo.asistencia`, `dbo.calificacion_tarea`, `dbo.evaluacion_departamento`, `dbo.estudiante`, `dbo.inscripcion`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `30_DIAGNOSTICO_V20_30_9_SOLO_LECTURA.sql`
+
+**Archivo:** database/30_DIAGNOSTICO_V20_30_9_SOLO_LECTURA.sql [database/30_DIAGNOSTICO_V20_30_9_SOLO_LECTURA.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.inscripcion`, `dbo.grupo`, `dbo.inventario_solicitud_prestamo`, `dbo.calificacion`, `dbo.asistencia`, `dbo.sgcc_credito_extraescolar`, `dbo.sgcc_credito_evidencia`, `dbo.estudiante`, `dbo.sgcc_usuario_recuperacion`, `dbo.validacion_departamento`, `dbo.usuario`, `dbo.sgcc_asignacion_no_control`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `31_SGCC_DB_V20_30_10_ACTUALIZACION.sql`
+
+**Archivo:** database/31_SGCC_DB_V20_30_10_ACTUALIZACION.sql [database/31_SGCC_DB_V20_30_10_ACTUALIZACION.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`, `BEGIN TRANSACTION`, `CREATE TABLE`, `CREATE OR ALTER`, `UPDATE`, `COMMIT`, `ALTER TABLE`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.sgcc_padron_aspirante`, `dbo.sgcc_autoregistro_codigo`, `dbo.sgcc_autoregistro_limite_ip`, `dbo.sgcc_revision_constancia_historica`, `dbo.sgcc_ventana_activacion`, `dbo.sgcc_codigo_activacion`, `dbo.sgcc_usuario_recuperacion`, `dbo.asistencia`, `dbo.calificacion_tarea`, `dbo.evaluacion_departamento`, `dbo.estudiante`, `dbo.inscripcion`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `32_DIAGNOSTICO_V20_30_10_SOLO_LECTURA.sql`
+
+**Archivo:** database/32_DIAGNOSTICO_V20_30_10_SOLO_LECTURA.sql [database/32_DIAGNOSTICO_V20_30_10_SOLO_LECTURA.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.inscripcion`, `dbo.grupo`, `dbo.inventario_solicitud_prestamo`, `dbo.calificacion`, `dbo.asistencia`, `dbo.sgcc_credito_extraescolar`, `dbo.sgcc_credito_evidencia`, `dbo.estudiante`, `dbo.sgcc_usuario_recuperacion`, `dbo.validacion_departamento`, `dbo.usuario`, `dbo.sgcc_asignacion_no_control`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `33_SGCC_DB_V20_30_11_ACTUALIZACION.sql`
+
+**Archivo:** database/33_SGCC_DB_V20_30_11_ACTUALIZACION.sql [database/33_SGCC_DB_V20_30_11_ACTUALIZACION.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`, `BEGIN TRANSACTION`, `CREATE TABLE`, `CREATE OR ALTER`, `UPDATE`, `COMMIT`, `ALTER TABLE`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.sgcc_padron_aspirante`, `dbo.sgcc_autoregistro_codigo`, `dbo.sgcc_autoregistro_limite_ip`, `dbo.sgcc_revision_constancia_historica`, `dbo.sgcc_ventana_activacion`, `dbo.sgcc_codigo_activacion`, `dbo.sgcc_usuario_recuperacion`, `dbo.asistencia`, `dbo.calificacion_tarea`, `dbo.evaluacion_departamento`, `dbo.estudiante`, `dbo.inscripcion`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `34_DIAGNOSTICO_V20_30_11_SOLO_LECTURA.sql`
+
+**Archivo:** database/34_DIAGNOSTICO_V20_30_11_SOLO_LECTURA.sql [database/34_DIAGNOSTICO_V20_30_11_SOLO_LECTURA.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.inscripcion`, `dbo.grupo`, `dbo.inventario_solicitud_prestamo`, `dbo.calificacion`, `dbo.asistencia`, `dbo.sgcc_credito_extraescolar`, `dbo.sgcc_credito_evidencia`, `dbo.estudiante`, `dbo.sgcc_usuario_recuperacion`, `dbo.validacion_departamento`, `dbo.usuario`, `dbo.sgcc_asignacion_no_control`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `35_VERIFICACION_V20_30_11_SOLO_LECTURA.sql`
+
+**Archivo:** database/35_VERIFICACION_V20_30_11_SOLO_LECTURA.sql [database/35_VERIFICACION_V20_30_11_SOLO_LECTURA.sql]
+
+Script SQL de diagnóstico o verificación. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `SELECT`.
+**Tablas citadas (muestra):** `dbo.inscripcion`, `dbo.grupo`, `dbo.validacion_departamento`, `dbo.sgcc_telefono_pendiente`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `36_SGCC_DB_V20_30_13_ACTUALIZACION_UNICA.sql`
+
+**Archivo:** database/36_SGCC_DB_V20_30_13_ACTUALIZACION_UNICA.sql [database/36_SGCC_DB_V20_30_13_ACTUALIZACION_UNICA.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `ALTER TABLE`, `CREATE OR ALTER`, `UPDATE`, `SELECT`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.TR_sgcc_identidad_inscripcion_v20311`, `dbo.sgcc_credito_evidencia`, `dbo.sgcc_padron_aspirante`, `dbo.sgcc_ventana_activacion`, `dbo.grupo`, `dbo.inscripcion`, `dbo.estudiante`, `dbo.periodo`, `dbo.usuario`, `dbo.rol`, `dbo.empleado`, `dbo.TR_sgcc_cupos_liberados_v20313`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `37_SGCC_DB_V20_30_13_UI3_REGULARIZAR_ADMISION.sql`
+
+**Archivo:** database/37_SGCC_DB_V20_30_13_UI3_REGULARIZAR_ADMISION.sql [database/37_SGCC_DB_V20_30_13_UI3_REGULARIZAR_ADMISION.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `SELECT`, `UPDATE`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.periodo`, `dbo.inscripcion`, `dbo.estudiante`, `dbo.grupo`, `dbo.sgcc_padron_aspirante`, `dbo.usuario`, `dbo.validacion_departamento`, `dbo.sgcc_credito_evidencia`, `dbo.calificacion`, `dbo.asistencia`, `dbo.auditoria`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `38_SGCC_DB_V20_30_13_UI4_PERIODOS.sql`
+
+**Archivo:** database/38_SGCC_DB_V20_30_13_UI4_PERIODOS.sql [database/38_SGCC_DB_V20_30_13_UI4_PERIODOS.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `ALTER TABLE`, `SELECT`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.periodo`, `dbo.grupo`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `39_SGCC_DB_V20_30_13_UI5_PROGRAMACION.sql`
+
+**Archivo:** database/39_SGCC_DB_V20_30_13_UI5_PROGRAMACION.sql [database/39_SGCC_DB_V20_30_13_UI5_PROGRAMACION.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `ALTER TABLE`, `SELECT`, `CREATE TABLE`, `CREATE OR ALTER`, `UPDATE`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.periodo`, `dbo.grupo`, `dbo.sgcc_ajuste_sesion`, `dbo.lugar`, `dbo.usuario`, `dbo.sgcc_sesion_vigente`, `dbo.sgcc_aviso_horario`, `dbo.estudiante`, `dbo.sgcc_aviso_horario_docente`, `dbo.empleado`, `dbo.TR_sgcc_asistencia_sesion_ui5`, `dbo.asistencia`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `41_SGCC_BD_UI13_14_CREDITOS_CATALOGO.sql`
+
+**Archivo:** database/41_SGCC_BD_UI13_14_CREDITOS_CATALOGO.sql [database/41_SGCC_BD_UI13_14_CREDITOS_CATALOGO.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `INSERT INTO`, `SELECT`, `UPDATE`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.actividad`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `42_SGCC_BD_UI13_24_SESIONES_CONJUNTAS.sql`
+
+**Archivo:** database/42_SGCC_BD_UI13_24_SESIONES_CONJUNTAS.sql [database/42_SGCC_BD_UI13_24_SESIONES_CONJUNTAS.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `ALTER TABLE`, `CREATE OR ALTER`, `UPDATE`, `SELECT`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.grupo`, `dbo.TR_sgcc_sesion_conjunta_ui1324`, `dbo.periodo`, `dbo.actividad`, `dbo.categoria_actividad`, `dbo.lugar`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `43_SGCC_BD_UI13_25_NOMBRES_POR_TIPO.sql`
+
+**Archivo:** database/43_SGCC_BD_UI13_25_NOMBRES_POR_TIPO.sql [database/43_SGCC_BD_UI13_25_NOMBRES_POR_TIPO.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `SELECT`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.grupo`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `44_REGISTRAR_SELECTIVOS_UI13_25.sql`
+
+**Archivo:** database/44_REGISTRAR_SELECTIVOS_UI13_25.sql [database/44_REGISTRAR_SELECTIVOS_UI13_25.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `SELECT`, `UPDATE`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.grupo`, `dbo.periodo`, `dbo.TR_sgcc_sesion_conjunta_ui1324`, `dbo.actividad`, `dbo.empleado`, `dbo.usuario`, `dbo.rol`, `dbo.lugar`, `dbo.turno`, `dbo.dia_semana`, `dbo.horarioGrupo`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `45_RENUMERAR_SELECTIVOS_PREVIOS_UI13_25.sql`
+
+**Archivo:** database/45_RENUMERAR_SELECTIVOS_PREVIOS_UI13_25.sql [database/45_RENUMERAR_SELECTIVOS_PREVIOS_UI13_25.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `SELECT`, `UPDATE`, `COMMIT`, `ROLLBACK`.
+**Tablas citadas (muestra):** `dbo.grupo`, `dbo.periodo`, `dbo.inscripcion`, `dbo.actividad`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+
+### `SGCC_BD_UI11_INSTALACION_COMPLETA.sql`
+
+**Archivo:** database/SGCC_BD_UI11_INSTALACION_COMPLETA.sql [database/SGCC_BD_UI11_INSTALACION_COMPLETA.sql]
+
+Script SQL de instalación, migración o diagnóstico. Revisar database/README.md y confirmar el entorno antes de ejecutarlo.
+
+**Instrucciones detectadas (no implica que todas se ejecuten):** `BEGIN TRANSACTION`, `CREATE TABLE`, `ALTER TABLE`, `SELECT`, `COMMIT`, `ROLLBACK`, `INSERT INTO`, `CREATE OR ALTER`, `UPDATE`.
+**Tablas citadas (muestra):** `dbo.rol`, `dbo.carrera`, `dbo.categoria_actividad`, `dbo.estado_articulo`, `dbo.estado_estudiante`, `dbo.genero_catalogo`, `dbo.turno`, `dbo.tipo_articulo`, `dbo.tipo_incidencia`, `dbo.causa_abandono`, `dbo.actividad_extraescolar`, `dbo.estudiante`.
+**Precaución:** leer todas las instrucciones, respaldar y ejecutar solo en una copia de pruebas si se desconoce su efecto.
+
+---
+-->
+</body>
+</html>

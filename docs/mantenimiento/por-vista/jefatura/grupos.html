@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.42 | MANUAL INTERNO PARA PRINCIPIANTES
+Abrir como código en VS Code. No publicar en static/.
+Todas las rutas parten de la carpeta sgcc.
+
+JEFATURA | SGCC · Grupos y cupos
+
+1. ¿DÓNDE ESTÁ ESTA PANTALLA?
+   src/main/resources/static/vistas/jefatura/grupos.html
+   URL: /vistas/jefatura/grupos.html
+   Esta es la entrada HTML. Puede cargar datos y plantillas con JavaScript.
+   No necesariamente contiene todo el texto que ves en el navegador.
+
+2. ¿QUÉ ARCHIVOS ABRO PRIMERO?
+HTML: estructura, texto, campos y tablas. Busca el texto visible con Ctrl+F.
+  src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html
+  src/main/resources/static/vistas/jefatura/pestanas/grupos/fila.html
+  src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html
+  src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/05-render-resource.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html
+  src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html
+
+CSS: apariencia. Empieza por css/grupos.css; los otros estilos son del portal y pueden compartirse.
+  src/main/resources/static/vistas/jefatura/css/actividades.css
+  src/main/resources/static/vistas/jefatura/css/base-jefatura.css
+  src/main/resources/static/vistas/jefatura/css/grupos.css
+  src/main/resources/static/vistas/jefatura/css/horarios-lugares.css
+  src/main/resources/static/vistas/jefatura/css/personalizacion.css
+  src/main/resources/static/vistas/jefatura/css/reportes.css
+  src/main/resources/static/vistas/jefatura/css/vistas.css
+   Estilos comunes: src/main/resources/static/compartido/css/ (afectan otros portales).
+
+JAVASCRIPT: botones, filtros y comunicación con el servidor.
+  src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js
+  src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js
+  src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js
+  src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js
+   Punto de entrada indicado por el código: renderGrupos
+   Orquestador: src/main/resources/static/vistas/jefatura/js/jefe.js
+
+3. SUBPÁGINAS DE ESTE APARTADO
+  SGCC · Académica
+    src/main/resources/static/vistas/jefatura/grupos/academicas.html
+  SGCC · Cívica
+    src/main/resources/static/vistas/jefatura/grupos/civicas.html
+  SGCC · Cultural
+    src/main/resources/static/vistas/jefatura/grupos/culturales.html
+  SGCC · Administrar cupos
+    src/main/resources/static/vistas/jefatura/grupos/cupos.html
+  SGCC · Deportiva
+    src/main/resources/static/vistas/jefatura/grupos/deportivas.html
+  SGCC · Editar · grupos
+    src/main/resources/static/vistas/jefatura/grupos/editar.html
+  SGCC · Estudiantes inscritos
+    src/main/resources/static/vistas/jefatura/grupos/estudiantes.html
+  SGCC · Extraescolar · Académica
+    src/main/resources/static/vistas/jefatura/grupos/extraescolares-academicas.html
+  SGCC · Extraescolar · Cívica
+    src/main/resources/static/vistas/jefatura/grupos/extraescolares-civicas.html
+  SGCC · Extraescolar · Cultural
+    src/main/resources/static/vistas/jefatura/grupos/extraescolares-culturales.html
+  SGCC · Extraescolar · Deportiva
+    src/main/resources/static/vistas/jefatura/grupos/extraescolares-deportivas.html
+  SGCC · Extraescolar · Otra categoría
+    src/main/resources/static/vistas/jefatura/grupos/extraescolares-otra-categoria.html
+  SGCC · Extraescolar
+    src/main/resources/static/vistas/jefatura/grupos/extraescolares.html
+  SGCC · Historial de inscripciones
+    src/main/resources/static/vistas/jefatura/grupos/historial.html
+  SGCC · Inscripciones del periodo
+    src/main/resources/static/vistas/jefatura/grupos/inscripciones-periodo.html
+  SGCC · Otra categoría
+    src/main/resources/static/vistas/jefatura/grupos/otra-categoria.html
+  SGCC · Otro tipo · Académica
+    src/main/resources/static/vistas/jefatura/grupos/otro-tipo-academicas.html
+  SGCC · Otro tipo · Cívica
+    src/main/resources/static/vistas/jefatura/grupos/otro-tipo-civicas.html
+  SGCC · Otro tipo · Cultural
+    src/main/resources/static/vistas/jefatura/grupos/otro-tipo-culturales.html
+  SGCC · Otro tipo · Deportiva
+    src/main/resources/static/vistas/jefatura/grupos/otro-tipo-deportivas.html
+  SGCC · Otro tipo · Otra categoría
+    src/main/resources/static/vistas/jefatura/grupos/otro-tipo-otra-categoria.html
+  SGCC · Otro tipo
+    src/main/resources/static/vistas/jefatura/grupos/otro-tipo.html
+  SGCC · Registrar · grupos
+    src/main/resources/static/vistas/jefatura/grupos/registrar.html
+  SGCC · Selectivo · Académica
+    src/main/resources/static/vistas/jefatura/grupos/selectivos-academicas.html
+  SGCC · Selectivo · Cívica
+    src/main/resources/static/vistas/jefatura/grupos/selectivos-civicas.html
+  SGCC · Selectivo · Cultural
+    src/main/resources/static/vistas/jefatura/grupos/selectivos-culturales.html
+  SGCC · Selectivo · Deportiva
+    src/main/resources/static/vistas/jefatura/grupos/selectivos-deportivas.html
+  SGCC · Selectivo · Otra categoría
+    src/main/resources/static/vistas/jefatura/grupos/selectivos-otra-categoria.html
+  SGCC · Selectivo
+    src/main/resources/static/vistas/jefatura/grupos/selectivos.html
+
+EJEMPLO REAL PARA EMPEZAR (solo texto, no modifica datos)
+   Archivo: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html
+   Busca con Ctrl+F: id="grupos-buscar"
+   Cambia únicamente el texto de placeholder; no cambies el id.
+
+4. CÓMO HACER UN CAMBIO SENCILLO
+   a) Abre la pantalla y copia un texto visible. En VS Code usa Ctrl+Shift+F.
+      Limita la búsqueda a src/main/resources/static/vistas/jefatura.
+   b) Si lo encuentras en HTML, cambia solo la etiqueta o el placeholder.
+      id es el nombre interno, class aplica estilos, name identifica el campo.
+      No cambies esos identificadores ni los espacios de plantillas ({{...}}).
+   c) Para cambiar un color usa F12 > Inspeccionar, identifica la clase y
+      busca esa clase en los CSS anteriores. Cambia una sola propiedad.
+   d) Para un botón: busca el texto, onclick, addEventListener o button(.
+      Identifica la función que llama. Si solo renombras el botón, conserva
+      la llamada. Para entender qué guarda, sigue la petición API en F12 > Red.
+   e) Guarda con Ctrl+S, recarga con Ctrl+F5 y revisa el resultado.
+
+5. SI NECESITAS ENTENDER LA OPERACIÓN JAVA
+   Java recibe la solicitud, comprueba la sesión y las reglas, y accede a SQL.
+   Archivos candidatos por módulo (no todos los métodos pertenecen a esta pantalla):
+  src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java
+  src/main/java/sgcc/modulos/jefatura/JefeDepartamentoService.java
+  src/main/java/sgcc/modulos/jefatura/ProgramacionController.java
+  src/main/java/sgcc/modulos/jefatura/ProgramacionService.java
+   Confirma el método correcto: copia la ruta de F12 > Red, consulta
+   docs/mantenimiento/RUTAS_API.html y busca @GetMapping o @PostMapping.
+   No cambies SQL para arreglar un color o el nombre visible de un botón.
+
+   Funciones existentes encontradas en los JS listados (muestra):
+  05-render-resource.js: etiqueta, columns, enriquecer, nombresTurno, leyendasTabla, renderResource, iniciarPaginacionEstudiantes, cargar, mostrarControles, renderGroupStudents, renderInscripcionesDelPeriodo
+  08-open-form.js: normalizarTelefonos, atributosCampo, openForm, actualizarNombres
+  grupos-horarios.js: interpretar, opcionesLegadas, html, cargar, inhabilitarFin, totalHoras, actualizarAviso, montar, valor, tipoGrupo
+  grupos-lista.js: renderGrupos, cambiarEstadoOBorrarGrupo
+
+   Rutas literales /api/ encontradas (pueden corresponder a otras acciones del mismo archivo):
+  /api/jefe/carreras
+  /api/jefe/datos/
+  /api/jefe/datos/${key}/${id}
+  /api/jefe/datos/alumnos/pagina?pagina=
+  /api/jefe/datos/alumnos/pagina?pagina=1&limite=25
+  /api/jefe/datos/inscripciones?soloActual=true
+  /api/jefe/generos
+  /api/jefe/grupos/
+  /api/jefe/grupos/clasificados
+  /api/jefe/grupos/nombres-disponibles?
+  /api/jefe/inventario/opciones
+  /api/jefe/lugares/por-ambito?ambito=Interno
+
+6. PRUEBA SIN RIESGO
+   No cambies nombres automáticos, cupos o estatus sin revisar las reglas Java. Los nombres de grupo se asignan por tipo.
+   Comprueba que abre el apartado, que los filtros funcionan, que el formulario
+   conserva sus valores y que los botones no muestran errores en F12 > Consola.
+   Para guardar o eliminar, usa una copia de prueba, nunca datos reales.
+
+7. MÁS INFORMACIÓN SIN SALIR DEL PORTAL
+   docs/mantenimiento/por-vista/jefatura/00_INDICE.html
+   docs/mantenimiento/referencia/codigo/html/jefatura.html
+   docs/mantenimiento/referencia/codigo/css/jefatura.html
+   docs/mantenimiento/referencia/codigo/javascript/jefatura.html
+   docs/mantenimiento/referencia/codigo/java/jefatura.html
+-->
+</body>
+</html>

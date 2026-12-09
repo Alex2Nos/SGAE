@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title></title></head>
+<body>
+<!--
+SGCC UI13.41 | Referencia de docs/mantenimiento/codigo/css/jefatura.md
+Uso interno. Abrir como código en VS Code. Rutas desde la raíz sgcc.
+Inicio: docs/mantenimiento/00_EMPEZAR.html
+
+# Css · Jefatura
+
+Volver al índice (consulta docs/mantenimiento/referencia/codigo/README.html)
+
+Busca por nombre de archivo o función (Ctrl+F). Los enlaces son relativos a esta guía.
+
+## Archivos
+
+### `actividades.css`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/css/actividades.css [src/main/resources/static/vistas/jefatura/css/actividades.css]
+
+Hoja de estilos de Jefatura: actividades. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `.actividades-filtros`: distribución, espaciado; propiedades: `display`, `align-items`, `gap`, `flex-wrap`, `padding`, `border-bottom`.
+- `.actividades-filtros label`: colores, texto y legibilidad; propiedades: `font-size`, `font-weight`, `color`.
+- `.actividades-filtros input,.actividades-filtros select`: colores, dimensiones, espaciado, bordes y relieve; propiedades: `padding`, `border`, `border-radius`, `background`, `min-width`.
+- `.actividades-filtros input`: dimensiones, distribución; propiedades: `flex`, `min-width`, `max-width`.
+- `.actividades-filtros select`: dimensiones, distribución; propiedades: `flex`, `min-width`, `max-width`.
+- `.actividades-filtros .search-counter`: presentación específica; propiedades: `margin-left`.
+- `.actividades-tipo`: espaciado; propiedades: `padding`, `border-bottom`.
+- `.actividades-tipo h2`: colores, texto y legibilidad, espaciado; propiedades: `font-size`, `margin`, `color`.
+- `.actividades-tipo[hidden],.actividades-tabla tr[hidden],#actividades-vacio[hidden]`: distribución; propiedades: `display`.
+- `.actividades-tabla`: presentación específica; propiedades: `white-space`.
+- `.actividades-tabla th:nth-child(1)`: dimensiones; propiedades: `width`.
+- `.actividades-tabla td`: desplazamiento; propiedades: `vertical-align`, `overflow`, `text-overflow`.
+- `.actividades-tabla td:first-child strong`: texto y legibilidad; propiedades: `font-size`.
+- `.actividad-subtipo`: colores, texto y legibilidad, distribución; propiedades: `display`, `color`, `font-size`, `margin-top`.
+- `.actividad-estado`: colores, texto y legibilidad, distribución, espaciado, bordes y relieve; propiedades: `display`, `background`, `color`, `border-radius`, `padding`, `font-size`, `font-weight`.
+- `.actividad-estado[data-estado-publicacion="Publicado"]`: colores; propiedades: `background`, `color`.
+- `.actividad-estado[data-estado-publicacion="Inactivo"]`: colores; propiedades: `background`, `color`.
+- `.actividad-estado[data-estado-publicacion="Borrador"]`: colores; propiedades: `background`, `color`.
+- `.actividad-numerico`: presentación específica; propiedades: `text-align`, `font-variant-numeric`.
+- `.actividad-acciones`: dimensiones; propiedades: `min-width`.
+- `.actividad-acciones>.btn`: espaciado; propiedades: `margin`.
+- `.actividad-mas`: distribución, espaciado, posición y superposición; propiedades: `display`, `margin`, `vertical-align`, `position`.
+- `.actividad-mas summary`: texto y legibilidad, espaciado, bordes y relieve; propiedades: `list-style`, `cursor`, `border`, `border-radius`, `padding`, `font-size`, `font-weight`.
+- `.actividad-mas summary::-webkit-details-marker`: distribución; propiedades: `display`.
+- `.actividad-mas[open]`: distribución; propiedades: `display`, `margin-top`.
+- `.actividad-mas dl`: colores, espaciado, bordes y relieve; propiedades: `margin`, `padding`, `border-radius`, `background`, `border`.
+- `.actividad-detalle-item`: texto y legibilidad, distribución, espaciado; propiedades: `display`, `gap`, `font-size`, `line-height`, `padding`.
+- `.actividad-detalle-item dt`: colores, dimensiones; propiedades: `color`, `min-width`.
+- `.actividad-detalle-item dd`: espaciado; propiedades: `margin`, `overflow-wrap`.
+- `.actividades-filtros`: distribución; propiedades: `align-items`.
+- `.actividades-filtros label`: dimensiones; propiedades: `width`.
+- `.actividades-filtros input,.actividades-filtros select`: dimensiones; propiedades: `max-width`, `width`.
+- `.actividades-tabla td`: dimensiones; propiedades: `min-width`.
+- `.actividad-acciones`: dimensiones; propiedades: `min-width`.
+- `.actividades-filtros,.actividad-acciones`: distribución; propiedades: `display`.
+- `.actividades-tipo`: presentación específica; propiedades: `page-break-inside`.
+
+---
+
+### `base-jefatura.css`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/css/base-jefatura.css [src/main/resources/static/vistas/jefatura/css/base-jefatura.css]
+
+Hoja de estilos de Jefatura: base jefatura. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `.gcard-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`.
+- `.gcard`: colores, desplazamiento, bordes y relieve; propiedades: `background`, `border`, `border-radius`, `overflow`.
+- `.gcard-head`: distribución, espaciado; propiedades: `display`, `justify-content`, `align-items`, `padding`, `gap`.
+- `.gcard-title`: colores, texto y legibilidad; propiedades: `font-size`, `font-weight`, `color`, `line-height`.
+- `.gcard-sub`: colores, texto y legibilidad; propiedades: `font-size`, `color`, `margin-top`.
+- `.gcard-info`: distribución, espaciado; propiedades: `padding`, `display`, `flex-direction`, `gap`.
+- `.cir`: texto y legibilidad, distribución, espaciado; propiedades: `display`, `gap`, `align-items`, `font-size`.
+- `.cir span`: colores, dimensiones; propiedades: `color`, `min-width`, `flex-shrink`.
+- `.cir strong`: colores, texto y legibilidad; propiedades: `color`, `font-weight`.
+- `.gcard-extra`: espaciado; propiedades: `padding`, `border-top`.
+- `.cxr`: texto y legibilidad, distribución, espaciado; propiedades: `display`, `gap`, `align-items`, `font-size`, `padding`.
+- `.cxr span`: colores, dimensiones; propiedades: `color`, `min-width`, `flex-shrink`.
+- `.cxr strong`: colores, texto y legibilidad; propiedades: `color`, `font-weight`.
+- `.gcard-foot`: colores, distribución, espaciado; propiedades: `display`, `justify-content`, `align-items`, `padding`, `background`, `border-top`, `flex-wrap`, `gap`.
+- `#constancias-overlay .editor`: dimensiones, desplazamiento; propiedades: `width`, `max-height`, `overflow`.
+- `.constancia-selector`: distribución, espaciado; propiedades: `display`, `gap`, `flex-wrap`, `align-items`, `margin`.
+- `.constancia-selector select`: dimensiones, espaciado, bordes y relieve; propiedades: `max-width`, `min-width`, `padding`, `border`, `border-radius`.
+- `.constancia-actions`: distribución, espaciado; propiedades: `display`, `gap`, `flex-wrap`, `margin-top`.
+- `body:has(#constancias-overlay:not(.hidden))>*:not(#constancias-overlay)`: distribución; propiedades: `display`.
+- `body:has(#constancias-overlay:not(.hidden)) #constancias-overlay`: colores, distribución, posición y superposición; propiedades: `position`, `display`, `background`.
+- `body:has(#constancias-overlay:not(.hidden)) #constancias-overlay .editor`: dimensiones, desplazamiento, bordes y relieve; propiedades: `width`, `max-height`, `overflow`, `box-shadow`.
+- `#close-constancias,.constancia-selector,.constancia-actions`: distribución; propiedades: `display`.
+
+---
+
+### `grupos.css`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/css/grupos.css [src/main/resources/static/vistas/jefatura/css/grupos.css]
+
+Hoja de estilos de Jefatura: grupos. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `.grupos-lista-filtros`: distribución, espaciado; propiedades: `display`, `gap`, `align-items`, `flex-wrap`, `padding`.
+- `.grupos-lista-filtros input`: dimensiones, distribución; propiedades: `flex`, `min-width`, `max-width`.
+- `.grupos-lista-filtros select,.reporte-filtros select`: colores, dimensiones, espaciado, bordes y relieve; propiedades: `padding`, `border`, `border-radius`, `background`, `min-width`.
+- `.categoria-grupo`: espaciado; propiedades: `padding`, `border-top`.
+- `.categoria-grupo h2,.reporte-seccion h2`: colores, texto y legibilidad, espaciado; propiedades: `font-size`, `margin`, `color`.
+- `.categoria-grupo[hidden],.categoria-grupo tr[hidden]`: distribución; propiedades: `display`.
+- `.grupos-tabla .hint`: texto y legibilidad, espaciado; propiedades: `font-size`, `margin`.
+- `.grupos-tabla td`: presentación específica; propiedades: `vertical-align`.
+- `.grupos-progress`: colores, dimensiones, desplazamiento, bordes y relieve; propiedades: `height`, `max-width`, `background`, `border-radius`, `overflow`, `margin-top`.
+- `.grupos-progress i`: colores, dimensiones, distribución; propiedades: `display`, `height`, `background`.
+- `.grupos-acciones`: dimensiones; propiedades: `min-width`.
+- `.grupos-acciones .btn`: espaciado; propiedades: `margin`.
+- `.sgcc-jefatura #grupos-secciones .categoria-grupo > .table-scroll`: dimensiones, desplazamiento, posición y superposición; propiedades: `position`, `max-height`, `overflow-x`, `overflow-y`.
+- `.sgcc-jefatura #grupos-secciones .grupos-tabla > thead > tr > th`: posición y superposición; propiedades: `position`.
+- `.sgcc-jefatura .grupos-acciones`: dimensiones; propiedades: `min-width`.
+- `#edit-sesion_conjunta`: dimensiones; propiedades: `width`, `height`, `min-height`, `accent-color`, `align-self`.
+- `.grupos-tipo-seccion`: espaciado; propiedades: `margin`.
+- `.grupos-tipo-seccion>h2`: colores, texto y legibilidad, espaciado, bordes y relieve; propiedades: `font-size`, `margin`, `padding`, `background`, `border-left`, `border-radius`, `color`.
+- `.grupos-tipo-seccion[hidden]`: distribución; propiedades: `display`.
+- `#edit-nombre_grupo[readonly]`: colores; propiedades: `background`, `color`, `cursor`.
+
+---
+
+### `horarios-lugares.css`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/css/horarios-lugares.css [src/main/resources/static/vistas/jefatura/css/horarios-lugares.css]
+
+Hoja de estilos de Jefatura: horarios lugares. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `.programa-ui5`: espaciado; propiedades: `padding`.
+- `.programa-controles`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `margin`.
+- `.programa-tipos`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `margin`.
+- `.programa-tipo`: colores, distribución, espaciado, bordes y relieve; propiedades: `display`, `flex-direction`, `gap`, `text-align`, `background`, `color`, `padding`, `border`, `border-radius`, `cursor`, `font`.
+- `.programa-tipo.elegido`: colores; propiedades: `background`, `color`, `border-color`.
+- `.programa-categorias`: distribución, espaciado; propiedades: `display`, `flex-wrap`, `gap`, `margin-bottom`.
+- `.programa-actividad`: colores, espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `margin`, `background`.
+- `.programa-actividad summary`: colores, espaciado; propiedades: `cursor`, `padding`, `color`.
+- `.programa-actividad summary span`: colores, texto y legibilidad; propiedades: `float`, `font-size`, `color`.
+- `.programa-grupos`: espaciado; propiedades: `padding`.
+- `.programa-grupo`: colores, distribución, espaciado, bordes y relieve; propiedades: `display`, `align-items`, `justify-content`, `gap`, `padding`, `background`, `border-radius`, `margin-top`.
+- `.programa-grupo p,.programa-registro p`: espaciado; propiedades: `margin`.
+- `.programa-grupo small,.programa-registro small`: colores; propiedades: `color`.
+- `.programa-dialog`: dimensiones, desplazamiento; propiedades: `width`, `max-height`, `overflow`.
+- `.programa-dialog [hidden]`: distribución; propiedades: `display`.
+- `.programa-aviso`: colores, espaciado, bordes y relieve; propiedades: `background`, `color`, `padding`, `border-radius`.
+- `.programa-historial`: presentación específica; propiedades: `border-top`, `margin-top`, `padding-top`.
+- `.programa-registro`: espaciado; propiedades: `padding`, `border-bottom`.
+- `.programa-tipos`: distribución; propiedades: `grid-template-columns`.
+- `.programa-grupo`: distribución; propiedades: `align-items`, `flex-direction`.
+- `.ui6-programacion`: dimensiones, desplazamiento; propiedades: `min-width`, `max-width`, `overflow`.
+- `.ui6-cabecera,.ui6-filtros,.ui6-pestanas`: dimensiones, espaciado; propiedades: `padding`, `min-width`, `max-width`, `box-sizing`.
+- `.ui6-filtros`: distribución, espaciado; propiedades: `display`, `flex-wrap`, `gap`, `align-items`, `border-bottom`.
+- `.ui6-filtros .field`: dimensiones, distribución, espaciado; propiedades: `flex`, `min-width`, `margin`.
+- `.ui6-filtros .field:last-child`: distribución; propiedades: `flex`.
+- `.ui6-filtros input,.ui6-filtros select`: dimensiones; propiedades: `width`, `min-width`, `box-sizing`.
+- `.ui6-pestanas`: distribución, espaciado; propiedades: `display`, `flex-wrap`, `gap`, `padding-bottom`.
+- `.ui6-categorias`: presentación específica; propiedades: `padding-top`, `border-bottom`.
+- `.ui6-tabla-contenedor`: dimensiones, desplazamiento; propiedades: `container-type`, `min-width`, `max-width`, `overflow-x`, `max-height`.
+- `.ui6-tabla.data-table`: dimensiones; propiedades: `table-layout`, `width`, `white-space`, `overflow-wrap`.
+- `.ui6-tabla.data-table th,.ui6-tabla.data-table td`: dimensiones, espaciado, desplazamiento, posición y superposición; propiedades: `white-space`, `overflow`, `text-overflow`, `padding`, `vertical-align`, `max-width`, `position`.
+- `.ui6-horarios th:nth-child(1)`: dimensiones; propiedades: `width`.
+- `.ui6-horarios th:nth-child(2)`: dimensiones; propiedades: `width`.
+- `.ui6-horarios th:nth-child(3)`: dimensiones; propiedades: `width`.
+- `.ui6-horarios th:nth-child(4)`: dimensiones; propiedades: `width`.
+- `.ui6-periodos th:nth-child(1)`: dimensiones; propiedades: `width`.
+- `.ui6-periodos th:nth-child(2)`: dimensiones; propiedades: `width`.
+- `.ui6-periodos th:nth-child(3)`: dimensiones; propiedades: `width`.
+- `.ui6-periodos th:nth-child(4)`: dimensiones; propiedades: `width`.
+- `.ui6-periodos th:nth-child(5)`: dimensiones; propiedades: `width`.
+- `.ui6-dato,.ui6-secundario`: texto y legibilidad, distribución; propiedades: `display`, `margin-top`, `line-height`.
+- `.ui6-secundario`: colores, texto y legibilidad; propiedades: `font-size`, `color`.
+- `.ui6-acciones`: distribución, espaciado; propiedades: `display`, `flex-wrap`, `gap`.
+- `.ui6-tabla .btn`: dimensiones; propiedades: `max-width`, `white-space`, `overflow-wrap`.
+- `.ui6-mapa`: colores, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `display`, `align-items`, `gap`, `max-width`, `text-align`, `color`, `border`, `background`, `padding`, `cursor`, `font`, `overflow-wrap`.
+- `.ui6-mapa span:last-child`: dimensiones; propiedades: `min-width`.
+- `.ui6-mapa small`: colores, distribución; propiedades: `display`, `text-decoration`, `color`.
+- `.ui6-vacio`: espaciado; propiedades: `padding`.
+- `.ui6-tabla.data-table,.ui6-tabla tbody,.ui6-tabla tr,.ui6-tabla td`: dimensiones, distribución; propiedades: `display`, `width`, `box-sizing`.
+- `.ui6-tabla thead`: dimensiones, desplazamiento, posición y superposición; propiedades: `position`, `clip-path`, `width`, `height`, `overflow`.
+- `.ui6-tabla tr`: espaciado; propiedades: `border-bottom`, `padding`.
+- `.ui6-tabla.data-table td`: espaciado, bordes y relieve; propiedades: `padding`, `border`.
+- `.ui6-tabla td:before`: colores, texto y legibilidad, distribución; propiedades: `content`, `display`, `color`, `font-size`, `font-weight`, `margin-bottom`.
+- `.ui6-tabla tr:last-child`: presentación específica; propiedades: `border-bottom`.
+- `.horarios-listado-panel`: dimensiones; propiedades: `min-width`, `max-width`.
+- `.horarios-filtros .search-counter`: presentación específica; propiedades: `white-space`.
+- `#prog-lista .table-scroll`: dimensiones, desplazamiento, posición y superposición; propiedades: `position`, `max-height`, `overflow-x`, `overflow-y`.
+- `#prog-lista .grupos-tabla>thead>tr>th`: posición y superposición; propiedades: `position`.
+- `#prog-lista .grupos-tabla .btn`: dimensiones; propiedades: `white-space`, `max-width`, `overflow-wrap`.
+- `.horarios-leyenda`: espaciado; propiedades: `padding`.
+
+---
+
+### `personalizacion.css`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/css/personalizacion.css [src/main/resources/static/vistas/jefatura/css/personalizacion.css]
+
+Hoja de estilos de Jefatura: personalizacion. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `#sgcc-anexo`: espaciado; propiedades: `margin-top`, `padding`.
+
+---
+
+### `reportes.css`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/css/reportes.css [src/main/resources/static/vistas/jefatura/css/reportes.css]
+
+Hoja de estilos de Jefatura: reportes. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `.reporte-modal`: dimensiones, espaciado, desplazamiento, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `width`, `max-height`, `overflow`, `box-shadow`.
+- `.reporte-modal::backdrop`: colores; propiedades: `background`.
+- `.reporte-modal h2`: texto y legibilidad, espaciado; propiedades: `font-size`, `margin`.
+- `.reporte-modal p`: colores; propiedades: `color`, `margin-bottom`.
+- `.reporte-modal fieldset`: espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `margin`.
+- `.reporte-modal legend`: colores, texto y legibilidad, espaciado; propiedades: `font-weight`, `color`, `padding`.
+- `.reporte-opcion`: distribución, espaciado, bordes y relieve; propiedades: `display`, `gap`, `align-items`, `padding`, `margin`, `border`, `border-radius`, `cursor`.
+- `.reporte-filtros`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`.
+- `.reporte-filtros label`: texto y legibilidad; propiedades: `font-weight`, `font-size`.
+- `.reporte-filtros select`: dimensiones; propiedades: `width`.
+- `.reporte-cerrar`: colores, texto y legibilidad, posición y superposición, bordes y relieve; propiedades: `position`, `right`, `top`, `border`, `background`, `font-size`, `cursor`.
+- `.reporte-seccion`: espaciado; propiedades: `margin`.
+- `.reporte-subgrupo`: desplazamiento, bordes y relieve; propiedades: `border`, `border-radius`, `margin-bottom`, `overflow`.
+- `.reporte-subgrupo h3`: colores, texto y legibilidad, espaciado; propiedades: `font-size`, `padding`, `background`, `margin`.
+- `.reporte-descripcion`: distribución, espaciado; propiedades: `display`, `gap`, `flex-wrap`, `padding`, `border-bottom`.
+- `.reporte-filtros`: distribución; propiedades: `grid-template-columns`.
+- `.reporte-modal,.reporte-panel .panel-head,.grupos-lista-filtros`: distribución; propiedades: `display`.
+
+---
+
+### `vistas.css`
+
+**Archivo:** src/main/resources/static/vistas/jefatura/css/vistas.css [src/main/resources/static/vistas/jefatura/css/vistas.css]
+
+Hoja de estilos de Jefatura: vistas. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+
+**Cómo localizar el estilo:** F12 → Inspeccionar → Styles; copia el selector y búscalo en este archivo. Evita introducir `!important` sin comprobar la cascada.
+**Reglas reales (línea de UI13.38, antes de añadir la guía):**
+- `.horario-semanal`: colores, espaciado, bordes y relieve; propiedades: `border`, `background`, `padding`, `border-radius`, `margin-top`.
+- `.horario-semanal>label`: colores, texto y legibilidad; propiedades: `font-weight`, `color`.
+- `.horario-semanal>.hint`: texto y legibilidad, espaciado; propiedades: `margin`, `line-height`.
+- `.horario-dias`: distribución, espaciado; propiedades: `display`, `gap`.
+- `.horario-dia`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `align-items`, `border-bottom`, `padding`.
+- `.horario-dia:last-child`: presentación específica; propiedades: `border-bottom`.
+- `.horario-dia label`: colores, texto y legibilidad, distribución, espaciado; propiedades: `display`, `gap`, `align-items`, `font-size`, `color`.
+- `.horario-dia label input[type=time],.horario-dia label select`: colores, dimensiones, espaciado, bordes y relieve; propiedades: `min-width`, `max-width`, `width`, `padding`, `border`, `border-radius`, `background`.
+- `.horario-dia label.horario-check`: texto y legibilidad; propiedades: `font-weight`.
+- `.horario-dia input[type=checkbox]`: dimensiones; propiedades: `accent-color`, `width`, `height`.
+- `.horario-leyenda`: colores, texto y legibilidad; propiedades: `font-size`, `color`, `margin-top`.
+- `.horario-legado`: colores, espaciado; propiedades: `border-left`, `padding`, `background`, `color`.
+- `.horario-dia`: distribución; propiedades: `grid-template-columns`.
+- `.horario-check`: presentación específica; propiedades: `grid-column`.
+- `.reporte-modal fieldset`: distribución, espaciado; propiedades: `display`, `gap`.
+- `.reporte-opcion`: dimensiones, distribución, espaciado; propiedades: `display`, `margin`, `width`.
+- `.reporte-filtros`: distribución; propiedades: `grid-template-columns`.
+- `.reporte-subgrupo,.lista-impresion-grupo`: presentación específica; propiedades: `break-inside`.
+- `.lista-impresion-seccion`: presentación específica; propiedades: `break-before`.
+- `.lista-impresion-seccion:first-child`: presentación específica; propiedades: `break-before`.
+- `.reporte-resultado .data-table td,.reporte-resultado .data-table th`: texto y legibilidad, espaciado; propiedades: `padding`, `font-size`, `white-space`.
+- `.sede-exterior`: colores, espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`, `background`.
+- `.sede-exterior p`: espaciado; propiedades: `margin`.
+- `.sede-exterior a`: texto y legibilidad; propiedades: `font-weight`, `text-decoration`.
+- `.sgcc-altas-grid`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `align-items`.
+- `.sgcc-altas-grid label`: texto y legibilidad, distribución, espaciado; propiedades: `display`, `flex-direction`, `gap`, `font-weight`.
+- `.sgcc-altas-grid input[type="date"]`: espaciado, bordes y relieve; propiedades: `border`, `border-radius`, `padding`.
+- `.sgcc-altas-checkbox`: distribución, espaciado; propiedades: `flex-direction`, `align-items`, `gap`.
+- `.sgcc-altas-resultado`: presentación específica; propiedades: `margin-top`.
+- `.sgcc-altas-resultado .table-scroll`: dimensiones, desplazamiento; propiedades: `overflow`, `max-height`.
+- `.sgcc-externos-panel`: presentación específica; propiedades: `margin-bottom`.
+- `.sgcc-externos-filtros`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `padding`.
+- `.sgcc-externos-filtros .field`: dimensiones; propiedades: `min-width`.
+- `.sgcc-externos-filtros .field label`: distribución; propiedades: `display`, `margin-bottom`.
+- `.sgcc-externos-filtros input,.sgcc-externos-filtros select`: dimensiones; propiedades: `width`, `max-width`, `box-sizing`.
+- `.sgcc-externos-estado`: colores, texto y legibilidad, espaciado; propiedades: `padding`, `font-size`, `color`.
+- `.sgcc-tecnm-lista`: dimensiones, desplazamiento; propiedades: `max-height`, `overflow`.
+- `.sgcc-tecnm-lista table`: dimensiones; propiedades: `width`, `border-collapse`.
+- `.sgcc-tecnm-lista td,.sgcc-tecnm-lista th`: espaciado; propiedades: `padding`, `text-align`, `border-bottom`.
+- `.sgcc-ex-lista-sedes`: dimensiones, espaciado, desplazamiento; propiedades: `max-height`, `overflow`, `margin`.
+- `.sgcc-ex-sede-fila`: distribución, espaciado; propiedades: `display`, `justify-content`, `align-items`, `gap`, `padding`, `border-bottom`.
+- `.sgcc-ex-sede-fila small`: colores; propiedades: `color`.
+- `.sgcc-externos-accion`: distribución; propiedades: `display`, `align-items`.
+- `.sgcc-ex-sede-fila`: distribución; propiedades: `align-items`, `flex-direction`.
+- `.sgcc-paginacion`: colores, texto y legibilidad, distribución, espaciado; propiedades: `display`, `flex-wrap`, `align-items`, `justify-content`, `gap`, `padding`, `color`, `font-size`.
+- `.sgcc-paginacion button`: colores, texto y legibilidad, espaciado, bordes y relieve; propiedades: `border`, `background`, `color`, `padding`, `border-radius`, `cursor`, `font-weight`.
+- `.sgcc-paginacion button:hover:not(:disabled)`: colores; propiedades: `background`.
+- `.sgcc-paginacion button:disabled`: visibilidad/interacción; propiedades: `opacity`, `cursor`.
+- `.sgcc-paginacion`: distribución; propiedades: `justify-content`.
+- `.sgcc-phone-picker`: dimensiones; propiedades: `width`, `min-width`.
+- `.sgcc-phone-row`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`, `align-items`.
+- `.field .sgcc-phone-row select, .field .sgcc-phone-row input`: dimensiones; propiedades: `min-width`, `max-width`, `width`.
+- `.sgcc-phone-row select`: desplazamiento; propiedades: `text-overflow`, `overflow`, `white-space`.
+- `.sgcc-phone-search`: colores, espaciado, bordes y relieve; propiedades: `margin-top`, `padding`, `border`, `border-radius`, `background`.
+- `.sgcc-phone-search summary`: colores, texto y legibilidad; propiedades: `font-size`, `color`, `font-weight`, `cursor`.
+- `.sgcc-phone-search[open] summary`: presentación específica; propiedades: `margin-bottom`.
+- `.field .sgcc-phone-search label`: texto y legibilidad; propiedades: `font-size`, `margin-bottom`.
+- `.field .sgcc-phone-search input`: dimensiones; propiedades: `width`.
+- `.sgcc-phone-count`: colores, texto y legibilidad, distribución; propiedades: `display`, `font-size`, `color`, `margin-top`.
+- `.sgcc-phone-picker .hint`: texto y legibilidad, espaciado; propiedades: `margin`, `line-height`.
+- `.sgcc-phone-row`: distribución; propiedades: `grid-template-columns`.
+- `.sgcc-phone-picker`: dimensiones, posición y superposición; propiedades: `position`, `min-width`.
+- `.sgcc-phone-row`: distribución, espaciado; propiedades: `display`, `grid-template-columns`, `gap`.
+- `.field .sgcc-phone-row input#edit-telefono-prefijo`: dimensiones, espaciado; propiedades: `width`, `min-width`, `text-align`, `padding`.
+- `.sgcc-phone-suggestions`: colores, dimensiones, desplazamiento, posición y superposición, bordes y relieve; propiedades: `position`, `z-index`, `top`, `left`, `right`, `max-height`, `overflow-y`, `background`, `border`, `border-radius`, `box-shadow`.
+- `.sgcc-phone-suggestions[hidden]`: distribución; propiedades: `display`.
+- `.sgcc-phone-option`: colores, texto y legibilidad, dimensiones, distribución, espaciado, bordes y relieve; propiedades: `display`, `text-align`, `width`, `padding`, `background`, `border`, `cursor`, `font-size`, `color`.
+- `.sgcc-phone-option:hover,.sgcc-phone-option:focus-visible`: colores; propiedades: `background`, `outline`, `outline-offset`.
+- `.sgcc-phone-row`: distribución; propiedades: `grid-template-columns`.
+- `.sgcc-phone-picker[data-open-top="1"] .sgcc-phone-suggestions`: posición y superposición; propiedades: `top`, `bottom`.
+
+---
+-->
+</body>
+</html>
