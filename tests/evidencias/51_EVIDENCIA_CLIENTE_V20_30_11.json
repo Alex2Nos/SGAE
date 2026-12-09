@@ -1,0 +1,232 @@
+[
+  {
+    "view": "jefatura",
+    "tests": [
+      {
+        "name": "Formulario de inscripción",
+        "body": "ESTUDIANTE\n\nNúmero de control o nombre *\n\nGRUPO\n\nGrupo *\n— Elegir grupo —\nG1\n\nDETALLES OPCIONALES\n\nSemestre del estudiante\nVía de inscripción",
+        "inputs": [
+          {
+            "id": "ctrl-search",
+            "value": "",
+            "type": "text"
+          },
+          {
+            "id": "edit-id_estudiante",
+            "value": "",
+            "type": "hidden"
+          },
+          {
+            "id": "edit-id_grupo",
+            "value": "",
+            "type": "select-one"
+          },
+          {
+            "id": "edit-semestre_estudiante",
+            "value": "",
+            "type": "text"
+          },
+          {
+            "id": "edit-via_inscripcion",
+            "value": "Departamento",
+            "type": "text"
+          },
+          {
+            "id": "edit-estado_inscripcion",
+            "value": "Pendiente",
+            "type": "hidden"
+          },
+          {
+            "id": "edit-estado_admision",
+            "value": "Pendiente",
+            "type": "hidden"
+          }
+        ]
+      },
+      {
+        "name": "Búsqueda de expediente ficticio vinculado a docente",
+        "dropdown": "Sin expedientes inscribibles para \"Docente QA\""
+      },
+      {
+        "name": "Selección bloqueada",
+        "opciones": 0,
+        "id": ""
+      }
+    ]
+  },
+  {
+    "view": "docente",
+    "tests": [
+      {
+        "name": "Asistencia sin seleccionar",
+        "requests": [],
+        "body": "SGCC\nCréditos Complementarios\nPortal del Docente\nDOCENCIA\nMis estudiantes y asistencia\nMi rúbrica\nActividades evaluables\nCalificaciones\nEVENTOS\nEventos y asistencia\nRECURSOS\nMi inventario\nCUENTA\nMi cuenta\nqa_maestro · Docente\nCerrar sesión\n☰ Menú\nPortal del Docente\nFútbol QA · G1 · Lunes 10:00\nSelecciona asistencia para todos los estudiantes del grupo en esta fecha.\nGrupo que estás gestionando\nFútbol QA — G1\nActualizar\nDOCENTE · SGCC\nMis estudiantes y asistencia\n\nFútbol QA · G1 · Lunes 10:00 · Lugar por definir\n\nRegistro de asistencia\n\nLa lista impresa sirve para el pase de lista. Captura a todos los estudiantes en cada fecha de clase; dejar un estudiante pendiente impide guardar para no distorsionar el porcentaje.\n\nFecha de clase\nImprimir lista\nDescargar CSV compatible con Excel\nGuardar asistencia\nMatrícula\tEstudiante\tCarrera\tAsistencia acumulada\tEstado de la fecha\n26990001\tAlumno QA\t\tSin captura\t\n— Pendiente —\nPresente\nAusente\nJustificada\n\nLos valores se guardan en dbo.asistencia. No se inventan porcentajes: Secretaría determina el porcentaje por sesiones registradas.\n\nSGCC · Actividades Extraescolares · TecNM Campus Chetumal"
+      },
+      {
+        "name": "Rúbrica suma 99",
+        "requests": [],
+        "body": "SGCC\nCréditos Complementarios\nPortal del Docente\nDOCENCIA\nMis estudiantes y asistencia\nMi rúbrica\nActividades evaluables\nCalificaciones\nEVENTOS\nEventos y asistencia\nRECURSOS\nMi inventario\nCUENTA\nMi cuenta\nqa_maestro · Docente\nCerrar sesión\n☰ Menú\nPortal del Docente\nFútbol QA · G1 · Lunes 10:00\nLa suma de ponderaciones debe ser exactamente 100 %.\nGrupo que estás gestionando\nFútbol QA — G1\nActualizar\nDOCENTE · SGCC\nMi rúbrica\n\nDefine criterios y pesos enteros; la suma debe ser 100 %.\n\nRúbrica de evaluación\n\nLa calificación final se calcula con las actividades evaluables y la asistencia registrada para este grupo.\n\nCriterios del grupo\n+ Añadir criterio\nCriterio\tDescripción\tTipo\tPeso (%)\tAcción\n\t\t\nActividades\nAsistencia\n\t\t\nEliminar criterio\n\nTotal: 99% de 100%\n\nDescartar cambios\nGuardar rúbrica\nSGCC · Actividades Extraescolares · TecNM Campus Chetumal"
+      },
+      {
+        "name": "Rúbrica suma 100 con rechazo API simulado",
+        "requests": [
+          [
+            "POST",
+            "/api/maestro/grupos/1/rubrica"
+          ]
+        ],
+        "body": "SGCC\nCréditos Complementarios\nPortal del Docente\nDOCENCIA\nMis estudiantes y asistencia\nMi rúbrica\nActividades evaluables\nCalificaciones\nEVENTOS\nEventos y asistencia\nRECURSOS\nMi inventario\nCUENTA\nMi cuenta\nqa_maestro · Docente\nCerrar sesión\n☰ Menú\nPortal del Docente\nFútbol QA · G1 · Lunes 10:00\nQA: escritura simulada, no se guardó ningún dato\nGrupo que estás gestionando\nFútbol QA — G1\nActualizar\nDOCENTE · SGCC\nMi rúbrica\n\nDefine criterios y pesos enteros; la suma debe ser 100 %.\n\nRúbrica de evaluación\n\nLa calificación final se calcula con las actividades evaluables y la asistencia registrada para este grupo.\n\nCriterios del grupo\n+ Añadir criterio\nCriterio\tDescripción\tTipo\tPeso (%)\tAcción\n\t\t\nActividades\nAsistencia\n\t\t\nEliminar criterio\n\nTotal: 100% de 100%\n\nDescartar cambios\nGuardar rúbrica\nSGCC · Actividades Extraescolares · TecNM Campus Chetumal"
+      }
+    ]
+  },
+  {
+    "view": "alumno",
+    "tests": [
+      {
+        "name": "Disponible",
+        "cards": [
+          {
+            "texto": "Futbol disponible Extraescolar\n👤 Docente QA\n8 lugares\nInscribirse",
+            "habilitados": 1
+          },
+          {
+            "texto": "Grupo lleno Extraescolar\n👤 Docente QA\nSin cupo\nSin cupo",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo cerrado Extraescolar\n👤 Docente QA\n10 lugares\nCerrado",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo otro periodo Extraescolar\n👤 Docente QA\n10 lugares\nOtro periodo · Solo consulta",
+            "habilitados": 0
+          },
+          {
+            "texto": "Selectivo QA Selectivo\n👤 Docente QA\n10 lugares\nInscribirse",
+            "habilitados": 1
+          },
+          {
+            "texto": "Tipo desconocido Tipo desconocido\n👤 Docente QA\n10 lugares\nTipo de actividad en revisión",
+            "habilitados": 0
+          }
+        ]
+      },
+      {
+        "name": "Ya inscrito",
+        "cards": [
+          {
+            "texto": "Futbol disponible Extraescolar\n👤 Docente QA\n8 lugares\nInscrito",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo lleno Extraescolar\n👤 Docente QA\nSin cupo\nSin cupo",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo cerrado Extraescolar\n👤 Docente QA\n10 lugares\nCerrado",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo otro periodo Extraescolar\n👤 Docente QA\n10 lugares\nOtro periodo · Solo consulta",
+            "habilitados": 0
+          },
+          {
+            "texto": "Selectivo QA Selectivo\n👤 Docente QA\n10 lugares\nInscribirse",
+            "habilitados": 0
+          },
+          {
+            "texto": "Tipo desconocido Tipo desconocido\n👤 Docente QA\n10 lugares\nTipo de actividad en revisión",
+            "habilitados": 0
+          }
+        ]
+      },
+      {
+        "name": "Ventana cerrada",
+        "cards": [
+          {
+            "texto": "Futbol disponible Extraescolar\n👤 Docente QA\n8 lugares\nInscripción cerrada",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo lleno Extraescolar\n👤 Docente QA\nSin cupo\nSin cupo",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo cerrado Extraescolar\n👤 Docente QA\n10 lugares\nCerrado",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo otro periodo Extraescolar\n👤 Docente QA\n10 lugares\nOtro periodo · Solo consulta",
+            "habilitados": 0
+          },
+          {
+            "texto": "Selectivo QA Selectivo\n👤 Docente QA\n10 lugares\nInscripción cerrada",
+            "habilitados": 0
+          },
+          {
+            "texto": "Tipo desconocido Tipo desconocido\n👤 Docente QA\n10 lugares\nTipo de actividad en revisión",
+            "habilitados": 0
+          }
+        ]
+      },
+      {
+        "name": "Límite",
+        "cards": [
+          {
+            "texto": "Futbol disponible Extraescolar\n👤 Docente QA\n8 lugares\nLímite de créditos alcanzado",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo lleno Extraescolar\n👤 Docente QA\nSin cupo\nSin cupo",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo cerrado Extraescolar\n👤 Docente QA\n10 lugares\nCerrado",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo otro periodo Extraescolar\n👤 Docente QA\n10 lugares\nOtro periodo · Solo consulta",
+            "habilitados": 0
+          },
+          {
+            "texto": "Selectivo QA Selectivo\n👤 Docente QA\n10 lugares\nLímite de créditos alcanzado",
+            "habilitados": 0
+          },
+          {
+            "texto": "Tipo desconocido Tipo desconocido\n👤 Docente QA\n10 lugares\nTipo de actividad en revisión",
+            "habilitados": 0
+          }
+        ]
+      },
+      {
+        "name": "Expediente en revisión",
+        "cards": [
+          {
+            "texto": "Futbol disponible Extraescolar\n👤 Docente QA\n8 lugares\nElegibilidad por comprobar",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo lleno Extraescolar\n👤 Docente QA\nSin cupo\nSin cupo",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo cerrado Extraescolar\n👤 Docente QA\n10 lugares\nCerrado",
+            "habilitados": 0
+          },
+          {
+            "texto": "Grupo otro periodo Extraescolar\n👤 Docente QA\n10 lugares\nOtro periodo · Solo consulta",
+            "habilitados": 0
+          },
+          {
+            "texto": "Selectivo QA Selectivo\n👤 Docente QA\n10 lugares\nElegibilidad por comprobar",
+            "habilitados": 0
+          },
+          {
+            "texto": "Tipo desconocido Tipo desconocido\n👤 Docente QA\n10 lugares\nTipo de actividad en revisión",
+            "habilitados": 0
+          }
+        ]
+      }
+    ]
+  }
+]

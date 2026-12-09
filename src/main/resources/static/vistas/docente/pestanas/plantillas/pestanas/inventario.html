@@ -1,0 +1,77 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Docente: inventario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/docente/pestanas/inventario#fragmento-1, vistas/docente/pestanas/inventario#renderInventario-1, vistas/docente/pestanas/inventario#renderInventario-2, vistas/docente/pestanas/inventario#cargarSolicitudes-1, vistas/docente/pestanas/inventario#fragmento-2.
+  Identificadores de ejemplo: inv-solicitar, inv-mis-solicitudes, inv-mis-devoluciones, inv-form, inv-articulo.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/docente/pestanas/inventario.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#fragmento-1 --><tr><td><strong>{{sgcc_0}}</strong>{{sgcc_1}}</td><td class="num">{{sgcc_2}} <span class="sub-inline">{{sgcc_3}}</span></td><td class="num">{{sgcc_4}}</td></tr><!-- SGCC:fin vistas/docente/pestanas/inventario#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#renderInventario-1 -->{{sgcc_0}}
+ <div class="panel"><div class="panel-head"><h2>Solicitudes de préstamo</h2><div class="tool-row"><button class="btn btn-primary" type="button" id="inv-solicitar">+ Solicitar préstamo</button></div></div>
+  <div class="table-scroll" id="inv-mis-solicitudes"><div class="loading">Cargando solicitudes…</div></div></div>
+ <div class="panel"><div class="panel-head"><h2>Mis devoluciones</h2></div><p class="hint">Indica cuántas unidades entregarás. Solo Jefatura puede confirmar la recepción y reintegrar existencias.</p><div class="table-scroll" id="inv-mis-devoluciones"><div class="loading">Cargando devoluciones…</div></div></div>
+ <div class="panel"><div class="panel-head"><h2>Material del grupo</h2></div>
+  <div class="table-scroll"><table class="data-table tabla-compacta"><thead><tr><th>Artículo</th><th class="num">Disponibles</th><th class="num">Requerido</th></tr></thead><tbody>{{sgcc_1}}</tbody></table></div></div><!-- SGCC:fin vistas/docente/pestanas/inventario#renderInventario-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#renderInventario-2 --><tr><td colspan="3">No hay artículos asociados con esta disciplina.</td></tr><!-- SGCC:fin vistas/docente/pestanas/inventario#renderInventario-2 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#cargarSolicitudes-1 --><table class="data-table tabla-compacta"><thead><tr><th>Artículo</th><th class="num">Pedí</th><th>Estatus</th><th>Préstamo</th><th></th></tr></thead><tbody>
+   {{sgcc_0}}</tbody></table><!-- SGCC:fin vistas/docente/pestanas/inventario#cargarSolicitudes-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#fragmento-2 --><tr><td><strong>{{sgcc_0}}</strong><div class="sub">{{sgcc_1}}{{sgcc_2}}</div></td>
+    <td class="num">{{sgcc_3}}</td>
+    <td><span class="pill {{sgcc_4}}">{{sgcc_5}}</span>{{sgcc_6}}</td>
+    <td>{{sgcc_7}}</td>
+    <td>{{sgcc_8}}
+    {{sgcc_9}}</td></tr><!-- SGCC:fin vistas/docente/pestanas/inventario#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#fragmento-3 --><button type="button" class="btn btn-line btn-small" data-devolver-docente="{{sgcc_0}}" data-max="{{sgcc_1}}" data-articulo="{{sgcc_2}}">Solicitar devolución</button><!-- SGCC:fin vistas/docente/pestanas/inventario#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#cargarSolicitudes-2 --><div class="empty">Aún no has solicitado material. Usa «+ Solicitar préstamo».</div><!-- SGCC:fin vistas/docente/pestanas/inventario#cargarSolicitudes-2 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#cargarSolicitudes-3 --><div class="empty">No se pudieron cargar tus solicitudes: {{sgcc_0}}</div><!-- SGCC:fin vistas/docente/pestanas/inventario#cargarSolicitudes-3 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#abrirSolicitud-1 --><form method="dialog" id="inv-form" novalidate>
+  <div class="inv-dialogo-head"><h2>Solicitar préstamo</h2><button type="button" class="btn btn-line btn-small" data-cerrar>Cerrar ×</button></div>
+  <label for="inv-articulo">Artículo *</label>
+  <select id="inv-articulo" required><option value="">— Elegir —</option>{{sgcc_0}}</select>
+  <label for="inv-cantidad">Cantidad *</label>
+  <input id="inv-cantidad" type="number" min="1" step="1" value="1" disabled required>
+  <p class="hint" id="inv-max">Elige primero el artículo.</p>
+  <label for="inv-fecha">¿Hasta cuándo lo necesitas?</label>
+  <input id="inv-fecha" type="date" min="{{sgcc_1}}">
+  <label for="inv-motivo">¿Para qué lo necesitas? *</label>
+  <textarea id="inv-motivo" rows="3" maxlength="400" required placeholder="Ej. Ensayo del grupo A1 para el festival"></textarea>
+  <div id="inv-error" class="notice error hidden" role="alert"></div>
+  <div class="inv-dialogo-acciones"><button type="button" class="btn btn-line" data-cerrar>Cancelar</button><button type="submit" class="btn btn-primary" id="inv-enviar">Enviar solicitud</button></div>
+ </form><!-- SGCC:fin vistas/docente/pestanas/inventario#abrirSolicitud-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#cargarDevoluciones-1 --><table class="data-table tabla-compacta"><thead><tr><th>Articulo</th><th>Solicité devolver</th><th>Estatus</th><th>Respuesta</th><th>Acción</th></tr></thead><tbody>
+   {{sgcc_0}}</tbody></table><!-- SGCC:fin vistas/docente/pestanas/inventario#cargarDevoluciones-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#fragmento-4 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td>
+    <td><span class="pill {{sgcc_2}}">{{sgcc_3}}</span></td>
+    <td>{{sgcc_4}}{{sgcc_5}}</td>
+    <td>{{sgcc_6}}</td></tr><!-- SGCC:fin vistas/docente/pestanas/inventario#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#fragmento-5 --><button type="button" class="btn btn-line btn-small" data-cancelar-devolucion="{{sgcc_0}}">Cancelar</button><!-- SGCC:fin vistas/docente/pestanas/inventario#fragmento-5 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#cargarDevoluciones-2 --><div class="empty">Sin solicitudes de devolución todavía.</div><!-- SGCC:fin vistas/docente/pestanas/inventario#cargarDevoluciones-2 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/inventario#abrirDevolucionDocente-1 --><form method="dialog" id="dev-docente-form" novalidate>
+  <div class="inv-dialogo-head"><h2>Solicitar devolución</h2><button type="button" class="btn btn-line btn-small" data-cerrar>Cerrar ×</button></div>
+  <p class="hint">{{sgcc_0}} · quedan {{sgcc_1}} por entregar. Jefatura deberá revisar y confirmar la entrega.</p>
+  <label for="dev-docente-cantidad">Cantidad que entregarás *</label>
+  <input id="dev-docente-cantidad" type="number" min="1" max="{{sgcc_2}}" step="1" value="{{sgcc_3}}" required>
+  <p class="hint">Para devolver una, escribe 1. Para devolver todas, conserva {{sgcc_4}}.</p>
+  <label for="dev-docente-notas">Observaciones</label><textarea id="dev-docente-notas" rows="2" maxlength="400"></textarea>
+  <div id="dev-docente-error" class="notice error hidden" role="alert"></div>
+  <div class="inv-dialogo-acciones"><button type="button" class="btn btn-line" data-cerrar>Cancelar</button><button type="submit" class="btn btn-primary" id="dev-docente-enviar">Enviar solicitud</button></div>
+ </form><!-- SGCC:fin vistas/docente/pestanas/inventario#abrirDevolucionDocente-1 -->

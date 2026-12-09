@@ -1,0 +1,58 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Jefatura: reportes. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/jefatura/css/reportes.css
+ * Ejemplos de selectores reales: .reporte-modal, .reporte-modal::backdrop, .reporte-modal h2, .reporte-modal p, .reporte-modal fieldset.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+/*
+ * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
+ * Jefe de Departamento > SUPERVISIÓN > Reportes del periodo [reportes-vivo] | reportes.css
+ * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
+ * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
+ */
+/* Selector: .reporte-modal | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-modal{border:0;border-radius:12px;padding:24px;width:min(770px,96vw);max-height:88vh;overflow:auto;box-shadow:0 20px 65px #0005}
+
+/* Selector: .reporte-modal::backdrop | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-modal::backdrop{background:#18243590}
+/* Selector: .reporte-modal h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-modal h2{font-size:1.3rem;margin:0 24px 8px 0}
+
+/* Selector: .reporte-modal p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-modal p{color:#667085;margin-bottom:16px}
+/* Selector: .reporte-modal fieldset | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+.reporte-modal fieldset{border:1px solid #e3e7ed;border-radius:8px;padding:12px 14px;margin:10px 0}
+
+/* Selector: .reporte-modal legend | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-modal legend{font-weight:700;color:#1b396a;padding:0 6px}
+/* Selector: .reporte-opcion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-opcion{display:inline-flex;gap:6px;align-items:center;padding:8px 10px;margin:3px;border:1px solid #cdd5df;border-radius:7px;cursor:pointer}
+
+/* Selector: .reporte-filtros | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+/* Selector: .reporte-filtros label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-filtros label{font-weight:600;font-size:.82rem}
+/* Selector: .reporte-filtros select | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+.reporte-filtros select{width:100%}
+
+/* Selector: .reporte-cerrar | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-cerrar{position:absolute;right:16px;top:12px;border:0;background:none;font-size:27px;cursor:pointer}
+
+/* Selector: .reporte-seccion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-seccion{margin:20px 15px}
+/* Selector: .reporte-subgrupo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-subgrupo{border:1px solid #e7ecf2;border-radius:8px;margin-bottom:12px;overflow:hidden}
+/* Selector: .reporte-subgrupo h3 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-subgrupo h3{font-size:.9rem;padding:12px;background:#f7f9fc;margin:0}
+
+/* Selector: .reporte-descripcion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-descripcion{display:flex;gap:12px;flex-wrap:wrap;padding:18px;border-bottom:1px solid #eef0f3}
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media(max-width:650px){.reporte-filtros{grid-template-columns:1fr}}
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media print{.reporte-modal,.reporte-panel .panel-head,.grupos-lista-filtros{display:none!important}}
+

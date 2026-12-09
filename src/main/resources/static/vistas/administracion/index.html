@@ -1,0 +1,135 @@
+
+
+
+
+
+<!doctype html>
+<!--
+  GUÍA SGCC UI13.39 | Documento HTML de Administración: SGCC · Administración del sistema. Contiene el marco y los recursos que necesita el navegador para iniciar esta vista.
+  Archivo: src/main/resources/static/vistas/administracion/index.html
+  head contiene metadatos y estilos; body contiene la interfaz. id conecta un elemento con JS; class conecta con CSS; name identifica un dato del formulario.
+  No escribas registros de alumnos, cupos o actividades directamente en el HTML. Los datos llegan desde Java/SQL.
+  Identificadores de ejemplo: app, admin-nav, identity, btn-exit, toggle-menu.
+  Recursos de ejemplo: /compartido/css/panel.css, /vistas/administracion/css/estilos-locales.css, /compartido/css/tablas-adaptables.css, /vistas/administracion/css/personalizacion.css.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+
+
+<!--
+  SGCC | Vista administracion (rutas y dependencias verificadas por el inventario).
+  HTML físico: src/main/resources/static/vistas/administracion/index.html.
+  Controllers Java (verificar permisos en backend):
+    src/main/java/sgcc/modulos/administracion/AdministracionController.java
+    src/main/java/sgcc/modulos/autenticacion/AltaMasivaController.java
+    src/main/java/sgcc/modulos/matriculas/NoControlController.java
+    src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
+    src/main/java/sgcc/modulos/usuarios/UsuarioController.java
+  Scripts cargados:
+    /compartido/js/correo-seguridad.js
+    /compartido/js/iconos.js
+    /compartido/js/altas-cuentas.js
+    /vistas/administracion/js/admin.js
+    /compartido/js/validacion-campos.js
+  CSS cargados:
+    /compartido/css/panel.css
+    /vistas/administracion/css/estilos-locales.css
+  Mapas y documentación: comentarios junto al código relacionado, comentarios junto al código relacionado
+-->
+
+
+
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGCC · Administración del sistema</title><link rel="stylesheet" href="/compartido/css/panel.css?v=ui13.38">
+<link rel="stylesheet" href="/vistas/administracion/css/estilos-locales.css"><!-- SGCC V20.22 | ID DE LOS CONTROLES DEL HTML «administracion»: app, admin-nav, identity, btn-exit, toggle-menu, notice, page-body, edit-overlay, editor-title, close-editor, edit-form, edit-fields, form-message, cancel-editor, submit-editor.
+     Si renombras uno, buscar ese literal en los .js y en los .css de esta vista.
+     La navegación se define en /vistas/administracion/js/navegacion/menu.js y la forma visual en /compartido/css/panel.css. -->
+<link rel="stylesheet" href="/compartido/css/tablas-adaptables.css?v=20.30.13-ui7">
+<link rel="stylesheet" href="/vistas/administracion/css/personalizacion.css?v=ui13.38">
+<script type="application/sgcc-script" data-src="/compartido/js/tablas-adaptables.js?v=20.30.13-ui7" data-defer></script>
+<link rel="stylesheet" href="/compartido/css/responsivo.css?v=ui13.38">
+<link rel="stylesheet" href="/compartido/css/formularios-simples.css?v=ui13.38">
+<script type="application/sgcc-script" data-src="/compartido/js/formularios-simples.js?v=ui13.38" data-defer></script>
+</head>
+<body class="sgcc-portal">
+<!-- SGCC | Control #app: div de administracion; JS asociado: vistas/administracion/js/admin.js, vistas/administracion/js/secciones/05-render-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="app" class="layout">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-emblem">SGCC</div><div><strong>Créditos Complementarios</strong><small>Administración del sistema</small></div></div>
+  <!-- Opciones configuradas en /vistas/administracion/js/navegacion/menu.js; comportamiento compartido en /compartido/js/navegacion.js. -->
+  <!-- SGCC | Control #admin-nav: nav de administracion; JS asociado: vistas/administracion/js/navegacion/menu.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<nav class="navigation" id="admin-nav" aria-label="Menú de Administración"></nav>
+  <div class="sidebar-bottom"><small id="identity">Verificando…</small><!-- SGCC | Control #btn-exit: button de administracion; JS asociado: vistas/administracion/js/admin.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button id="btn-exit" class="btn btn-line" type="button">Cerrar sesión</button></div>
+ </aside>
+ <main class="main">
+  <header class="topbar">
+   <!-- SGCC | Control #toggle-menu: button de administracion; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-line menu-btn" id="toggle-menu" type="button">☰ Menú</button>
+   <div><strong>Administración del sistema</strong><span>Soporte técnico · Gestión de accesos y permisos individuales</span></div>
+  </header>
+  <div class="page-content">
+   <!-- SGCC | Control #notice: div de administracion; JS asociado: vistas/administracion/js/admin.js, vistas/administracion/js/secciones/05-render-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="notice" role="alert" class="notice hidden"></div>
+   <!-- SGCC | Control #page-body: div de administracion; JS asociado: vistas/administracion/js/admin.js, vistas/administracion/js/secciones/05-render-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- SGCC V20.22 | AQUÍ se dibujan las subpantallas. Para editar su HTML BUSCAR el renderizador
+       señalado arriba por cada opción; este div NO contiene las tablas definitivas. -->
+<!-- SGCC V20.24 | ¡EDITAR LAS PESTAÑAS EN SUS JS! El HTML interior de #page-body se reemplaza al navegar; consulta el mapa al inicio de este archivo. -->
+<div id="page-body"><div class="loading">Verificando sesión…</div></div>
+   <footer class="real-footer">SGCC · Administración del sistema · Datos procedentes de SGCC_DB</footer>
+  </div>
+ </main>
+</div>
+<!-- SGCC | Control #edit-overlay: div de administracion; JS asociado: vistas/administracion/js/secciones/04-open-relevo-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="modal-mask hidden" id="edit-overlay"><section class="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+ <div class="editor-head"><h2 id="editor-title">Cuenta</h2><!-- SGCC | Control #close-editor: button de administracion; JS asociado: vistas/administracion/js/admin.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-line" id="close-editor" type="button">Cerrar ×</button></div>
+ <!-- SGCC | Control #edit-form: form de administracion; JS asociado: vistas/administracion/js/admin.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form id="edit-form"><!-- SGCC | Control #edit-fields: div de administracion; JS asociado: vistas/administracion/js/secciones/04-open-relevo-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="edit-fields" class="form-grid"></div><!-- SGCC | Control #form-message: div de administracion; JS asociado: vistas/administracion/js/secciones/04-open-relevo-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="form-message" class="error hidden"></div>
+ <div class="form-actions"><!-- SGCC | Control #cancel-editor: button de administracion; JS asociado: vistas/administracion/js/admin.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-line" id="cancel-editor" type="button">Cancelar</button><!-- SGCC | Control #submit-editor: button de administracion; JS asociado: vistas/administracion/js/secciones/04-open-relevo-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-primary" type="submit" id="submit-editor">Guardar</button></div></form>
+</section></div>
+<script type="application/sgcc-script" data-defer data-src="/compartido/js/plantillas.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/correo-seguridad.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/iconos.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/altas-cuentas.js?v=ui13.38" data-defer></script>
+<script type="application/sgcc-script" data-src="/compartido/js/anexos.js?v=ui13.38" data-defer></script>
+<script type="application/sgcc-script" data-src="/compartido/js/navegacion.js?v=ui13.38" data-defer></script>
+<script type="application/sgcc-script" data-src="/vistas/administracion/js/navegacion/menu.js?v=ui13.38" data-defer></script>
+<!-- Bloque 1/6 (admin.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-defer data-src="/vistas/administracion/js/admin.js?v=ui13.38"></script>
+<!-- Bloque 2/6 (secciones/02-render-users.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-defer data-src="/vistas/administracion/js/secciones/02-render-users.js?v=ui13.38"></script>
+<!-- Bloque 3/6 (secciones/03-open-user-form.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-defer data-src="/vistas/administracion/js/secciones/03-open-user-form.js?v=ui13.38"></script>
+<!-- Bloque 4/6 (secciones/04-open-relevo-form.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-defer data-src="/vistas/administracion/js/secciones/04-open-relevo-form.js?v=ui13.38"></script>
+<!-- Bloque 5/6 (secciones/05-render-log.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-defer data-src="/vistas/administracion/js/secciones/05-render-log.js?v=ui13.38"></script>
+<!-- Bloque 6/6 (secciones/06-render-account.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-defer data-src="/vistas/administracion/js/secciones/06-render-account.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-defer data-src="/vistas/administracion/js/secciones/07-estado-servicios.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script><!-- Localizador V20.19: solo añade atributos data-sgcc-* para DevTools. No toca SQL ni sesión. -->
+<script type="application/sgcc-script" data-src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" data-defer></script>
+<script type="application/json" id="sgcc-html-archivos">
+[
+  "/compartido/pestanas/plantillas/formularios-simples.html",
+  "/compartido/pestanas/plantillas/correo-seguridad.html",
+  "/compartido/pestanas/plantillas/iconos.html",
+  "/compartido/pestanas/plantillas/altas-cuentas.html",
+  "/vistas/administracion/pestanas/plantillas/admin.html",
+  "/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html",
+  "/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html",
+  "/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html",
+  "/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html",
+  "/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html",
+  "/vistas/administracion/pestanas/plantillas/secciones/07-estado-servicios.html"
+]
+</script>
+<script src="/compartido/js/paginas-rutas.js?v=ui13.38" defer></script>
+<script src="/compartido/js/subpaginas-rutas.js?v=ui13.38" defer></script>
+<script src="/compartido/js/paginas.js?v=ui13.38" defer></script>
+<script src="/compartido/js/vistas-html.js?v=ui13.38" defer></script>
+</body></html>

@@ -1,0 +1,31 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: cerrar constancias. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/07-cerrar-constancias.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tablaPeriodosCompacta-1, vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-1, vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tableHTML-1, vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tableHTML-2, vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-2.
+  Identificadores de ejemplo: {{sgcc_0}}.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/catalogos-comunes/07-cerrar-constancias.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tablaPeriodosCompacta-1 --><table class="data-table ui6-tabla ui6-periodos"><thead><tr><th>Periodo</th><th>Vigencia</th><th>Plazos administrativos</th><th>Estatus</th><th>Acciones</th></tr></thead><tbody>{{sgcc_0}}</tbody></table><!-- SGCC:fin vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tablaPeriodosCompacta-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-1 --><tr>
+ <td data-label="Periodo"><strong>{{sgcc_0}}</strong></td>
+ <td data-label="Vigencia"><span class="ui6-dato">Inicio: {{sgcc_1}}</span><span class="ui6-dato">Fin: {{sgcc_2}}</span></td>
+ <td data-label="Plazos"><span class="ui6-dato">Cambios: {{sgcc_3}}</span><span class="ui6-dato">Inscripciones: {{sgcc_4}}</span><span class="ui6-dato">Calificaciones: {{sgcc_5}}</span></td>
+ <td data-label="Estado"><span class="ui6-dato">{{sgcc_6}}</span><span class="ui6-dato">{{sgcc_7}}</span></td>
+ <td data-label="Acciones"><div class="ui6-acciones">{{sgcc_8}}{{sgcc_9}}</div></td></tr><!-- SGCC:fin vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tableHTML-1 --><div class="empty">No hay registros en este apartado aún.</div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tableHTML-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tableHTML-2 --><table class="data-table" data-sgcc-archivo="/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js" data-sgcc-funcion="tableHTML" data-sgcc-recurso="{{sgcc_0}}"><thead><tr>{{sgcc_1}}{{sgcc_2}}</tr></thead><tbody><!-- SGCC:fin vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tableHTML-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-2 --><td data-sgcc-campo="{{sgcc_0}}" data-sgcc-archivo="/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js" data-sgcc-funcion="displayValue / tableHTML" data-sgcc-api="/api/jefe/datos/{{sgcc_1}}" title="{{sgcc_2}}">{{sgcc_3}}</td><!-- SGCC:fin vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-3 --><button type="button" class="btn btn-line" data-act="reenviar-invitacion" data-id="{{sgcc_0}}" title="Solo si la cuenta está pendiente">Reenviar invitación excepcional</button><!-- SGCC:fin vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-4 --><button type="button" class="btn btn-line btn-small" data-act="cancelar-evento" data-id="{{sgcc_0}}">Cancelar evento</button><!-- SGCC:fin vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-4 -->

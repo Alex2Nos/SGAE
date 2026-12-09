@@ -1,0 +1,17 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: guardar acceso docente. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/13-guardar-acceso-docente.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1.
+  Identificadores de ejemplo: doc-login, doc-correo, doc-pass.
+  Espacios de plantilla: sgcc_N, sgcc_0.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/docentes/13-guardar-acceso-docente.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1 --><div class="field"><label for="doc-login">Usuario *</label><input id="doc-login" required pattern="[A-Za-z0-9._-]{3,80}" maxlength="80" autocomplete="off" placeholder="prof.apellido"></div>
+ <div class="field"><label for="doc-correo">Correo electrónico *</label><input id="doc-correo" type="email" required maxlength="180" value="{{sgcc_0}}"></div>
+ <div class="field"><label for="doc-pass">Contraseña temporal *</label><input id="doc-pass" type="password" required minlength="8" autocomplete="new-password"></div>
+ <p class="hint">El docente recibirá una verificación real por correo y deberá cambiar su contraseña al ingresar. Configura SMTP en el servidor antes de crear el acceso.</p><!-- SGCC:fin vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1 -->

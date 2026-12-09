@@ -1,0 +1,40 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Estudiante: expediente. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/alumno/expediente#renderHistorial-1, vistas/alumno/expediente#fragmento-1, vistas/alumno/expediente#renderHistorial-2, vistas/alumno/expediente#renderConstancias-1, vistas/alumno/expediente#fragmento-2.
+  Identificadores de ejemplo: certificado-contenido, hoja-constancia, imprimir-constancia.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/alumno/expediente.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/alumno/expediente#renderHistorial-1 --><div class="page-head"><div><div class="eyebrow">Mi expediente</div><h1>Mi historial y calificaciones</h1><p>Inscripciones de todos los periodos. Las calificaciones son las registradas por Docente.</p></div></div>
+ <div class="panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>Actividad</th><th>Grupo</th><th>Periodo</th><th>Horario</th><th>Asistencia</th><th>Calificación</th><th>Estatus</th></tr></thead><tbody>{{sgcc_0}}</tbody></table></div></div><!-- SGCC:fin vistas/alumno/expediente#renderHistorial-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/expediente#fragmento-1 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td>{{sgcc_6}}</td></tr><!-- SGCC:fin vistas/alumno/expediente#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/expediente#renderHistorial-2 --><tr><td colspan="7">No hay inscripciones en el historial.</td></tr><!-- SGCC:fin vistas/alumno/expediente#renderHistorial-2 -->
+
+<!-- SGCC:plantilla vistas/alumno/expediente#renderConstancias-1 --><div class="page-head"><div><div class="eyebrow">Mi expediente</div><h1>Mi constancia</h1><p>Consulta el estado del folio y, cuando esté autorizada, imprime una copia.</p></div></div>
+ {{sgcc_0}}<div id="certificado-contenido"></div><!-- SGCC:fin vistas/alumno/expediente#renderConstancias-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/expediente#fragmento-2 --><div class="panel panel-padded" style="padding:20px"><strong>{{sgcc_0}}</strong><p>Folio: <code>{{sgcc_1}}</code> · Estado: {{sgcc_2}} · Registro: {{sgcc_3}}</p>{{sgcc_4}}</div><!-- SGCC:fin vistas/alumno/expediente#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/alumno/expediente#fragmento-3 --><button class="btn btn-primary" data-constancia="{{sgcc_0}}">Ver e imprimir</button><!-- SGCC:fin vistas/alumno/expediente#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/alumno/expediente#fragmento-4 --><span class="status-chip pendiente">Pendiente de autorización institucional</span><!-- SGCC:fin vistas/alumno/expediente#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/alumno/expediente#renderConstancias-2 --><div class="empty">Todavía no tienes constancias emitidas.</div><!-- SGCC:fin vistas/alumno/expediente#renderConstancias-2 -->
+
+<!-- SGCC:plantilla vistas/alumno/expediente#mostrarConstancia-1 --><div class="certificate-sheet" id="hoja-constancia"><small>TECNM · CAMPUS CHETUMAL</small><h2>Constancia de crédito complementario</h2><p>Se hace constar que</p><h2>{{sgcc_0}}</h2><p>Matrícula <strong>{{sgcc_1}}</strong></p><p>ha acreditado la actividad <strong>{{sgcc_2}}</strong>.</p><p>Créditos otorgados: <strong>{{sgcc_3}}</strong></p><p class="cert-folio">Folio {{sgcc_4}}</p><p>Fecha de registro: {{sgcc_5}}</p><p class="cert-note">Copia de consulta generada a partir de un registro autorizado. El documento oficial requiere las firmas institucionales.</p><div class="cert-signature">Espacio de firma institucional autorizada</div></div><div class="flow-end no-print"><button class="btn btn-primary" id="imprimir-constancia">Imprimir / guardar PDF</button></div><!-- SGCC:fin vistas/alumno/expediente#mostrarConstancia-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/expediente#renderEventos-1 --><div class="page-head"><div><div class="eyebrow">Comunidad extraescolar</div><h1>Eventos</h1><p>Eventos públicos publicados por el Departamento.</p></div></div>
+ <div class="event-tabs">{{sgcc_0}}</div>
+ {{sgcc_1}}<!-- SGCC:fin vistas/alumno/expediente#renderEventos-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/expediente#fragmento-5 --><article class="event-card"><div><h3>{{sgcc_0}}</h3><p>{{sgcc_1}}</p><p>📍 {{sgcc_2}}</p></div><div><strong>{{sgcc_3}} — {{sgcc_4}}</strong><p>{{sgcc_5}}</p></div></article><!-- SGCC:fin vistas/alumno/expediente#fragmento-5 -->
+
+<!-- SGCC:plantilla vistas/alumno/expediente#renderEventos-2 --><div class="empty">No hay eventos públicos en esta sección.</div><!-- SGCC:fin vistas/alumno/expediente#renderEventos-2 -->

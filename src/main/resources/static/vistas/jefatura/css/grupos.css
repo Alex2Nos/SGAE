@@ -1,0 +1,72 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Jefatura: grupos. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/jefatura/css/grupos.css
+ * Ejemplos de selectores reales: .grupos-lista-filtros, .grupos-lista-filtros input, .grupos-lista-filtros select,.reporte-filtros select, .categoria-grupo, .categoria-grupo h2,.reporte-seccion h2.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+/*
+ * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
+ * Jefe de Departamento > OFERTA > Grupos y cupos [grupos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
+ * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
+ */
+/* SGCC V13.1 · listas y reportes */
+
+/* Selector: .grupos-lista-filtros | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.grupos-lista-filtros{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px}
+
+/* Selector: .grupos-lista-filtros input | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+.grupos-lista-filtros input{flex:1;min-width:220px;max-width:450px}
+
+/* Selector: .grupos-lista-filtros select,.reporte-filtros select | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+.grupos-lista-filtros select,.reporte-filtros select{padding:9px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;min-width:180px}
+
+/* Selector: .categoria-grupo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.categoria-grupo{padding:12px 16px;border-top:1px solid #edf0f3}
+/* Selector: .categoria-grupo h2,.reporte-seccion h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.categoria-grupo h2,.reporte-seccion h2{font-size:1.08rem;margin:6px 0 14px;color:#1b396a}
+
+/* Selector: .categoria-grupo[hidden],.categoria-grupo tr[hidden] | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.categoria-grupo[hidden],.categoria-grupo tr[hidden]{display:none!important}
+
+/* Selector: .grupos-tabla .hint | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: jefatura. */
+.grupos-tabla .hint{font-size:.75rem;margin:3px 0}
+/* Selector: .grupos-tabla td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: jefatura. */
+.grupos-tabla td{vertical-align:middle}
+
+/* Selector: .grupos-progress | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.grupos-progress{height:7px;max-width:130px;background:#e7ebf1;border-radius:5px;overflow:hidden;margin-top:5px}
+
+/* Selector: .grupos-progress i | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.grupos-progress i{display:block;height:100%;background:#1b396a}
+
+/* Selector: .grupos-acciones | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.grupos-acciones{min-width:210px}
+/* Selector: .grupos-acciones .btn | Botón de acción; evento se asigna en JavaScript. Archivo: jefatura. */
+.grupos-acciones .btn{margin:2px}
+
+
+
+/* UI13.23 | Grupos y cupos: una sola barra vertical en el contenido.
+ * Las categorías muestran todas sus filas, sin una caja de 68vh por categoría.
+ * Conserva scroll horizontal local como último recurso; tablas-adaptables.js
+ * sigue apilando los registros en pantallas estrechas. No ocultar filas. */
+@media screen {
+  .sgcc-jefatura #grupos-secciones .categoria-grupo > .table-scroll {
+    position:relative; max-height:none; overflow-x:auto; overflow-y:hidden;
+  }
+  .sgcc-jefatura #grupos-secciones .grupos-tabla > thead > tr > th {
+    position:static;
+  }
+  .sgcc-jefatura .grupos-acciones { min-width:0; }
+}
+
+/* UI13.24: casilla compacta para autorizar sesiones conjuntas. */
+#edit-sesion_conjunta{width:18px;height:18px;min-height:0;accent-color:#1b396a;align-self:flex-start;}
+/* UI13.25: divisiones por tipo, sin añadir contenedores de desplazamiento. */
+.grupos-tipo-seccion{margin:12px 16px 24px}
+.grupos-tipo-seccion>h2{font-size:1.15rem;margin:0 0 12px;padding:10px 12px;background:#eef4fa;border-left:4px solid #315a86;border-radius:5px;color:#18364f}
+.grupos-tipo-seccion[hidden]{display:none}
+#edit-nombre_grupo[readonly]{background:#f1f5f9;color:#334155;cursor:default}

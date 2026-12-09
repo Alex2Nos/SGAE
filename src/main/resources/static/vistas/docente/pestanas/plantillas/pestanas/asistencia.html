@@ -1,0 +1,29 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Docente: asistencia. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/docente/pestanas/asistencia#fragmento-1, vistas/docente/pestanas/asistencia#fragmento-2, vistas/docente/pestanas/asistencia#renderAsistencia-1, vistas/docente/pestanas/asistencia#renderAsistencia-2.
+  Identificadores de ejemplo: fecha-asistencia, btn-imprimir-asistencia, btn-exportar-asistencia, guardar-asistencia.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/docente/pestanas/asistencia.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/asistencia#fragmento-1 --><tr><td class="mono">{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td>
+   <td>{{sgcc_3}}</td>
+   <td><select data-asistencia="{{sgcc_4}}" aria-label="Asistencia de {{sgcc_5}}">
+     <option value="">— Pendiente —</option>{{sgcc_6}}</select></td></tr><!-- SGCC:fin vistas/docente/pestanas/asistencia#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/asistencia#fragmento-2 --><span class="pill">{{sgcc_0}}% ({{sgcc_1}} sesiones del grupo; {{sgcc_2}} capturadas)</span><!-- SGCC:fin vistas/docente/pestanas/asistencia#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/asistencia#renderAsistencia-1 -->{{sgcc_0}}
+ <div class="teacher-banner"><h1>Registro de asistencia</h1><p>La lista impresa sirve para el pase de lista. Captura a todos los estudiantes en cada fecha de clase; dejar un estudiante pendiente impide guardar para no distorsionar el porcentaje.</p></div>
+ <div class="capture-tools"><div><label for="fecha-asistencia">Fecha de clase</label><input type="date" id="fecha-asistencia" value="{{sgcc_1}}" max="{{sgcc_2}}"></div>
+ <button class="btn" id="btn-imprimir-asistencia">Imprimir lista</button><button class="btn" id="btn-exportar-asistencia">Descargar CSV compatible con Excel</button><button class="btn btn-primary" id="guardar-asistencia">Guardar asistencia</button></div>
+ <div class="panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Carrera</th><th>Asistencia acumulada</th><th>Estado de la fecha</th></tr></thead>
+ <tbody>{{sgcc_3}}</tbody></table></div></div>
+ <p class="tiny-note">Los valores se guardan en <code>dbo.asistencia</code>. No se inventan porcentajes: Secretaría determina el porcentaje por sesiones registradas.</p><!-- SGCC:fin vistas/docente/pestanas/asistencia#renderAsistencia-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/asistencia#renderAsistencia-2 --><tr><td colspan="5">No hay estudiantes inscritos en el grupo.</td></tr><!-- SGCC:fin vistas/docente/pestanas/asistencia#renderAsistencia-2 -->

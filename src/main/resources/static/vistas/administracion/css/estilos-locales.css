@@ -1,0 +1,87 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Administración: estilos locales. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/administracion/css/estilos-locales.css
+ * Ejemplos de selectores reales: body, .status-ok, .status-bad, .tag.ok, .tag.bad.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+/*
+ * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
+ * Administración > Accesos > Cuentas y accesos [usuarios] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Administración > Accesos > Periodo de inscripciones [activacion] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Administración > Accesos > Roles y permisos [permisos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Administración > Auditoría > Bitácora [bitacora] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Administración > Servidor > Estado del sistema [estado] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Administración > Servidor > Estado de servicios [servicios] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Administración > Servidor > Respaldos [respaldos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Administración > Personal > Mi cuenta [cuenta] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
+ * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
+ */
+
+
+/* SGCC V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/administracion/css/estilos-locales.css
+ * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
+ * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
+ * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
+ * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
+ * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
+ * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
+ */
+
+
+
+/* SGCC | Estilos que estaban embebidos en la vista administracion; se mantienen separados del HTML. */
+
+
+/* Selector: body | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+body{visibility:hidden}
+
+/* Selector: .status-ok | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.status-ok{color:#1d6b40;font-weight:700}
+/* Selector: .status-bad | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.status-bad{color:#a62f34;font-weight:700}
+
+/* Selector: .tag.ok | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.tag.ok{background:#e8f5e9;color:#2e7d32}
+/* Selector: .tag.bad | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.tag.bad{background:#fde8e8;color:#a62f34}
+/* Selector: .tag.tmp | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.tag.tmp{background:#fff7e0;color:#8a5300}
+
+/* Selector: .filters | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:14px 18px;border-bottom:1px solid #eef0f3}
+
+/* Selector: .filters label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.filters label{display:block;font-size:11px;font-weight:700;color:#344054;margin-bottom:5px}
+
+/* Selector: .filters input,.filters select | Campos de captura; las reglas finales se validan también en Java. Archivo: administracion. */
+.filters input,.filters select{border:1px solid #d0d5dd;border-radius:6px;padding:9px;background:#fff;min-width:150px}
+
+/* Selector: .kv | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.kv{display:grid;grid-template-columns:200px 1fr;gap:8px 16px;padding:16px 20px}
+/* Selector: .kv dt | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.kv dt{font-weight:700;color:#344054}
+/* Selector: .kv dd | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.kv dd{margin:0;color:#475467;overflow-wrap:anywhere}
+
+/* Selector: .data-table td.action-cell | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: administracion. */
+.data-table td.action-cell{max-width:none;overflow:visible}
+
+/* Selector: .matrix td:not(:first-child),.matrix th:not(:first-child) | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.matrix td:not(:first-child),.matrix th:not(:first-child){text-align:center}
+
+/* Selector: .sgcc-altas-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.sgcc-altas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;align-items:end}
+/* Selector: .sgcc-altas-grid label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.sgcc-altas-grid label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+/* Selector: .sgcc-altas-grid input[type=date] | Campos de captura; las reglas finales se validan también en Java. Archivo: administracion. */
+.sgcc-altas-grid input[type=date]{padding:10px;border:1px solid #c9d2e1;border-radius:8px}
+/* Selector: .sgcc-altas-checkbox | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.sgcc-altas-checkbox{flex-direction:row!important;align-items:center}
+/* Selector: .sgcc-altas-resultado | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+.sgcc-altas-resultado{margin-top:18px}
+/* Selector: .sgcc-altas-resultado .table-scroll | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: administracion. */
+.sgcc-altas-resultado .table-scroll{max-height:390px;overflow:auto}
+

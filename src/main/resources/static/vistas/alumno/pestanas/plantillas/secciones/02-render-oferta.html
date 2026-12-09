@@ -1,0 +1,91 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Estudiante: mostrar oferta. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/alumno/secciones/02-render-oferta#renderOferta-1, vistas/alumno/secciones/02-render-oferta#renderOferta-2, vistas/alumno/secciones/02-render-oferta#renderOferta-3, vistas/alumno/secciones/02-render-oferta#fragmento-1, vistas/alumno/secciones/02-render-oferta#fragmento-2.
+  Identificadores de ejemplo: buscar-oferta, categoria-oferta.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/alumno/secciones/02-render-oferta.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-1 --><div class="ghost-note" style="margin-bottom:16px"><strong>Ya tienes una inscripción activa este periodo.</strong> Solo se permite una actividad (extraescolar o selectivo) por periodo. Si necesitas cambiarla, acude a la oficina de Extraescolares: las bajas y cambios los registra el Departamento.</div><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#renderOferta-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-2 --><div class="ghost-note">No se pudo comprobar tu elegibilidad. Actualiza la página o acude a Extraescolares.</div><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#renderOferta-2 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-3 --><div class="ghost-note">El periodo de inscripciones está cerrado. La oferta solo está disponible para consulta.</div><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#renderOferta-3 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-1 --><span class="tag" title="El departamento no tiene grupos abiertos para esta actividad">Aún sin grupo abierto</span><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-2 --><span class="tag" title="Sólo puedes inscribirte en el periodo actual">Otro periodo · Solo consulta</span><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-3 --><span class="tag" style="background:#f0f1f3;color:#667085">Cerrado</span><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-4 --><span class="tag" style="background:#fde8e8;color:#a62f34">Sin cupo</span><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-5 --><span class="tag">Expediente en revisión por asistencia</span><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-5 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-6 --><button class="btn btn-small" disabled title="Ya tienes una inscripción activa este periodo" style="opacity:.5;cursor:not-allowed">Inscribirse</button><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-6 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-7 --><button class="btn btn-primary btn-small" onclick="inscribirse({{sgcc_0}},{{sgcc_1}})">Inscribirse</button><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-7 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-8 --><span class="tag" style="background:#fff3cd;color:#7c5900;font-size:.75rem">Selectivo</span><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-8 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-9 --><span class="tag" style="background:#e8f5e9;color:#1b5e20;font-size:.75rem">Extraescolar</span><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-9 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-10 --><div class="activity-card">
+          <div class="act-name">{{sgcc_0}}{{sgcc_1}} {{sgcc_2}}</div>
+          <div class="act-meta">
+            {{sgcc_3}}
+            {{sgcc_4}}
+            {{sgcc_5}}
+            {{sgcc_6}}
+            {{sgcc_7}}
+            {{sgcc_8}}
+          </div>
+          <div class="act-footer">{{sgcc_9}}{{sgcc_10}}</div>
+        </div><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-10 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-4 --><div class="student-welcome"><div><h1>Hola, {{sgcc_0}}</h1><p>Matrícula: {{sgcc_1}} · {{sgcc_2}}</p><p>Semestre: {{sgcc_3}} · Turno: {{sgcc_4}} · Ingreso: {{sgcc_5}}</p></div><div class="student-progress"><span>Créditos validados · de 2</span><strong>{{sgcc_6}}</strong></div></div><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#renderOferta-4 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-5 --><div class="student-filterbar"><input id="buscar-oferta" placeholder="Buscar actividad, docente o lugar" value="{{sgcc_0}}"><select id="categoria-oferta"><option value="Todas">Todas las categorías</option>{{sgcc_1}}</select></div><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#renderOferta-5 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-6 -->{{sgcc_0}}
+      <div class="page-head"><div><div class="eyebrow">Oferta del periodo</div>
+      <h1>Actividades publicadas</h1><p style="color:#667085">{{sgcc_1}} resultado(s). La inscripción está disponible solo en el periodo vigente y antes del cierre.</p></div></div>
+      {{sgcc_2}}{{sgcc_3}}
+      <div class="activity-grid">{{sgcc_4}}</div><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#renderOferta-6 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-7 --><div class="empty">No hay actividades que coincidan con los filtros.</div><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#renderOferta-7 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#renderInscripciones-1 -->
+          <div class="page-head"><div><div class="eyebrow">Mis inscripciones</div>
+          <h1>Mis actividades</h1><p style="color:#667085">Tu historial de inscripciones a actividades extraescolares</p></div></div>
+          <div class="empty" style="margin-top:40px">No tienes inscripciones registradas. <button class="btn btn-primary btn-small" style="margin-left:12px" onclick="showSection('oferta')">Ver actividades</button></div><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#renderInscripciones-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-11 --><button class="btn btn-small" onclick="abrirBaja({{sgcc_0}},{{sgcc_1}})">Consultar procedimiento de baja</button><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-11 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-12 --><tr>
+          <td>{{sgcc_0}}{{sgcc_1}}{{sgcc_2}}</td>
+          <td>{{sgcc_3}}</td>
+          <td>{{sgcc_4}}{{sgcc_5}}{{sgcc_6}}{{sgcc_7}}</td>
+          <td>{{sgcc_8}}</td>
+          <td>{{sgcc_9}}</td>
+          <td>{{sgcc_10}}</td>
+          <td class="action-cell">{{sgcc_11}}</td>
+        </tr><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-12 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-13 --><div><button type="button" class="btn btn-line btn-small" onclick="SGCCMapa.abrir({{sgcc_0}})">Ver mapa de la Unidad Deportiva</button></div><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-13 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-14 --><div style="margin-top:6px;padding:7px;border-left:3px solid #a77827;background:#fff5e4"><strong>{{sgcc_0}} · {{sgcc_1}}</strong><br><small>{{sgcc_2}} {{sgcc_3}}</small></div><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#fragmento-14 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/02-render-oferta#renderInscripciones-2 -->
+      <div class="page-head"><div><div class="eyebrow">Mis inscripciones</div>
+      <h1>Mis actividades</h1><p style="color:#667085">{{sgcc_0}} registro{{sgcc_1}} en total</p></div>
+      <div class="head-actions"><button class="btn btn-primary" onclick="showSection('oferta')">+ Inscribirme</button></div></div>
+      <div class="panel"><div class="table-scroll"><table class="data-table">
+        <thead><tr><th>Actividad</th><th>Grupo</th><th>Horario</th><th>Periodo</th><th>Estatus</th><th>Fecha</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+        <tbody>{{sgcc_2}}</tbody>
+      </table></div>{{sgcc_3}}</div><!-- SGCC:fin vistas/alumno/secciones/02-render-oferta#renderInscripciones-2 -->

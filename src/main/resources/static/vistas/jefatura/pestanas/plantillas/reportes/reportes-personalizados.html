@@ -1,0 +1,54 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: reportes personalizados. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/reportes/reportes-personalizados#reporteSelect-1, vistas/jefatura/reportes/reportes-personalizados#abrirConfiguracionReporte-1, vistas/jefatura/reportes/reportes-personalizados#fragmento-1, vistas/jefatura/reportes/reportes-personalizados#fragmento-2, vistas/jefatura/reportes/reportes-personalizados#fragmento-3.
+  Identificadores de ejemplo: {{sgcc_2}}, btn-reporte-config, btn-reporte-actualizar, btn-reporte-xlsx, btn-reporte-csv.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/reportes/reportes-personalizados.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#reporteSelect-1 --><label for="{{sgcc_0}}">{{sgcc_1}}</label><select id="{{sgcc_2}}"><option value="">Todos</option>{{sgcc_3}}</select><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#reporteSelect-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#abrirConfiguracionReporte-1 --><fieldset><legend>¿Cómo deseas organizar el reporte? (elige una o varias opciones)</legend>
+   {{sgcc_0}}
+   </fieldset><fieldset><legend>Filtros opcionales (se pueden combinar)</legend><div class="reporte-filtros">
+     {{sgcc_1}}
+     {{sgcc_2}}
+     {{sgcc_3}}
+     {{sgcc_4}}
+     {{sgcc_5}}
+     {{sgcc_6}}
+     {{sgcc_7}}
+   </div></fieldset><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#abrirConfiguracionReporte-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-1 --><label class="reporte-opcion"><input type="checkbox" name="dimension" value="{{sgcc_0}}" {{sgcc_1}}><span>{{sgcc_2}}</span></label><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-2 --><section class="reporte-seccion"><h2>{{sgcc_0}} <span class="tag">{{sgcc_1}} inscripción(es)</span></h2>
+   {{sgcc_2}}</section><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-3 --><div class="reporte-subgrupo"><h3>{{sgcc_0}} <span class="tag">{{sgcc_1}} fila(s) · Promedio: {{sgcc_2}}</span></h3>
+      <div class="table-scroll"><table class="data-table tabla-compacta"><thead><tr><th>Matrícula</th><th>Estudiante</th>{{sgcc_3}}<th class="num">Calif.</th><th class="num">Faltas</th><th>Estatus</th><th>Crédito / folio</th></tr></thead><tbody>
+      {{sgcc_4}}
+      </tbody></table></div></div><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-4 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}{{sgcc_2}}</td>{{sgcc_3}}<td class="num">{{sgcc_4}}</td><td class="num">{{sgcc_5}}</td><td>{{sgcc_6}}</td><td>{{sgcc_7}}</td></tr><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-1 --><div class="reporte-descripcion"><strong>{{sgcc_0}} registros encontrados</strong><span>{{sgcc_1}} créditos distintos representados por sus evidencias (según filtros)</span>
+   <span>Agrupado por {{sgcc_2}}</span>
+   <span>Filtros: {{sgcc_3}}</span></div>
+   {{sgcc_4}}<!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-2 --><div class="empty">No hay inscripciones que coincidan con estos filtros.</div><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#renderReports-1 --><section class="panel reporte-panel"><div class="panel-head"><h2>Reporte personalizado</h2><div class="tool-row">
+   <button type="button" class="btn btn-primary" id="btn-reporte-config">Elegir tipo de reporte</button>
+   <button type="button" class="btn btn-line" id="btn-reporte-actualizar">Actualizar</button>
+   <button type="button" class="btn btn-line" id="btn-reporte-xlsx" disabled>Excel (.xlsx)</button>
+   <button type="button" class="btn btn-line" id="btn-reporte-csv" disabled>CSV</button>
+   <button type="button" class="btn btn-line" id="btn-reporte-imprimir" disabled>Imprimir</button>
+   <button type="button" class="btn btn-line" id="btn-reporte-archivar" disabled>Archivar corte</button>
+  </div></div><div id="reporte-resultado" class="reporte-resultado"><p class="hint">Selecciona grupo, actividad, género, estudiante individual o una combinación de ellos.</p></div></section><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#renderReports-1 -->

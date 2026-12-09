@@ -1,0 +1,34 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: mostrar home. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inicio-y-navegacion/02-render-home.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/inicio-y-navegacion/02-render-home#renderHome-1, vistas/jefatura/inicio-y-navegacion/02-render-home#renderHome-2, vistas/jefatura/inicio-y-navegacion/02-render-home#renderView-1, vistas/jefatura/inicio-y-navegacion/02-render-home#renderListasView-1, vistas/jefatura/inicio-y-navegacion/02-render-home#renderListasView-2.
+  Identificadores de ejemplo: resumen-diagnostico, search-rows, row-counter, result-table.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/inicio-y-navegacion/02-render-home.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/inicio-y-navegacion/02-render-home#renderHome-1 --><div class="panel"><div class="panel-head"><h2>Periodo marcado como actual</h2></div><div class="detail">{{sgcc_0}}</div></div><!-- SGCC:fin vistas/jefatura/inicio-y-navegacion/02-render-home#renderHome-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inicio-y-navegacion/02-render-home#renderHome-2 --><div class="panel"><div class="panel-head"><h2>Consultas que requieren atención</h2></div><div class="detail"><ul>{{sgcc_0}}</ul><button type="button" class="btn btn-line" id="resumen-diagnostico">Ver detalles</button></div></div><!-- SGCC:fin vistas/jefatura/inicio-y-navegacion/02-render-home#renderHome-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inicio-y-navegacion/02-render-home#renderView-1 --><div class="panel"><div class="panel-head"><h2>{{sgcc_0}}</h2><div class="tool-row"><input type="search" id="search-rows" placeholder="Buscar en resultados…"><span id="row-counter" class="search-counter">{{sgcc_1}} filas</span></div></div><div id="result-table">{{sgcc_2}}</div></div><!-- SGCC:fin vistas/jefatura/inicio-y-navegacion/02-render-home#renderView-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inicio-y-navegacion/02-render-home#renderListasView-1 --><div style="display:flex;gap:8px;margin-bottom:12px;">
+   <button type="button" class="btn {{sgcc_0}}" data-tab="listas">Por estudiante</button>
+   <button type="button" class="btn {{sgcc_1}}" data-tab="porgrupo">Por grupo (cupos)</button>
+ </div><!-- SGCC:fin vistas/jefatura/inicio-y-navegacion/02-render-home#renderListasView-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inicio-y-navegacion/02-render-home#renderListasView-2 --><div class="panel"><div class="panel-head"><h2>{{sgcc_0}}</h2>{{sgcc_1}}<div class="tool-row"><input type="search" id="search-rows" placeholder="Buscar en resultados…"><span id="row-counter" class="search-counter">{{sgcc_2}} filas</span></div></div><div class="table-scroll" id="result-table">{{sgcc_3}}</div></div><!-- SGCC:fin vistas/jefatura/inicio-y-navegacion/02-render-home#renderListasView-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inicio-y-navegacion/02-render-home#invTablaHTML-1 --><table class="data-table tabla-compacta"><thead><tr><th>Artículo</th><th class="num">Disponibles</th><th class="num">Prestadas</th><th class="num">Faltantes</th><th>Estatus</th>{{sgcc_0}}</tr></thead><tbody><!-- SGCC:fin vistas/jefatura/inicio-y-navegacion/02-render-home#invTablaHTML-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inicio-y-navegacion/02-render-home#fragmento-1 --><tr><td><strong>{{sgcc_0}}</strong>{{sgcc_1}}</td>
+   <td class="num">{{sgcc_2}} <span class="sub-inline">{{sgcc_3}}</span></td>
+   <td class="num">{{sgcc_4}}</td>
+   <td class="num">{{sgcc_5}}</td>
+   <td>{{sgcc_6}}</td>
+   {{sgcc_7}}</tr><!-- SGCC:fin vistas/jefatura/inicio-y-navegacion/02-render-home#fragmento-1 -->

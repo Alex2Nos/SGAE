@@ -1,0 +1,25 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Docente: personalizacion. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/docente/css/personalizacion.css
+ * Ejemplos de selectores reales: #sgcc-anexo.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+/*
+ * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
+ * Docentes > DOCENCIA > Mis estudiantes y asistencia [alumnos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Docentes > DOCENCIA > Mi rúbrica [rubrica] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Docentes > DOCENCIA > Actividades evaluables [evaluables] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Docentes > DOCENCIA > Calificaciones [calificaciones] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Docentes > EVENTOS > Eventos y asistencia [eventos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Docentes > RECURSOS > Mi inventario [inventario] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Docentes > CUENTA > Mi cuenta [cuenta] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
+ * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
+ */
+/* SGCC UI13.17 | Estilos opcionales SOLO del portal docente.
+ * Ejemplo: #sgcc-anexo[data-pestana="alumnos"] .anexo-titulo { color: #1b396a; }
+ * Agrega clases propias aquí. No cambies reglas globales sin revisar otras vistas.
+ */
+#sgcc-anexo { margin-top: 16px; padding: 16px; }

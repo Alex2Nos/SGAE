@@ -1,0 +1,54 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Administración: abrir usuario formulario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/administracion/secciones/03-open-user-form#openUserForm-1, vistas/administracion/secciones/03-open-user-form#openCorreoForm-1, vistas/administracion/secciones/03-open-user-form#openRoleForm-1, vistas/administracion/secciones/03-open-user-form#openResetForm-1.
+  Identificadores de ejemplo: f-usuario, f-rol, f-correo, f-metodo, f-clave.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/administracion/secciones/03-open-user-form.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/03-open-user-form#openUserForm-1 -->
+        <div class="field"><label for="f-usuario">Usuario *</label><input id="f-usuario" required maxlength="80" autocomplete="off" placeholder="nombre.apellido"></div>
+        <div class="field"><label for="f-rol">Rol *</label><select id="f-rol" required><option value="">— Elegir —</option>{{sgcc_0}}</select></div>
+        <div class="field"><label for="f-correo">Correo electrónico personal *</label><input id="f-correo" type="email" maxlength="254" required autocomplete="email" placeholder="usuario@institucion.edu.mx"></div>
+        <div class="field"><label>Recuperación de contraseña</label><p class="hint">Únicamente por correo verificado · Código de 6 dígitos (10 minutos).</p><input type="hidden" id="f-metodo" value="CODIGO"></div>
+        <div class="field"><label for="f-clave">Contraseña inicial * (mín. 10)</label><input id="f-clave" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></div>
+        <div class="field"><label for="f-clave2">Confirmar contraseña *</label><input id="f-clave2" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></div>
+        <div class="field full"><label for="f-cambio">¿Pedir cambio de contraseña al entrar?</label><label class="sgcc-switch"><input type="checkbox" id="f-cambio" checked><span class="sgcc-switch-track" aria-hidden="true"></span><span class="sgcc-switch-state" aria-hidden="true"></span></label>
+        <p class="hint">Usa cuentas <strong>personales</strong> (ej. <span class="mono">maria.lopez</span>), no genéricas como "jefe.depto": así la bitácora muestra quién hizo cada cambio y, cuando alguien deja el cargo, solo se desactiva su cuenta. Los datos personales los registra el área correspondiente.</p></div>
+        <div class="field full"><label for="f-envio-correo">Verificación del correo</label>
+          <select id="f-envio-correo"><option value="despues" selected>El titular verificará su correo al iniciar sesión</option><option value="ahora">Enviar código ahora (opcional)</option></select>
+          <p class="hint">El titular debe confirmar personalmente su correo desde Mi cuenta. Hasta entonces no podrá recuperar la contraseña. No se utiliza SMS para recuperar cuentas.</p></div>
+        <div id="f-docente" class="field full" style="display:none">
+          <p class="form-section-title">Datos del docente (para que Jefatura pueda asignarle grupos)</p>
+          <label for="f-empleado">Empleado existente sin cuenta</label>
+          <select id="f-empleado"><option value="">— Registrar un docente nuevo —</option></select>
+          <div id="f-docente-nuevo" class="form-grid" style="margin-top:10px">
+            <div class="field"><label for="f-nombres">Nombre(s) *</label><input id="f-nombres" maxlength="100"></div>
+            <div class="field"><label for="f-ap1">Primer apellido *</label><input id="f-ap1" maxlength="60"></div>
+            <div class="field"><label for="f-ap2">Segundo apellido</label><input id="f-ap2" maxlength="60"></div>
+            <div class="field"><label for="f-titulo">Título</label><select id="f-titulo"><option value="">— Sin título —</option>{{sgcc_1}}</select></div>
+            <div class="field"><label for="f-numemp">Número de empleado</label><input id="f-numemp" maxlength="20"></div>
+            <div class="field"><label for="f-tel">Teléfono</label><input id="f-tel" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" placeholder="10 dígitos" title="10 dígitos, solo números" oninput="this.value=this.value.replace(/D/g,'').slice(0,10)"></div>
+          </div>
+        </div><!-- SGCC:fin vistas/administracion/secciones/03-open-user-form#openUserForm-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/03-open-user-form#openCorreoForm-1 -->
+        <div class="field full"><label for="f-correo">Correo electrónico *</label><input id="f-correo" type="email" maxlength="254" required autocomplete="email" value="{{sgcc_0}}"></div>
+        <div class="field full"><label for="f-metodo">Método de recuperación</label><select id="f-metodo">
+        <option value="CODIGO" selected>Código de 6 dígitos por correo (10 minutos)</option></select></div>
+        <div class="field full"><p class="hint">Estado: <strong>{{sgcc_1}}</strong>. Un correo nuevo deberá confirmarse desde su propia bandeja; el administrador no puede marcarlo verificado.</p></div><!-- SGCC:fin vistas/administracion/secciones/03-open-user-form#openCorreoForm-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/03-open-user-form#openRoleForm-1 -->
+        <div class="field full"><label for="f-rol">Rol</label><select id="f-rol">{{sgcc_0}}</select>
+        <p class="hint">Cambiar el rol cambia el portal y los permisos de la cuenta desde su siguiente inicio de sesión.</p></div><!-- SGCC:fin vistas/administracion/secciones/03-open-user-form#openRoleForm-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/03-open-user-form#openResetForm-1 -->
+        <div class="field full"><p class="hint">Asigna una contraseña <strong>temporal y diferente del usuario/matrícula</strong>. El titular debe cambiarla al iniciar sesión. Entrégala por un canal privado.</p></div>
+        <div class="field"><label for="f-clave">Contraseña temporal *</label><input id="f-clave" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></div>
+        <div class="field"><label for="f-clave2">Confirmar *</label><input id="f-clave2" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></div>
+        <div class="field full"><p class="hint">mínimo 10 caracteres y máximo 72 bytes UTF-8, con letras y números. Nunca usar el nombre de usuario o matrícula como contraseña.</p></div><!-- SGCC:fin vistas/administracion/secciones/03-open-user-form#openResetForm-1 -->

@@ -1,0 +1,13 @@
+/*
+ * GUÍA SGCC UI13.39 | Script Node de prueba y regresión: v20313 ui5 programacion.test. No forma parte del arranque normal del sistema.
+ * Ubicación: tests/v20313-ui5-programacion.test.cjs
+ * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+ * Script auxiliar. No ejecutar sobre la base institucional sin revisar su alcance.
+ * Puntos de entrada: r.
+ */
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');const r=p=>fs.readFileSync(p,'utf8');const j='src/main/java/sgcc/',s='src/main/resources/static/vistas/';
+test('UI5: programación jerárquica y categorías dinámicas',()=>{const x=r(s+'jefatura/js/horarios-lugares/09-render-horarios-ylugares.js');assert.match(x,/\['Extraescolar','Selectivo'\]/);assert.match(x,/new Set\(grupos.map\(categoria\)\)/);assert.match(x,/prog-buscar/);assert.match(x,/SGCCPlantillas.cargar\('grupos\/'\+n\)/);assert.match(r(s+'jefatura/pestanas/grupos/categoria.html'),/class="data-table grupos-tabla"/);});
+test('UI5: SQL incremental guarda historial y protege asistencias',()=>{const x=r('database/39_SGCC_DB_V20_30_13_UI5_PROGRAMACION.sql');assert.match(x,/BEGIN TRANSACTION/);assert.match(x,/PARTITION BY id_grupo,fecha ORDER BY id_ajuste DESC/);assert.match(x,/TR_sgcc_asistencia_sesion_ui5/);assert.doesNotMatch(x,/\bDELETE\s+FROM|\bDROP\s+TABLE|\bUPDATE\s+dbo\./i);});
+test('UI5: validación antes de persistir, bloqueo compartido y avisos únicos',()=>{const x=r(j+'modulos/jefatura/ProgramacionService.java');assert.match(x,/@Transactional/);assert.match(x,/BloqueoHorario.bloquearCambios\(sql\)/);assert.ok(x.indexOf('libreDeHistorial(grupo,c.fecha())')<x.indexOf('INSERT INTO dbo.sgcc_ajuste_sesion'));assert.match(x,/coincide\(c.sesion\(\),existente\)/);assert.match(x,/estado_inscripcion IN\(N'Inscrito',N'Activo'\)/);});
+test('UI5: avisos de alumno y acceso provisional limitados por propietario',()=>{const x=r(j+'modulos/notificaciones/NotificacionService.java');assert.match(x,/UNION ALL SELECT -id_aviso/);assert.match(x,/id_aviso=\? AND id_estudiante=\?/);assert.match(x,/a.id_estudiante=\? AND EXISTS/);assert.match(r(j+'modulos/autenticacion/AccesoMatriculaLocalController.java'),/avisosProvisionales\(sql,c.id\(\)\)/);});
+test('UI5: actualización de horarios en ambas vistas y asistencia protegida',()=>{assert.match(r(s+'alumno/js/secciones/02-render-oferta.js'),/i.ajustes\|\|\[\]/);assert.match(r(s+'docente/js/maestro.js'),/mostrarAjustesDocente/);assert.match(r(j+'modulos/maestros/MaestroService.java'),/tipo=N'SUSPENDIDA'/);assert.match(r(j+'modulos/jefatura/JefeDepartamentoService.java'),/ProgramacionService.validarEdicionHabitual/);});

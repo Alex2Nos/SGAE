@@ -1,0 +1,42 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: lugares externos. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/lugares/lugares-externos.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-1, vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-2, vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-3, vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-4, vistas/jefatura/lugares/lugares-externos#consultar-1.
+  Identificadores de ejemplo: sgcc-ex-estado, sgcc-ex-buscar, sgcc-ex-region, sgcc-ex-aviso, sgcc-ex-resultados.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/lugares/lugares-externos.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-1 -->
+  <div class="panel-head"><div><h2>Directorio de planteles TecNM</h2>
+  <p class="hint">Relación institucional 2026 por región y estado: registros verificados en la fuente utilizada, sin inventar municipios. El TecNM reporta 254 instituciones en toda su red; este anexo identifica 225.</p></div></div>
+  <div class="sgcc-externos-filtros">
+   <div class="field"><label for="sgcc-ex-estado">Estado</label>
+    <select id="sgcc-ex-estado"><option value="">Todos los estados</option></select></div>
+   <div class="field"><label for="sgcc-ex-buscar">Nombre del plantel</label>
+    <input type="search" maxlength="80" id="sgcc-ex-buscar" placeholder="Ej. Chetumal, Puebla, Cancún..."></div>
+   <div class="field"><label for="sgcc-ex-region">Región TecNM</label>
+    <select id="sgcc-ex-region"><option value="">Todas las regiones</option>{{sgcc_0}}</select></div>
+  </div>
+  <div class="sgcc-externos-estado" id="sgcc-ex-aviso" role="status">Cargando directorio institucional…</div>
+  <div class="sgcc-tecnm-lista table-scroll"><table class="data-table"><thead><tr>
+   <th>Plantel o centro</th><th>Estado</th><th>Región</th><th>Acción</th>
+   </tr></thead><tbody id="sgcc-ex-resultados"></tbody></table></div>
+  <p class="hint">«Registrar destino» abre el formulario y pide confirmar el municipio oficial antes de guardar; el directorio no inventa municipios.</p><!-- SGCC:fin vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-2 --><div class="panel-head"><div><h2>Sedes externas para grupos y eventos</h2>
+ <p class="hint">Los destinos del listado de abajo se guardan como instituciones o sitios. Para asignar un lugar a una actividad o evento se registra también su sede externa, sin borrar las existentes.</p></div></div>
+ <div class="sgcc-externos-filtros"><div class="field"><label for="sgcc-ex-destino">Destino ya registrado</label>
+ <select id="sgcc-ex-destino"><option value="">— Elegir destino para crear sede —</option></select></div>
+ <div class="field sgcc-externos-accion"><button type="button" class="btn btn-primary" id="sgcc-ex-crear-sede">+ Crear sede externa para un evento</button></div></div>
+ <div class="hint" id="sgcc-ex-sedes">Consultando sedes externas de la base de datos…</div><!-- SGCC:fin vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-3 --><strong>{{sgcc_0}} sede(s) externa(s) existente(s)</strong><div class="sgcc-ex-lista-sedes"></div><!-- SGCC:fin vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-4 --><span>{{sgcc_0}} <small>— {{sgcc_1}}, {{sgcc_2}}</small></span><button class="btn btn-line" type="button">Editar sede</button><!-- SGCC:fin vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-4 -->
+
+<!-- SGCC:plantilla vistas/jefatura/lugares/lugares-externos#consultar-1 --><tr><td colspan="4">No se encontraron planteles en este catálogo. Puedes registrar otro destino manualmente.</td></tr><!-- SGCC:fin vistas/jefatura/lugares/lugares-externos#consultar-1 -->

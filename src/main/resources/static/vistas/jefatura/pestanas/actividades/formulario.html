@@ -1,0 +1,31 @@
+<!--
+  GUÍA SGCC UI13.39 | Fragmento HTML de Jefatura: formulario. Contiene marcado que se inserta en la interfaz; no es una ruta de navegación independiente.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/actividades/formulario.html
+  Puedes editar textos y clases visuales; conserva las claves {{...}}, ids y atributos data-* que utiliza JavaScript.
+  Espacios de plantilla: nombre_actividad, id_categoria, descripcion_actividad, creditos, estado_publicacion.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+
+
+<!-- UI13.16 | Formulario: cambia etiquetas y orden aquí. Conserva los nombres de campos y espacios {{...}}.
+     Los controles y validaciones se generan desde los metadatos de la API. No quitar campos. -->
+<div class="field" data-sgcc-campo="nombre_actividad" data-sgcc-archivo="/vistas/jefatura/pestanas/actividades/formulario.html">
+ <label for="edit-nombre_actividad">Actividad *</label>
+ {{nombre_actividad}}
+</div>
+<div class="field" data-sgcc-campo="id_categoria" data-sgcc-archivo="/vistas/jefatura/pestanas/actividades/formulario.html">
+ <label for="edit-id_categoria">Categoría</label>
+ {{id_categoria}}
+</div>
+<div class="field full" data-sgcc-campo="descripcion_actividad" data-sgcc-archivo="/vistas/jefatura/pestanas/actividades/formulario.html">
+ <label for="edit-descripcion_actividad">Descripción</label>
+ {{descripcion_actividad}}
+</div>
+<div class="field" data-sgcc-campo="creditos" data-sgcc-archivo="/vistas/jefatura/pestanas/actividades/formulario.html">
+ <label for="edit-creditos">Créditos *</label>
+ {{creditos}}
+</div>
+<div class="field" data-sgcc-campo="estado_publicacion" data-sgcc-archivo="/vistas/jefatura/pestanas/actividades/formulario.html">
+ <label for="edit-estado_publicacion">Publicación</label>
+ {{estado_publicacion}}
+</div>

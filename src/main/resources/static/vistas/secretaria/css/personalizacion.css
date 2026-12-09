@@ -1,0 +1,27 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Secretaría: personalizacion. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/secretaria/css/personalizacion.css
+ * Ejemplos de selectores reales: #sgcc-anexo.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+/*
+ * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
+ * Secretaría > CONSTANCIAS Y REVISIÓN > Seguimiento de créditos [creditos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Secretaría > CONSTANCIAS Y REVISIÓN > Constancias [constancias] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Secretaría > CONSTANCIAS Y REVISIÓN > Validación de información [validaciones] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Secretaría > CONSTANCIAS Y REVISIÓN > Listas por grupo [listas] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Secretaría > ESTUDIANTES > Padrón completo [padron] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Secretaría > ESTUDIANTES > Sin inscripción [sin-inscripcion] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Secretaría > OFERTA Y REPORTES > Actividades [actividades] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Secretaría > OFERTA Y REPORTES > Exportar reportes [exportar] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Secretaría > CUENTA > Mi cuenta [cuenta] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
+ * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
+ */
+/* SGCC UI13.17 | Estilos opcionales SOLO del portal secretaria.
+ * Ejemplo: #sgcc-anexo[data-pestana="creditos"] .anexo-titulo { color: #1b396a; }
+ * Agrega clases propias aquí. No cambies reglas globales sin revisar otras vistas.
+ */
+#sgcc-anexo { margin-top: 16px; padding: 16px; }

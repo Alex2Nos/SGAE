@@ -1,0 +1,21 @@
+<!--
+  GUÍA SGCC UI13.39 | Fragmento HTML de Secretaría: listado. Contiene marcado que se inserta en la interfaz; no es una ruta de navegación independiente.
+  Archivo: src/main/resources/static/vistas/secretaria/pestanas/constancias/listado.html
+  Puedes editar textos y clases visuales; conserva las claves {{...}}, ids y atributos data-* que utiliza JavaScript.
+  Identificadores de ejemplo: cert-act, cert-status, cert-results, {{siguiente_id}}.
+  Espacios de plantilla: emitidas, pendientes, actividades, anterior_disabled, pagina, siguiente_id, siguiente_disabled.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+
+
+<!-- SGCC UI13.17 | secretaria / constancias / listado. Edita textos y estructura; conserva IDs, data-* y espacios {{...}}. -->
+<div class="sec-kpis"><div class="sec-kpi"><span>Emitidas en esta página</span><strong>{{emitidas}}</strong></div>
+      <div class="sec-kpi"><span>No emitidas en esta página</span><strong>{{pendientes}}</strong></div></div>
+      <div class="sec-toolbar"><div class="sec-tools"><label for="cert-act">Actividad</label>
+      <select id="cert-act"><option value="">Todas las actividades</option>{{actividades}}</select>
+      <label for="cert-status">Estado</label><select id="cert-status"><option value="">Todas</option><option value="generated">Emitidas</option><option value="review">En revisión</option></select></div>
+      <div class="sec-tools"><button type="button" class="btn btn-primary" onclick="secChange('creditos')">Seguimiento de créditos</button>
+      <button type="button" class="btn btn-line" data-action="preview-selected">Ver seleccionadas</button>
+      <button type="button" class="btn btn-primary" data-action="print-selected">Imprimir emitidas seleccionadas</button>
+      <button type="button" class="btn btn-line" data-action="preview-all">Vista de esta página</button><button type="button" class="btn btn-line" data-action="demo-certificate">Prueba de impresión (DEMO)</button></div></div>
+      <div id="cert-results"></div><div class="sec-tools"><button class="btn btn-line" data-action="cert-prev" {{anterior_disabled}}>Anterior</button><span>Página {{pagina}}</span><button class="btn btn-line" data-action="cert-next" data-id="{{siguiente_id}}" {{siguiente_disabled}}>Siguiente</button></div><p class="sec-note">Esta pestaña conserva las constancias históricas. Los nuevos créditos (hasta dos por alumno) se validan en Seguimiento de créditos con dos evidencias distintas por crédito. Los folios históricos en revisión sólo se reemiten tras autorización documental de Jefatura.</p>

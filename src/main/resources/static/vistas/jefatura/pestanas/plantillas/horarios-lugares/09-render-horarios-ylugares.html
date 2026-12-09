@@ -1,0 +1,27 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: mostrar horarios ylugares. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#mostrar-1, vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fila-1, vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-1, vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-2, vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#pintar-1.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/horarios-lugares/09-render-horarios-ylugares.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#mostrar-1 --><p class="hint">Sede externa: se usará la dirección o el enlace a mapas, no una ruta inventada dentro del campus.</p><!-- SGCC:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#mostrar-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fila-1 --><button type="button" class="ui6-mapa" data-programa-mapa="{{sgcc_0}}" title="Ver ubicación en el mapa">{{sgcc_1}}<span>{{sgcc_2}}<small>Ver mapa</small></span></button><!-- SGCC:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fila-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-1 --><div class="grupos-tipo-seccion" data-tipo="{{sgcc_0}}"><h2>{{sgcc_1}} <span class="tag">{{sgcc_2}} grupo(s)</span></h2>{{sgcc_3}}</div><!-- SGCC:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-2 --><p class="hint grupos-tipo-vacio">No hay grupos registrados de este tipo en la selección.</p><!-- SGCC:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#pintar-1 --><p class="hint ui6-vacio">No hay grupos en esta selección.</p><!-- SGCC:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#pintar-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-3 --><article class="programa-registro"><strong>{{sgcc_0}} · {{sgcc_1}}</strong> <small>{{sgcc_2}}</small><p>Antes: {{sgcc_3}} · {{sgcc_4}} · {{sgcc_5}}</p><small>{{sgcc_6}} · {{sgcc_7}}</small></article><!-- SGCC:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#studentCardHTMLFor-1 --><div class="ctrl-num">{{sgcc_0}}</div>
+  <div class="full-name">{{sgcc_1}} {{sgcc_2}} {{sgcc_3}}</div>
+  <div class="meta-row">{{sgcc_4}}{{sgcc_5}}</div><!-- SGCC:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#studentCardHTMLFor-1 -->

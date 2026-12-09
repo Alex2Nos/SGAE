@@ -1,0 +1,28 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: grupos horarios. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/grupos/grupos-horarios#html-1, vistas/jefatura/grupos/grupos-horarios#fragmento-1.
+  Identificadores de ejemplo: {{sgcc_1}}.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/grupos/grupos-horarios.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/grupos/grupos-horarios#html-1 --><section class="field full horario-semanal" data-horario-editor data-horario-original="{{sgcc_0}}">
+    <label>Horario semanal</label>
+    <p class="hint">Marca uno o varios días y elige la hora de inicio y fin para cada uno (selección de horas y minutos, entre 07:00 y 22:00; selectivos hasta 23:00). La hora final debe ser posterior a la inicial; se admiten minutos (p. ej. 07:30–09:15). Los selectivos pueden tener diferentes horas cada día.</p>
+    <input type="hidden" id="{{sgcc_1}}" name="horario_texto" value="{{sgcc_2}}">
+    <div class="horario-dias" role="group" aria-label="Días y horas de clase">
+     {{sgcc_3}}
+    </div>
+    <div class="horario-leyenda" aria-live="polite"></div>
+   </section><!-- SGCC:fin vistas/jefatura/grupos/grupos-horarios#html-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/grupos/grupos-horarios#fragmento-1 --><div class="horario-dia" data-horario-dia="{{sgcc_0}}">
+       <label class="horario-check"><input type="checkbox" data-horario-activo="{{sgcc_1}}"> {{sgcc_2}}</label>
+       <label>Inicio <input type="time" data-horario-inicio="{{sgcc_3}}" min="07:00" max="21:59" step="60" aria-label="Hora y minuto de inicio de {{sgcc_4}}" disabled></label>
+       <label>Fin <input type="time" data-horario-fin="{{sgcc_5}}" min="07:01" max="22:00" step="60" aria-label="Hora y minuto de fin de {{sgcc_6}}" disabled></label>
+     </div><!-- SGCC:fin vistas/jefatura/grupos/grupos-horarios#fragmento-1 -->

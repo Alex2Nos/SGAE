@@ -1,0 +1,59 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Administración: abrir relevo formulario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/administracion/secciones/04-open-relevo-form#toggleUser-1, vistas/administracion/secciones/04-open-relevo-form#toggleUser-2, vistas/administracion/secciones/04-open-relevo-form#toggleUser-3, vistas/administracion/secciones/04-open-relevo-form#toggleUser-4, vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-1.
+  Identificadores de ejemplo: f-motivo, f-emp, f-detalle, f-usuario, f-correo.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/administracion/secciones/04-open-relevo-form.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/04-open-relevo-form#toggleUser-1 -->
+            <div class="field full"><label for="f-motivo">Motivo de la reactivación</label><input id="f-motivo" maxlength="150" placeholder="Ej. regresa de suspensión"></div>
+            {{sgcc_0}}<!-- SGCC:fin vistas/administracion/secciones/04-open-relevo-form#toggleUser-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/04-open-relevo-form#toggleUser-2 --><div class="field full"><label for="f-emp">¿Marcar también su registro de personal como Activo?</label><select id="f-emp"><option value="true">Sí</option><option value="false">No</option></select></div><!-- SGCC:fin vistas/administracion/secciones/04-open-relevo-form#toggleUser-2 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/04-open-relevo-form#toggleUser-3 -->
+        <div class="field"><label for="f-motivo">Motivo *</label><select id="f-motivo" required><option value="">— Elegir —</option>{{sgcc_0}}</select></div>
+        <div class="field"><label for="f-detalle">Detalle</label><input id="f-detalle" maxlength="120" placeholder="Ej. oficio, fecha, quién lo solicitó"></div>
+        {{sgcc_1}}
+        <div class="field full"><p class="warn">La persona no podrá entrar y, si tiene una sesión abierta, se cerrará en su siguiente acción. Su historial se conserva; la cuenta se puede reactivar.</p></div><!-- SGCC:fin vistas/administracion/secciones/04-open-relevo-form#toggleUser-3 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/04-open-relevo-form#toggleUser-4 --><div class="field full"><label for="f-emp">¿Marcar también su registro de personal como Inactivo?</label><select id="f-emp"><option value="true">Sí (recomendado si deja el puesto)</option><option value="false">No (solo suspensión del acceso)</option></select></div><!-- SGCC:fin vistas/administracion/secciones/04-open-relevo-form#toggleUser-4 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-1 -->
+        <div class="field full"><p class="hint" style="margin:0">Sale: <strong>{{sgcc_0}}</strong>{{sgcc_1}}. Su cuenta se desactiva y se crea la cuenta personal de quien llega con el mismo rol. El historial de ambos queda separado en la bitácora.</p></div>
+        <div class="field"><label for="f-usuario">Usuario de quien llega *</label><input id="f-usuario" required maxlength="80" autocomplete="off" placeholder="nombre.apellido"></div>
+        <div class="field"><label for="f-motivo">Motivo *</label><select id="f-motivo" required>{{sgcc_2}}</select></div>
+        <div class="field"><label for="f-correo">Correo electrónico personal *</label><input id="f-correo" type="email" maxlength="254" required autocomplete="email" placeholder="usuario@institucion.edu.mx"></div>
+        <div class="field"><label for="f-metodo">Método de recuperación *</label><select id="f-metodo" required><option value="CODIGO">Código de 6 dígitos por correo (10 minutos)</option></select></div>
+        <div class="field"><label for="f-clave">Contraseña inicial * (mín. 10)</label><input id="f-clave" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></div>
+        <div class="field"><label for="f-clave2">Confirmar *</label><input id="f-clave2" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></div>
+        <div class="field full"><label for="f-detalle">Detalle</label><input id="f-detalle" maxlength="120" placeholder="Ej. nombramiento, oficio o fecha de entrega del cargo"></div>
+        {{sgcc_3}}
+        <div class="field full"><p class="warn">Después, el Jefe de Departamento debe registrar los datos de la nueva persona en "Docentes y empleados" y, si es docente, reasignarle sus grupos.</p></div><!-- SGCC:fin vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-2 --><div class="field full"><label for="f-emp">¿Marcar el registro de personal de quien sale como Inactivo?</label><select id="f-emp"><option value="true">Sí</option><option value="false">No</option></select></div><!-- SGCC:fin vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-2 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/04-open-relevo-form#renderPermissions-1 --><div class="panel"><div class="panel-head"><h2>Seleccionar usuario</h2></div>
+       <div class="filters"><div><label for="p-user">Cuenta</label><select id="p-user"><option value="">— Elige una cuenta —</option>
+       {{sgcc_0}}</select></div>
+       <div><button class="btn btn-line" id="p-reload">Actualizar</button></div></div>
+       <div class="panel-desc">{{sgcc_1}} Las opciones son <strong>Heredar</strong> (usar configuración del rol), <strong>Denegar</strong> y <strong>Permitir</strong> (quitar una denegación individual).<br>No se pueden habilitar módulos ajenos al rol ni ejecutar SQL libre.</div>
+       <div id="p-editor"><div class="empty">Selecciona una cuenta para modificar sus permisos.</div></div></div>
+       <div class="panel"><div class="panel-head"><h2>Roles del sistema</h2></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Rol</th><th>Descripción</th><th>Cuentas activas</th></tr></thead><tbody><!-- SGCC:fin vistas/administracion/secciones/04-open-relevo-form#renderPermissions-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-1 --><div class="panel-desc"><strong>{{sgcc_0}}</strong> · {{sgcc_1}}
+      {{sgcc_2}}</div>
+      <div class="table-scroll"><table class="data-table matrix"><thead><tr><th>Módulo</th>{{sgcc_3}}</tr></thead><tbody><!-- SGCC:fin vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-2 --><span class="tag tmp">Tu propia cuenta: protegida contra cambios de permisos</span><!-- SGCC:fin vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-2 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-3 --><td><select class="p-estado" data-recurso="{{sgcc_0}}" data-accion="{{sgcc_1}}"
+                {{sgcc_2}}>{{sgcc_3}}</select></td><!-- SGCC:fin vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-3 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-4 --><div class="form-actions"><button class="btn btn-primary" id="p-save">Guardar permisos individuales</button></div><!-- SGCC:fin vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-4 -->

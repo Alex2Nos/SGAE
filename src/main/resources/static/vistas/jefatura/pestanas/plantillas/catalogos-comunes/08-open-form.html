@@ -1,0 +1,60 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: abrir formulario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/catalogos-comunes/08-open-form#openForm-1, vistas/jefatura/catalogos-comunes/08-open-form#openForm-2, vistas/jefatura/catalogos-comunes/08-open-form#openForm-3, vistas/jefatura/catalogos-comunes/08-open-form#openForm-4, vistas/jefatura/catalogos-comunes/08-open-form#openForm-5.
+  Identificadores de ejemplo: edit-cupo_liberado, edit-{{sgcc_0}}, edit-nombre_grupo, grupo-nombre-ayuda, edit-{{sgcc_1}}.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/catalogos-comunes/08-open-form.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-1 --><p class="hint full">Capacidad total: {{sgcc_0}}. Deja vacío para habilitar toda la capacidad.</p><div class="field full"><label for="edit-cupo_liberado">Cupos habilitados</label><input type="number" id="edit-cupo_liberado" min="0" max="{{sgcc_1}}" step="1" value="{{sgcc_2}}"></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-2 --><p class="hint full">Solo semestre avanzado (2 a 12). Se genera contraseña temporal al guardar; entregar personalmente al estudiante.</p><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-3 --><select id="edit-{{sgcc_0}}" name="{{sgcc_1}}" {{sgcc_2}}><option value="">— Elegir —</option><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-4 --><option value="{{sgcc_0}}" selected>Registro anterior #{{sgcc_1}} (revisar catálogo)</option><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-4 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-5 --><input id="edit-nombre_grupo" name="nombre_grupo" readonly value="{{sgcc_0}}" aria-describedby="grupo-nombre-ayuda"><p id="grupo-nombre-ayuda" class="hint" aria-live="polite">Selecciona actividad, periodo y tipo.</p><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-5 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-6 --><select name="{{sgcc_0}}" id="edit-{{sgcc_1}}" {{sgcc_2}}><option value="">— Seleccionar carrera —</option><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-6 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-7 --><option value="{{sgcc_0}}" selected>{{sgcc_1}} (carrera anterior)</option></select><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-7 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-8 --><select name="{{sgcc_0}}" id="edit-{{sgcc_1}}" ><option value="">— No especificado —</option><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-8 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-9 --><option value="{{sgcc_0}}" selected>{{sgcc_1}} (dato anterior por verificar)</option><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-9 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-10 --><select name="{{sgcc_0}}" id="edit-{{sgcc_1}}" {{sgcc_2}}><option value="">— Seleccionar —</option><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-10 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-11 --><select name="titulo" id="edit-titulo"><option value="">{{sgcc_0}}</option><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-11 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-12 --><input type="text" name="{{sgcc_0}}" id="edit-{{sgcc_1}}" readonly value="{{sgcc_2}}"><p class="hint">Se calcula con las fechas del evento. La cancelación es una acción explícita.</p><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-12 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-13 --><input type="checkbox" class="sesion-conjunta-check" id="edit-sesion_conjunta" name="sesion_conjunta" {{sgcc_0}}><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-13 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-14 --><label class="sgcc-switch"><input type="checkbox" name="{{sgcc_0}}" id="edit-{{sgcc_1}}" {{sgcc_2}}><span class="sgcc-switch-track" aria-hidden="true"></span><span class="sgcc-switch-state" aria-hidden="true"></span></label><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-14 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-15 --><select id="edit-{{sgcc_0}}" name="{{sgcc_1}}" required><option value="">— Elegir —</option>{{sgcc_2}}</select><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-15 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-16 --><datalist id="dl-tipo-otro">{{sgcc_0}}</datalist><p class="hint">Escribe un tipo nuevo o elige uno existente; tendrá su propia sección.</p><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-16 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-17 --><p class="hint">Extraescolares y selectivos: dos actividades aprobadas equivalen a un crédito complementario. El valor nominal por actividad es 0.50.</p><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-17 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-18 --><div class="field {{sgcc_0}}" data-sgcc-campo="{{sgcc_1}}" data-sgcc-archivo="/vistas/jefatura/js/catalogos-comunes/08-open-form.js" data-sgcc-funcion="openForm" data-sgcc-configuracion="src/main/java/sgcc/modulos/jefatura/JefeDepartamentoCatalogo.java: spec({{sgcc_2}}), campo {{sgcc_3}}"><label for="edit-{{sgcc_4}}">{{sgcc_5}}{{sgcc_6}}</label>{{sgcc_7}}</div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-18 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-19 --><div class="field full campo-mapa" id="mapa-lugar-form"></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-19 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-20 --><div class="field hidden" data-especifica="{{sgcc_0}}"><label for="edit-{{sgcc_1}}_texto">Especifica {{sgcc_2}} *</label><input id="edit-{{sgcc_3}}_texto" maxlength="60" placeholder="Escribe el nombre"><p class="hint">Se guarda y aparecerá en la lista para los siguientes registros.</p></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-20 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-21 --><div class="field full"><label id="edit-map-type-label">Selecciona el espacio del campus</label><div id="edit-map-buttons" class="sgcc-map-type-buttons" role="group" aria-labelledby="edit-map-type-label"><button type="button" data-map-type="campus" aria-pressed="{{sgcc_0}}">Campus ITCH</button><button type="button" data-map-type="unidad" aria-pressed="{{sgcc_1}}">Unidad Deportiva</button></div><select hidden aria-hidden="true" tabindex="-1" style="display:none" id="edit-map-type"><option value="">— Selecciona un mapa —</option><option value="campus" {{sgcc_2}}>Campus ITCH</option><option value="unidad" {{sgcc_3}}>Unidad Deportiva</option></select><!-- UI13.12: selector técnico invisible; los botones del plano actualizan su valor. --><select hidden aria-hidden="true" tabindex="-1" style="display:none" id="edit-map-point" {{sgcc_4}}>{{sgcc_5}}</select><p class="hint">Elige el espacio donde se encuentra el lugar. Se mostrará el plano correspondiente para que selecciones un punto.</p></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-21 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-22 --><div class="field full"><p class="hint">Existencias iniciales es la cantidad física que tienes al registrar el artículo. El mínimo es únicamente una alerta para reponerlo; no aumenta el inventario. Luego utiliza Registrar movimiento para añadir o retirar piezas.</p></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-22 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-23 --><div class="field full"><p class="warn">Solo cantidades enteras (1, 2, 3...). Cada Entrada suma y cada Salida resta existencias. El movimiento queda registrado y no puede editarse ni eliminarse.</p></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-23 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-24 --><div class="field full campo-mapa" id="mapa-lugar-form"></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-24 -->

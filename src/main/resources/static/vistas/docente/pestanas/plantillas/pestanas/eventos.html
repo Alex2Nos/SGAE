@@ -1,0 +1,41 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Docente: eventos. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/docente/pestanas/eventos#renderEventos-1, vistas/docente/pestanas/eventos#renderEventos-2, vistas/docente/pestanas/eventos#fragmento-1, vistas/docente/pestanas/eventos#fragmento-2, vistas/docente/pestanas/eventos#fragmento-3.
+  Identificadores de ejemplo: evento-seleccion, refrescar-eventos, guardar-lista-evento.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/docente/pestanas/eventos.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/eventos#renderEventos-1 --><div class="panel panel-padded" style="padding:18px">Cargando eventos…</div><!-- SGCC:fin vistas/docente/pestanas/eventos#renderEventos-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/eventos#renderEventos-2 -->{{sgcc_0}}
+    <div class="teacher-banner"><p>El conteo corresponde a <strong>alumnos distintos con asistencia confirmada</strong>; no incluye visitantes sin matrícula. Las asistencias a eventos no otorgan créditos.</p></div>
+    <div class="capture-tools"><div><label for="evento-seleccion">Evento</label><select id="evento-seleccion">{{sgcc_1}}</select></div>
+    <button class="btn" id="refrescar-eventos">Actualizar</button></div>
+    <div class="panel" style="padding:15px"><strong>{{sgcc_2}}</strong><p>Fecha y hora: {{sgcc_3}} – {{sgcc_4}} · Lugar: {{sgcc_5}}</p><p>Estado: {{sgcc_6}} · <strong>{{sgcc_7}} estudiante(s) asistentes confirmados</strong></p></div>
+    <div class="capture-tools"><button type="button" id="guardar-lista-evento" class="btn btn-primary">Guardar pase de lista (seleccionados)</button></div>
+    <div class="panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>Lista</th><th>Matrícula</th><th>Estudiante</th><th>Confirmación</th><th>Método</th><th>Acción</th></tr></thead><tbody>
+    {{sgcc_8}}
+    </tbody></table></div></div>
+    <p class="tiny-note">Las observaciones deben basarse en presencia real, no estimaciones. No se permite registrar antes de que comience el evento.</p><!-- SGCC:fin vistas/docente/pestanas/eventos#renderEventos-2 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/eventos#fragmento-1 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td>
+      <td>{{sgcc_3}}</td><td>{{sgcc_4}}</td>
+      <td>{{sgcc_5}}</td></tr><!-- SGCC:fin vistas/docente/pestanas/eventos#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/eventos#fragmento-2 --><input type="checkbox" data-lista-evento="{{sgcc_0}}" aria-label="Seleccionar {{sgcc_1}}"><!-- SGCC:fin vistas/docente/pestanas/eventos#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/eventos#fragmento-3 --><select data-metodo="{{sgcc_0}}" aria-label="Método de {{sgcc_1}}"><option value="LISTA">Pase de lista</option><option value="OBSERVACION">Observación presencial</option></select><!-- SGCC:fin vistas/docente/pestanas/eventos#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/eventos#fragmento-4 --><button type="button" class="btn" data-quitar="{{sgcc_0}}">Retirar mi registro</button><!-- SGCC:fin vistas/docente/pestanas/eventos#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/eventos#fragmento-5 --><button type="button" class="btn btn-primary" data-registrar="{{sgcc_0}}">Confirmar asistencia</button><!-- SGCC:fin vistas/docente/pestanas/eventos#fragmento-5 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/eventos#renderEventos-3 --><tr><td colspan="6">No tienes estudiantes vinculados a grupos para registrar en este evento.</td></tr><!-- SGCC:fin vistas/docente/pestanas/eventos#renderEventos-3 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/eventos#renderEventos-4 --><div class="empty">Verifica la migración SQL V20.2 y la cuenta docente.</div><!-- SGCC:fin vistas/docente/pestanas/eventos#renderEventos-4 -->

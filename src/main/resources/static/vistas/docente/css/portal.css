@@ -1,0 +1,135 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Docente: portal. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/docente/css/portal.css
+ * Ejemplos de selectores reales: .teacher-selector, .teacher-selector label, .teacher-selector select, .teacher-banner, .teacher-banner h1.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+/*
+ * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
+ * Docentes > DOCENCIA > Mis estudiantes y asistencia [alumnos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Docentes > DOCENCIA > Mi rúbrica [rubrica] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Docentes > DOCENCIA > Actividades evaluables [evaluables] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Docentes > DOCENCIA > Calificaciones [calificaciones] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Docentes > EVENTOS > Eventos y asistencia [eventos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Docentes > RECURSOS > Mi inventario [inventario] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Docentes > CUENTA > Mi cuenta [cuenta] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
+ * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
+ */
+
+
+/* SGCC V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/docente/css/portal.css
+ * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
+ * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
+ * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
+ * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
+ * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
+ * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
+ */
+
+
+
+
+
+/* Selector: .teacher-selector | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+.teacher-selector{display:flex;align-items:end;justify-content:space-between;gap:15px;background:white;border:1px solid #e5e9f0;padding:17px 20px;border-radius:11px;margin-bottom:23px;flex-wrap:wrap}
+
+/* Selector: .teacher-selector label | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+.teacher-selector label{display:block;font-size:12px;font-weight:800;color:#345276;margin-bottom:7px}
+
+/* Selector: .teacher-selector select | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+.teacher-selector select{display:block;min-width:280px;max-width:100%;background:#fff;border:1px solid #cbd5e1;padding:11px 14px;border-radius:7px}
+
+/* Selector: .teacher-banner | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.teacher-banner{background:#1c3b6e;color:#fff;border-radius:11px;padding:23px 26px;margin-bottom:20px}
+
+/* Selector: .teacher-banner h1 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.teacher-banner h1{font-size:23px;margin:0 0 7px}
+/* Selector: .teacher-banner p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.teacher-banner p{margin:0;color:#dce8f8;font-size:13px}
+
+/* Selector: .pill | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.pill{display:inline-flex;align-items:center;border-radius:20px;padding:4px 10px;background:#eaf3ff;color:#1c3b6e;font-weight:700;font-size:11px}
+
+/* Selector: .pill.good | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.pill.good{background:#e7f6ea;color:#287343}
+/* Selector: .pill.warn | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.pill.warn{background:#fff3db;color:#96550c}
+
+/* Selector: .capture-tools | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.capture-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:15px}
+
+/* Selector: .capture-tools label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.capture-tools label{font-size:12px;color:#344054;display:block;font-weight:700;margin-bottom:6px}
+
+/* Selector: .capture-tools input,.capture-tools select,.capture-tools textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+.capture-tools input,.capture-tools select,.capture-tools textarea{padding:9px;border:1px solid #ced6e0;border-radius:6px;background:#fff}
+
+/* Selector: .capture-tools input[type=number] | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+.capture-tools input[type=number]{width:90px}
+/* Selector: .grade-input | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+.grade-input{width:80px;padding:8px;border-radius:6px;border:1px solid #d0d5dd;text-align:center}
+
+/* Selector: .panel-padded | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.panel-padded{padding:18px}
+/* Selector: .flow-end | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.flow-end{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* Selector: .rubric-summary | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.rubric-summary{font-weight:750;margin:12px 0}
+/* Selector: .rubric-summary.good | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.rubric-summary.good{color:#247447}
+/* Selector: .rubric-summary.bad | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.rubric-summary.bad{color:#a62f34}
+
+/* Selector: .form-row | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+.form-row{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:12px;align-items:end}
+
+/* Selector: .form-row label | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+.form-row label{display:block;font-size:11px;font-weight:700;color:#344054;margin-bottom:5px}
+/* Selector: .form-row select,.form-row input | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+.form-row select,.form-row input{width:100%}
+
+/* Selector: .tiny-note | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.tiny-note{color:#667085;font-size:12px;margin:0 0 16px}
+/* Selector: .small-heading | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.small-heading{margin:4px 0 10px}
+
+/* Selector: #notice:not(.hidden) | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+#notice:not(.hidden){position:relative;margin-bottom:15px}
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media(max-width:720px){.form-row{grid-template-columns:1fr}.teacher-selector{display:block}.teacher-selector select{min-width:0;width:100%}.teacher-selector button{margin-top:10px}}
+
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media print{.capture-tools{display:none!important}.teacher-selector{display:none!important}.teacher-banner{display:none!important}.btn{display:none!important}}
+/* V20.5 · Ventana emergente de solicitud de préstamo */
+
+/* Selector: .inv-dialogo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.inv-dialogo{border:0;border-radius:12px;padding:0;width:min(520px,calc(100vw - 32px));box-shadow:0 20px 60px #0003}
+
+/* Selector: .inv-dialogo::backdrop | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.inv-dialogo::backdrop{background:#11182799}
+
+/* Selector: .inv-dialogo form | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+.inv-dialogo form{display:grid;gap:8px;padding:18px 22px 20px}
+
+/* Selector: .inv-dialogo label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.inv-dialogo label{font-weight:700;font-size:12px;color:#344054;margin-top:4px}
+
+/* Selector: .inv-dialogo input,.inv-dialogo select,.inv-dialogo textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+.inv-dialogo input,.inv-dialogo select,.inv-dialogo textarea{border:1px solid #d0d5dd;border-radius:6px;padding:9px;font:inherit;width:100%}
+
+/* Selector: .inv-dialogo-head | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.inv-dialogo-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+/* Selector: .inv-dialogo-head h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.inv-dialogo-head h2{margin:0;font-size:18px}
+
+/* Selector: .inv-dialogo-acciones | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.inv-dialogo-acciones{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+
+/* Selector: .inv-dialogo .hint | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+.inv-dialogo .hint{margin:0;font-size:12px;color:#667085}

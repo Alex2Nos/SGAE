@@ -1,0 +1,33 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Secretaría: Secretaría generate. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/03-sec-generate.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/secretaria/secciones/03-sec-generate#secRenderListas-1, vistas/secretaria/secciones/03-sec-generate#fragmento-1, vistas/secretaria/secciones/03-sec-generate#fragmento-2, vistas/secretaria/secciones/03-sec-generate#secPrintList-1, vistas/secretaria/secciones/03-sec-generate#fragmento-3.
+  Identificadores de ejemplo: sec-group-select, sec-print-sections, sec-list-results, sec-student-search, sec-student-results.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/secretaria/secciones/03-sec-generate.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#secRenderListas-1 --><div class="sec-toolbar"><div class="sec-tools"><label for="sec-group-select">Grupo</label><select id="sec-group-select"><option value="">Selecciona un grupo</option>{{sgcc_0}}</select></div>
+        <div class="sec-tools"><button class="btn btn-line" data-action="export-list" disabled>Exportar CSV</button><button class="btn btn-primary" data-action="print-list" disabled>Imprimir lista</button><button class="btn btn-line" type="button" id="sec-print-sections">Imprimir por secciones</button></div></div><div id="sec-list-results"></div><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#secRenderListas-1 -->
+
+<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#fragmento-1 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td>{{sgcc_6}}</td></tr><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#fragmento-2 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td></td></tr><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#secPrintList-1 --><div class="sec-print"><h2>Lista de asistencia</h2><p>{{sgcc_0}}</p><table><thead><tr><th>#</th><th>Matrícula</th><th>Estudiante</th><th>Carrera</th><th>Estatus</th><th>Firma/Asistencia</th></tr></thead><tbody>{{sgcc_1}}</tbody></table></div><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#secPrintList-1 -->
+
+<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#fragmento-3 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td>
+         <td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td>{{sgcc_6}}<br>{{sgcc_7}}</td>
+         <td>{{sgcc_8}}</td></tr><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-1 --><p class="sec-note">«Validar datos» (portapapeles) confirma la inscripción sin asignar créditos. «Validar y acreditar» (escudo) se habilita cuando hay evidencia académica completa. Las asistencias y calificaciones las captura el personal autorizado.</p><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-1 -->
+
+<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-2 --><div class="sec-toolbar"><button class="btn btn-line" {{sgcc_0}} onclick="secRenderValidaciones(secVersion,{{sgcc_1}}).catch(e=>secNotice(e.message,true))">Anterior</button><span>Página {{sgcc_2}}</span><button class="btn btn-line" {{sgcc_3}} onclick="secRenderValidaciones(secVersion,{{sgcc_4}}).catch(e=>secNotice(e.message,true))">Siguiente</button></div><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-2 -->
+
+<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#secRenderPadron-1 --><div class="sec-toolbar"><div class="sec-tools"><input type="search" id="sec-student-search" placeholder="Buscar matrícula, nombre o carrera" aria-label="Buscar estudiante"></div>
+      <button class="btn btn-primary" data-action="new-student">+ Registrar estudiante</button></div>
+      <div id="sec-student-results">{{sgcc_0}}</div><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#secRenderPadron-1 -->

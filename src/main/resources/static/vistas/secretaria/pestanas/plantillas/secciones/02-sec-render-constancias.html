@@ -1,0 +1,39 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Secretaría: Secretaría mostrar constancias. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/02-sec-render-constancias.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/secretaria/secciones/02-sec-render-constancias#fragmento-1, vistas/secretaria/secciones/02-sec-render-constancias#secPrintableCerts-1, vistas/secretaria/secciones/02-sec-render-constancias#secPrintableCerts-2, vistas/secretaria/secciones/02-sec-render-constancias#fragmento-2.
+  Identificadores de ejemplo: {{sgcc_0}}.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/secretaria/secciones/02-sec-render-constancias.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/secretaria/secciones/02-sec-render-constancias#fragmento-1 --><tr><td><input class="sec-checkbox" type="checkbox" data-cert-id="{{sgcc_0}}" {{sgcc_1}} aria-label="Seleccionar constancia de {{sgcc_2}}"></td>
+      <td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td>{{sgcc_6}}{{sgcc_7}}</td>
+      <td>{{sgcc_8}}</td><td>{{sgcc_9}}</td>
+      <td><div class="sec-actions icon-row">{{sgcc_10}}
+      {{sgcc_11}}</div></td></tr><!-- SGCC:fin vistas/secretaria/secciones/02-sec-render-constancias#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/secretaria/secciones/02-sec-render-constancias#secPrintableCerts-1 --><article class="sec-print sec-certificate{{sgcc_0}}">
+          <div class="sec-cert-overline">SGCC · SISTEMA DE CRÉDITOS COMPLEMENTARIOS</div>
+          <h2>{{sgcc_1}}</h2>
+          <p class="sec-cert-state" role="note">{{sgcc_2}}</p>
+          <p>El sistema presenta el siguiente registro {{sgcc_3}}:</p>
+          <p class="sec-cert-name">{{sgcc_4}}</p>
+          <p>Número de control: <strong>{{sgcc_5}}</strong></p>
+          <p>Actividad: <strong>{{sgcc_6}}</strong></p>
+          <p>Periodo: {{sgcc_7}} · Calificación: {{sgcc_8}}</p>
+          <p>Folio: <strong>{{sgcc_9}}</strong></p>
+          <p>Fecha de registro: {{sgcc_10}}</p>
+          <div class="sec-cert-footer">{{sgcc_11}}</div>
+        </article><!-- SGCC:fin vistas/secretaria/secciones/02-sec-render-constancias#secPrintableCerts-1 -->
+
+<!-- SGCC:plantilla vistas/secretaria/secciones/02-sec-render-constancias#secPrintableCerts-2 --><div class="sec-print"><h2>SGCC · Relación informativa de constancias</h2><p>Fecha de consulta: {{sgcc_0}}</p>
+      <p class="sec-note">Este listado NO es una constancia individual.</p>
+      <table><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Actividad</th><th>Periodo</th><th>Calificación</th><th>Folio</th><th>Fecha</th><th>Estatus</th></tr></thead>
+      <tbody>{{sgcc_1}}</tbody></table></div><!-- SGCC:fin vistas/secretaria/secciones/02-sec-render-constancias#secPrintableCerts-2 -->
+
+<!-- SGCC:plantilla vistas/secretaria/secciones/02-sec-render-constancias#fragmento-2 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td>{{sgcc_6}}</td><td>{{sgcc_7}}</td></tr><!-- SGCC:fin vistas/secretaria/secciones/02-sec-render-constancias#fragmento-2 -->

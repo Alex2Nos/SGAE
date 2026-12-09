@@ -1,0 +1,37 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Estudiante: creditos. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/alumno/creditos#renderCreditos-1, vistas/alumno/creditos#renderCreditos-2, vistas/alumno/creditos#renderCreditos-3, vistas/alumno/creditos#renderCreditos-4, vistas/alumno/creditos#renderCreditos-5.
+  Identificadores de ejemplo: credito-comprobante, credito-print.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/alumno/creditos.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/alumno/creditos#renderCreditos-1 --><div class="empty">No se pudo consultar el avance. Comprueba que se instaló la migración V20.29.</div><!-- SGCC:fin vistas/alumno/creditos#renderCreditos-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/creditos#renderCreditos-2 --><div class="notice">Tu libro de créditos requiere revisión por Secretaría. Tu historial sigue disponible; no se autorizarán nuevas acreditaciones hasta resolverlo.</div><!-- SGCC:fin vistas/alumno/creditos#renderCreditos-2 -->
+
+<!-- SGCC:plantilla vistas/alumno/creditos#renderCreditos-3 --><div class="page-head"><div><div class="eyebrow">Trayectoria académica</div><h1>Mis créditos complementarios</h1><p>Máximo una actividad por semestre. Tu avance no se pierde por interrupciones.</p></div></div>
+ <div class="student-welcome"><div><h2>{{sgcc_0}} de 2 créditos validados</h2><p>{{sgcc_1}} actividades aprobadas registradas · {{sgcc_2}} crédito(s) pendiente(s) de validación.</p><p>{{sgcc_3}}</p></div></div>
+ {{sgcc_4}}
+ {{sgcc_5}}
+ {{sgcc_6}}
+ <div class="activity-grid">{{sgcc_7}}</div>
+ <h2>Actividades aprobadas aún no utilizadas</h2><div class="table-scroll"><table class="data-table"><thead><tr><th>Actividad</th><th>Periodo</th><th>Calificación</th></tr></thead><tbody>{{sgcc_8}}</tbody></table></div>
+ <p>{{sgcc_9}}</p><p>El segundo crédito es voluntario. La validación y la constancia corresponden a Secretaría.</p><div id="credito-comprobante"></div><!-- SGCC:fin vistas/alumno/creditos#renderCreditos-3 -->
+
+<!-- SGCC:plantilla vistas/alumno/creditos#renderCreditos-4 --><div class="notice">Hay aprobaciones con asistencias contradictorias. Se conservan en tu historial, pero requieren conciliación antes de utilizarlas como crédito.</div><!-- SGCC:fin vistas/alumno/creditos#renderCreditos-4 -->
+
+<!-- SGCC:plantilla vistas/alumno/creditos#renderCreditos-5 --><div class="notice">Límite de inscripción alcanzado. Secretaría debe revisar los créditos pendientes; no se han completado dos créditos validados.</div><!-- SGCC:fin vistas/alumno/creditos#renderCreditos-5 -->
+
+<!-- SGCC:plantilla vistas/alumno/creditos#renderCreditos-6 --><div class="notice">Hay constancias anteriores pendientes de relacionar con sus actividades. Secretaría deberá revisar tu expediente.</div><!-- SGCC:fin vistas/alumno/creditos#renderCreditos-6 -->
+
+<!-- SGCC:plantilla vistas/alumno/creditos#fragmento-1 --><article class="activity-card"><h3>Crédito {{sgcc_0}}</h3><p>{{sgcc_1}}</p>{{sgcc_2}}{{sgcc_3}}</article><!-- SGCC:fin vistas/alumno/creditos#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/creditos#fragmento-2 --><p>Folio: {{sgcc_0}}</p><button type="button" class="btn btn-primary" data-credito="{{sgcc_1}}">Ver comprobante</button><!-- SGCC:fin vistas/alumno/creditos#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/alumno/creditos#fragmento-3 --><div class="certificate-sheet"><h2>TecNM Campus Chetumal</h2><h3>Comprobante de crédito complementario {{sgcc_0}}</h3><p>{{sgcc_1}} · {{sgcc_2}}</p><p>Folio: {{sgcc_3}} · Fecha: {{sgcc_4}}</p>{{sgcc_5}}<p>Registro académico validado. El documento oficial requiere formato y firmas institucionales autorizados.</p><button class="btn btn-primary no-print" id="credito-print">Imprimir / guardar PDF</button></div><!-- SGCC:fin vistas/alumno/creditos#fragmento-3 -->

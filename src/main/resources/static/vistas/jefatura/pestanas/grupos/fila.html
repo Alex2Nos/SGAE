@@ -1,0 +1,19 @@
+<!--
+  GUÍA SGCC UI13.39 | Fragmento HTML de Jefatura: fila. Contiene marcado que se inserta en la interfaz; no es una ruta de navegación independiente.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/grupos/fila.html
+  Puedes editar textos y clases visuales; conserva las claves {{...}}, ids y atributos data-* que utiliza JavaScript.
+  Identificadores de ejemplo: {{id}}.
+  Espacios de plantilla: buscar, id, nombre, actividad, tipo, periodo, docente, horario, detalle.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+
+
+<!-- UI13.16 | Estructura de la fila. El permiso y los botones se calculan en JS. -->
+<tr data-sgcc-archivo="/vistas/jefatura/pestanas/grupos/fila.html" data-sgcc-css="/vistas/jefatura/css/grupos.css" data-grupo-search="{{buscar}}" data-id="{{id}}">
+ <td><strong>{{nombre}}</strong></td>
+ <td>{{actividad}}<div class="hint">{{tipo}}</div></td><td>{{periodo}}</td>
+ <td>{{docente}}<div class="hint">{{horario}}</div></td>
+ <td>{{detalle}}</td>
+ <td>{{estado}}</td>
+ <td class="grupos-acciones"><div class="icon-row">{{acciones}}</div></td>
+</tr>

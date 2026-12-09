@@ -1,0 +1,11 @@
+/*
+ * GUÍA SGCC UI13.39 | Script Node de prueba y regresión: v20313 ui1313 botones.test. No forma parte del arranque normal del sistema.
+ * Ubicación: tests/v20313-ui1313-botones.test.cjs
+ * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+ * Script auxiliar. No ejecutar sobre la base institucional sin revisar su alcance.
+ * Puntos de entrada: run.
+ */
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('./soporte/vm-vistas.cjs');
+const root='src/main/resources/static/';
+test('UI13.13 botones de texto y controles técnicos invisibles',()=>{const f=fs.readFileSync(root+'vistas/jefatura/js/catalogos-comunes/08-open-form.js','utf8');const html=fs.readFileSync(root+'vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html','utf8');assert.match(html,/data-map-type="campus"[^>]*>Campus ITCH<\/button>/);assert.match(html,/data-map-type="unidad"[^>]*>Unidad Deportiva<\/button>/);assert.match(html,/<select hidden aria-hidden="true" tabindex="-1" style="display:none" id="edit-map-type"/);assert.match(f,/SGCCMapa\.vincularBotonesSede/);});
+test('UI13.13 cambia sede una vez, conserva destino al pulsar activa y bloquea externos',()=>{const c=vm.createContext({window:{},Event:class{constructor(type){this.type=type}}});vm.runInContext(fs.readFileSync(root+'compartido/js/mapa-lugar.js','utf8'),c);const run=s=>vm.runInContext(s,c);run(`var changes=0;var tipo={value:'unidad',disabled:false, listeners:[],addEventListener(t,f){this.listeners.push(f)},dispatchEvent(){changes++;this.listeners.forEach(f=>f())}};var botones=['campus','unidad'].map(v=>({dataset:{mapType:v},setAttribute(k,v){this.pressed=v},addEventListener(t,f){this.click=f}}));var grupo={querySelectorAll(){return botones}};window.SGCCMapa.vincularBotonesSede(tipo,grupo);`);assert.equal(run('botones[1].pressed'),'true');run('botones[1].click()');assert.equal(run('changes'),0);run('botones[0].click()');assert.equal(run('tipo.value'),'campus');assert.equal(run('changes'),1);assert.equal(run('botones[0].pressed'),'true');assert.equal(run('botones[1].pressed'),'false');run('tipo.disabled=true;grupo.sgccActualizarSede();botones[1].click()');assert.equal(run('changes'),1);assert.equal(run('botones[1].disabled'),true);});

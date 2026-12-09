@@ -1,0 +1,25 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: jefe. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/jefe.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/jefe#startup-1, vistas/jefatura/jefe#startup-2, vistas/jefatura/jefe#navigateUna-1, vistas/jefatura/jefe#navigateUna-2, vistas/jefatura/jefe#renderDiagnostic-1.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/jefe.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/jefe#startup-1 --><section class="panel"><div class="empty">No se pudo consultar la API del Departamento.</div></section><!-- SGCC:fin vistas/jefatura/jefe#startup-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/jefe#startup-2 --><a class="btn btn-primary" href="/">Ir a inicio de sesión</a><!-- SGCC:fin vistas/jefatura/jefe#startup-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/jefe#navigateUna-1 --><div class="panel"><div class="empty">Inventario temporalmente deshabilitado.</div></div><!-- SGCC:fin vistas/jefatura/jefe#navigateUna-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/jefe#navigateUna-2 --><div class="panel"><div class="empty">No hay datos disponibles para este apartado.</div></div><!-- SGCC:fin vistas/jefatura/jefe#navigateUna-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/jefe#renderDiagnostic-1 --><div class="panel"><div class="panel-head"><h2>{{sgcc_0}}</h2></div>
+ <div class="detail"><p>Base: <strong>{{sgcc_1}}</strong> · {{sgcc_2}} módulos con incidencias y {{sgcc_3}} estructuras faltantes.</p>
+ {{sgcc_4}}
+ <p>Ejecuta las migraciones indicadas en el README solo después de respaldar la base de datos. Si la incompatibilidad sigue, copia aquí el nombre del módulo y el error que muestra esta tabla.</p></div>
+ <div class="table-scroll"><table class="data-table"><thead><tr><th>Apartado</th><th>Estatus</th><th>Detalle</th></tr></thead><tbody>{{sgcc_5}}</tbody></table></div></div><!-- SGCC:fin vistas/jefatura/jefe#renderDiagnostic-1 -->

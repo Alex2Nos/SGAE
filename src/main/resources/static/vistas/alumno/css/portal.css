@@ -1,0 +1,95 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Estudiante: portal. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/alumno/css/portal.css
+ * Ejemplos de selectores reales: .student-welcome, .student-welcome h1, .student-welcome p, .student-progress, .student-progress span.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+/*
+ * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
+ * Estudiantes > MI PORTAL > Oferta de actividades [oferta] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Estudiantes > MI PORTAL > Mis inscripciones [inscripciones] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Estudiantes > MI PORTAL > Mis créditos complementarios [creditos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Estudiantes > MI PORTAL > Mi historial [historial] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Estudiantes > MI PORTAL > Constancias históricas [constancias] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Estudiantes > MI PORTAL > Eventos [eventos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Estudiantes > MI PORTAL > Avisos de actividades [avisos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Estudiantes > CUENTA > Mis datos [mis-datos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Estudiantes > CUENTA > Mi cuenta [cuenta] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
+ * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
+ */
+
+
+/* SGCC V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/alumno/css/portal.css
+ * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
+ * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
+ * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
+ * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
+ * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
+ * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
+ */
+
+
+
+
+
+/* Selector: .student-welcome | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.student-welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#1c3b6e;color:#fff;border-radius:11px;padding:22px 26px;margin-bottom:24px;flex-wrap:wrap}
+
+/* Selector: .student-welcome h1 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.student-welcome h1{margin:0 0 6px;font-size:24px}
+/* Selector: .student-welcome p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.student-welcome p{margin:0;font-size:12px;color:#dce8f8}
+
+/* Selector: .student-progress | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.student-progress{border:1px solid #85a2c7;border-radius:8px;padding:13px 17px;text-align:center}
+/* Selector: .student-progress span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.student-progress span{display:block;font-size:11px;color:#e1edff}
+/* Selector: .student-progress strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.student-progress strong{font-size:22px;display:block;margin-top:5px}
+
+/* Selector: .student-filterbar | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.student-filterbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+
+/* Selector: .student-filterbar input,.student-filterbar select | Campos de captura; las reglas finales se validan también en Java. Archivo: alumno. */
+.student-filterbar input,.student-filterbar select{padding:10px 13px;border-radius:6px;border:1px solid #cbd5e1;background:#fff}
+/* Selector: .student-filterbar input | Campos de captura; las reglas finales se validan también en Java. Archivo: alumno. */
+.student-filterbar input{flex:2;min-width:200px}
+/* Selector: .student-filterbar select | Campos de captura; las reglas finales se validan también en Java. Archivo: alumno. */
+.student-filterbar select{flex:1;min-width:160px}
+
+/* Selector: .event-tabs | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.event-tabs{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+/* Selector: .event-tabs button | Botón de acción; evento se asigna en JavaScript. Archivo: alumno. */
+.event-tabs button{background:#fff;border:1px solid #d1d5db;padding:9px 13px;border-radius:7px;font-weight:650}
+/* Selector: .event-tabs button.active | Botón de acción; evento se asigna en JavaScript. Archivo: alumno. */
+.event-tabs button.active{background:#1c3b6e;color:#fff;border-color:#1c3b6e}
+
+/* Selector: .event-card | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.event-card{padding:18px;background:white;border:1px solid #e2e8f0;border-radius:9px;margin-bottom:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Selector: .event-card h3 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.event-card h3{margin:0 0 6px;font-size:16px}
+/* Selector: .event-card p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.event-card p{margin:4px 0;font-size:12px;color:#667085}
+
+/* Selector: .certificate-sheet | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.certificate-sheet{max-width:810px;margin:20px auto;background:white;border:1px solid #d4dce5;padding:44px 48px;text-align:center;line-height:1.95}
+
+/* Selector: .certificate-sheet h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.certificate-sheet h2{font-size:24px;color:#1c3b6e}
+/* Selector: .certificate-sheet .cert-stamp | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.certificate-sheet .cert-stamp{display:block;background:#fff1f2;border:2px dashed #d62839;color:#a82030;font-weight:800;padding:9px;margin:20px -15px}
+
+/* Selector: .certificate-sheet .cert-folio | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.certificate-sheet .cert-folio{font-family:Consolas,monospace;font-weight:700}
+/* Selector: .certificate-sheet .cert-signature | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.certificate-sheet .cert-signature{margin-top:64px;border-top:1px solid #64748b;display:inline-block;padding-top:6px}
+
+/* Selector: .certificate-sheet .cert-note | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.certificate-sheet .cert-note{font-size:12px;color:#6b7280}
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media print{#page-body:has(#hoja-constancia) > :not(#certificado-contenido){display:none!important} .student-welcome,.student-filterbar,.no-print,.event-tabs,.notice,.sidebar,.topbar{display:none!important}.certificate-sheet{margin:0;max-width:none;border:0;min-height:95vh;box-shadow:none}.page-content{padding:0}.real-footer{display:none}}

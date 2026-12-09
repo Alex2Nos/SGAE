@@ -1,0 +1,34 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Estudiante: mis datos. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/alumno/mis-datos#renderMisDatos-1, vistas/alumno/mis-datos#renderMisDatos-2.
+  Identificadores de ejemplo: mis-datos-solicitar, mis-datos-telefono, mis-datos-contrasena, mis-datos-confirmar, mis-datos-codigo.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/alumno/mis-datos.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/alumno/mis-datos#renderMisDatos-1 --><section class="panel" style="padding:20px">Consultando tu expediente…</section><!-- SGCC:fin vistas/alumno/mis-datos#renderMisDatos-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/mis-datos#renderMisDatos-2 --><div class="page-head"><div><div class="eyebrow">ESTUDIANTE</div><h1>Mis datos</h1>
+     <p>Consulta tu expediente. Solo puedes solicitar cambios de correo y teléfono.</p></div></div>
+     <section class="panel" style="padding:20px"><h2>Información académica · solo lectura</h2>
+      <div class="sgcc-datos-grid">{{sgcc_0}}</div>
+     </section>
+     <section class="panel" style="padding:20px;margin-top:15px"><h2>Teléfono de contacto</h2>
+      <p>Actual: <strong>{{sgcc_1}}</strong> · {{sgcc_2}}</p>
+      {{sgcc_3}}
+      <form id="mis-datos-solicitar" class="sgcc-datos-form">
+       <label>Nuevo teléfono (+código país y número)
+       <input id="mis-datos-telefono" type="tel" value="{{sgcc_4}}" placeholder="+529831901086" maxlength="16" required></label>
+       <label>Contraseña actual
+       <input id="mis-datos-contrasena" type="password" autocomplete="current-password" required></label>
+       <button class="btn btn-primary" type="submit">Enviar código por SMS</button></form>
+      <form id="mis-datos-confirmar" class="sgcc-datos-form" style="margin-top:10px">
+       <label>Código SMS (6 dígitos)<input id="mis-datos-codigo" pattern="[0-9]{6}" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></label>
+       <button class="btn btn-line" type="submit">Confirmar nuevo teléfono</button></form>
+      <p id="mis-datos-telefono-mensaje" role="status" aria-live="polite"></p>
+     </section><section id="mis-datos-correo" style="margin-top:15px"></section><!-- SGCC:fin vistas/alumno/mis-datos#renderMisDatos-2 -->

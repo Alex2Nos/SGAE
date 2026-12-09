@@ -1,0 +1,23 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Estudiante: mostrar aviso. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/03-show-notice.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/alumno/secciones/03-show-notice#renderAvisos-1, vistas/alumno/secciones/03-show-notice#fragmento-1, vistas/alumno/secciones/03-show-notice#fragmento-2.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/alumno/secciones/03-show-notice.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/03-show-notice#renderAvisos-1 --><div class="page-head"><div><div class="eyebrow">Mi expediente</div><h1>Avisos de actividades y eventos</h1>
+ <p>{{sgcc_0}} aviso(s) sin leer. Las bajas no borran tus inscripciones históricas.</p></div></div>
+ {{sgcc_1}}<!-- SGCC:fin vistas/alumno/secciones/03-show-notice#renderAvisos-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/03-show-notice#fragmento-1 --><div class="activity-card" style="margin:12px 0;max-width:900px">
+ <strong>{{sgcc_0}}</strong>
+ <p>{{sgcc_1}}</p><small>{{sgcc_2}}</small>
+ {{sgcc_3}}
+ </div><!-- SGCC:fin vistas/alumno/secciones/03-show-notice#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/alumno/secciones/03-show-notice#fragmento-2 --><button class="btn btn-small" onclick="marcarAviso({{sgcc_0}})">Marcar como leído</button><!-- SGCC:fin vistas/alumno/secciones/03-show-notice#fragmento-2 -->

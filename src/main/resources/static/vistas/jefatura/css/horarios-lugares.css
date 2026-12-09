@@ -1,0 +1,43 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Jefatura: horarios lugares. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/jefatura/css/horarios-lugares.css
+ * Ejemplos de selectores reales: .programa-ui5, .programa-controles, .programa-tipos, .programa-tipo, .programa-tipo.elegido.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+/*
+ * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
+ * Jefe de Departamento > OFERTA > Horarios y lugares [horarios-lugares] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
+ * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
+ */
+/* UI13.17 | Horarios y lugares y estilos UI6 compartidos con Periodos. Mantener selectores. */
+/* UI5: jerarquía de programación. Los detalles permanecen cerrados por defecto. */
+.programa-ui5{padding:20px}.programa-controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:0 0 16px}.programa-tipos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.programa-tipo{display:flex;flex-direction:column;gap:5px;text-align:left;background:#fff;color:#1b3868;padding:18px;border:1px solid #ccd7e5;border-radius:10px;cursor:pointer;font:inherit}.programa-tipo.elegido{background:#1b3868;color:#fff;border-color:#1b3868}.programa-categorias{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.programa-actividad{border:1px solid #e0e6ef;border-radius:8px;margin:10px 0;background:#fff}.programa-actividad summary{cursor:pointer;padding:15px;color:#1b3868}.programa-actividad summary span{float:right;font-size:.85em;color:#667085}.programa-grupos{padding:0 12px 12px}.programa-grupo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;background:#f5f7fb;border-radius:7px;margin-top:8px}.programa-grupo p,.programa-registro p{margin:4px 0}.programa-grupo small,.programa-registro small{color:#667085}.programa-dialog{width:min(760px,94vw);max-height:90vh;overflow:auto}.programa-dialog [hidden]{display:none!important}.programa-aviso{background:#edf3fb;color:#1b3868;padding:12px;border-radius:7px}.programa-historial{border-top:1px solid #e0e6ef;margin-top:20px;padding-top:12px}.programa-registro{padding:10px;border-bottom:1px solid #e0e6ef}@media(max-width:520px){.programa-tipos{grid-template-columns:1fr}.programa-grupo{align-items:flex-start;flex-direction:column}}
+
+/* UI6 | Jefatura: tablas compactas de Horarios y lugares / Periodos. No altera otras vistas. */
+.ui6-programacion{min-width:0;max-width:100%;overflow:hidden}
+.ui6-cabecera,.ui6-filtros,.ui6-pestanas{padding:12px 16px;min-width:0;max-width:100%;box-sizing:border-box}
+.ui6-filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:end;border-bottom:1px solid #e5e7eb}
+.ui6-filtros .field{flex:1 1 180px;min-width:0;margin:0}.ui6-filtros .field:last-child{flex:2 1 240px}
+.ui6-filtros input,.ui6-filtros select{width:100%;min-width:0;box-sizing:border-box}
+.ui6-pestanas{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px}.ui6-categorias{padding-top:0;border-bottom:1px solid #e5e7eb}
+.ui6-tabla-contenedor{container-type:inline-size;min-width:0;max-width:100%;overflow-x:visible;max-height:none}
+.ui6-tabla.data-table{table-layout:fixed;width:100%;white-space:normal;overflow-wrap:anywhere}
+.ui6-tabla.data-table th,.ui6-tabla.data-table td{white-space:normal;overflow:visible;text-overflow:clip;padding:11px 10px;vertical-align:middle;max-width:none;position:static}
+.ui6-horarios th:nth-child(1){width:34%}.ui6-horarios th:nth-child(2){width:25%}.ui6-horarios th:nth-child(3){width:25%}.ui6-horarios th:nth-child(4){width:16%}
+.ui6-periodos th:nth-child(1){width:19%}.ui6-periodos th:nth-child(2){width:20%}.ui6-periodos th:nth-child(3){width:32%}.ui6-periodos th:nth-child(4){width:15%}.ui6-periodos th:nth-child(5){width:14%}
+.ui6-dato,.ui6-secundario{display:block;margin-top:3px;line-height:1.5}.ui6-secundario{font-size:11px;color:#667085}
+.ui6-acciones{display:flex;flex-wrap:wrap;gap:5px}.ui6-tabla .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.ui6-mapa{display:flex;align-items:center;gap:7px;max-width:100%;text-align:left;color:#234d80;border:0;background:transparent;padding:4px 0;cursor:pointer;font:inherit;overflow-wrap:anywhere}.ui6-mapa span:last-child{min-width:0}.ui6-mapa small{display:block;text-decoration:underline;color:#526d8c}.ui6-vacio{padding:16px}
+@container (max-width:620px){.ui6-tabla.data-table,.ui6-tabla tbody,.ui6-tabla tr,.ui6-tabla td{display:block;width:100%;box-sizing:border-box}.ui6-tabla thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.ui6-tabla tr{border-bottom:1px solid #dce4ee;padding:10px}.ui6-tabla.data-table td{padding:5px 8px;border:0}.ui6-tabla td:before{content:attr(data-label);display:block;color:#667085;font-size:11px;font-weight:600;margin-bottom:3px}.ui6-tabla tr:last-child{border-bottom:0}}
+
+/* UI13.33: mismos componentes y distribución que Grupos y cupos.
+ * El periodo es el único filtro adicional; no forzar anchos de columnas. */
+.horarios-listado-panel{min-width:0;max-width:100%}
+.horarios-filtros .search-counter{white-space:normal}
+#prog-lista .table-scroll{position:relative;max-height:none;overflow-x:auto;overflow-y:hidden}
+#prog-lista .grupos-tabla>thead>tr>th{position:static}
+#prog-lista .grupos-tabla .btn{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.horarios-leyenda{padding:0 16px 16px}

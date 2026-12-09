@@ -1,0 +1,87 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Jefatura: base jefatura. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/jefatura/css/base-jefatura.css
+ * Ejemplos de selectores reales: .gcard-grid, .gcard, .gcard-head, .gcard-title, .gcard-sub.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+
+
+/* SGCC V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/jefatura/css/base-jefatura.css
+ * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
+ * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
+ * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
+ * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
+ * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
+ * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
+ */
+
+
+
+
+/* SGCC · Estilos específicos de Jefatura: grupos, reportes, actividades y constancias. */
+
+/* Selector: .gcard-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.gcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+
+/* Selector: .gcard | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.gcard{background:#fff;border:1px solid #e9eaec;border-radius:12px;overflow:hidden}
+
+/* Selector: .gcard-head | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.gcard-head{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 16px 10px;gap:12px}
+
+/* Selector: .gcard-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.gcard-title{font-size:1rem;font-weight:600;color:#101828;line-height:1.3}
+
+/* Selector: .gcard-sub | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.gcard-sub{font-size:.82rem;color:#667085;margin-top:2px}
+
+/* Selector: .gcard-info | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.gcard-info{padding:0 16px 10px;display:flex;flex-direction:column;gap:5px}
+
+/* Selector: .cir | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.cir{display:flex;gap:8px;align-items:baseline;font-size:.85rem}
+
+/* Selector: .cir span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.cir span{color:#667085;min-width:60px;flex-shrink:0}
+
+/* Selector: .cir strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.cir strong{color:#344054;font-weight:500}
+
+/* Selector: .gcard-extra | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.gcard-extra{padding:10px 16px 0;border-top:1px solid #f0f1f3}
+
+/* Selector: .cxr | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.cxr{display:flex;gap:8px;align-items:baseline;font-size:.82rem;padding:3px 0}
+
+/* Selector: .cxr span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.cxr span{color:#98a2b3;min-width:90px;flex-shrink:0}
+
+/* Selector: .cxr strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.cxr strong{color:#667085;font-weight:400}
+
+/* Selector: .gcard-foot | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.gcard-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#f9fafb;border-top:1px solid #f0f1f3;flex-wrap:wrap;gap:6px}
+
+/* SGCC V11: consulta emergente de constancias */
+
+/* Selector: #constancias-overlay .editor | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: jefatura. */
+#constancias-overlay .editor{width:min(980px,96vw);max-height:90vh;overflow:auto}
+
+/* Selector: .constancia-selector | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+.constancia-selector{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+
+/* Selector: .constancia-selector select | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+.constancia-selector select{max-width:360px;min-width:215px;padding:9px;border:1px solid #cbd5e1;border-radius:8px}
+
+/* Selector: .constancia-actions | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.constancia-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media print {
+ body:has(#constancias-overlay:not(.hidden))>*:not(#constancias-overlay){display:none!important}
+ body:has(#constancias-overlay:not(.hidden)) #constancias-overlay{position:static!important;display:block!important;background:white!important}
+ body:has(#constancias-overlay:not(.hidden)) #constancias-overlay .editor{width:100%!important;max-height:none!important;overflow:visible!important;box-shadow:none!important}
+ #close-constancias,.constancia-selector,.constancia-actions{display:none!important}
+}

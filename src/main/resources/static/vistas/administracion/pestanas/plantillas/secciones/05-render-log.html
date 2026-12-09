@@ -1,0 +1,67 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Administración: mostrar bitácora. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/administracion/secciones/05-render-log#renderLog-1, vistas/administracion/secciones/05-render-log#loadLog-1, vistas/administracion/secciones/05-render-log#fragmento-1, vistas/administracion/secciones/05-render-log#loadLog-2, vistas/administracion/secciones/05-render-log#renderStatus-1.
+  Identificadores de ejemplo: export-log, refresh-status, do-backup.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/administracion/secciones/05-render-log.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderLog-1 --><button class="btn btn-line" id="export-log">Exportar CSV</button><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderLog-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#loadLog-1 --><table class="data-table"><thead><tr><th>Fecha</th><th>Usuario</th><th>Rol</th><th>Acción</th><th>Tabla</th><th>Registro</th><th>Detalle</th><th>IP</th></tr></thead><tbody><!-- SGCC:fin vistas/administracion/secciones/05-render-log#loadLog-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#fragmento-1 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td><span class="tag">{{sgcc_3}}</span></td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td title="{{sgcc_6}}">{{sgcc_7}}</td><td class="mono">{{sgcc_8}}</td></tr><!-- SGCC:fin vistas/administracion/secciones/05-render-log#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#loadLog-2 --><div class="empty">No hay movimientos con esos filtros.</div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#loadLog-2 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderStatus-1 --><button class="btn btn-line" id="refresh-status">Actualizar</button><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderStatus-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderStatus-2 --><div class="notice error">No hay conexión con SQL Server: {{sgcc_0}}</div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderStatus-2 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderStatus-3 --><div class="panel actualizacion-pendiente"><div class="panel-head"><h2>Actualización de la base pendiente</h2><span class="status-bad">● Pendiente</span></div>
+          {{sgcc_0}}</div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderStatus-3 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#fragmento-2 --><div class="panel-desc"><strong>{{sgcc_0}}:</strong> {{sgcc_1}}<br>
+          No borra datos y se puede aplicar una sola vez. Haz un respaldo antes si es el servidor real.</div>
+          <div class="form-actions" style="border:0;padding-top:0"><button class="btn btn-primary" type="button" data-actualizar="{{sgcc_2}}">Actualizar base de datos</button></div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderStatus-4 --><div class="panel"><div class="panel-head"><h2>Actualizaciones de la base</h2><span class="status-ok">● Al día</span></div></div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderStatus-4 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderStatus-5 --><div class="panel actualizacion-pendiente"><div class="panel-head"><h2>Migraciones que requieren revisión</h2><span class="status-bad">● Pendiente</span></div>
+          {{sgcc_0}}</div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderStatus-5 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderStatus-6 --><div class="panel"><div class="panel-head"><h2>SQL Server</h2></div><dl class="kv">
+        <dt>Base</dt><dd>{{sgcc_0}}</dd><dt>Servidor / instancia</dt><dd>{{sgcc_1}}</dd>
+        <dt>Versión</dt><dd>{{sgcc_2}}</dd><dt>Edición</dt><dd>{{sgcc_3}}</dd></dl></div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderStatus-6 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderStatus-7 --><div class="panel"><div class="panel-head"><h2>Aplicación</h2></div><dl class="kv">
+        <dt>Spring Boot</dt><dd>{{sgcc_0}}</dd><dt>Java</dt><dd>{{sgcc_1}}</dd>
+        <dt>Tiempo en ejecución</dt><dd>{{sgcc_2}}</dd><dt>Hora del servidor</dt><dd>{{sgcc_3}}</dd></dl></div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderStatus-7 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderStatus-8 --><div class="panel"><div class="panel-head"><h2>Diagnóstico de la estructura</h2>{{sgcc_0}}</div>
+            <div class="panel-desc">{{sgcc_1}}</div></div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderStatus-8 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderStatus-9 -->Faltan elementos que esta versión necesita. Ejecuta los scripts de migración de la carpeta <span class="mono">database</span>:<br><strong>{{sgcc_0}}</strong><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderStatus-9 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderStatus-10 --><div class="panel"><div class="panel-head"><h2>Cuentas por rol</h2></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Rol</th><th>Activas</th><th>Inactivas</th></tr></thead><tbody><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderStatus-10 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderBackups-1 --><button class="btn btn-primary" id="do-backup">Generar respaldo ahora</button><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderBackups-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderBackups-2 --><div class="panel"><div class="panel-head"><h2>Carpeta de respaldos del servidor</h2></div><div class="panel-desc mono">{{sgcc_0}}</div></div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderBackups-2 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderBackups-3 --><div class="panel"><div class="panel-head"><h2>Historial</h2></div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderBackups-3 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderBackups-4 --><div class="empty">La cuenta de la app no tiene permiso para consultar msdb.</div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderBackups-4 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderBackups-5 --><div class="table-scroll"><table class="data-table"><thead><tr><th>Fecha</th><th>Tipo</th><th>Tamaño (MB)</th><th>Solo copia</th><th>Archivo</th></tr></thead><tbody><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderBackups-5 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#fragmento-3 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td class="mono" title="{{sgcc_4}}">{{sgcc_5}}</td></tr><!-- SGCC:fin vistas/administracion/secciones/05-render-log#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderBackups-6 --><div class="empty">Todavía no hay respaldos registrados de esta base.</div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderBackups-6 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/05-render-log#renderBackups-7 --><div class="ghost-note"><strong>Recomendación:</strong> genera un respaldo antes de instalar una versión nueva o ejecutar scripts de migración, y copia los archivos .bak fuera del servidor periódicamente.</div><!-- SGCC:fin vistas/administracion/secciones/05-render-log#renderBackups-7 -->

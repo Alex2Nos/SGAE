@@ -1,0 +1,25 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Docente: rubrica. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/docente/pestanas/rubrica#renderRubrica-1, vistas/docente/pestanas/rubrica#fragmento-1.
+  Identificadores de ejemplo: agregar-criterio, descartar-rubrica, guardar-rubrica, {{sgcc_0}}.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/docente/pestanas/rubrica.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/rubrica#renderRubrica-1 -->{{sgcc_0}}
+ <div class="teacher-banner"><h1>Rúbrica de evaluación</h1><p>La calificación final se calcula con las actividades evaluables y la asistencia registrada para este grupo.</p></div>
+ <div class="panel"><div class="panel-head"><h2>Criterios del grupo</h2><button class="btn" id="agregar-criterio">+ Añadir criterio</button></div>
+ <div class="table-scroll"><table class="data-table"><thead><tr><th>Criterio</th><th>Descripción</th><th>Tipo</th><th>Peso (%)</th><th>Acción</th></tr></thead><tbody>{{sgcc_1}}</tbody></table></div>
+ <div class="panel-padded"><p class="rubric-summary {{sgcc_2}}">Total: {{sgcc_3}}% de 100%</p><div class="flow-end"><button class="btn" id="descartar-rubrica">Descartar cambios</button><button class="btn btn-primary" id="guardar-rubrica">Guardar rúbrica</button></div></div></div><!-- SGCC:fin vistas/docente/pestanas/rubrica#renderRubrica-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/rubrica#fragmento-1 --><tr class="criterion-row" data-id="{{sgcc_0}}" data-i="{{sgcc_1}}">
+  <td><input class="crit-nombre" value="{{sgcc_2}}" maxlength="150" aria-label="Criterio {{sgcc_3}}"></td>
+  <td><input class="crit-desc" value="{{sgcc_4}}" maxlength="400" aria-label="Descripción {{sgcc_5}}"></td>
+  <td><select class="crit-tipo" aria-label="Tipo {{sgcc_6}}"><option value="actividades" {{sgcc_7}}>Actividades</option><option value="asistencia" {{sgcc_8}}>Asistencia</option></select></td>
+  <td><input class="crit-peso grade-input" type="number" min="0" max="100" step="1" value="{{sgcc_9}}" aria-label="Peso {{sgcc_10}}"></td>
+  <td>{{sgcc_11}}</td></tr><!-- SGCC:fin vistas/docente/pestanas/rubrica#fragmento-1 -->

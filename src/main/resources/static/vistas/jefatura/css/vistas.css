@@ -1,0 +1,187 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Jefatura: vistas. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/jefatura/css/vistas.css
+ * Ejemplos de selectores reales: .horario-semanal, .horario-semanal>label, .horario-semanal>.hint, .horario-dias, .horario-dia.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+/*
+ * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
+ * Jefe de Departamento > SUPERVISIÓN > Inicio [inicio] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > SUPERVISIÓN > Reportes del periodo [reportes-vivo] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > OFERTA > Periodos escolares [periodos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > OFERTA > Turnos [turnos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > OFERTA > Categorías [categorias] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > OFERTA > Lugares internos [lugares] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > OFERTA > Lugares externos [planteles] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > OFERTA > Eventos [eventos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > INVENTARIO > Inventario / Artículos [inventario] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > ESTUDIANTES > Estudiantes [alumnos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > ESTUDIANTES > Importación masiva y cuentas [altas-masivas] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > ESTUDIANTES > Periodo de inscripciones [ventana-cuentas] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > ESTUDIANTES > Listas de estudiantes [listas] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > CONSTANCIAS > Continuidad y créditos [creditos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > CONSTANCIAS > Constancias [constancias] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > CONSTANCIAS > Regularización histórica [historicas] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > CONSTANCIAS > Exportar a Excel / CSV [exportar] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > PERSONAL > Docentes y empleados [docentes] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > PERSONAL > Gestión de Docentes [maestros] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Jefe de Departamento > PERSONAL > Mis datos y seguridad [micuenta] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
+ * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
+ * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
+ */
+/* UI13.16 | Índice CSS de Jefatura. Los @import deben ir al principio.
+ * Cada archivo tiene las reglas originales, en el mismo orden de aplicación.
+ * Edita actividades.css para Actividades, grupos.css para Grupos y cupos,
+ * reportes.css para reportes y este archivo para horarios y reglas restantes.
+ */
+@import url("base-jefatura.css?v=ui13.16");
+@import url("grupos.css?v=ui13.25");
+@import url("reportes.css?v=ui13.16");
+@import url("actividades.css?v=ui13.16");
+/* Grupo / Actividad: horario semanal estructurado. Compartido por ambos formularios. */
+
+/* Selector: .horario-semanal | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.horario-semanal{border:1px solid #dbe3ee;background:#f8fbff;padding:14px;border-radius:10px;margin-top:8px}
+
+/* Selector: .horario-semanal>label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.horario-semanal>label{font-weight:700;color:#193a69}
+
+/* Selector: .horario-semanal>.hint | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.horario-semanal>.hint{margin:6px 0 12px;line-height:1.45}
+
+/* Selector: .horario-dias | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.horario-dias{display:grid;gap:7px}
+
+/* Selector: .horario-dia | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.horario-dia{display:grid;grid-template-columns:minmax(120px,1fr) minmax(140px,1fr) minmax(140px,1fr);gap:8px;align-items:center;border-bottom:1px solid #e6eaf1;padding:7px 0}
+
+/* Selector: .horario-dia:last-child | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.horario-dia:last-child{border-bottom:none}
+
+/* Selector: .horario-dia label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.horario-dia label{display:flex;gap:7px;align-items:center;font-size:.85rem;color:#344054}
+
+/* Selector: .horario-dia label input[type=time],.horario-dia label select | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+.horario-dia label input[type=time],.horario-dia label select{min-width:0;max-width:170px;width:100%;padding:7px;border:1px solid #d0d5dd;border-radius:6px;background:#fff}
+
+/* Selector: .horario-dia label.horario-check | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.horario-dia label.horario-check{font-weight:650}
+
+/* Selector: .horario-dia input[type=checkbox] | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+.horario-dia input[type=checkbox]{accent-color:#1b396a;width:17px;height:17px}
+
+/* Selector: .horario-leyenda | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.horario-leyenda{font-size:.8rem;color:#52637c;margin-top:9px}
+
+/* Selector: .horario-legado | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.horario-legado{border-left:3px solid #d69b2e;padding:9px;background:#fff7e6;color:#754e1c}
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media(max-width:600px){.horario-dia{grid-template-columns:1fr 1fr}.horario-check{grid-column:1/-1}}
+/* V20.5 · «¿Qué tipo de reporte?» en forma vertical: una opción y un filtro por renglón. */
+
+/* Selector: .reporte-modal fieldset | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+.reporte-modal fieldset{display:grid;gap:6px}
+
+/* Selector: .reporte-opcion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-opcion{display:flex;margin:0;width:100%}
+
+/* Selector: .reporte-filtros | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.reporte-filtros{grid-template-columns:1fr}
+/* Impresión vertical (carta) de reportes y listas. */
+
+/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+@media print{
+ .reporte-subgrupo,.lista-impresion-grupo{break-inside:avoid-page}
+ .lista-impresion-seccion{break-before:page}.lista-impresion-seccion:first-child{break-before:auto}
+ .reporte-resultado .data-table td,.reporte-resultado .data-table th{padding:5px 7px;font-size:10px;white-space:normal}
+}
+
+/* V20.9 · Las sedes externas son enlaces informativos; no tienen ruta interna falsa. */
+
+/* Selector: .sede-exterior | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.sede-exterior { border:1px solid var(--border, #d2d9e2); border-radius:12px; padding:14px; background:var(--surface, #fff); }
+
+/* Selector: .sede-exterior p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.sede-exterior p { margin:6px 0; }
+
+/* Selector: .sede-exterior a | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.sede-exterior a { font-weight:600; text-decoration:underline; }
+
+/* V20.12: importación y ventana; respeta la paleta y las tablas del portal. */
+
+/* Selector: .sgcc-altas-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.sgcc-altas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:end}
+
+/* Selector: .sgcc-altas-grid label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.sgcc-altas-grid label{display:flex;flex-direction:column;gap:5px;font-weight:600}
+
+/* Selector: .sgcc-altas-grid input[type="date"] | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+.sgcc-altas-grid input[type="date"]{border:1px solid #c9d2e1;border-radius:8px;padding:9px}
+
+/* Selector: .sgcc-altas-checkbox | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.sgcc-altas-checkbox{flex-direction:row!important;align-items:center;gap:8px}
+
+/* Selector: .sgcc-altas-resultado | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+.sgcc-altas-resultado{margin-top:18px}
+/* Selector: .sgcc-altas-resultado .table-scroll | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: jefatura. */
+.sgcc-altas-resultado .table-scroll{overflow:auto;max-height:440px}
+
+/* SGCC V20.26 | Lugares externos: filtros accesibles y directorio compacto. */
+.sgcc-externos-panel{margin-bottom:16px}
+.sgcc-externos-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;padding:12px 18px}
+.sgcc-externos-filtros .field{min-width:0}
+.sgcc-externos-filtros .field label{display:block;margin-bottom:7px}
+.sgcc-externos-filtros input,.sgcc-externos-filtros select{width:100%;max-width:100%;box-sizing:border-box}
+.sgcc-externos-estado{padding:4px 18px 12px;font-size:.89rem;color:var(--muted,#617089)}
+.sgcc-tecnm-lista{max-height:355px;overflow:auto}
+.sgcc-tecnm-lista table{width:100%;border-collapse:collapse}
+.sgcc-tecnm-lista td,.sgcc-tecnm-lista th{padding:10px 14px;text-align:left;border-bottom:1px solid #e5eaf1}
+.sgcc-ex-lista-sedes{max-height:190px;overflow:auto;margin:8px 0}
+.sgcc-ex-sede-fila{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e6eaf0}
+.sgcc-ex-sede-fila small{color:#64748b}
+.sgcc-externos-accion{display:flex;align-items:end}
+@media(max-width:620px){.sgcc-ex-sede-fila{align-items:flex-start;flex-direction:column}}
+
+/* SGCC V20.27 | Estudiantes > navegación entre páginas de resultados. */
+.sgcc-paginacion { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end;
+ gap:10px; padding:12px 3px; color:#53647e; font-size:13px; }
+.sgcc-paginacion button { border:1px solid #c9d2df; background:#fff; color:#18345b;
+ padding:8px 13px; border-radius:7px; cursor:pointer; font-weight:600; }
+.sgcc-paginacion button:hover:not(:disabled) { background:#eef3fa; }
+.sgcc-paginacion button:disabled { opacity:.45; cursor:not-allowed; }
+@media(max-width:700px) { .sgcc-paginacion { justify-content:center; } }
+
+/* SGCC V20.28.2 | TELÉFONO DEL ESTUDIANTE: país/prefijo junto al número.
+ * HTML dinámico en 08-open-form.js; lógica en compartido/js/prefijos-telefonicos.js.
+ * Mantener las clases sgcc-phone-* al modificar para no romper la alineación.
+ */
+.sgcc-phone-picker { width:100%; min-width:0; }
+.sgcc-phone-row { display:grid; grid-template-columns:minmax(140px, 1fr) minmax(105px, 1fr); gap:8px; align-items:stretch; }
+.field .sgcc-phone-row select, .field .sgcc-phone-row input {min-width:0;max-width:100%;width:100%;}
+.sgcc-phone-row select {text-overflow:ellipsis;overflow:hidden;white-space:nowrap;}
+.sgcc-phone-search {margin-top:8px; padding:7px 10px; border:1px solid #d8e2f0; border-radius:7px; background:#f8fafc; }
+.sgcc-phone-search summary {font-size:12px; color:#1d427c; font-weight:600; cursor:pointer; }
+.sgcc-phone-search[open] summary {margin-bottom:8px; }
+.field .sgcc-phone-search label {font-size:11px;margin-bottom:5px;}
+.field .sgcc-phone-search input {width:100%;}
+.sgcc-phone-count {display:block; font-size:11px; color:#667085;margin-top:5px;}
+.sgcc-phone-picker .hint {margin:7px 0 0;line-height:1.45;}
+@media(max-width:480px){.sgcc-phone-row{grid-template-columns:minmax(0,1fr)} }
+
+/* SGCC V20.28.3 | Selector compacto: el prefijo ocupa ~78px; se despliegan
+ * coincidencias según los primeros dígitos. No modificar ids ni la lógica de guardar. */
+.sgcc-phone-picker{position:relative;min-width:0}
+.sgcc-phone-row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:6px}
+.field .sgcc-phone-row input#edit-telefono-prefijo{width:78px;min-width:0;text-align:center;padding:8px 3px}
+.sgcc-phone-suggestions{position:absolute;z-index:90;top:100%;left:0;right:0;max-height:190px;overflow-y:auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 8px 18px #10182822}
+.sgcc-phone-suggestions[hidden]{display:none}
+.sgcc-phone-option{display:block;text-align:left;width:100%;padding:8px 12px;background:#fff;border:0;cursor:pointer;font-size:13px;color:#1b396a}
+.sgcc-phone-option:hover,.sgcc-phone-option:focus-visible{background:#eaf1fb;outline:2px solid #3967ab;outline-offset:-2px}
+@media(max-width:480px){.sgcc-phone-row{grid-template-columns:78px minmax(0,1fr)}}
+
+/* Situar las sugerencias encima cuando el modal está cerca del borde inferior. */
+.sgcc-phone-picker[data-open-top="1"] .sgcc-phone-suggestions{top:auto;bottom:100%}
+

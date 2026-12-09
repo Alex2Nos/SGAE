@@ -1,0 +1,58 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: mostrar resource. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/05-render-resource.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-1, vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-2, vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-3, vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-4, vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-5.
+  Identificadores de ejemplo: search-rows, row-counter, result-table, paginacion-estudiantes, baja-todos.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/catalogos-comunes/05-render-resource.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-1 --><div class="ghost-note"><strong>Solo TecNM Campus Chetumal:</strong> aulas, talleres, laboratorios, canchas, gimnasio y áreas del campus. Las sedes para viajes se registran en <strong>Lugares externos</strong>.</div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-2 --><div class="ghost-note" style="margin-bottom:12px"><strong>Periodos escolares:</strong> crea el semestre y configura sus plazos comunes. Los cupos se administran en Grupos y cupos. La ventana de acceso por matrícula se controla en Periodo de inscripciones. Al marcar "Periodo actual: Sí", el sistema desmarca el periodo anterior. Los grupos existentes conservan su periodo original.</div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-3 --><div class="ghost-note" style="margin-bottom:12px"><strong>Acceso de estudiantes:</strong> por seguridad, conocer una matrícula no habilita una cuenta automáticamente. Nuevo ingreso usa padrón local durante inscripciones; al cierre se emiten credenciales. Semestres avanzados: registro excepcional autorizado con contraseña temporal.</div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-4 -->{{sgcc_0}}{{sgcc_1}}{{sgcc_2}}<div class="panel" data-sgcc-archivo="/vistas/jefatura/js/catalogos-comunes/05-render-resource.js" data-sgcc-funcion="renderResource" data-sgcc-recurso="{{sgcc_3}}"><div class="panel-head"><h2 data-sgcc-archivo="src/main/java/sgcc/modulos/jefatura/JefeDepartamentoCatalogo.java" data-sgcc-funcion="spec({{sgcc_4}}).title" data-sgcc-js="/vistas/jefatura/js/catalogos-comunes/05-render-resource.js: renderResource">{{sgcc_5}}</h2><div class="tool-row"><input type="search" id="search-rows" {{sgcc_6}} placeholder="{{sgcc_7}}"><span id="row-counter" class="search-counter">{{sgcc_8}} registro(s)</span></div></div><div class="table-scroll {{sgcc_9}}" id="result-table">{{sgcc_10}}</div></div>
+ <div class="hint">{{sgcc_11}}</div>{{sgcc_12}}<!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-4 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-5 --><div id="paginacion-estudiantes" class="sgcc-paginacion" aria-label="Paginación de estudiantes"></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-5 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#mostrarControles-1 --><span role="status">Página {{sgcc_0}} de {{sgcc_1}} · {{sgcc_2}} coincidencia(s)</span>
+    <button type="button" class="sgcc-pagina-anterior" {{sgcc_3}} aria-label="Página anterior de estudiantes">Anterior</button>
+    <button type="button" class="sgcc-pagina-siguiente" {{sgcc_4}} aria-label="Página siguiente de estudiantes">Siguiente</button><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#mostrarControles-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-1 --><div class="panel"><div class="loading">Cargando estudiantes…</div></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-2 --><section class="panel"><div class="panel-head"><h2>{{sgcc_0}} · {{sgcc_1}}</h2>
+    <div class="tool-row"><input class="input" type="search" id="search-rows" placeholder="Buscar por matrícula o estudiante…"><span id="row-counter" class="search-counter"></span></div></div>
+    <div style="padding:12px 16px" class="hint">Dar de baja cancela la inscripción y libera el cupo. No elimina al estudiante ni su historial. Los registros con evidencia académica están protegidos.</div>
+    {{sgcc_2}}
+    <div class="table-scroll" id="result-table"></div></section><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-3 --><div class="tool-row" style="padding:0 16px 12px;flex-wrap:wrap"><button class="btn btn-line" type="button" id="baja-todos">Seleccionar disponibles</button><button class="btn btn-line" type="button" id="baja-limpiar">Limpiar selección</button><button class="btn btn-primary" type="button" id="baja-seleccion" disabled>Dar de baja seleccionados (0)</button></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#mostrar-1 --><table class="data-table" data-sgcc-recurso="alumnos-grupo"><thead><tr>{{sgcc_0}}<th>Estudiante</th><th>Inscripción / admisión</th><th>Calificación / faltas</th><th>Acciones</th></tr></thead><tbody>{{sgcc_1}}</tbody></table><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#mostrar-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-1 --><tr>{{sgcc_0}}
+     <td><strong>{{sgcc_1}}</strong><div class="hint">{{sgcc_2}}</div></td>
+     <td>{{sgcc_3}}<div class="hint">Admisión: {{sgcc_4}}</div>{{sgcc_5}}</td>
+     <td>{{sgcc_6}} / {{sgcc_7}}<div class="hint">{{sgcc_8}}</div></td>
+     <td>{{sgcc_9}}</td></tr><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-2 --><td><input type="checkbox" aria-label="Seleccionar {{sgcc_0}}" data-baja-id="{{sgcc_1}}" {{sgcc_2}} {{sgcc_3}}></td><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-3 --><button type="button" class="btn btn-line" data-baja-uno="{{sgcc_0}}">Dar de baja</button><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-4 --><div class="panel"><div class="empty" role="alert">No se pudo cargar la lista de estudiantes: {{sgcc_0}}. Usa Actualizar para reintentar.</div></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-4 -->
+
+<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderInscripcionesDelPeriodo-1 --><div class="panel">
+  <div class="panel-head"><h2>Inscripciones registradas</h2>
+   <div class="tool-row"><input type="search" id="search-rows" placeholder="Buscar…"><span id="row-counter" class="search-counter">{{sgcc_0}} inscripción(es)</span></div>
+  </div>
+  <div class="table-scroll " id="result-table">{{sgcc_1}}</div>
+ </div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderInscripcionesDelPeriodo-1 -->

@@ -1,0 +1,143 @@
+
+
+
+
+
+<!doctype html>
+<!--
+  GUÍA SGCC UI13.39 | Documento independiente de Estudiante: SGCC · Otra categoría. La subruta oferta/otra-categoria identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
+  Archivo: src/main/resources/static/vistas/alumno/oferta/otra-categoria.html
+  head contiene metadatos y estilos; body contiene la interfaz. id conecta un elemento con JS; class conecta con CSS; name identifica un dato del formulario.
+  No escribas registros de alumnos, cupos o actividades directamente en el HTML. Los datos llegan desde Java/SQL.
+  Documento generado: los cambios comunes deben hacerse en index.html o el generador correspondiente. Regenerar después de modificar el marco; no editar todas las copias manualmente.
+  Identificadores de ejemplo: app, alumno-nav, identity, btn-exit, toggle-menu.
+  Recursos de ejemplo: /compartido/css/panel.css, /vistas/alumno/css/portal.css, /vistas/alumno/css/estilos-locales.css, /compartido/css/tablas-adaptables.css.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+
+
+<!--
+  SGCC | Vista alumno (rutas y dependencias verificadas por el inventario).
+  HTML físico: src/main/resources/static/vistas/alumno/index.html.
+  Controllers Java (verificar permisos en backend):
+    src/main/java/sgcc/modulos/alumnos/PortalAlumnoController.java
+    src/main/java/sgcc/modulos/inscripciones/InscripcionController.java
+    src/main/java/sgcc/modulos/notificaciones/NotificacionController.java
+    src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
+  Scripts cargados:
+    /compartido/js/config.js
+    /compartido/js/correo-seguridad.js
+    /compartido/js/iconos.js
+    /compartido/js/mi-cuenta.js
+    /vistas/alumno/js/alumno.js
+    /vistas/alumno/js/expediente.js
+    /vistas/alumno/js/inicializacion.js
+    /compartido/js/validacion-campos.js
+  CSS cargados:
+    /compartido/css/panel.css
+    /vistas/alumno/css/portal.css
+    /vistas/alumno/css/estilos-locales.css
+  Mapas y documentación: comentarios junto al código relacionado, comentarios junto al código relacionado
+-->
+
+
+
+<!-- SGCC V19: Portal del estudiante: diseño de sgcc(4).zip adaptado a SGCC_DB. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGCC · Otra categoría</title><link rel="stylesheet" href="/compartido/css/panel.css?v=ui13.38">
+<link rel="stylesheet" href="/vistas/alumno/css/portal.css">
+<link rel="stylesheet" href="/vistas/alumno/css/estilos-locales.css"><!-- SGCC V20.22 | ID DE LOS CONTROLES DEL HTML «alumno»: app, alumno-nav, identity, btn-exit, toggle-menu, periodo-label, notice, page-body, baja-overlay, close-baja, baja-info, cancel-baja.
+     Si renombras uno, buscar ese literal en los .js y en los .css de esta vista.
+     La navegación se define en /vistas/alumno/js/navegacion/menu.js y la forma visual en /compartido/css/panel.css. -->
+<link rel="stylesheet" href="/compartido/css/tablas-adaptables.css?v=20.30.13-ui7">
+<link rel="stylesheet" href="/vistas/alumno/css/personalizacion.css?v=ui13.38">
+<script type="application/sgcc-script" data-src="/compartido/js/tablas-adaptables.js?v=20.30.13-ui7" data-defer></script>
+<link rel="stylesheet" href="/compartido/css/responsivo.css?v=ui13.38">
+<link rel="stylesheet" href="/compartido/css/formularios-simples.css?v=ui13.38">
+<script type="application/sgcc-script" data-src="/compartido/js/formularios-simples.js?v=ui13.38" data-defer></script>
+<link rel="stylesheet" href="/compartido/css/subpaginas.css?v=ui13.38"></head>
+<body class="sgcc-portal" data-sgcc-portal="alumno" data-sgcc-pagina="oferta" data-sgcc-subpagina="oferta/otra-categoria" data-sgcc-clase="filtro">
+<!-- SGCC | Control #app: div de alumno; JS asociado: vistas/alumno/js/alumno.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="app" class="layout">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-emblem">SGCC</div><div><strong>Créditos Complementarios</strong><small>Portal del Estudiante</small></div></div>
+  <!-- Opciones configuradas en /vistas/alumno/js/navegacion/menu.js; comportamiento compartido en /compartido/js/navegacion.js. -->
+  <!-- SGCC | Control #alumno-nav: nav de alumno; JS asociado: vistas/alumno/js/navegacion/menu.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<nav class="navigation" id="alumno-nav" aria-label="Menú de Estudiante"></nav>
+  <div class="sidebar-bottom"><small id="identity">Verificando sesión…</small><!-- SGCC | Control #btn-exit: button de alumno; JS asociado: vistas/alumno/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button id="btn-exit" class="btn btn-line" type="button">Cerrar sesión</button></div>
+ </aside>
+ <main class="main">
+  <header class="topbar">
+   <!-- SGCC | Control #toggle-menu: button de alumno; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-line menu-btn" id="toggle-menu" type="button">☰ Menú</button>
+   <div><strong>Portal del Estudiante</strong><span id="periodo-label">Cargando…</span></div>
+  </header>
+  <div class="page-content">
+   <!-- SGCC | Control #notice: div de alumno; JS asociado: vistas/alumno/js/secciones/03-show-notice.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="notice" role="alert" class="notice hidden"></div>
+   <!-- SGCC | Control #page-body: div de alumno; JS asociado: vistas/alumno/js/expediente.js, vistas/alumno/js/alumno.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- SGCC V20.22 | AQUÍ se dibujan las subpantallas. Para editar su HTML BUSCAR el renderizador
+       señalado arriba por cada opción; este div NO contiene las tablas definitivas. -->
+<!-- SGCC V20.24 | ¡EDITAR LAS PESTAÑAS EN SUS JS! El HTML interior de #page-body se reemplaza al navegar; consulta el mapa al inicio de este archivo. -->
+<nav class="sgcc-subruta-nav" aria-label="Apartado actual"><a class="btn btn-line" href="/vistas/alumno/oferta.html">← Volver al apartado</a><span>Otra categoría</span></nav><div id="page-body"><div class="loading" role="status">Cargando Oferta de actividades…</div></div>
+   <footer class="real-footer">SGCC · Portal del Estudiante · TecNM Chetumal</footer>
+  </div>
+ </main>
+</div>
+<!-- SGCC | Control #baja-overlay: div de alumno; JS asociado: vistas/alumno/js/inicializacion.js, vistas/alumno/js/secciones/02-render-oferta.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="modal-mask hidden" id="baja-overlay">
+ <section class="editor" role="dialog">
+  <div class="editor-head"><h2>Solicitar baja</h2><!-- SGCC | Control #close-baja: button de alumno; JS asociado: vistas/alumno/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-line" id="close-baja" type="button">Cerrar ×</button></div>
+  <div style="padding:22px 24px">
+   <p id="baja-info" style="margin:0 0 14px;color:#344054;font-weight:600"></p>
+   <div style="background:#fffbea;border:1px solid #fcd34d;border-radius:8px;padding:14px 16px;color:#78350f">
+    <strong>Para darte de baja debes acudir en persona a las oficinas de Extraescolares.</strong>
+    <p style="margin:8px 0 0;font-size:.875rem">El personal del departamento procesará tu solicitud. Las bajas no se gestionan directamente desde el portal estudiantil.</p>
+   </div>
+  </div>
+  <div class="form-actions"><!-- SGCC | Control #cancel-baja: button de alumno; JS asociado: vistas/alumno/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-primary" id="cancel-baja" type="button">Entendido</button></div>
+ </section>
+</div>
+<script type="application/sgcc-script" data-src="/vistas/alumno/js/creditos.js?v=ui13.38" data-defer></script>
+<script type="application/sgcc-script" data-src="/compartido/js/config.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/mapa-lugar.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/correo-seguridad.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/iconos.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/mi-cuenta.js?v=ui13.38" data-defer></script>
+<script type="application/sgcc-script" data-src="/compartido/js/anexos.js?v=ui13.38" data-defer></script>
+<script type="application/sgcc-script" data-src="/compartido/js/navegacion.js?v=ui13.38" data-defer></script>
+<script type="application/sgcc-script" data-src="/vistas/alumno/js/navegacion/menu.js?v=ui13.38" data-defer></script>
+<!-- Bloque 1/3 (alumno.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-defer data-src="/vistas/alumno/js/alumno.js?v=ui13.38"></script>
+<!-- Bloque 2/3 (secciones/02-render-oferta.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-defer data-src="/vistas/alumno/js/secciones/02-render-oferta.js?v=ui13.38"></script>
+<!-- Bloque 3/3 (secciones/03-show-notice.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-defer data-src="/vistas/alumno/js/secciones/03-show-notice.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/vistas/alumno/js/expediente.js?v=ui13.38" data-defer></script>
+<script type="application/sgcc-script" data-src="/vistas/alumno/js/mis-datos.js?v=ui13.38" data-defer></script>
+<script type="application/sgcc-script" data-src="/vistas/alumno/js/inicializacion.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script><!-- Localizador V20.19: solo añade atributos data-sgcc-* para DevTools. No toca SQL ni sesión. -->
+<script type="application/sgcc-script" data-src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" data-defer></script>
+<script type="application/json" id="sgcc-html-archivos">
+[
+  "/compartido/pestanas/plantillas/formularios-simples.html",
+  "/vistas/alumno/pestanas/plantillas/creditos.html",
+  "/compartido/pestanas/plantillas/config.html",
+  "/compartido/pestanas/plantillas/mapa-lugar.html",
+  "/compartido/pestanas/plantillas/correo-seguridad.html",
+  "/compartido/pestanas/plantillas/iconos.html",
+  "/compartido/pestanas/plantillas/mi-cuenta.html",
+  "/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html",
+  "/vistas/alumno/pestanas/plantillas/secciones/03-show-notice.html",
+  "/vistas/alumno/pestanas/plantillas/expediente.html",
+  "/vistas/alumno/pestanas/plantillas/mis-datos.html"
+]
+</script>
+<script src="/compartido/js/paginas-rutas.js?v=ui13.38" defer></script>
+<script src="/compartido/js/subpaginas-rutas.js?v=ui13.38" defer></script>
+<script src="/compartido/js/paginas.js?v=ui13.38" defer></script>
+<script src="/compartido/js/vistas-html.js?v=ui13.38" defer></script>
+</body></html>

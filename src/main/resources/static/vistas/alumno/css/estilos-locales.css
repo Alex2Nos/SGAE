@@ -1,0 +1,88 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Estudiante: estilos locales. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/alumno/css/estilos-locales.css
+ * Ejemplos de selectores reales: body, .activity-grid, .activity-card, .activity-card .act-name, .activity-card .act-meta.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+
+
+/* SGCC V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/alumno/css/estilos-locales.css
+ * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
+ * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
+ * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
+ * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
+ * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
+ * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
+ */
+
+
+
+/* SGCC | Estilos que estaban embebidos en la vista alumno; se mantienen separados del HTML. */
+
+
+/* Selector: body | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+body{visibility:hidden}
+
+/* Selector: .activity-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.activity-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:4px}
+
+/* Selector: .activity-card | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.activity-card{background:#fff;border:1px solid #e4e7ec;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+
+/* Selector: .activity-card .act-name | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.activity-card .act-name{font-size:14px;font-weight:700;color:#1d2939;line-height:1.3}
+
+/* Selector: .activity-card .act-meta | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.activity-card .act-meta{font-size:12px;color:#667085;display:flex;flex-direction:column;gap:4px}
+
+/* Selector: .activity-card .act-meta span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.activity-card .act-meta span{display:flex;align-items:center;gap:5px}
+
+/* Selector: .activity-card .act-footer | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.activity-card .act-footer{display:flex;align-items:center;justify-content:space-between;margin-top:4px;flex-wrap:wrap;gap:8px}
+
+/* Selector: .capacity-badge | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.capacity-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;background:#e8f5e9;color:#2e7d32}
+
+/* Selector: .capacity-badge.low | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.capacity-badge.low{background:#fff3e0;color:#e65100}
+
+/* Selector: .capacity-badge.full | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.capacity-badge.full{background:#fde8e8;color:#a62f34}
+
+/* Selector: .status-chip | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.status-chip{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px}
+
+/* Selector: .status-chip.activa | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.status-chip.activa{background:#e8f5e9;color:#2e7d32}
+
+/* Selector: .status-chip.cancelada | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.status-chip.cancelada{background:#f5f5f5;color:#667085}
+
+/* Selector: .status-chip.pendiente | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.status-chip.pendiente{background:#fff3e0;color:#e65100}
+
+/* Selector: .section-toggle | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+.section-toggle{display:flex;gap:0;margin-bottom:20px;border:1px solid #d0d5dd;border-radius:8px;overflow:hidden;width:fit-content}
+
+/* Selector: .section-toggle button | Botón de acción; evento se asigna en JavaScript. Archivo: alumno. */
+.section-toggle button{border:none;background:#fff;padding:10px 22px;font-size:13px;font-weight:650;cursor:pointer;color:#667085}
+
+/* Selector: .section-toggle button.active | Botón de acción; evento se asigna en JavaScript. Archivo: alumno. */
+.section-toggle button.active{background:#1c3b6e;color:#fff}
+
+/* Selector: .insc-table-wrap | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: alumno. */
+.insc-table-wrap{overflow:auto}
+
+
+/* V20.28.3 | Mis datos: toda la identidad académica es SOLO LECTURA. */
+.sgcc-datos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.sgcc-datos-grid>div{border:1px solid #e1e8f3;padding:10px 13px;border-radius:8px;background:#f8fafd}
+.sgcc-datos-grid small{display:block;color:#64748b;margin-bottom:4px}
+.sgcc-datos-grid strong{display:block;overflow-wrap:anywhere}
+.sgcc-datos-form{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:10px}
+.sgcc-datos-form label{display:flex;flex-direction:column;gap:5px;min-width:170px;flex:1}
+.sgcc-datos-form input{padding:9px;border:1px solid #c6d2e4;border-radius:7px;width:100%}
+.sgcc-datos-form button{align-self:end}

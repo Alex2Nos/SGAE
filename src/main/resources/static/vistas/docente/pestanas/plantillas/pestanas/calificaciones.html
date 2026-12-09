@@ -1,0 +1,20 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Docente: calificaciones. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/calificaciones.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/docente/pestanas/calificaciones#fragmento-1, vistas/docente/pestanas/calificaciones#fragmento-2, vistas/docente/pestanas/calificaciones#renderCalificaciones-1.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/docente/pestanas/calificaciones.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/calificaciones#fragmento-1 --><tr><td class="mono">{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td>{{sgcc_6}}</td></tr><!-- SGCC:fin vistas/docente/pestanas/calificaciones#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/calificaciones#fragmento-2 --><button class="btn btn-primary btn-small" data-final="{{sgcc_0}}">Guardar final</button><!-- SGCC:fin vistas/docente/pestanas/calificaciones#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/calificaciones#renderCalificaciones-1 -->{{sgcc_0}}
+ <div class="teacher-banner"><h1>Evaluación final del grupo</h1><p>Una nota solo puede calcularse cuando todos los criterios tienen evidencias. Secretaría acredita después de revisar nota y asistencia.</p>{{sgcc_1}}</div>
+ <div class="panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Asistencia</th><th>Calculada</th><th>Guardada en SQL</th><th>Acción</th></tr></thead><tbody>{{sgcc_2}}</tbody></table></div></div>
+ <p class="tiny-note">No se acredita automáticamente al guardar la nota; se requiere validación posterior de Secretaría.</p><!-- SGCC:fin vistas/docente/pestanas/calificaciones#renderCalificaciones-1 -->

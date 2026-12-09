@@ -1,0 +1,22 @@
+<!--
+  GUÍA SGCC UI13.39 | Fragmento HTML de Jefatura: listado. Contiene marcado que se inserta en la interfaz; no es una ruta de navegación independiente.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html
+  Puedes editar textos y clases visuales; conserva las claves {{...}}, ids y atributos data-* que utiliza JavaScript.
+  Identificadores de ejemplo: grupos-buscar, grupos-tipo, grupos-categoria, grupos-resultado, grupos-secciones.
+  Espacios de plantilla: categorias, contador, vacio, secciones, leyenda.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+
+
+<!-- UI13.16 | Filtros y estructura de Grupos y cupos. No cambiar id ni espacios {{...}}. -->
+<section data-sgcc-archivo="/vistas/jefatura/pestanas/grupos/listado.html" data-sgcc-css="/vistas/jefatura/css/grupos.css" class="panel grupos-listado-panel">
+ <div class="grupos-lista-filtros">
+  <input type="search" class="input" id="grupos-buscar" placeholder="Buscar grupo, actividad, docente o periodo…" aria-label="Buscar grupo">
+  <select id="grupos-tipo" aria-label="Tipo de grupo"><option value="">Todos los tipos</option><option value="Extraescolar">Extraescolares</option><option value="Selectivo">Selectivos</option></select>
+  <select id="grupos-categoria" aria-label="Categoría de actividad"><option value="">Todas las categorías</option>{{categorias}}</select>
+  <span class="search-counter" id="grupos-resultado">{{contador}} grupos</span>
+ </div>
+ {{vacio}}
+ <div id="grupos-secciones">{{secciones}}</div>
+ {{leyenda}}
+</section>

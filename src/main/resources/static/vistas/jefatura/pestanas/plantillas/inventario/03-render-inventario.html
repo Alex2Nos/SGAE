@@ -1,0 +1,79 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: mostrar inventario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/inventario/03-render-inventario#fragmento-1, vistas/jefatura/inventario/03-render-inventario#paginador-1, vistas/jefatura/inventario/03-render-inventario#renderInventario-1, vistas/jefatura/inventario/03-render-inventario#fragmento-2, vistas/jefatura/inventario/03-render-inventario#renderInventario-2.
+  Identificadores de ejemplo: inv-solicitudes, search-rows, row-counter, inv-devoluciones-solicitadas.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/inventario/03-render-inventario.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-1 --><section class="panel inventario-seccion" data-inv-tipo="{{sgcc_0}}">
+    <div class="panel-head"><h2>{{sgcc_1}} <span class="tag">{{sgcc_2}}</span></h2></div>
+    <div class="table-scroll inventario-results">{{sgcc_3}}</div></section><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#paginador-1 --><div class="tool-row"><button type="button" class="btn line" data-inv-pagina="{{sgcc_0}}" data-pagina="{{sgcc_1}}" {{sgcc_2}}>Anterior</button><span>Página {{sgcc_3}} de {{sgcc_4}}</span><button type="button" class="btn line" data-inv-pagina="{{sgcc_5}}" data-pagina="{{sgcc_6}}" {{sgcc_7}}>Siguiente</button></div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#paginador-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-1 --><table class="data-table tabla-compacta"><thead><tr><th>Docente</th><th>Artículo</th><th class="num">Pide</th><th>Para</th><th>Estatus</th><th>Acciones</th></tr></thead><tbody>
+   {{sgcc_0}}</tbody></table>{{sgcc_1}}<!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-2 --><tr><td><strong>{{sgcc_0}}</strong><div class="sub">{{sgcc_1}}</div></td>
+     <td>{{sgcc_2}}<div class="sub">{{sgcc_3}}</div></td>
+     <td class="num">{{sgcc_4}} <span class="sub-inline">de {{sgcc_5}} disp.</span></td>
+     <td>{{sgcc_6}}</td>
+     <td><span class="chip {{sgcc_7}}">{{sgcc_8}}</span>{{sgcc_9}}</td>
+     <td class="action-cell">{{sgcc_10}}</td></tr><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-2 --><div class="empty">Los docentes todavía no han enviado solicitudes.</div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-3 --><table class="data-table tabla-compacta"><thead><tr><th>Docente</th><th>Artículo</th><th>Solicita devolver</th><th>Saldo actual</th><th>Estatus</th><th>Acciones</th></tr></thead><tbody>
+   {{sgcc_0}}</tbody></table>{{sgcc_1}}<!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-3 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}{{sgcc_2}}</td>
+   <td class="num">{{sgcc_3}}</td><td class="num">{{sgcc_4}}</td>
+   <td><span class="chip {{sgcc_5}}">{{sgcc_6}}</span>{{sgcc_7}}</td>
+   <td>{{sgcc_8}}</td></tr><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-4 --><div class="empty">No hay solicitudes de devolución registradas.</div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-4 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-5 --><table class="data-table tabla-compacta"><thead><tr><th>Artículo</th><th>Prestado a</th><th class="num">Por devolver</th><th>Devolución prevista</th><th>Estatus</th><th>Acción</th></tr></thead><tbody>
+    {{sgcc_0}}</tbody></table>{{sgcc_1}}<!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-5 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-4 --><tr><td><strong>{{sgcc_0}}</strong><div class="sub">{{sgcc_1}}</div></td>
+      <td>{{sgcc_2}}<div class="sub">Desde {{sgcc_3}} · {{sgcc_4}} día(s)</div></td>
+      <td class="num"><strong>{{sgcc_5}}</strong> <span class="sub-inline">de {{sgcc_6}}</span>{{sgcc_7}}</td>
+      <td>{{sgcc_8}}{{sgcc_9}}</td>
+      <td><span class="chip {{sgcc_10}}">{{sgcc_11}}</span></td>
+      <td class="action-cell">{{sgcc_12}}</td></tr><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-6 --><div class="empty">Todavía no hay préstamos registrados.</div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-6 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-7 -->
+ {{sgcc_0}}
+ {{sgcc_1}}
+ {{sgcc_2}}
+ <div class="panel" id="inv-solicitudes"><div class="panel-head"><h2>Solicitudes de préstamo de docentes {{sgcc_3}}</h2></div>
+  <div class="table-scroll">{{sgcc_4}}</div>{{sgcc_5}}</div>
+ <div class="panel"><div class="panel-head"><h2>Inventario por sección</h2>
+ <div class="tool-row"><input type="search" id="search-rows" placeholder="Buscar artículo…"><span id="row-counter" class="search-counter">{{sgcc_6}} artículo(s)</span></div></div></div>
+ <div class="panel" id="inv-devoluciones-solicitadas"><div class="panel-head"><h2>Devoluciones solicitadas por docentes {{sgcc_7}}</h2></div>
+  <p class="hint">Confirma únicamente las unidades recibidas físicamente. Una solicitud pendiente no incrementa existencias.</p>
+  {{sgcc_8}}
+  <div class="table-scroll">{{sgcc_9}}</div>{{sgcc_10}}</div>
+ {{sgcc_11}}
+ <div class="panel"><div class="panel-head"><h2>Préstamos</h2></div><div class="table-scroll">{{sgcc_12}}</div></div>
+ <div class="panel"><div class="panel-head"><h2>Últimos movimientos (entradas, salidas y devoluciones)</h2></div>
+  <div class="table-scroll">{{sgcc_13}}</div>
+ </div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-7 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-8 --><div class="notice">{{sgcc_0}} Mientras tanto el inventario funciona como antes: préstamos y devoluciones completas.</div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-8 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-9 --><div class="notice error">No se pudo consultar vestuario, préstamos o solicitudes: {{sgcc_0}}</div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-9 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-10 --><div class="notice error">No se pudieron consultar los movimientos: {{sgcc_0}}. Actualiza la pestaña para reintentar.</div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-10 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-11 --><table class="data-table"><thead><tr>{{sgcc_0}}</tr></thead><tbody>
+   {{sgcc_1}}</tbody></table><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-11 -->

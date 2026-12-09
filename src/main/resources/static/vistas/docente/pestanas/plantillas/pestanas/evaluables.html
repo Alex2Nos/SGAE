@@ -1,0 +1,28 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Docente: evaluables. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/docente/pestanas/evaluables#fragmento-1, vistas/docente/pestanas/evaluables#renderEvaluables-1, vistas/docente/pestanas/evaluables#renderEvaluables-2, vistas/docente/pestanas/evaluables#dibujarCalificacion-1, vistas/docente/pestanas/evaluables#fragmento-2.
+  Identificadores de ejemplo: form-tarea, nombre-tarea, criterio-tarea, panel-calificar, cerrar-calificaciones.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/docente/pestanas/evaluables.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/evaluables#fragmento-1 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td class="action-cell"><div class="icon-row">{{sgcc_3}}{{sgcc_4}}</div></td></tr><!-- SGCC:fin vistas/docente/pestanas/evaluables#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/evaluables#renderEvaluables-1 -->{{sgcc_0}}
+ <div class="teacher-banner"><h1>Evaluación continua</h1><p>Las actividades se vinculan a un criterio de tu rúbrica. Las calificaciones pendientes no se convierten automáticamente en cero.</p></div>
+ <form id="form-tarea" class="panel panel-padded"><h3 class="small-heading">Nueva actividad evaluable</h3><div class="form-row">
+ <div><label for="nombre-tarea">Nombre *</label><input id="nombre-tarea" maxlength="150" required></div><div><label for="criterio-tarea">Criterio *</label><select id="criterio-tarea" required>{{sgcc_1}}</select></div><div><button class="btn btn-primary" type="submit" {{sgcc_2}}>Registrar actividad</button></div>
+ </div></form>
+ <div class="panel"><div class="panel-head"><h2>Actividades registradas</h2><span class="muted">{{sgcc_3}} actividades</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Actividad</th><th>Criterio</th><th>Fecha</th><th>Acciones</th></tr></thead><tbody>{{sgcc_4}}</tbody></table></div></div><div id="panel-calificar"></div><!-- SGCC:fin vistas/docente/pestanas/evaluables#renderEvaluables-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/evaluables#renderEvaluables-2 --><tr><td colspan="4">No hay actividades evaluables registradas.</td></tr><!-- SGCC:fin vistas/docente/pestanas/evaluables#renderEvaluables-2 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/evaluables#dibujarCalificacion-1 --><div class="panel"><div class="panel-head"><h2>Calificar: {{sgcc_0}}</h2><button class="btn" id="cerrar-calificaciones">Cerrar</button></div>
+ <div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Nota (0–100)</th></tr></thead><tbody>{{sgcc_1}}</tbody></table></div><div class="flow-end"><button class="btn btn-primary" id="guardar-notas-tarea">Guardar calificaciones</button></div></div><!-- SGCC:fin vistas/docente/pestanas/evaluables#dibujarCalificacion-1 -->
+
+<!-- SGCC:plantilla vistas/docente/pestanas/evaluables#fragmento-2 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td><input class="grade-input" type="number" min="0" max="100" step="1" value="{{sgcc_2}}" {{sgcc_3}} data-nota-original="{{sgcc_4}}" data-tarea-alumno="{{sgcc_5}}" placeholder="Pendiente"></td></tr><!-- SGCC:fin vistas/docente/pestanas/evaluables#fragmento-2 -->

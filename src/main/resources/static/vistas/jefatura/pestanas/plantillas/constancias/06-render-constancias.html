@@ -1,0 +1,89 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: mostrar constancias. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/constancias/06-render-constancias#renderConstancias-1, vistas/jefatura/constancias/06-render-constancias#fragmento-1, vistas/jefatura/constancias/06-render-constancias#renderConstancias-2, vistas/jefatura/constancias/06-render-constancias#fragmento-2, vistas/jefatura/constancias/06-render-constancias#fragmento-3.
+  Identificadores de ejemplo: {{sgcc_5}}, search-grp-const, grp-const-counter, result-table, constancias-mode.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/constancias/06-render-constancias.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#renderConstancias-1 --><div class="empty" style="margin-top:40px">No hay grupos registrados.</div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#renderConstancias-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-1 --><div class="gcard" data-search="{{sgcc_0}}">
+   <div class="gcard-head">
+    <div><div class="gcard-title">{{sgcc_1}}</div><div class="gcard-sub">{{sgcc_2}}</div></div>
+    {{sgcc_3}}
+   </div>
+   <div class="gcard-info"><div class="cir"><span>Inscritos</span><strong>{{sgcc_4}}</strong></div></div>
+   <div class="gcard-foot">
+    <button type="button" class="btn btn-small btn-primary" data-act="ver-constancias" data-id="{{sgcc_5}}" data-name="{{sgcc_6}}" data-actid="{{sgcc_7}}">Ver constancias →</button>
+   </div>
+  </div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#renderConstancias-2 -->
+  <div style="display:flex;gap:8px;margin-bottom:16px;align-items:center">
+   <input type="search" id="search-grp-const" placeholder="Buscar grupo…" class="input" style="flex:1;max-width:280px">
+   <span id="grp-const-counter" class="search-counter">{{sgcc_0}} grupo(s)</span>
+  </div>
+  <div class="gcard-grid" id="result-table">{{sgcc_1}}</div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#renderConstancias-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-2 --><div class="loading">Consultando estudiantes y constancias…</div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-3 -->
+   <p class="hint">{{sgcc_0}} de {{sgcc_1}} estudiantes con registro de constancia en la actividad. Esta vista es informativa; la constancia oficial firmada se expide mediante el procedimiento institucional.</p>
+   <p class="hint">Las constancias se relacionan con el estudiante y la actividad, no con un grupo específico. Se muestran únicamente las de esta actividad.</p>
+   <div class="constancia-selector"><label for="constancias-mode">Consultar</label>
+    <select id="constancias-mode"><option value="general">General · todos los estudiantes del grupo</option><option value="individual">Individual · un estudiante</option></select>
+    <label for="constancias-alumno" id="constancias-label-alumno" class="hidden">Estudiante</label>
+    <select id="constancias-alumno" class="hidden"><option value="">— Seleccionar —</option>{{sgcc_2}}</select>
+   </div>
+   <div id="constancias-resultado"></div>
+   <div class="constancia-actions"><button type="button" class="btn btn-line" id="constancias-exportar">Exportar listado CSV</button>
+   <button type="button" class="btn btn-line" id="constancias-imprimir">Imprimir consulta</button></div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-1 --><div class="table-scroll"><table class="data-table"><thead><tr><th>Estudiante</th><th>Matrícula</th><th>Calificación</th><th>Estatus</th><th>Folio</th><th>Fecha</th></tr></thead><tbody>
+     {{sgcc_0}}</tbody></table></div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#dibujar-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-4 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td></tr><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-2 --><div class="empty">No hay estudiantes inscritos en este grupo.</div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#dibujar-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-3 --><div class="empty">Selecciona un estudiante para consultar su constancia.</div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#dibujar-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-4 --><div class="panel"><div class="detail"><h3>{{sgcc_0}}</h3>
+    <p><strong>Matrícula:</strong> {{sgcc_1}} · <strong>Actividad:</strong> {{sgcc_2}}</p>
+    <p><strong>Estado de inscripción:</strong> {{sgcc_3}} · <strong>Calificación:</strong> {{sgcc_4}}</p>
+    <p><strong>Constancia:</strong> {{sgcc_5}} · <strong>Folio:</strong> {{sgcc_6}} · <strong>Generada:</strong> {{sgcc_7}}</p>
+    <div class="constancia-actions">
+     {{sgcc_8}}
+     {{sgcc_9}}
+    </div></div></div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#dibujar-4 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-5 --><p class="hint">Consulta el historial y Seguimiento de créditos; la emisión corresponde a Secretaría.</p><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#dibujar-5 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-6 --><button type="button" class="btn btn-line" id="constancia-editar">Ver / editar registro</button><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#dibujar-6 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-5 --><div class="empty">No fue posible consultar las constancias: {{sgcc_0}}</div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#fragmento-5 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#abrirConstanciasGlobal-1 --><div class="loading">Cargando registros de constancias…</div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#abrirConstanciasGlobal-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#abrirConstanciasGlobal-2 --><p class="hint">Consulta de hasta 500 constancias recientes. No sustituye la emisión oficial de documentos firmados.</p>
+   <div class="constancia-selector"><label for="constancias-global-modo">Vista</label>
+    <select id="constancias-global-modo"><option value="general">General · todos los registros cargados</option><option value="individual">Individual · una constancia</option></select>
+    <label id="constancias-global-label" for="constancias-global-seleccion" class="hidden">Constancia</label>
+    <select id="constancias-global-seleccion" class="hidden"><option value="">— Seleccionar —</option>
+     {{sgcc_0}}</select></div>
+   <div id="constancias-global-resultado"></div><div class="constancia-actions">
+    <button id="constancias-global-exportar" type="button" class="btn btn-line">Exportar CSV</button>
+    <button id="constancias-global-imprimir" type="button" class="btn btn-line">Imprimir consulta</button></div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#abrirConstanciasGlobal-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-7 --><div class="table-scroll"><table class="data-table"><thead><tr><th>Folio</th><th>Estudiante</th><th>Matrícula</th><th>Actividad</th><th>Estatus</th><th>Fecha</th></tr></thead><tbody>
+    {{sgcc_0}}</tbody></table></div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#dibujar-7 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-6 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td></tr><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#fragmento-6 -->
+
+<!-- SGCC:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-8 --><div class="empty">No hay registros para la opción seleccionada.</div><!-- SGCC:fin vistas/jefatura/constancias/06-render-constancias#dibujar-8 -->

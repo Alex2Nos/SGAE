@@ -1,0 +1,56 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: abrir prestamo formulario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/04-open-prestamo-form.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/inventario/04-open-prestamo-form#openPrestamoForm-1, vistas/jefatura/inventario/04-open-prestamo-form#fragmento-1, vistas/jefatura/inventario/04-open-prestamo-form#abrirDevolucion-1, vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitudDevolucion-1, vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitudDevolucion-2.
+  Identificadores de ejemplo: loan-article, loan-qty, loan-qty-hint, loan-borrower, loan-date.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/inventario/04-open-prestamo-form.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/04-open-prestamo-form#openPrestamoForm-1 -->
+  <div class="field full"><label for="loan-article">Artículo *</label><select id="loan-article" required>
+   <option value="">— Seleccionar artículo —</option>{{sgcc_0}}</select></div>
+  <div class="field"><label for="loan-qty">Cantidad a prestar *</label><input id="loan-qty" required type="number" min="1" max="1" step="1" value="1" disabled>
+   <p class="hint" id="loan-qty-hint">Elige primero el artículo.</p></div>
+  <div class="field full"><label for="loan-borrower">Personal activo autorizado *</label>
+   <select id="loan-borrower" required><option value="">— Elegir docente o personal —</option>
+   {{sgcc_1}}</select></div>
+  <div class="field"><label for="loan-date">Fecha prevista de devolución</label><input id="loan-date" type="date" min="{{sgcc_2}}" max="{{sgcc_3}}"></div>
+  <div class="field full"><label for="loan-notes">Observaciones</label><textarea id="loan-notes" maxlength="400" rows="3"></textarea></div>
+  <div class="field full"><p class="warn">El préstamo descuenta unidades disponibles. Al devolver se reintegran; lo que no regrese se registra como faltante.</p></div><!-- SGCC:fin vistas/jefatura/inventario/04-open-prestamo-form#openPrestamoForm-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/04-open-prestamo-form#fragmento-1 --><option value="{{sgcc_0}}" data-disponible="{{sgcc_1}}">{{sgcc_2}} · {{sgcc_3}} · {{sgcc_4}} disponible(s)</option><!-- SGCC:fin vistas/jefatura/inventario/04-open-prestamo-form#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/04-open-prestamo-form#abrirDevolucion-1 -->
+  <div class="field full"><p class="hint">Prestado a <strong>{{sgcc_0}}</strong>: {{sgcc_1}} unidad(es), <strong>{{sgcc_2}}</strong> por devolver.</p></div>
+  <div class="field"><label for="dev-cantidad">Unidades que regresan ahora *</label><input id="dev-cantidad" type="number" min="0" max="{{sgcc_3}}" step="1" value="{{sgcc_4}}" required>
+   <div class="tool-row" style="margin-top:6px"><button type="button" class="btn btn-small" data-dev-rapido="1">Una</button><button type="button" class="btn btn-small" data-dev-rapido="{{sgcc_5}}">Todas ({{sgcc_6}})</button></div></div>
+  <div class="field"><label for="dev-faltante">Unidades faltantes (no regresarán)</label><input id="dev-faltante" type="number" min="0" max="{{sgcc_7}}" step="1" value="0"></div>
+  <div class="field full"><label for="dev-notas">Observaciones <span id="dev-notas-req" class="hidden">* (explica el faltante)</span></label><textarea id="dev-notas" maxlength="400" rows="2"></textarea></div>
+  <div class="field full"><p class="hint" id="dev-resumen"></p></div><!-- SGCC:fin vistas/jefatura/inventario/04-open-prestamo-form#abrirDevolucion-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitudDevolucion-1 -->
+   <div class="field full"><p class="hint">{{sgcc_0}} solicita devolver {{sgcc_1}} unidad(es); quedan {{sgcc_2}} pendientes. Revisa físicamente el material antes de guardar.</p></div>
+   <div class="field"><label for="devsol-cantidad">Cantidad recibida *</label><input id="devsol-cantidad" type="number" min="1" max="{{sgcc_3}}" step="1" value="{{sgcc_4}}" required {{sgcc_5}}></div>
+   <div class="field full"><label for="devsol-respuesta">Respuesta para el docente</label><textarea id="devsol-respuesta" maxlength="400"></textarea></div><!-- SGCC:fin vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitudDevolucion-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitudDevolucion-2 -->
+   <div class="field full"><p class="hint">Solicitud de {{sgcc_0}} para devolver {{sgcc_1}} unidad(es).</p></div>
+   <div class="field full"><label for="devsol-respuesta">Motivo del rechazo *</label><textarea id="devsol-respuesta" maxlength="400" required></textarea></div><!-- SGCC:fin vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitudDevolucion-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitud-1 -->
+   <div class="field full"><p class="hint"><strong>{{sgcc_0}}</strong> pide {{sgcc_1}} · hay {{sgcc_2}} disponible(s).<br>{{sgcc_3}}</p></div>
+   {{sgcc_4}}
+   <div class="field"><label for="sol-cantidad">Unidades a prestar *</label><input id="sol-cantidad" type="number" min="1" max="{{sgcc_5}}" step="1" value="{{sgcc_6}}" required {{sgcc_7}}>
+    <p class="hint">Máximo {{sgcc_8}}.</p></div>
+   <div class="field full"><label for="sol-respuesta">Mensaje para el docente</label><textarea id="sol-respuesta" maxlength="400" rows="2"></textarea></div><!-- SGCC:fin vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitud-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitud-2 --><div class="field full"><p class="warn">No hay unidades disponibles. Recházala o espera una devolución.</p></div><!-- SGCC:fin vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitud-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitud-3 -->
+   <div class="field full"><p class="hint"><strong>{{sgcc_0}}</strong> pide {{sgcc_1}}.</p></div>
+   <div class="field full"><label for="sol-respuesta">Motivo del rechazo *</label><textarea id="sol-respuesta" maxlength="400" rows="3" required></textarea></div><!-- SGCC:fin vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitud-3 -->

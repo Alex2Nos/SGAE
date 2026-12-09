@@ -1,0 +1,47 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Administración: mostrar usuarios. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/administracion/secciones/02-render-users#renderUsers-1, vistas/administracion/secciones/02-render-users#renderUsers-2, vistas/administracion/secciones/02-render-users#icono-1, vistas/administracion/secciones/02-render-users#drawUsers-1, vistas/administracion/secciones/02-render-users#drawUsers-2.
+  Identificadores de ejemplo: new-user, export-users, filter-role, filter-state, filter-text.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/administracion/secciones/02-render-users.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/02-render-users#renderUsers-1 --><button class="btn btn-primary" id="new-user">+ Nueva cuenta</button><button class="btn btn-line" id="export-users">Exportar CSV</button><!-- SGCC:fin vistas/administracion/secciones/02-render-users#renderUsers-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/02-render-users#renderUsers-2 --><div class="panel"><div class="panel-head"><h2>Cuentas del sistema</h2><div class="tool-row">
+            <select id="filter-role" class="btn"><option value="">Todos los roles</option>{{sgcc_0}}</select>
+            <select id="filter-state" class="btn"><option value="">Activas e inactivas</option><option value="1">Solo activas</option><option value="0">Solo inactivas</option></select>
+            <input type="search" id="filter-text" placeholder="Buscar usuario o nombre…"><span class="search-counter" id="users-count"></span></div></div>
+         <div class="table-scroll" id="users-table"></div></div><!-- SGCC:fin vistas/administracion/secciones/02-render-users#renderUsers-2 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/02-render-users#icono-1 --><button type="button" class="icon-btn {{sgcc_0}}" data-act="{{sgcc_1}}" data-id="{{sgcc_2}}" title="{{sgcc_3}}" aria-label="{{sgcc_4}}">{{sgcc_5}}<span class="sr-only">{{sgcc_6}}</span></button><!-- SGCC:fin vistas/administracion/secciones/02-render-users#icono-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/02-render-users#drawUsers-1 --><span class="icon-btn" style="visibility:hidden" aria-hidden="true"></span><!-- SGCC:fin vistas/administracion/secciones/02-render-users#drawUsers-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/02-render-users#drawUsers-2 --><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><!-- SGCC:fin vistas/administracion/secciones/02-render-users#drawUsers-2 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/02-render-users#drawUsers-3 --><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><!-- SGCC:fin vistas/administracion/secciones/02-render-users#drawUsers-3 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/02-render-users#drawUsers-4 --><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><!-- SGCC:fin vistas/administracion/secciones/02-render-users#drawUsers-4 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/02-render-users#drawUsers-5 --><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><!-- SGCC:fin vistas/administracion/secciones/02-render-users#drawUsers-5 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/02-render-users#drawUsers-6 --><table class="data-table tabla-compacta tabla-cuentas"><thead><tr><th>Usuario</th><th>Rol</th><th>Estatus</th><th>Último acceso</th><th><span class="sr-only">Acciones</span></th></tr></thead><tbody><!-- SGCC:fin vistas/administracion/secciones/02-render-users#drawUsers-6 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/02-render-users#fragmento-1 --><tr>
+            <td><strong>{{sgcc_0}}</strong>{{sgcc_1}}{{sgcc_2}}</td>
+            <td>{{sgcc_3}}</td>
+            <td>{{sgcc_4}}</td>
+            <td>{{sgcc_5}}</td>
+            <td><div class="icon-row">
+              {{sgcc_6}}
+              {{sgcc_7}}
+              {{sgcc_8}}
+            </div></td></tr><!-- SGCC:fin vistas/administracion/secciones/02-render-users#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/02-render-users#drawUsers-7 --><p class="hint icon-leyenda"><span>{{sgcc_0}} Cambiar rol</span><span>{{sgcc_1}} Restablecer contraseña</span><span>{{sgcc_2}} Desactivar</span></p><!-- SGCC:fin vistas/administracion/secciones/02-render-users#drawUsers-7 -->

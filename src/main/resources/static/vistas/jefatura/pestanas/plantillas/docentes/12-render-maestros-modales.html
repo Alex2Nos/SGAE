@@ -1,0 +1,60 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: mostrar maestros modales. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/12-render-maestros-modales.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/docentes/12-render-maestros-modales#renderMaestrosModales-1, vistas/jefatura/docentes/12-render-maestros-modales#abrirAsignarGrupo-1, vistas/jefatura/docentes/12-render-maestros-modales#renderAccesosDocentes-1.
+  Identificadores de ejemplo: maestro-modal, maestro-modal-title, maestro-form, maestro-form-msg, maestro-submit-btn.
+  Espacios de plantilla: sgcc_N, sgcc_0.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/docentes/12-render-maestros-modales.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/docentes/12-render-maestros-modales#renderMaestrosModales-1 -->
+ <div class="modal-mask hidden" id="maestro-modal">
+  <section class="editor" role="dialog" aria-modal="true" aria-labelledby="maestro-modal-title">
+   <div class="editor-head"><h2 id="maestro-modal-title">Nuevo Docente</h2><button type="button" class="btn btn-line" onclick="cerrarModalMaestro()">Cerrar ×</button></div>
+   <form id="maestro-form" onsubmit="submitNuevoMaestro(event)">
+    <div class="form-grid">
+     <div class="field full"><div class="form-section-title">Cuenta de acceso</div></div>
+     <div class="field"><label>Usuario (login) *</label><input name="usuario_login" required placeholder="Ej: prof.lopez" autocomplete="off"></div>
+     <div class="field"><label>Contraseña inicial * (mín. 10 caracteres)</label><input type="password" name="contrasena" required minlength="10" maxlength="128" autocomplete="new-password"></div>
+     <div class="field full"><div class="form-section-title">Datos del docente</div></div>
+     <div class="field"><label>Número de empleado</label><input name="numero_empleado" placeholder="Ej: 10004"></div>
+     <div class="field"><label>Título</label><input name="titulo" placeholder="Prof. / Dr. / Mtra."></div>
+     <div class="field"><label>Nombre(s) *</label><input name="nombres" required></div>
+     <div class="field"><label>Primer apellido *</label><input name="primerApellido" required></div>
+     <div class="field"><label>Segundo apellido</label><input name="segundoApellido"></div>
+     <div class="field"><label>Correo institucional</label><input name="correo" type="email"></div>
+     <div class="field"><label>Teléfono</label><input name="telefono" placeholder="10 dígitos" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" data-solo-digitos="10" title="10 dígitos, solo números"></div>
+    </div>
+    <div id="maestro-form-msg" class="error hidden"></div>
+    <div class="form-actions">
+     <button type="button" class="btn btn-line" onclick="cerrarModalMaestro()">Cancelar</button>
+     <button type="submit" class="btn btn-primary" id="maestro-submit-btn">Crear docente</button>
+    </div>
+   </form>
+  </section>
+ </div>
+ <div class="modal-mask hidden" id="grupo-assign-modal">
+  <section class="editor" role="dialog" style="max-width:440px">
+   <div class="editor-head"><h2>Asignar grupo a docente</h2><button type="button" class="btn btn-line" onclick="cerrarModalGrupo()">Cerrar ×</button></div>
+   <div style="padding:22px 24px">
+    <p id="grupo-assign-desc" style="color:#667085;margin:0 0 16px"></p>
+    <div class="field"><label>Grupo</label><select id="grupo-assign-select"><option value="">Sin grupo (desasignar)</option></select></div>
+   </div>
+   <div id="grupo-assign-msg" class="error hidden"></div>
+   <div class="form-actions">
+    <button type="button" class="btn btn-line" onclick="cerrarModalGrupo()">Cancelar</button>
+    <button type="button" class="btn btn-primary" id="grupo-assign-btn">Guardar asignación</button>
+   </div>
+  </section>
+ </div><!-- SGCC:fin vistas/jefatura/docentes/12-render-maestros-modales#renderMaestrosModales-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/docentes/12-render-maestros-modales#abrirAsignarGrupo-1 --><option value="">Sin grupo (quitarlo de sus grupos activos)</option><!-- SGCC:fin vistas/jefatura/docentes/12-render-maestros-modales#abrirAsignarGrupo-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/docentes/12-render-maestros-modales#renderAccesosDocentes-1 --><div class="panel-head"><h2>Acceso al portal Docente</h2></div>
+ <p class="hint" style="padding:0 18px">Administración crea y valida las cuentas Docente. Cuando una cuenta queda vinculada, el docente se puede asignar a grupos.</p>
+ <div class="table-scroll"><table class="data-table"><thead><tr><th>Empleado</th><th>Estatus</th><th>Usuario de acceso</th><th>Acción</th></tr></thead>
+ <tbody>{{sgcc_0}}</tbody></table></div><!-- SGCC:fin vistas/jefatura/docentes/12-render-maestros-modales#renderAccesosDocentes-1 -->

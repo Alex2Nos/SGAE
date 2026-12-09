@@ -1,0 +1,116 @@
+<!-- UI13.36 | Página independiente docente/eventos. Marco común: index.html. Plantillas: pestanas/; lógica: js/. -->
+
+
+
+
+
+<!doctype html>
+<!--
+  GUÍA SGCC UI13.39 | Documento independiente de Docente: SGCC · Eventos y asistencia. El atributo data-sgcc-pagina identifica el apartado eventos; el módulo del portal carga sus datos.
+  Archivo: src/main/resources/static/vistas/docente/eventos.html
+  head contiene metadatos y estilos; body contiene la interfaz. id conecta un elemento con JS; class conecta con CSS; name identifica un dato del formulario.
+  No escribas registros de alumnos, cupos o actividades directamente en el HTML. Los datos llegan desde Java/SQL.
+  Documento generado: los cambios comunes deben hacerse en index.html o el generador correspondiente. Regenerar después de modificar el marco; no editar todas las copias manualmente.
+  Identificadores de ejemplo: app, docente-nav, identity, btn-exit, toggle-menu.
+  Recursos de ejemplo: /compartido/css/panel.css, /vistas/docente/css/portal.css, /vistas/docente/css/estilos-locales.css, /compartido/css/tablas-adaptables.css.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+
+
+<!--
+  SGCC | Vista docente (rutas y dependencias verificadas por el inventario).
+  HTML físico: src/main/resources/static/vistas/docente/index.html.
+  Controllers Java (verificar permisos en backend):
+    src/main/java/sgcc/modulos/maestros/MaestroController.java
+    src/main/java/sgcc/modulos/inventario/SolicitudPrestamoDocenteController.java
+    src/main/java/sgcc/modulos/eventos/EventoAsistenciaController.java
+    src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
+  Scripts cargados:
+    /compartido/js/correo-seguridad.js
+    /compartido/js/iconos.js
+    /compartido/js/mi-cuenta.js
+    /vistas/docente/js/maestro.js
+    /compartido/js/validacion-campos.js
+  CSS cargados:
+    /compartido/css/panel.css
+    /vistas/docente/css/portal.css
+    /vistas/docente/css/estilos-locales.css
+  Mapas y documentación: comentarios junto al código relacionado, comentarios junto al código relacionado
+-->
+
+
+
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGCC · Eventos y asistencia</title>
+<link rel="stylesheet" href="/compartido/css/panel.css?v=ui13.38">
+<link rel="stylesheet" href="/vistas/docente/css/portal.css?v=20.30.7">
+<link rel="stylesheet" href="/vistas/docente/css/estilos-locales.css"><!-- SGCC V20.22 | ID DE LOS CONTROLES DEL HTML «docente»: app, docente-nav, identity, btn-exit, toggle-menu, grupo-resumen, notice, selector-grupo, refresh-teacher, page-body.
+     Si renombras uno, buscar ese literal en los .js y en los .css de esta vista.
+     La navegación se define en /vistas/docente/js/navegacion/menu.js y la forma visual en /compartido/css/panel.css. -->
+<link rel="stylesheet" href="/compartido/css/tablas-adaptables.css?v=20.30.13-ui7">
+<link rel="stylesheet" href="/vistas/docente/css/personalizacion.css?v=ui13.38">
+<script type="application/sgcc-script" data-src="/compartido/js/tablas-adaptables.js?v=20.30.13-ui7" data-defer></script>
+<link rel="stylesheet" href="/compartido/css/responsivo.css?v=ui13.38">
+<link rel="stylesheet" href="/compartido/css/formularios-simples.css?v=ui13.38">
+<script type="application/sgcc-script" data-src="/compartido/js/formularios-simples.js?v=ui13.38" data-defer></script>
+</head><body class="sgcc-portal" data-sgcc-portal="docente" data-sgcc-pagina="eventos">
+<!-- SGCC | Control #app: div de docente; JS asociado: vistas/docente/js/comun.js, vistas/docente/js/pestanas/inventario.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="app" class="layout">
+ <aside class="sidebar">
+  <div class="brand"><div class="brand-emblem">SGCC</div><div><strong>Créditos Complementarios</strong><small>Portal del Docente</small></div></div>
+  <!-- Opciones configuradas en /vistas/docente/js/navegacion/menu.js; comportamiento compartido en /compartido/js/navegacion.js. -->
+  <!-- SGCC | Control #docente-nav: nav de docente; JS asociado: vistas/docente/js/navegacion/menu.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<nav class="navigation" id="docente-nav" aria-label="Menú de Docente"></nav>
+  <div class="sidebar-bottom"><small id="identity">Verificando sesión…</small><!-- SGCC | Control #btn-exit: button de docente; JS asociado: vistas/docente/js/maestro.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button id="btn-exit" class="btn btn-line" type="button">Cerrar sesión</button></div>
+ </aside>
+ <main class="main"><header class="topbar">
+   <!-- SGCC | Control #toggle-menu: button de docente; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-line menu-btn" id="toggle-menu" type="button">☰ Menú</button>
+   <div class="portal-header"><strong>Portal del Docente</strong><span id="grupo-resumen">Mis grupos y evaluaciones</span></div>
+  </header>
+  <div class="page-content">
+   <!-- SGCC | Control #notice: div de docente; JS asociado: vistas/docente/js/comun.js, vistas/docente/js/pestanas/inventario.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="notice" class="notice hidden" role="alert" aria-live="polite"></div>
+   <div class="teacher-selector"><div><label for="selector-grupo">Grupo que estás gestionando</label><!-- SGCC | Control #selector-grupo: select de docente; JS asociado: vistas/docente/js/maestro.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="selector-grupo" aria-label="Grupo del docente"><option>Cargando…</option></select></div><!-- SGCC | Control #refresh-teacher: button de docente; JS asociado: vistas/docente/js/maestro.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn" id="refresh-teacher" type="button">Actualizar</button></div>
+   <!-- SGCC | Control #page-body: div de docente; JS asociado: vistas/docente/js/comun.js, vistas/docente/js/maestro.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- SGCC V20.22 | AQUÍ se dibujan las subpantallas. Para editar su HTML BUSCAR el renderizador
+       señalado arriba por cada opción; este div NO contiene las tablas definitivas. -->
+<!-- SGCC V20.24 | ¡EDITAR LAS PESTAÑAS EN SUS JS! El HTML interior de #page-body se reemplaza al navegar; consulta el mapa al inicio de este archivo. -->
+<aside id="ajustes-docente-ui5" hidden style="margin:12px 0;padding:12px;background:#fff5e4;border-left:4px solid #a77827" aria-live="polite"></aside><div id="page-body" aria-live="polite"><div class="loading" role="status">Cargando Eventos y asistencia…</div></div>
+   <footer class="real-footer">SGCC · Actividades Extraescolares · TecNM Campus Chetumal</footer>
+  </div>
+ </main>
+</div>
+<script type="application/sgcc-script" data-src="/compartido/js/correo-seguridad.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/iconos.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/mi-cuenta.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/anexos.js?v=ui13.38" data-defer></script>
+<script type="application/sgcc-script" data-src="/compartido/js/navegacion.js?v=ui13.38" data-defer></script>
+<script type="application/sgcc-script" data-src="/vistas/docente/js/navegacion/menu.js?v=ui13.38" data-defer></script>
+<script type="application/sgcc-script" data-module data-defer data-src="/vistas/docente/js/maestro.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script><!-- Localizador V20.19: solo añade atributos data-sgcc-* para DevTools. No toca SQL ni sesión. -->
+<script type="application/sgcc-script" data-src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" data-defer></script>
+<script type="application/json" id="sgcc-html-archivos">
+[
+  "/compartido/pestanas/plantillas/formularios-simples.html",
+  "/compartido/pestanas/plantillas/correo-seguridad.html",
+  "/compartido/pestanas/plantillas/iconos.html",
+  "/compartido/pestanas/plantillas/mi-cuenta.html",
+  "/vistas/docente/pestanas/plantillas/maestro.html",
+  "/vistas/docente/pestanas/plantillas/comun.html",
+  "/vistas/docente/pestanas/plantillas/pestanas/asistencia.html",
+  "/vistas/docente/pestanas/plantillas/pestanas/calificaciones.html",
+  "/vistas/docente/pestanas/plantillas/pestanas/evaluables.html",
+  "/vistas/docente/pestanas/plantillas/pestanas/eventos.html",
+  "/vistas/docente/pestanas/plantillas/pestanas/inventario.html",
+  "/vistas/docente/pestanas/plantillas/pestanas/rubrica.html"
+]
+</script>
+<script src="/compartido/js/paginas-rutas.js?v=ui13.38" defer></script>
+<script src="/compartido/js/subpaginas-rutas.js?v=ui13.38" defer></script>
+<script src="/compartido/js/paginas.js?v=ui13.38" defer></script>
+<script src="/compartido/js/vistas-html.js?v=ui13.38" defer></script>
+</body></html>

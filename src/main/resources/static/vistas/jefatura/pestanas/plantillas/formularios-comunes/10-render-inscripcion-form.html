@@ -1,0 +1,42 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: mostrar inscripcion formulario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-1, vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-2, vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-3, vistas/jefatura/formularios-comunes/10-render-inscripcion-form#fragmento-1, vistas/jefatura/formularios-comunes/10-render-inscripcion-form#fragmento-2.
+  Identificadores de ejemplo: edit-estado_inscripcion, edit-estado_admision, edit-motivo_baja, ctrl-search, ctrl-dropdown.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/formularios-comunes/10-render-inscripcion-form.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-1 --><p class="form-section-title">Estado</p>
+ <div class="field"><label for="edit-estado_inscripcion">Estado de inscripción</label><select id="edit-estado_inscripcion" name="estado_inscripcion">{{sgcc_0}}</select></div>
+ <div class="field"><label for="edit-estado_admision">Estado de admisión</label><select id="edit-estado_admision" name="estado_admision">{{sgcc_1}}</select></div>
+ <div class="field full"><label for="edit-motivo_baja">Motivo de baja (si cancela)</label><textarea id="edit-motivo_baja" maxlength="300">{{sgcc_2}}</textarea></div>
+ <p class="hint full" style="margin:0">Para cancelar conserva el historial e indica el motivo. La acreditación se realiza en Secretaría.</p><!-- SGCC:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-2 --><div style="display:none"><input type="hidden" id="edit-estado_inscripcion" name="estado_inscripcion" value="Pendiente"><input type="hidden" id="edit-estado_admision" name="estado_admision" value="Pendiente"></div><!-- SGCC:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-2 -->
+
+<!-- SGCC:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-3 --><p class="form-section-title">Estudiante</p>
+ <div class="field full"><label for="ctrl-search">Número de control o nombre *</label>
+  <div class="student-search">
+   <input type="text" id="ctrl-search" autocomplete="off" placeholder="Ej. 22100882 · escribe para buscar…">
+   <div id="ctrl-dropdown" class="search-dropdown hidden"></div>
+  </div>
+  <input type="hidden" id="edit-id_estudiante" name="id_estudiante" value="{{sgcc_0}}">
+  <div id="student-preview" class="student-preview{{sgcc_1}}">{{sgcc_2}}</div>
+ </div>
+ <p class="form-section-title">Grupo</p>
+ <div class="field full"><label for="edit-id_grupo">Grupo *</label>
+  <select id="edit-id_grupo" name="id_grupo" required><option value="">— Elegir grupo —</option>{{sgcc_3}}</select>
+ </div>
+ <p class="form-section-title">Detalles opcionales</p>
+ <div class="field"><label for="edit-semestre_estudiante">Semestre del estudiante</label><input id="edit-semestre_estudiante" type="text" readonly value="{{sgcc_4}}" placeholder="Consultar padrón"></div>
+ <div class="field"><label for="edit-via_inscripcion">Vía de inscripción</label><input id="edit-via_inscripcion" type="text" readonly value="{{sgcc_5}}"></div>
+ {{sgcc_6}}<!-- SGCC:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-3 -->
+
+<!-- SGCC:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#fragmento-1 --><div class="search-dropdown-item" data-id="{{sgcc_0}}"><strong>{{sgcc_1}}</strong> · {{sgcc_2}} {{sgcc_3}}</div><!-- SGCC:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#fragmento-2 --><div class="search-dropdown-empty">Sin expedientes inscribibles para "{{sgcc_0}}"</div><!-- SGCC:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#fragmento-2 -->

@@ -1,0 +1,23 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Administración: mostrar cuenta. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/administracion/secciones/06-render-account#renderAccount-1.
+  Identificadores de ejemplo: pwd-form, p-actual, p-nueva, p-nueva2, admin-correo-seguridad.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/administracion/secciones/06-render-account.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/administracion/secciones/06-render-account#renderAccount-1 --><div class="panel"><div class="panel-head"><h2>Datos de acceso</h2>{{sgcc_0}}</div><dl class="kv">
+            <dt>Usuario</dt><dd>{{sgcc_1}}</dd><dt>Rol</dt><dd>{{sgcc_2}}</dd>
+            <dt>Cuenta creada</dt><dd>{{sgcc_3}}</dd><dt>Último acceso</dt><dd>{{sgcc_4}}</dd></dl></div>
+         <div class="panel"><div class="panel-head"><h2>Cambiar contraseña</h2></div>
+           <form id="pwd-form" class="form-grid">
+             <div class="field full"><label for="p-actual">Contraseña actual *</label><input id="p-actual" type="password" required autocomplete="current-password"></div>
+             <div class="field"><label for="p-nueva">Nueva contraseña * (mín. 10, letras y números)</label><input id="p-nueva" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></div>
+             <div class="field"><label for="p-nueva2">Confirmar nueva *</label><input id="p-nueva2" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></div>
+             <div class="field full"><button class="btn btn-primary" type="submit">Cambiar contraseña</button></div>
+           </form></div><div id="admin-correo-seguridad"></div><!-- SGCC:fin vistas/administracion/secciones/06-render-account#renderAccount-1 -->

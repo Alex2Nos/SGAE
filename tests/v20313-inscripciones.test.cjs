@@ -1,0 +1,17 @@
+/*
+ * GUÍA SGCC UI13.39 | Script Node de prueba y regresión: v20313 inscripciones.test. No forma parte del arranque normal del sistema.
+ * Ubicación: tests/v20313-inscripciones.test.cjs
+ * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+ * Script auxiliar. No ejecutar sobre la base institucional sin revisar su alcance.
+ * Puntos de entrada: r.
+ */
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const r=p=>fs.readFileSync(p,'utf8'),j='src/main/java/sgcc/',s='src/main/resources/static/';
+test('cierre revalida la sesión y comprueba sello de ventana',()=>{let c=r(j+'modulos/autenticacion/AccesoMatriculaLocalController.java');assert.match(c,/nuevo\.elegible\(c\.id\(\)\)/);assert.match(c,/Objects\.equals\(c\.sello\(\),nuevo\.sello\(\)\)/);assert.match(c,/s\.invalidate\(\)/);});
+test('nuevo ingreso y cuenta existente usan la misma lógica de duplicados, cupo y créditos',()=>{let c=r(j+'modulos/inscripciones/InscripcionService.java');assert.match(c,/inscribirComun\(body,idEst,null,true\)/);assert.match(c,/inscribirComun\(body,getIdEstudiantePropio\(session\),uid\(session\),false\)/);assert.match(c,/creditos\.permiteInscripcion\(idEst\)/);assert.match(c,/COALESCE\(g\.cupo_liberado,g\.cupo_maximo\)/);assert.match(c,/Nuevo ingreso presencial/);});
+test('emisión de cuentas restringida al cierre y no sobreescribe cuentas previas',()=>{let c=r(j+'modulos/autenticacion/CredencialesInscripcionService.java');assert.match(c,/SecureRandom/);assert.match(c,/bcrypt\.encode\(clave\)/);assert.match(c,/e\.id_usuario IS NULL/);assert.match(c,/cierre_confirmado_en IS NOT NULL/);assert.match(c,/i\.estado_inscripcion IN\(N'Inscrito',N'Activo',N'Acreditado'\)/);assert.match(c,/CUENTA_EXISTENTE_SIN_CAMBIOS/);assert.match(r(j+'modulos/autenticacion/AltaMasivaController.java'),/cacheControl\(CacheControl\.noStore\(\)\)\.body\(credenciales\.lote/);});
+test('SQL incremental conserva trigger de identidad, habilita cupos y no restaura datos',()=>{let q=r('database/36_SGCC_DB_V20_30_13_ACTUALIZACION_UNICA.sql');assert.match(q,/ADD cupo_liberado int NULL/);assert.match(q,/TR_sgcc_identidad_inscripcion_v20311/);assert.match(q,/TR_sgcc_cupos_liberados_v20313/);assert.match(q,/ROLLBACK TRANSACTION/);assert.doesNotMatch(q,/DROP TABLE|RESTORE DATABASE|DELETE FROM dbo\./i);});
+test('cuentas excepcionales salen de formulario avanzado con contraseña temporal',()=>{let c=r(j+'modulos/jefatura/JefeDepartamentoService.java');assert.match(c,/n\.intValue\(\)<2/);assert.match(c,/credenciales\.emitir\(id\.intValue\(\),uid\(s\)\)/);assert.match(r(s+'vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js'),/respuesta\?\.credencial\?\.contrasenaTemporal/);});
+
+// UI2: configuración segura por defecto para el comando Maven directo.
+test('arranque directo activa matrícula solo con enlace local por defecto; producción la desactiva',()=>{const p=r('src/main/resources/application.properties'),c=r(j+'modulos/autenticacion/AccesoMatriculaLocalController.java'),ps=r('INICIAR_SGCC.ps1');assert.match(p,/^server\.address=\$\{SGCC_BIND_ADDRESS:127\.0\.0\.1\}$/m);assert.match(p,/^sgcc\.acceso-matricula-local=\$\{SGCC_ACCESO_MATRICULA_LOCAL:true\}$/m);assert.match(c,/habilitado && "127\.0\.0\.1"\.equals\(direccion\)/);assert.match(c,/permitido\(r\)&&nuevo\.abierta\(\)/);assert.match(ps,/if \(\$Produccion -and \$AccesoMatriculaLocal\)/);assert.match(ps,/\$env:SGCC_ACCESO_MATRICULA_LOCAL = "false"/);});

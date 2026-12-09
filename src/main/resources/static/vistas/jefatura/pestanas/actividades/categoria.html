@@ -1,0 +1,17 @@
+<!--
+  GUÍA SGCC UI13.39 | Fragmento HTML de Jefatura: categoria. Contiene marcado que se inserta en la interfaz; no es una ruta de navegación independiente.
+  Archivo: src/main/resources/static/vistas/jefatura/pestanas/actividades/categoria.html
+  Puedes editar textos y clases visuales; conserva las claves {{...}}, ids y atributos data-* que utiliza JavaScript.
+  Espacios de plantilla: categoria, cantidad, filas.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+
+
+<!-- UI13.16 | Encabezados de cada tabla de actividades. Mantén las columnas en el mismo orden que fila.html. -->
+<section data-sgcc-archivo="/vistas/jefatura/pestanas/actividades/categoria.html" data-sgcc-css="/vistas/jefatura/css/actividades.css" class="actividades-tipo" data-tipo="{{categoria}}">
+ <h2>{{categoria}} <span class="tag" data-contador-tipo>{{cantidad}} actividades</span></h2>
+ <div class="table-scroll"><table class="data-table actividades-tabla">
+  <thead><tr><th>Actividad</th><th>Publicación</th><th>Créditos</th><th>Acciones</th></tr></thead>
+  <tbody>{{filas}}</tbody>
+ </table></div>
+</section>
