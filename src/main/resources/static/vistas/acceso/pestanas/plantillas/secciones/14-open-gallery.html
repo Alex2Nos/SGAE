@@ -1,0 +1,57 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: abrir gallery. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/14-open-gallery.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/14-open-gallery#fragmento-1, vistas/acceso/secciones/14-open-gallery#previewMediaLogo-1, vistas/acceso/secciones/14-open-gallery#fragmento-2, vistas/acceso/secciones/14-open-gallery#renderMapPage-1, vistas/acceso/secciones/14-open-gallery#fragmento-3.
+  Identificadores de ejemplo: map-canvas.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/14-open-gallery.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/14-open-gallery#fragmento-1 -->
+            <figure class="gallery-item">
+                <img src="{{sgcc_0}}" alt="{{sgcc_1}}">
+                {{sgcc_2}}
+            </figure><!-- SGCC:fin vistas/acceso/secciones/14-open-gallery#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/14-open-gallery#previewMediaLogo-1 --><img class="activity-logo lg" src="{{sgcc_0}}" alt="Vista previa del logo"><!-- SGCC:fin vistas/acceso/secciones/14-open-gallery#previewMediaLogo-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/14-open-gallery#fragmento-2 --><button type="button" class="map-tab {{sgcc_0}}" onclick="switchMap('{{sgcc_1}}')">
+                {{sgcc_2}}{{sgcc_3}} <span class="map-tab-count" title="Actividades por sede, tipo y periodo">{{sgcc_4}}</span></button><!-- SGCC:fin vistas/acceso/secciones/14-open-gallery#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/14-open-gallery#renderMapPage-1 --><li class="muted">No hay grupos publicados con ubicación en esta sede.</li><!-- SGCC:fin vistas/acceso/secciones/14-open-gallery#renderMapPage-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/14-open-gallery#fragmento-3 -->
+        <li>
+            <button class="place-item {{sgcc_0}}" onclick="selectMapActivity({{sgcc_1}}, true)" title="{{sgcc_2}}">
+                <span class="place-pin {{sgcc_3}}" title="{{sgcc_4}}">{{sgcc_5}}</span>
+                <span><strong>{{sgcc_6}}</strong><small>{{sgcc_7}}</small></span>
+            </button>
+        </li><!-- SGCC:fin vistas/acceso/secciones/14-open-gallery#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/14-open-gallery#fragmento-4 --><button class="map-pin {{sgcc_0}}" style="left: {{sgcc_1}}%; top: {{sgcc_2}}%;" onclick="selectMapActivity({{sgcc_3}}); event.stopPropagation();" title="{{sgcc_4}}"><span>{{sgcc_5}}</span></button><!-- SGCC:fin vistas/acceso/secciones/14-open-gallery#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/14-open-gallery#renderMapCanvas-1 --><strong>{{sgcc_0}}:</strong> <span class="muted">ubicación pendiente de marcar en el mapa.</span><!-- SGCC:fin vistas/acceso/secciones/14-open-gallery#renderMapCanvas-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/14-open-gallery#renderMapCanvas-2 -->
+        {{sgcc_0}}
+        <div class="map-canvas {{sgcc_1}}" id="map-canvas" onclick="handleMapCalibrationClick(event)">
+            <img class="map-image" src="{{sgcc_2}}" alt="Mapa: {{sgcc_3}}" onerror="this.closest('.map-canvas').classList.add('is-empty'); this.remove();">
+            <svg class="map-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{{sgcc_4}}</svg>
+            <div class="map-entrance" style="left: {{sgcc_5}}%; top: {{sgcc_6}}%;">{{sgcc_7}}</div>
+            {{sgcc_8}}
+        </div>
+        {{sgcc_9}}
+        <div class="map-caption">
+            <span>{{sgcc_10}}</span>
+            <span class="map-legend">
+                <span><i class="legend-dot legend-entrance"></i>Entrada</span>
+                <span><i class="legend-dot legend-pin"></i>Lugar</span>
+                <span><i class="legend-line"></i>Ruta</span>
+            </span>
+        </div><!-- SGCC:fin vistas/acceso/secciones/14-open-gallery#renderMapCanvas-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/14-open-gallery#renderMapCanvas-3 --><div class="ud-map-shell">{{sgcc_0}}<div class="ud-map-viewport" tabindex="0" aria-label="Plano desplazable de la Unidad Deportiva"><!-- SGCC:fin vistas/acceso/secciones/14-open-gallery#renderMapCanvas-3 -->

@@ -1,0 +1,73 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: mostrar admin requests tables. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-1, vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-2, vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-1, vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminRequestsTables-1, vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-2.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/05-render-admin-requests-tables.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-1 --><button onclick="approveStudentRegistration('{{sgcc_0}}')" class="btn btn-success btn-sm">{{sgcc_1}}</button>
+                    <button onclick="rejectStudentRegistration('{{sgcc_2}}')" class="btn btn-danger btn-sm">Rechazar</button><!-- SGCC:fin vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-2 --><button onclick="openChangeGroupForm('{{sgcc_0}}')" class="btn btn-secondary btn-sm">Cambiar grupo</button>
+                    <button onclick="openDropForm('{{sgcc_1}}')" class="btn btn-danger btn-sm">Baja</button><!-- SGCC:fin vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-1 -->
+        <tr>
+            <td><strong>{{sgcc_0}}</strong></td>
+            <td>{{sgcc_1}}</td>
+            <td>{{sgcc_2}} · {{sgcc_3}} {{sgcc_4}}<div class="muted">{{sgcc_5}}</div></td>
+            <td>{{sgcc_6}}</td>
+            <td><span class="badge {{sgcc_7}}">{{sgcc_8}}</span></td>
+            <td>{{sgcc_9}}</td>
+        </tr><!-- SGCC:fin vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminRequestsTables-1 --><tr><td colspan="6" class="empty-state">Aún no hay inscripciones en el periodo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminRequestsTables-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-2 --><select class="form-control" style="width: auto; padding: 0 0.5rem;" onchange="changeEnrollmentStatus('{{sgcc_0}}', this.value); this.value='';">
+                    <option value="">Cambiar estado...</option>
+                    {{sgcc_1}}
+               </select>
+               {{sgcc_2}}<!-- SGCC:fin vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-3 --><button onclick="openChangeGroupForm('{{sgcc_0}}')" class="btn btn-secondary btn-sm">Cambiar grupo</button><!-- SGCC:fin vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-4 -->
+            <tr>
+                <td><strong>{{sgcc_0}}</strong></td>
+                <td>{{sgcc_1}}</td>
+                <td>{{sgcc_2}} · {{sgcc_3}} {{sgcc_4}}</td>
+                <td>{{sgcc_5}}</td>
+                <td><span class="badge {{sgcc_6}}">{{sgcc_7}}</span></td>
+                <td>{{sgcc_8}}</td>
+            </tr><!-- SGCC:fin vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-5 -->
+        <tr>
+            <td style="font-family: monospace;">{{sgcc_0}}</td>
+            <td><strong>{{sgcc_1}}</strong></td>
+            <td><span class="badge badge-info">{{sgcc_2}}</span></td>
+            <td>{{sgcc_3}}</td>
+            <td class="text-center"><strong>{{sgcc_4}}</strong></td>
+            <td class="text-center" style="color: var(--warning-600); font-weight: 700;">{{sgcc_5}}</td>
+            <td class="text-center" style="color: var(--success-600); font-weight: 700;">{{sgcc_6}}</td>
+            <td><span class="badge {{sgcc_7}}">{{sgcc_8}}</span></td>
+            <td><button onclick="openMovementForm('{{sgcc_9}}')" class="btn btn-secondary btn-sm">Registrar movimiento</button></td>
+        </tr><!-- SGCC:fin vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-5 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-6 -->
+            <tr>
+                <td><strong>{{sgcc_0}}</strong></td>
+                <td><span class="badge {{sgcc_1}}">{{sgcc_2}}</span></td>
+                <td>{{sgcc_3}}</td>
+                <td>{{sgcc_4}}</td>
+                <td>{{sgcc_5}}</td>
+                <td><span class="badge {{sgcc_6}}">{{sgcc_7}}</span></td>
+                <td><button onclick="deleteEvent('{{sgcc_8}}')" class="btn btn-danger btn-sm">Eliminar</button></td>
+            </tr><!-- SGCC:fin vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-6 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminEventsTable-1 --><tr><td colspan="7" class="empty-state">No hay eventos registrados.</td></tr><!-- SGCC:fin vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminEventsTable-1 -->

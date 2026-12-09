@@ -1,0 +1,60 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: procesar usuario formulario enviar. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/13-handle-user-form-submit#buildGroupTypeBadge-1, vistas/acceso/secciones/13-handle-user-form-submit#buildActivityLogo-1, vistas/acceso/secciones/13-handle-user-form-submit#fragmento-1, vistas/acceso/secciones/13-handle-user-form-submit#fragmento-2, vistas/acceso/secciones/13-handle-user-form-submit#fragmento-3.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/13-handle-user-form-submit.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/13-handle-user-form-submit#buildGroupTypeBadge-1 --><span class="badge badge-success" title="Equipo representativo: requiere admisión">Selectivo</span><!-- SGCC:fin vistas/acceso/secciones/13-handle-user-form-submit#buildGroupTypeBadge-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/13-handle-user-form-submit#buildActivityLogo-1 --><div class="activity-logo is-empty {{sgcc_0}}" title="Logo de {{sgcc_1}}">{{sgcc_2}}{{sgcc_3}}</div><!-- SGCC:fin vistas/acceso/secciones/13-handle-user-form-submit#buildActivityLogo-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/13-handle-user-form-submit#fragmento-1 -->
+            <div class="catalog-section-title" data-section="{{sgcc_0}}">
+                <h2>{{sgcc_1}}</h2>
+                <span class="muted">{{sgcc_2}} actividades</span>
+            </div>
+            {{sgcc_3}}<!-- SGCC:fin vistas/acceso/secciones/13-handle-user-form-submit#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/13-handle-user-form-submit#fragmento-2 --><button disabled class="btn btn-secondary btn-sm" title="{{sgcc_0}}">{{sgcc_1}}</button><!-- SGCC:fin vistas/acceso/secciones/13-handle-user-form-submit#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/13-handle-user-form-submit#fragmento-3 --><button onclick="enrollInActivity('{{sgcc_0}}')" class="btn btn-primary btn-sm">Inscribirme</button><!-- SGCC:fin vistas/acceso/secciones/13-handle-user-form-submit#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/13-handle-user-form-submit#fragmento-4 -->
+            <li class="group-row">
+                <div class="group-info">
+                    {{sgcc_0}}
+                    <span class="group-label">Grupo {{sgcc_1}} {{sgcc_2}}{{sgcc_3}}</span>
+                </div>
+                {{sgcc_4}}
+            </li><!-- SGCC:fin vistas/acceso/secciones/13-handle-user-form-submit#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-1 --><div class="activity-cover is-empty"><span>Imagen de {{sgcc_0}}</span>{{sgcc_1}}</div><!-- SGCC:fin vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-2 -->
+        <article class="activity-card" data-search="{{sgcc_0}}" data-category="{{sgcc_1}}" data-selectivo="{{sgcc_2}}">
+            {{sgcc_3}}
+            <div class="activity-card-top">
+                {{sgcc_4}}
+                <div>
+                    <span class="badge {{sgcc_5}}">{{sgcc_6}}</span>
+                    <h3 class="activity-title">{{sgcc_7}}</h3>
+                </div>
+            </div>
+            <ul class="group-list">{{sgcc_8}}</ul>
+            <div class="activity-meta">
+                <span>Promotor: <strong>{{sgcc_9}}</strong></span>
+                <span>Lugar: <strong>{{sgcc_10}}</strong></span>
+                {{sgcc_11}}
+            </div>
+            <button class="btn btn-secondary btn-sm btn-block" onclick="openGallery('{{sgcc_12}}')">
+                Galería de eventos{{sgcc_13}}{{sgcc_14}}
+            </button>
+        </article><!-- SGCC:fin vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/13-handle-user-form-submit#constante-1 --><div class="card empty-state filter-empty hidden" style="grid-column: 1 / -1;">Ninguna actividad coincide con la búsqueda.</div><!-- SGCC:fin vistas/acceso/secciones/13-handle-user-form-submit#constante-1 -->

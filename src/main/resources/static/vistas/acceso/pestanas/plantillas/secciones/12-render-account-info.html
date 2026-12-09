@@ -1,0 +1,33 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: mostrar cuenta info. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/12-render-account-info.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/12-render-account-info#fragmento-1, vistas/acceso/secciones/12-render-account-info#fragmento-2, vistas/acceso/secciones/12-render-account-info#fragmento-3, vistas/acceso/secciones/12-render-account-info#fragmento-4, vistas/acceso/secciones/12-render-account-info#renderAdminUsersTable-1.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/12-render-account-info.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/12-render-account-info#fragmento-1 --><div class="kpi-card"><div class="kpi-title">{{sgcc_0}}</div><div class="kpi-value">{{sgcc_1}}</div></div><!-- SGCC:fin vistas/acceso/secciones/12-render-account-info#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/12-render-account-info#fragmento-2 --><button class="btn btn-danger btn-sm" onclick="cancelUser('{{sgcc_0}}')" {{sgcc_1}}>Cancelar</button><!-- SGCC:fin vistas/acceso/secciones/12-render-account-info#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/12-render-account-info#fragmento-3 --><button class="btn btn-success btn-sm" onclick="reactivateUser('{{sgcc_0}}')">Reactivar</button><!-- SGCC:fin vistas/acceso/secciones/12-render-account-info#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/12-render-account-info#fragmento-4 -->
+            <tr>
+                <td><strong>{{sgcc_0}}</strong>{{sgcc_1}}</td>
+                <td><code>{{sgcc_2}}</code></td>
+                <td>{{sgcc_3}}</td>
+                <td>{{sgcc_4}}</td>
+                <td><span class="badge {{sgcc_5}}">{{sgcc_6}}</span></td>
+                <td>
+                    <button class="btn btn-secondary btn-sm" onclick="viewUser('{{sgcc_7}}')">Ver</button>
+                    <button class="btn btn-secondary btn-sm" onclick="openUserForm('{{sgcc_8}}')">Editar</button>
+                    {{sgcc_9}}
+                </td>
+            </tr><!-- SGCC:fin vistas/acceso/secciones/12-render-account-info#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/12-render-account-info#renderAdminUsersTable-1 --><tr><td colspan="6" class="empty-state">No hay usuarios con esos filtros.</td></tr><!-- SGCC:fin vistas/acceso/secciones/12-render-account-info#renderAdminUsersTable-1 -->

@@ -1,0 +1,81 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: abrir change grupo formulario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/16-open-change-group-form.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-1, vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-2, vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-1, vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-2, vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-3.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/16-open-change-group-form.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-1 -->
+        <div class="confirm-box">
+            <div class="confirm-activity">{{sgcc_0}}<strong>{{sgcc_1}}</strong></div>
+            {{sgcc_2}}
+            <span class="group-label">Grupo {{sgcc_3}} {{sgcc_4}}</span>
+        </div>
+        {{sgcc_5}}
+        <dl class="info-list compact">
+            <dt>Lugar</dt><dd>{{sgcc_6}}</dd>
+            <dt>Promotor</dt><dd>{{sgcc_7}}</dd>
+            <dt>Periodo</dt><dd>{{sgcc_8}}</dd>
+        </dl><!-- SGCC:fin vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-2 --><div class="alert alert-warning">Este grupo es <strong>selectivo</strong>: tu solicitud queda en revisión hasta que el Departamento te acepte. Recuerda que solo es válida una: selectivo o extraescolar.</div><!-- SGCC:fin vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-1 --><p class="muted">La confirmación se enviará a <strong>{{sgcc_0}}</strong>.</p><!-- SGCC:fin vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-2 -->
+                <div class="done-header">
+                    <div class="done-icon" aria-hidden="true">✓</div>
+                    <h3>{{sgcc_0}}</h3>
+                    <p class="muted">{{sgcc_1}}</p>
+                </div>
+                <div class="confirm-box">
+                    <div class="confirm-activity"><strong>{{sgcc_2}}</strong></div>
+                    {{sgcc_3}}
+                    <span class="group-label">Grupo {{sgcc_4}} · {{sgcc_5}}</span>
+                </div>
+                <p class="muted">Folio de inscripción: <strong>{{sgcc_6}}</strong></p>
+                {{sgcc_7}}<!-- SGCC:fin vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-3 --><p class="muted">La confirmación se enviará a <strong>{{sgcc_0}}</strong>.</p><!-- SGCC:fin vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-4 -->
+        <div class="done-header">
+            <div class="done-icon" aria-hidden="true">✓</div>
+            <h3>{{sgcc_0}}</h3>
+            <p class="muted">{{sgcc_1}}</p>
+        </div>
+        <div class="confirm-box">
+            <div class="confirm-activity"><strong>{{sgcc_2}}</strong></div>
+            {{sgcc_3}}
+            <span class="group-label">Grupo {{sgcc_4}} · {{sgcc_5}}</span>
+        </div>
+        <p class="muted">Folio de inscripción: <strong>{{sgcc_6}}</strong></p>
+        {{sgcc_7}}<!-- SGCC:fin vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-4 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/16-open-change-group-form#printEnrollmentReceipt-1 -->
+        <div class="print-page print-doc">
+            {{sgcc_0}}
+            <table class="print-info">
+                <tr><th>Estudiante</th><td>{{sgcc_1}}</td><th>Matrícula</th><td>{{sgcc_2}}</td></tr>
+                <tr><th>Actividad</th><td>{{sgcc_3}}</td><th>Grupo</th><td>{{sgcc_4}}</td></tr>
+                <tr><th>Día y horario</th><td>{{sgcc_5}}</td><th>Periodo</th><td>{{sgcc_6}}</td></tr>
+                <tr><th>Fecha</th><td>{{sgcc_7}}</td><th>Folio</th><td>{{sgcc_8}}</td></tr>
+            </table>
+            <p style="margin-top: 1.5rem;">Estado: <strong>{{sgcc_9}}</strong></p>
+        </div><!-- SGCC:fin vistas/acceso/secciones/16-open-change-group-form#printEnrollmentReceipt-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/16-open-change-group-form#fragmento-1 -->
+            <label class="option-item {{sgcc_0}}">
+                <input type="radio" name="new-group" value="{{sgcc_1}}" {{sgcc_2}}>
+                <span>
+                    {{sgcc_3}}
+                    <small>Grupo {{sgcc_4}} · {{sgcc_5}}/{{sgcc_6}} lugares{{sgcc_7}}</small>
+                </span>
+            </label><!-- SGCC:fin vistas/acceso/secciones/16-open-change-group-form#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/16-open-change-group-form#openChangeGroupForm-1 --><div class="empty-state">Esta actividad no tiene otros grupos.</div><!-- SGCC:fin vistas/acceso/secciones/16-open-change-group-form#openChangeGroupForm-1 -->

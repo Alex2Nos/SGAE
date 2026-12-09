@@ -1,0 +1,85 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: mostrar reporte tables. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/18-render-report-tables.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/18-render-report-tables#buildReportTableHTML-1, vistas/acceso/secciones/18-render-report-tables#renderReportTables-1, vistas/acceso/secciones/18-render-report-tables#fragmento-1, vistas/acceso/secciones/18-render-report-tables#renderReportTables-2, vistas/acceso/secciones/18-render-report-tables#renderReportTables-3.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/18-render-report-tables.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/18-render-report-tables#buildReportTableHTML-1 -->
+        <table class="{{sgcc_0}}">
+            <thead><tr>{{sgcc_1}}</tr></thead>
+            <tbody>{{sgcc_2}}</tbody>
+        </table>
+        {{sgcc_3}}<!-- SGCC:fin vistas/acceso/secciones/18-render-report-tables#buildReportTableHTML-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/18-render-report-tables#renderReportTables-1 --><div class="card"><p class="empty-state">Consultando reportes desde SQL Server...</p></div><!-- SGCC:fin vistas/acceso/secciones/18-render-report-tables#renderReportTables-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/18-render-report-tables#fragmento-1 -->
+                <tr>
+                    <td>{{sgcc_0}}</td>
+                    <td class="text-center">{{sgcc_1}}</td>
+                    <td class="text-center">{{sgcc_2}}</td>
+                    <td class="text-center">{{sgcc_3}}</td>
+                    <td class="text-center">{{sgcc_4}}</td>
+                    <td class="text-center">{{sgcc_5}}</td>
+                    <td class="text-center"><strong>{{sgcc_6}}</strong></td>
+                </tr><!-- SGCC:fin vistas/acceso/secciones/18-render-report-tables#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/18-render-report-tables#renderReportTables-2 -->
+            <tr class="total-row" style="font-weight: bold; background-color: var(--slate-100);">
+                <td>Total general</td>
+                <td class="text-center">{{sgcc_0}}</td>
+                <td class="text-center">{{sgcc_1}}</td>
+                <td class="text-center">{{sgcc_2}}</td>
+                <td class="text-center">{{sgcc_3}}</td>
+                <td class="text-center">{{sgcc_4}}</td>
+                <td class="text-center">{{sgcc_5}}</td>
+            </tr><!-- SGCC:fin vistas/acceso/secciones/18-render-report-tables#renderReportTables-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/18-render-report-tables#renderReportTables-3 -->
+            <div class="card">
+                <div class="report-card-head">
+                    <div>
+                        <h2 class="card-title">Estudiantes inscritos por actividad</h2>
+                        <p class="muted">Distribución de inscripciones. El dato de género es opcional y solo se muestra a roles autorizados.</p>
+                    </div>
+                    <div class="btn-group">
+                        <button onclick="exportReporteGenero()" class="btn btn-secondary btn-sm">Exportar a Excel</button>
+                    </div>
+                </div>
+                <div class="table-wrapper report-wrapper">
+                    <table class="data-table report-table">
+                        <thead>
+                            <tr>
+                                <th>Actividad</th>
+                                <th class="text-center">Mujeres</th>
+                                <th class="text-center">Hombres</th>
+                                <th class="text-center">No binarios</th>
+                                <th class="text-center">Otros</th>
+                                <th class="text-center">Sin dato</th>
+                                <th class="text-center">Total inscritos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{sgcc_0}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        <!-- SGCC:fin vistas/acceso/secciones/18-render-report-tables#renderReportTables-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/18-render-report-tables#renderReportTables-4 --><tr><td colspan="7" class="empty-state">No hay inscripciones registradas.</td></tr><!-- SGCC:fin vistas/acceso/secciones/18-render-report-tables#renderReportTables-4 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/18-render-report-tables#renderReportTables-5 --><div class="card"><p class="empty-state" style="color:red;">Error al cargar reportes: {{sgcc_0}}</p></div><!-- SGCC:fin vistas/acceso/secciones/18-render-report-tables#renderReportTables-5 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/18-render-report-tables#buildReportPrintHTML-1 -->
+        <div class="print-page print-doc">
+            {{sgcc_0}}
+            <p>Fecha de emisión: {{sgcc_1}}</p>
+            {{sgcc_2}}
+        </div><!-- SGCC:fin vistas/acceso/secciones/18-render-report-tables#buildReportPrintHTML-1 -->

@@ -1,0 +1,76 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: mostrar docente rúbrica. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/09-render-teacher-rubric.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/09-render-teacher-rubric#fragmento-1, vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherRubric-1, vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-1, vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-2, vistas/acceso/secciones/09-render-teacher-rubric#fragmento-2.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/09-render-teacher-rubric.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-1 -->
+        <tr>
+            <td>
+                <input type="text" class="form-control" value="{{sgcc_0}}" placeholder="Nombre del criterio"
+                    oninput="updateRubricDraft({{sgcc_1}}, 'name', this.value)">
+                <input type="text" class="form-control" style="margin-top:4px;font-size:0.82rem;color:var(--slate-500);"
+                    value="{{sgcc_2}}" placeholder="Descripción (opcional)"
+                    oninput="updateRubricDraft({{sgcc_3}}, 'description', this.value)">
+            </td>
+            <td>
+                <select class="form-control" onchange="updateRubricDraft({{sgcc_4}}, 'type', this.value)" {{sgcc_5}}>
+                    <option value="actividades" {{sgcc_6}}>Promedio de actividades</option>
+                    <option value="asistencia" {{sgcc_7}}>% de asistencia</option>
+                </select>
+                {{sgcc_8}}
+            </td>
+            <td style="text-align: center;">
+                <input type="number" min="1" max="100" class="form-control"
+                    style="width: 90px; text-align: center; margin: 0 auto;"
+                    value="{{sgcc_9}}" oninput="updateRubricDraft({{sgcc_10}}, 'weight', this.value)" step="1">
+            </td>
+            <td>
+                <button onclick="removeRubricCriterion({{sgcc_11}})" class="btn btn-danger btn-sm"
+                    {{sgcc_12}}>Quitar</button>
+            </td>
+        </tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherRubric-1 --><tr><td colspan="4" class="empty-state">La rúbrica no tiene criterios. Agrega al menos uno.</td></tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherRubric-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-1 --><option value="">Primero agrega un criterio de actividades en tu rúbrica</option><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-2 --><tr><td colspan="5" class="empty-state">Aún no hay actividades evaluables en este grupo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-2 --><tr style="background:var(--slate-50);border-top:2px solid var(--slate-200);">
+                    <td colspan="5" style="padding:6px 12px;font-weight:600;color:var(--slate-600);font-size:0.82rem;letter-spacing:.03em;">
+                        {{sgcc_0}}
+                    </td></tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-3 --><tr>
+                        <td><strong>{{sgcc_0}}</strong></td>
+                        <td style="color:var(--slate-500);font-size:0.85rem;">{{sgcc_1}}</td>
+                        <td style="text-align:center;">{{sgcc_2}} / {{sgcc_3}}</td>
+                        <td style="text-align:center;">{{sgcc_4}}</td>
+                        <td>
+                            <button onclick="openTaskGrading({{sgcc_5}})" class="btn btn-primary btn-sm">Calificar</button>
+                            <button onclick="deleteTask({{sgcc_6}})" class="btn btn-danger btn-sm">Eliminar</button>
+                        </td>
+                    </tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-3 --><option value="">Primero agrega un criterio de tipo "Promedio de actividades" en tu rúbrica</option><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-4 -->
+            <tr>
+                <td><strong>{{sgcc_0}}</strong></td>
+                <td>{{sgcc_1}}</td>
+                <td style="text-align: center;">{{sgcc_2}} / {{sgcc_3}}</td>
+                <td style="text-align: center;">{{sgcc_4}}</td>
+                <td>
+                    <button onclick="openTaskGrading('{{sgcc_5}}')" class="btn btn-primary btn-sm">Calificar</button>
+                    <button onclick="deleteTask('{{sgcc_6}}')" class="btn btn-danger btn-sm">Eliminar</button>
+                </td>
+            </tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#fragmento-4 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-4 --><tr><td colspan="5" class="empty-state">Aún no hay actividades evaluables en este grupo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-4 -->

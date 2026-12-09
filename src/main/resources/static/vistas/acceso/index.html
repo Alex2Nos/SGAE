@@ -1,0 +1,2079 @@
+
+
+<!DOCTYPE html>
+<!--
+  GUÍA SGCC UI13.39 | Documento HTML de Acceso e Invitados: Créditos Complementarios - Actividades Extraescolares. Contiene el marco y los recursos que necesita el navegador para iniciar esta vista.
+  Archivo: src/main/resources/static/vistas/acceso/index.html
+  head contiene metadatos y estilos; body contiene la interfaz. id conecta un elemento con JS; class conecta con CSS; name identifica un dato del formulario.
+  No escribas registros de alumnos, cupos o actividades directamente en el HTML. Los datos llegan desde Java/SQL.
+  Identificadores de ejemplo: screen-login, abrir-matricula-local, acceso-matricula-local, volver-acceso-cuenta, form-matricula-local.
+  Recursos de ejemplo: /vistas/acceso/css/style.css, /compartido/css/responsivo.css, /compartido/js/config.js, /vistas/acceso/js/datos.js.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+
+
+
+
+
+
+
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1b396a">
+    <title>Créditos Complementarios - Actividades Extraescolares</title>
+
+    <!-- Fuente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="/vistas/acceso/css/style.css?v=ui13.38">
+<!-- SGCC V20.22 | ID DE LOS CONTROLES DEL HTML «acceso»: screen-login, login-form, login-user, login-user-error, login-password, login-password-error, login-alert, login-submit, activar-link, autoregistro-link, activar-estado, login-footer, screen-register, register-window-message, register-form, reg-nc, reg-codigo, reg-password, reg-password-rules, reg-password2, reg-terms, sgcc-activar-submit, register-footer, screen-autoregistro, autoregistro-aviso, autoregistro-solicitar, autore-nombres, autore-paterno, autore-materno, autore-correo, autore-carrera, autore-genero, autore-enviar, autoregistro-confirmar, autore-codigo, autore-clave, autore-clave2, autore-privacidad, autore-confirmar, screen-app, menu-toggle, topbar-user-name, topbar-user-role, topbar-session-btn, sidebar-nav, teacher-toolbar, teacher-group-selector, page-admin-users, admin-user-kpis, users-search, users-role-filter, users-status-filter, admin-users-tbody, page-dept-home, kpi-total-activities, kpi-total-enrolled, kpi-open-groups, kpi-pending-requests, admin-recent-requests-tbody, supervision-progress, supervision-log, calendar-form, cal-enroll-start, cal-enroll-end, cal-enroll-end-error, cal-grades-start, cal-grades-end, cal-grades-end-error, page-dept-catalogos, per-id, per-name, per-start, per-end, per-current, dept-periodos-tbody, tur-id, tur-name, tur-start, tur-end, dept-turnos-tbody, page-dept-activities, admin-activities-tbody, page-dept-requests, admin-requests-tbody, page-dept-reports, report-cards, page-dept-inventory, inventory-tbody, inventory-moves-tbody, page-dept-events, admin-events-tbody, page-sec-certificates, sec-kpi-certificates, sec-kpi-pending, sec-kpi-students, cert-filter-activity, cert-filter-status, cert-check-all, sec-certificates-tbody, page-sec-lists, sec-list-group, sec-list-info, sec-list-tbody, page-sec-validation, sec-validation-tbody, page-sec-students, sec-students-tbody, page-sec-export, page-student-offer, student-welcome, student-subtitle, student-credits, student-search, student-filter-type, student-activities-grid, page-student-events, student-events-board, page-student-history, student-history-tbody, page-student-certificate, student-certificate-toolbar, student-certificate-container, page-teacher-attendance, teacher-session-title, teacher-group-info, teacher-capture-status, teacher-attendance-recorder, teacher-students-tbody, page-teacher-rubric, teacher-rubric-tbody, teacher-rubric-status, teacher-rubric-total, teacher-rubric-bar, page-teacher-tasks, task-name, task-criterion, teacher-tasks-tbody, teacher-task-grading-panel, teacher-task-grading-title, teacher-task-grading-tbody, page-teacher-grades, teacher-grades-thead, teacher-grades-tbody, page-teacher-inventory, teacher-inventory-title, teacher-inventory-tbody, page-guest-events, public-events-board, page-guest-catalog, catalog-search.
+     Si renombras uno, buscar ese literal en los .js y en los .css de esta vista.
+     La navegación se define en (sin menú lateral) y la forma visual en /compartido/css/panel.css. -->
+<link rel="stylesheet" href="/compartido/css/responsivo.css?v=ui13.38">
+</head>
+<body class="sgcc-acceso">
+
+    <!-- ==========================================================================
+       PANTALLA 1: INICIO DE SESIÓN
+       ========================================================================== -->
+    <!-- SGCC | Control #screen-login: div de acceso; JS asociado: vistas/acceso/js/autoregistro.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="screen-login" class="auth-screen">
+        <!-- UI1: acceso de aspirantes separado del formulario habitual. Se habilita por respuesta del servidor. -->
+        <button id="abrir-matricula-local" class="btn btn-secondary acceso-nuevo-esquina" type="button" aria-controls="acceso-matricula-local" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10l10-5 10 5-10 5-10-5zM6 12v5c3 3 9 3 12 0v-5M22 10v6"/></svg>
+            Nuevo ingreso <span aria-hidden="true">→</span>
+        </button>
+        <div class="auth-card">
+            <div class="auth-brand">
+                <div class="logo-slot is-empty" title="SGCC">
+                    <span class="logo-slot-text">SGCC</span>
+                </div>
+                <div>
+                    <div class="auth-brand-title">Créditos Complementarios</div>
+                    <div class="auth-brand-subtitle">Departamento de Actividades Extraescolares</div>
+                </div>
+            </div>
+
+            <!-- UI1: solo una de las dos secciones se muestra. Mantener IDs y rutas de autenticación. -->
+            <section id="acceso-matricula-local" hidden>
+                <button id="volver-acceso-cuenta" type="button" class="acceso-volver">← Volver al inicio de sesión</button>
+                <h1 class="auth-title">Nuevo ingreso</h1>
+                <p class="auth-text">Introduce tu matrícula de aspirante para inscribirte sin contraseña durante el periodo autorizado, en esta computadora del Departamento.</p>
+                <form id="form-matricula-local">
+                    <div class="field"><label for="matricula-local">Matrícula de aspirante</label>
+                    <input id="matricula-local" class="form-control" type="text" required maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9\-]{0,29}" autocomplete="off" placeholder="Tu matrícula de aspirante"></div>
+                    <p id="matricula-local-aviso" role="alert"></p>
+                    <button id="matricula-local-entrar" class="btn btn-primary btn-block" type="submit">Entrar al portal del estudiante</button>
+                </form>
+                </section>
+            <section id="acceso-con-cuenta">
+            <h1 class="auth-title">Iniciar sesión</h1>
+            <p id="acceso-matricula-estado-aviso" class="auth-text" role="status" hidden></p>
+            <p class="auth-text">Estudiantes: usa el usuario provisional REG-... o tu NoControl definitivo, y tu contraseña. Personal administrativo: usa el usuario asignado.</p>
+
+            <!-- SGCC | Control #login-form: form de acceso; JS asociado: vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form id="login-form" onsubmit="handleLogin(event)" novalidate>
+                <div class="field">
+                    <label for="login-user">Usuario provisional, matrícula previa o NoControl</label>
+                    <!-- SGCC | Control #login-user: input de acceso; JS asociado: vistas/acceso/js/autoregistro.js, vistas/acceso/js/activacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="login-user" class="form-control" autocomplete="username" placeholder="Usuario REG-... o NoControl oficial">
+                    <small class="field-error" id="login-user-error"></small>
+                </div>
+
+                <div class="field">
+                    <label for="login-password">Contraseña</label>
+                    <div class="input-with-action">
+                        <!-- SGCC | Control #login-password: input de acceso; JS asociado: vistas/acceso/js/secciones/02-show-screen.js, vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="password" id="login-password" class="form-control" autocomplete="current-password" placeholder="Tu contraseña">
+                        <!-- SGCC | Evento click en acceso; función JS: togglePasswordVisibility('login-password', this). Cambiar la llamada también en JavaScript. -->
+<button type="button" class="input-action" onclick="togglePasswordVisibility('login-password', this)">Mostrar</button>
+                    </div>
+                    <small class="field-error" id="login-password-error"></small>
+                </div>
+
+                <div class="field-row-end">
+                    <a href="#" class="link" onclick="openForgotPassword(); return false;">¿Olvidaste la contraseña?</a>
+                </div>
+
+                <!-- SGCC | Control #login-alert: div de acceso; JS asociado: vistas/acceso/js/autoregistro.js, vistas/acceso/js/secciones/02-show-screen.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="login-alert" class="alert alert-error hidden" role="alert"></div>
+
+                <!-- SGCC | Control #login-submit: button de acceso; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button type="submit" id="login-submit" class="btn btn-primary btn-block">Entrar</button>
+            </form>
+
+            <div class="auth-divider"><span>o</span></div>
+
+            <button type="button" class="btn btn-secondary btn-block" onclick="loginAsGuest()">Entrar como invitado</button>
+
+            <p class="auth-footer">
+                ¿Es tu primera vez? Activa tu cuenta con la matrícula y el correo autorizado en el padrón institucional.
+                <a href="#" id="activar-link" class="link hidden" onclick="showScreen('register'); return false;">Activar con código institucional</a>
+                <a href="#" id="autoregistro-link" class="link hidden" onclick="SGCCAutorregistro.abrir(); return false;">Registro excepcional: acude a Extraescolares</a>
+                <small id="activar-estado" class="field-hint" role="status"></small>
+            </p>
+            </section><!-- /acceso-con-cuenta -->
+        </div>
+
+        <!-- Contacto y redes (se llena con CONTACT_LINKS en script.js) -->
+        <footer class="site-footer auth-contact" id="login-footer"></footer>
+    </div>
+
+    <!-- ==========================================================================
+       PANTALLA 2: REGISTRO DE USUARIOS (alumnos)
+       ========================================================================== -->
+    <!-- SGCC | Control #screen-register: div de acceso; JS asociado: vistas/acceso/js/autoregistro.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="screen-register" class="auth-screen hidden">
+        <div class="auth-card auth-card-wide">
+            <div class="auth-brand">
+                <div class="logo-slot is-empty" title="SGCC">
+                    <span class="logo-slot-text">SGCC</span>
+                </div>
+                <div>
+                    <div class="auth-brand-title">Créditos Complementarios</div>
+                    <div class="auth-brand-subtitle">Departamento de Actividades Extraescolares</div>
+                </div>
+            </div>
+
+            <h1 class="auth-title">Activar cuenta de estudiante</h1>
+            <p class="auth-text">Tu expediente y apellidos ya fueron registrados por el Departamento. Activa la cuenta únicamente con tu <strong>NoControl</strong> y tu <strong>código personal de un solo uso</strong>.</p>
+            <p class="notice" id="register-window-message" aria-live="polite" role="status">Consultando periodo de activación…</p>
+            <!-- SGCC | Control #register-form: form de acceso; JS asociado: vistas/acceso/js/activacion.js, vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form id="register-form" onsubmit="handleRegister(event)" novalidate>
+                <h2 class="form-section-title">Validación institucional</h2>
+                <div class="form-grid">
+                    <div class="field"><label for="reg-nc">Número de control (NoControl)</label>
+                      <!-- SGCC | Control #reg-nc: input de acceso; JS asociado: vistas/acceso/js/activacion.js, vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input class="form-control" id="reg-nc" type="text" inputmode="numeric" maxlength="8" required autocomplete="username" placeholder="8 dígitos asignados por TecNM">
+                    </div>
+                    <div class="field"><label for="reg-codigo">Código de activación entregado por el Departamento</label>
+                      <!-- SGCC | Control #reg-codigo: input de acceso; JS asociado: vistas/acceso/js/activacion.js, vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input class="form-control" id="reg-codigo" type="text" maxlength="32" required autocomplete="one-time-code" placeholder="Código personal de 32 caracteres">
+                    </div>
+                </div>
+                <p class="field-hint" style="margin:12px 0 20px">No se crea un estudiante nuevo desde esta pantalla. Los nombres y apellidos se conservan por separado en el padrón institucional; ambos apellidos pueden ser NULL.</p>
+                <h2 class="form-section-title">Contraseña de tu cuenta</h2>
+                <div class="form-grid">
+                  <div class="field"><label for="reg-password">Contraseña nueva</label>
+                    <div class="input-with-action"><!-- SGCC | Control #reg-password: input de acceso; JS asociado: vistas/acceso/js/activacion.js, vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input class="form-control" type="password" id="reg-password" minlength="10" maxlength="128" autocomplete="new-password" required oninput="updatePasswordMeter('reg-password','reg-password-rules')">
+                      <button type="button" class="input-action" onclick="togglePasswordVisibility('reg-password',this)">Mostrar</button></div>
+                    <ul class="password-rules" id="reg-password-rules"><li data-rule="length">Mínimo 10 caracteres</li><li data-rule="upper">Una letra mayúscula</li><li data-rule="lower">Una letra minúscula</li><li data-rule="number">Un número</li></ul>
+                  </div>
+                  <div class="field"><label for="reg-password2">Repetir contraseña</label>
+                    <!-- SGCC | Control #reg-password2: input de acceso; JS asociado: vistas/acceso/js/activacion.js, vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input class="form-control" type="password" id="reg-password2" minlength="10" maxlength="128" autocomplete="new-password" required>
+                  </div>
+                </div>
+                <label class="checkbox"><!-- SGCC | Control #reg-terms: input de acceso; JS asociado: vistas/acceso/js/activacion.js, vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="checkbox" id="reg-terms" required>
+                  <span>Acepto el aviso de privacidad y confirmo ser el titular del código entregado.</span></label>
+                <div class="form-actions"><button class="btn btn-secondary" type="button" onclick="showScreen('login')">Volver</button>
+                  <!-- SGCC | Control #sgcc-activar-submit: button de acceso; JS asociado: vistas/acceso/js/activacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-primary" type="submit" id="sgcc-activar-submit">Activar mi cuenta</button></div>
+            </form>
+        </div>
+
+        <footer class="site-footer auth-contact" id="register-footer"></footer>
+    </div>
+
+    <!-- V20.13: Autorregistro con correo; no permite crear personas fuera del padrón institucional. -->
+    <!-- SGCC | Control #screen-autoregistro: div de acceso; JS asociado: vistas/acceso/js/autoregistro.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="screen-autoregistro" class="auth-screen hidden">
+      <div class="auth-card auth-card-wide">
+        <div class="auth-brand"><div class="logo-slot is-empty"><span class="logo-slot-text">SGCC</span></div>
+          <div><div class="auth-brand-title">Créditos Complementarios</div><div class="auth-brand-subtitle">Activación mediante correo verificado</div></div></div>
+        <!-- V20.29: solo matrícula oficial y correo previamente autorizado. No se muestran datos antes de iniciar sesión. -->
+        <h1 class="auth-title">Inscripciones · Padrón institucional</h1>
+        <p class="auth-text">Introduce tu número de control y correo registrado en Servicios Escolares. Al verificarlo podrás entrar y elegir una actividad.</p>
+        <div class="notice" id="autoregistro-aviso" role="status"></div>
+        <form id="autoregistro-solicitar" class="sgcc-autoregistro-form">
+          <div class="form-grid">
+            <div class="field"><label for="autore-matricula">Número de control *</label><input id="autore-matricula" class="form-control" required inputmode="numeric" maxlength="8" pattern="[0-9]{8}" autocomplete="username"></div>
+            <div class="field"><label for="autore-correo">Correo autorizado *</label><input id="autore-correo" class="form-control" required type="email" maxlength="180" autocomplete="email"></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-secondary" type="button" onclick="showScreen('login')">Volver</button><button class="btn btn-primary" id="autore-enviar" type="submit">Enviar código al correo</button></div>
+        </form>
+        <form id="autoregistro-confirmar" class="sgcc-autoregistro-form hidden">
+          <h2 class="form-section-title">Verifica tu correo y crea tu contraseña</h2>
+          <div class="form-grid">
+            <div class="field"><label for="autore-codigo">Código de seis dígitos</label><input id="autore-codigo" class="form-control" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"></div>
+            <div class="field"><label for="autore-clave">Crear contraseña</label><input id="autore-clave" class="form-control" required type="password" minlength="10" maxlength="72" autocomplete="new-password"></div>
+            <div class="field"><label for="autore-clave2">Repetir contraseña</label><input id="autore-clave2" class="form-control" required type="password" minlength="10" maxlength="72" autocomplete="new-password"></div>
+          </div>
+          <label class="checkbox"><input type="checkbox" id="autore-privacidad" required><span>He leído el aviso de privacidad.</span></label>
+          <div class="form-actions"><button class="btn btn-secondary" type="button" onclick="SGCCAutorregistro.reenviar()">Solicitar otro código</button><button class="btn btn-primary" id="autore-confirmar" type="submit">Verificar y crear cuenta</button></div>
+        </form>
+        <p class="field-hint">Si ya tienes cuenta, inicia sesión. Si tus datos no coinciden, acude a Jefatura. No se requiere SMS para este procedimiento.</p>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+       PANTALLA 3: SISTEMA (después de iniciar sesión)
+       El menú lateral y las páginas visibles dependen del rol del usuario.
+       ========================================================================== -->
+    <!-- SGCC | Control #screen-app: div de acceso; JS asociado: vistas/acceso/js/autoregistro.js, vistas/acceso/js/secciones/19-render-activity-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="screen-app" class="hidden">
+        <header class="topbar">
+            <div class="topbar-brand">
+                <!-- Botón de menú: solo aparece en celular y tableta -->
+                <!-- SGCC | Control #menu-toggle: button de acceso; JS asociado: vistas/acceso/js/secciones/19-render-activity-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="menu-toggle" id="menu-toggle" onclick="toggleSidebar()" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar-nav">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="logo-slot logo-slot-sm is-empty" title="SGCC">
+                    <span class="logo-slot-text">SGCC</span>
+                </div>
+                <div>
+                    <div class="topbar-title">Créditos Complementarios</div>
+                    <div class="topbar-subtitle">Actividades Extraescolares • Agosto-Diciembre 2026</div>
+                </div>
+            </div>
+            <div class="topbar-user">
+                <div class="topbar-user-text">
+                    <!-- SGCC | Control #topbar-user-name: div de acceso; JS asociado: vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="topbar-user-name" id="topbar-user-name">Usuario</div>
+                    <!-- SGCC | Control #topbar-user-role: div de acceso; JS asociado: vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="topbar-user-role" id="topbar-user-role">Rol</div>
+                </div>
+                <!-- SGCC | Control #topbar-session-btn: button de acceso; JS asociado: vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-on-dark btn-sm" id="topbar-session-btn" onclick="logout()">Cerrar sesión</button>
+            </div>
+        </header>
+
+        <div class="app-layout">
+            <!-- Menú lateral (se llena según el rol) -->
+            <!-- SGCC | Control #sidebar-nav: nav de acceso; JS asociado: vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<nav class="sidebar" id="sidebar-nav" aria-label="Menú principal"></nav>
+            <div class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+            <main class="content">
+
+                <!-- Selector de grupo del docente (visible solo en sus páginas) -->
+                <!-- SGCC | Control #teacher-toolbar: div de acceso; JS asociado: vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="teacher-toolbar" class="context-bar hidden">
+                    <label for="teacher-group-selector">Grupo:</label>
+                    <!-- SGCC | Control #teacher-group-selector: select de acceso; JS asociado: vistas/acceso/js/secciones/07-render-student-view.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="teacher-group-selector" class="form-control" onchange="switchTeacherGroup(this.value)"></select>
+                </div>
+
+                <!-- ======================= ADMINISTRADOR ======================= -->
+
+                <!-- Usuarios: registro, consulta, modificación y cancelación -->
+                <!-- SGCC | Control #page-admin-users: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-admin-users">
+                    <div class="page-header">
+                        <div>
+                            <h1>Usuarios</h1>
+                            <p>Registra, consulta, modifica o cancela las cuentas del sistema.</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openUserForm()">+ Nuevo usuario</button>
+                    </div>
+
+                    <!-- SGCC | Control #admin-user-kpis: div de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="kpi-grid" id="admin-user-kpis"></div>
+
+                    <div class="card">
+                        <div class="filters">
+                            <!-- SGCC | Control #users-search: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="users-search" class="form-control" placeholder="Buscar por nombre, usuario o correo" oninput="renderAdminUsersTable()">
+                            <!-- SGCC | Control #users-role-filter: select de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="users-role-filter" class="form-control" onchange="renderAdminUsersTable()"></select>
+                            <!-- SGCC | Control #users-status-filter: select de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="users-status-filter" class="form-control" onchange="renderAdminUsersTable()">
+                                <option value="all">Todos los estados</option>
+                                <option value="Activo">Activos</option>
+                                <option value="Cancelado">Cancelados</option>
+                            </select>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Usuario</th>
+                                        <th>Rol</th>
+                                        <th>Correo</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ======================= JEFE DE DEPARTAMENTO ======================= -->
+
+                <!-- SGCC | Control #page-dept-home: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-dept-home">
+                    <div class="page-header">
+                        <div>
+                            <h1>Inicio</h1>
+                            <p>Resumen del periodo, inscripciones recientes y calendario de captura.</p>
+                        </div>
+                    </div>
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-title">Actividades activas</div>
+                            <!-- SGCC | Control #kpi-total-activities: div de acceso; JS asociado: vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="kpi-value" id="kpi-total-activities">0</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Lugares ocupados</div>
+                            <!-- SGCC | Control #kpi-total-enrolled: div de acceso; JS asociado: vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="kpi-value" id="kpi-total-enrolled">0</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Grupos con lugares</div>
+                            <!-- SGCC | Control #kpi-open-groups: div de acceso; JS asociado: vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="kpi-value" id="kpi-open-groups">0</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Bajas en el periodo</div>
+                            <!-- SGCC | Control #kpi-pending-requests: div de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="kpi-value" id="kpi-pending-requests">0</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h2 class="card-title">Inscripciones recientes</h2>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Estudiante</th>
+                                        <th>Matrícula</th>
+                                        <th>Actividad</th>
+                                        <th>Fecha</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-recent-requests-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Seguimiento del periodo y actividad reciente (supervisión del cliente) -->
+                    <div class="supervision-grid">
+                        <div class="card">
+                            <h2 class="card-title">Avance del periodo</h2>
+                            <!-- SGCC | Control #supervision-progress: div de acceso; JS asociado: vistas/acceso/js/secciones/19-render-activity-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="supervision-progress"></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Actividad reciente</h2>
+                                <button class="btn btn-secondary btn-sm" onclick="navigate('page-log')">Ver bitácora</button>
+                            </div>
+                            <ul class="log-list" id="supervision-log"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Calendario del periodo: apertura y cierre de los módulos de captura -->
+                    <!-- SGCC | Control #calendar-form: form de acceso; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form class="card" id="calendar-form" onsubmit="savePeriodCalendar(event)" novalidate>
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Calendario del periodo</h2>
+                                <p class="muted">Fuera de estas fechas el sistema no permite inscribirse ni modificar calificaciones.</p>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm">Guardar fechas</button>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="field">
+                                <label for="cal-enroll-start">Inscripciones: inicio</label>
+                                <!-- SGCC | Control #cal-enroll-start: input de acceso; JS asociado: vistas/acceso/js/secciones/15-render-contact-links.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="date" id="cal-enroll-start" class="form-control">
+                            </div>
+                            <div class="field">
+                                <label for="cal-enroll-end">Inscripciones: cierre</label>
+                                <!-- SGCC | Control #cal-enroll-end: input de acceso; JS asociado: vistas/acceso/js/secciones/15-render-contact-links.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="date" id="cal-enroll-end" class="form-control">
+                                <small class="field-error" id="cal-enroll-end-error"></small>
+                            </div>
+                            <div class="field">
+                                <label for="cal-grades-start">Calificaciones: inicio de captura</label>
+                                <!-- SGCC | Control #cal-grades-start: input de acceso; JS asociado: vistas/acceso/js/secciones/15-render-contact-links.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="date" id="cal-grades-start" class="form-control">
+                            </div>
+                            <div class="field">
+                                <label for="cal-grades-end">Calificaciones: cierre de captura</label>
+                                <!-- SGCC | Control #cal-grades-end: input de acceso; JS asociado: vistas/acceso/js/secciones/15-render-contact-links.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="date" id="cal-grades-end" class="form-control">
+                                <small class="field-error" id="cal-grades-end-error"></small>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- SGCC | Control #page-dept-catalogos: section de acceso; JS asociado: vistas/acceso/js/app.js, vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-dept-catalogos">
+                    <div class="page-header"><div><h1>Periodos y turnos</h1><p>Catálogos guardados en SQL Server para estudiantes y grupos.</p></div></div>
+                    <div class="card"><h3>Periodos</h3>
+                      <form onsubmit="guardarPeriodoSQL(event)"><!-- SGCC | Control #per-id: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input id="per-id" type="hidden">
+                        <div class="form-grid">
+                          <div class="field"><label for="per-name">Nombre</label><!-- SGCC | Control #per-name: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input id="per-name" class="form-control" required maxlength="80" placeholder="2026-2"></div>
+                          <div class="field"><label for="per-start">Inicio</label><!-- SGCC | Control #per-start: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="date" id="per-start" class="form-control" required></div>
+                          <div class="field"><label for="per-end">Fin</label><!-- SGCC | Control #per-end: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="date" id="per-end" class="form-control" required></div>
+                          <div class="field"><label><!-- SGCC | Control #per-current: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="checkbox" id="per-current"> Periodo actual</label></div>
+                        </div><button class="btn btn-primary" type="submit">Guardar periodo</button>
+                        <button class="btn btn-secondary" type="reset" onclick="document.getElementById('per-id').value=''">Nuevo</button>
+                      </form>
+                      <div class="table-wrapper"><table class="data-table"><thead><tr><th>Periodo</th><th>Fechas</th><th>Actual</th><th>Acciones</th></tr></thead><tbody id="dept-periodos-tbody"></tbody></table></div>
+                    </div>
+                    <div class="card"><h3>Turnos</h3>
+                      <form onsubmit="guardarTurnoSQL(event)"><!-- SGCC | Control #tur-id: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input id="tur-id" type="hidden">
+                        <div class="form-grid">
+                          <div class="field"><label for="tur-name">Nombre</label><!-- SGCC | Control #tur-name: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input id="tur-name" class="form-control" required maxlength="40" placeholder="Matutino"></div>
+                          <div class="field"><label for="tur-start">Hora de inicio</label><!-- SGCC | Control #tur-start: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="time" id="tur-start" class="form-control"></div>
+                          <div class="field"><label for="tur-end">Hora de fin</label><!-- SGCC | Control #tur-end: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="time" id="tur-end" class="form-control"></div>
+                        </div><button class="btn btn-primary" type="submit">Guardar turno</button>
+                        <button class="btn btn-secondary" type="reset" onclick="document.getElementById('tur-id').value=''">Nuevo</button>
+                      </form>
+                      <div class="table-wrapper"><table class="data-table"><thead><tr><th>Turno</th><th>Horario</th><th>Acciones</th></tr></thead><tbody id="dept-turnos-tbody"></tbody></table></div>
+                    </div>
+                </section>
+                <!-- SGCC | Control #page-dept-activities: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-dept-activities">
+                    <div class="page-header">
+                        <div>
+                            <h1>Actividades y grupos</h1>
+                            <p>Catálogo oficial de la oferta extraescolar.</p>
+                        </div>
+                        <button onclick="openRegistroActividad()" class="btn btn-primary">+ Nueva actividad</button>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Actividad</th>
+                                        <th>Categoría</th>
+                                        <th>Disciplina</th>
+                                        <th>Profesor</th>
+                                        <th>Grupo</th>
+                                        <th>Lugar</th>
+                                        <th>Cupo</th>
+                                        <th>Cierre</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-activities-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SGCC | Control #page-dept-requests: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-dept-requests">
+                    <div class="page-header">
+                        <div>
+                            <h1>Inscripciones</h1>
+                            <p>Aprueba solicitudes, acepta estudiantes en los selectivos y cambia el estado de cada inscripción.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Estudiante</th>
+                                        <th>Matrícula</th>
+                                        <th>Actividad</th>
+                                        <th>Periodo</th>
+                                        <th>Estado</th>
+                                        <th>Cambiar estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-requests-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SGCC | Control #page-dept-reports: section de acceso; JS asociado: vistas/acceso/js/app.js, vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-dept-reports">
+                    <!-- Reportes en TABLAS (no gráficas), divididos en Actividades culturales
+                         y cívicas y Actividades deportivas. Cada tabla se descarga en Excel o PDF. -->
+                    <div class="page-header">
+                        <div>
+                            <h1>Reportes</h1>
+                            <p>Tablas del periodo por categoría. Descárgalas en Excel o PDF.</p>
+                        </div>
+                        <div class="page-actions">
+                            <button onclick="downloadReport('Excel')" class="btn btn-secondary">Reporte completo en Excel</button>
+                            <button onclick="downloadReport('PDF')" class="btn btn-secondary">Reporte completo en PDF</button>
+                        </div>
+                    </div>
+                    <!-- SGCC | Control #report-cards: div de acceso; JS asociado: vistas/acceso/js/secciones/18-render-report-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="report-cards"></div>
+                </section>
+
+                <!-- SGCC | Control #page-dept-inventory: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-dept-inventory">
+                    <div class="page-header">
+                        <div>
+                            <h1>Inventario</h1>
+                            <p>Material deportivo y artístico del almacén.</p>
+                        </div>
+                        <button onclick="openModal('modal-inventory')" class="btn btn-primary">+ Registrar material</button>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Artículo</th>
+                                        <th>Categoría</th>
+                                        <th>Disciplina</th>
+                                        <th class="text-center">Existencia</th>
+                                        <th class="text-center">En préstamo</th>
+                                        <th class="text-center">Disponible</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h2 class="card-title">Movimientos recientes</h2>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Artículo</th>
+                                        <th>Movimiento</th>
+                                        <th class="text-center">Cantidad</th>
+                                        <th>Nota</th>
+                                        <th>Registró</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-moves-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SGCC | Control #page-dept-events: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-dept-events">
+                    <div class="page-header">
+                        <div>
+                            <h1>Eventos</h1>
+                            <p>El estado de cada evento se calcula solo con sus fechas.</p>
+                        </div>
+                        <button onclick="openModal('modal-event')" class="btn btn-primary">+ Registrar evento</button>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Evento</th>
+                                        <th>Categoría</th>
+                                        <th>Fechas</th>
+                                        <th>Lugar</th>
+                                        <th>Dirigido a</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-events-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ======================= SECRETARIA ======================= -->
+
+                <!-- SGCC | Control #page-sec-certificates: section de acceso; JS asociado: vistas/acceso/js/app.js, vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-sec-certificates">
+                    <div class="page-header">
+                        <div>
+                            <h1>Constancias</h1>
+                            <p>Consulta cuáles ya se generaron e imprímelas una por una o por actividad.</p>
+                        </div>
+                    </div>
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-title">Constancias generadas</div>
+                            <!-- SGCC | Control #sec-kpi-certificates: div de acceso; JS asociado: vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js, vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="kpi-value" id="sec-kpi-certificates">0</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Registros por validar</div>
+                            <!-- SGCC | Control #sec-kpi-pending: div de acceso; JS asociado: vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js, vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="kpi-value" id="sec-kpi-pending">0</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Estudiantes en padrón</div>
+                            <!-- SGCC | Control #sec-kpi-students: div de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="kpi-value" id="sec-kpi-students">0</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="filters">
+                            <!-- SGCC | Control #cert-filter-activity: select de acceso; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="cert-filter-activity" class="form-control" onchange="renderSecretariaCertificatesTable()"></select>
+                            <!-- SGCC | Control #cert-filter-status: select de acceso; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="cert-filter-status" class="form-control" onchange="renderSecretariaCertificatesTable()">
+                                <option value="all">Todas</option>
+                                <option value="pending">Sin generar</option>
+                                <option value="generated">Generadas</option>
+                            </select>
+                            <div class="page-actions">
+                                <button class="btn btn-secondary" onclick="generateSelectedCertificates()">Generar seleccionadas</button>
+                                <button class="btn btn-primary" onclick="printSelectedCertificates()">Imprimir seleccionadas</button>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th><!-- SGCC | Control #cert-check-all: input de acceso; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="checkbox" id="cert-check-all" onchange="toggleAllCertificates(this.checked)" aria-label="Seleccionar todas"></th>
+                                        <th>Estudiante</th>
+                                        <th>Matrícula</th>
+                                        <th>Actividad</th>
+                                        <th>Periodo</th>
+                                        <th>Calificación</th>
+                                        <th>Asistencia</th>
+                                        <th>Constancia</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sec-certificates-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SGCC | Control #page-sec-lists: section de acceso; JS asociado: vistas/acceso/js/app.js, vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-sec-lists">
+                    <div class="page-header">
+                        <div>
+                            <h1>Listas de estudiantes</h1>
+                            <p>Consulta los estudiantes inscritos por grupo e imprime su lista de asistencia.</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-secondary" onclick="downloadGroupList(document.getElementById('sec-list-group').value)">Descargar Excel</button>
+                            <button class="btn btn-primary" onclick="printAttendanceList(document.getElementById('sec-list-group').value)">Imprimir lista</button>
+                        </div>
+                    </div>
+                    <div class="context-bar">
+                        <label for="sec-list-group">Grupo:</label>
+                        <!-- SGCC | Control #sec-list-group: select de acceso; JS asociado: vistas/acceso/js/secciones/17-render-secretaria-lists.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="sec-list-group" class="form-control" onchange="renderSecretariaLists()"></select>
+                    </div>
+                    <div class="card">
+                        <p class="muted" id="sec-list-info" style="margin-bottom: 0.75rem;"></p>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Matrícula</th>
+                                        <th>Estudiante</th>
+                                        <th>Carrera</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sec-list-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SGCC | Control #page-sec-validation: section de acceso; JS asociado: vistas/acceso/js/app.js, vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-sec-validation">
+                    <div class="page-header">
+                        <div>
+                            <h1>Validación de información</h1>
+                            <p>Revisa que cada registro tenga calificación y asistencia antes de validarlo.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Estudiante</th>
+                                        <th>Matrícula</th>
+                                        <th>Actividad / Grupo</th>
+                                        <th>Fecha inscripción</th>
+                                        <th>Calificación</th>
+                                        <th>Asistencia</th>
+                                        <th>Admisión</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sec-validation-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SGCC | Control #page-sec-students: section de acceso; JS asociado: vistas/acceso/js/app.js, vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-sec-students">
+                    <div class="page-header">
+                        <div>
+                            <h1>Padrón de estudiantes</h1>
+                            <p>Carga de datos de los estudiantes.</p>
+                        </div>
+                        <button onclick="openRegistroAlumno()" class="btn btn-primary">+ Registrar estudiante</button>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Matrícula</th>
+                                        <th>Nombre</th>
+                                        <th>Carrera</th>
+                                        <th>Género</th>
+                                        <th>Actividades</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sec-students-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SGCC | Control #page-sec-export: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-sec-export">
+                    <div class="page-header">
+                        <div>
+                            <h1>Exportar a Excel</h1>
+                            <p>Descarga el historial y las constancias para uso administrativo.</p>
+                        </div>
+                    </div>
+                    <div class="cards-grid">
+                        <div class="activity-card">
+                            <div>
+                                <h3 class="activity-title">Historial de actividades</h3>
+                                <p class="activity-meta">Inscripciones con periodo, grupo, asistencia, calificación y estado.</p>
+                            </div>
+                            <button onclick="exportHistoryExcel()" class="btn btn-primary btn-block">Exportar historial</button>
+                        </div>
+                        <div class="activity-card">
+                            <div>
+                                <h3 class="activity-title">Constancias generadas</h3>
+                                <p class="activity-meta">Folio, fecha de emisión y envío a Servicios Escolares.</p>
+                            </div>
+                            <button onclick="exportCertificatesExcel()" class="btn btn-primary btn-block">Exportar constancias</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ======================= ESTUDIANTE ======================= -->
+
+                <!-- SGCC | Control #page-student-offer: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-student-offer">
+                    <div class="welcome-banner">
+                        <div>
+                            <h1 id="student-welcome">Te damos la bienvenida</h1>
+                            <p id="student-subtitle"></p>
+                        </div>
+                        <div class="welcome-stat">
+                            <span>Créditos complementarios</span>
+                            <strong id="student-credits">0 / 2 Liberados</strong>
+                        </div>
+                    </div>
+                    <div class="page-header">
+                        <div>
+                            <h1>Oferta de actividades</h1>
+                            <p>Elige una actividad y el grupo con el día y horario que te acomode.</p>
+                        </div>
+                    </div>
+                    <div class="filters">
+                        <!-- SGCC | Control #student-search: input de acceso; JS asociado: vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="student-search" oninput="filterStudentCards()" placeholder="Buscar por actividad, promotor o lugar" class="form-control">
+                        <!-- SGCC | Control #student-filter-type: select de acceso; JS asociado: vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="student-filter-type" onchange="filterStudentCards()" class="form-control">
+                            <option value="all">Todas las categorías</option>
+                            <option value="Cultural y cívica">Actividades culturales y cívicas</option>
+                            <option value="Deportiva">Actividades deportivas</option>
+                            <option value="Selectivo">Con grupo selectivo</option>
+                        </select>
+                    </div>
+                    <!-- SGCC | Control #student-activities-grid: div de acceso; JS asociado: vistas/acceso/js/secciones/07-render-student-view.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="student-activities-grid" class="cards-grid"></div>
+                </section>
+
+                <!-- SGCC | Control #page-student-events: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-student-events">
+                    <div class="page-header page-hero" data-banner="page-student-events">
+                        <div>
+                            <h1>Eventos</h1>
+                            <p>Eventos futuros, presentes y pasados.</p>
+                        </div>
+                    </div>
+                    <!-- SGCC | Control #student-events-board: div de acceso; JS asociado: vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="student-events-board"></div>
+                </section>
+
+                <!-- SGCC | Control #page-student-history: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-student-history">
+                    <div class="page-header">
+                        <div>
+                            <h1>Mi historial y calificaciones</h1>
+                            <p>Tus inscripciones de todos los periodos.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Actividad</th>
+                                        <th>Periodo</th>
+                                        <th>Horario</th>
+                                        <th>Asistencia</th>
+                                        <th>Calificación final</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="student-history-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SGCC | Control #page-student-certificate: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-student-certificate">
+                    <div class="page-header">
+                        <div>
+                            <h1>Mi constancia</h1>
+                            <p>Imprime o guarda en PDF tu constancia de crédito complementario.</p>
+                        </div>
+                        <!-- SGCC | Control #student-certificate-toolbar: div de acceso; JS asociado: vistas/acceso/js/secciones/07-render-student-view.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="page-actions" id="student-certificate-toolbar"></div>
+                    </div>
+                    <!-- SGCC | Control #student-certificate-container: div de acceso; JS asociado: vistas/acceso/js/secciones/07-render-student-view.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="student-certificate-container"></div>
+                </section>
+
+                <!-- ======================= DOCENTE ======================= -->
+
+                <!-- SGCC | Control #page-teacher-attendance: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-teacher-attendance">
+                    <div class="page-header">
+                        <div>
+                            <h1 id="teacher-session-title">Mis estudiantes</h1>
+                            <p id="teacher-group-info"></p>
+                        </div>
+                        <div class="page-actions">
+                            <button onclick="printAttendanceList(currentTeacherGroupId)" class="btn btn-secondary">Imprimir lista de asistencia</button>
+                            <button onclick="downloadGroupList(currentTeacherGroupId)" class="btn btn-secondary">Descargar Excel</button>
+                            <button onclick="saveAttendanceAndGrades()" class="btn btn-primary" data-capture>Guardar asistencia y calificaciones</button>
+                        </div>
+                    </div>
+                    <!-- SGCC | Control #teacher-capture-status: div de acceso; JS asociado: vistas/acceso/js/secciones/19-render-activity-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="capture-status" id="teacher-capture-status"></div>
+                    <!-- SGCC | Control #teacher-attendance-recorder: div de acceso; JS asociado: vistas/acceso/js/secciones/08-render-teacher-students-table.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="teacher-attendance-recorder"></div>
+                    <div class="card">
+                        <p class="muted" style="margin-bottom: 0.75rem;">El porcentaje de asistencia se calcula automáticamente a partir de los registros guardados. Captura aquí la calificación final de cada estudiante.</p>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Matrícula</th>
+                                        <th>Estudiante</th>
+                                        <th>Carrera</th>
+                                        <th class="text-center">% Asistencia</th>
+                                        <th class="text-center">Calificación final</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teacher-students-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SGCC | Control #page-teacher-rubric: section de acceso; JS asociado: vistas/acceso/js/app.js, vistas/acceso/js/secciones/19-render-activity-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-teacher-rubric">
+                    <div class="page-header">
+                        <div>
+                            <h1>Mi rúbrica</h1>
+                            <p>Define los criterios de evaluación y su ponderación. La suma debe ser exactamente 100%.</p>
+                        </div>
+                        <div class="page-actions">
+                            <button onclick="addRubricCriterion()" class="btn btn-secondary">+ Criterio</button>
+                            <button onclick="resetRubricDraft()" class="btn btn-secondary">Descartar cambios</button>
+                            <button onclick="saveRubric()" class="btn btn-primary">Guardar rúbrica</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <p class="muted" style="margin-bottom:0.75rem;font-size:0.85rem;">
+                            Cada criterio define cómo se evalúa una parte del desempeño.
+                            <strong>Promedio de actividades</strong> calcula el promedio de las actividades evaluables vinculadas.
+                            <strong>% de asistencia</strong> usa el porcentaje registrado en la lista de asistencia.
+                        </p>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Criterio / Descripción</th>
+                                        <th>Tipo de evaluación</th>
+                                        <th class="text-center">Ponderación (%)</th>
+                                        <th class="text-center">Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teacher-rubric-tbody"></tbody>
+                            </table>
+                        </div>
+                        <div class="rubric-total">
+                            <div class="rubric-total-text">
+                                <span id="teacher-rubric-status">Total</span>
+                                <strong id="teacher-rubric-total">0%</strong>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <!-- SGCC | Control #teacher-rubric-bar: div de acceso; JS asociado: vistas/acceso/js/secciones/09-render-teacher-rubric.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="progress-bar-fill" id="teacher-rubric-bar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SGCC | Control #page-teacher-tasks: section de acceso; JS asociado: vistas/acceso/js/app.js, vistas/acceso/js/secciones/19-render-activity-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-teacher-tasks">
+                    <div class="page-header">
+                        <div>
+                            <h1>Actividades evaluables</h1>
+                            <p>Registra cada actividad y captura las calificaciones individuales por estudiante.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h2 class="card-title">Nueva actividad evaluable</h2>
+                        <p class="muted" style="font-size:0.85rem;margin-bottom:0.75rem;">Primero configura tu rúbrica con al menos un criterio de tipo "Promedio de actividades".</p>
+                        <form onsubmit="handleCreateTask(event)" class="inline-form">
+                            <div class="field">
+                                <label for="task-name">Nombre de la actividad</label>
+                                <!-- SGCC | Control #task-name: input de acceso; JS asociado: vistas/acceso/js/secciones/09-render-teacher-rubric.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="task-name" required class="form-control" placeholder="Ej. Prueba de saque">
+                            </div>
+                            <div class="field">
+                                <label for="task-criterion">Criterio de la rúbrica</label>
+                                <!-- SGCC | Control #task-criterion: select de acceso; JS asociado: vistas/acceso/js/secciones/09-render-teacher-rubric.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="task-criterion" class="form-control"></select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Registrar actividad</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <h2 class="card-title">Actividades del grupo</h2>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Actividad</th>
+                                        <th>Criterio</th>
+                                        <th class="text-center">Calificados</th>
+                                        <th class="text-center">Promedio</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teacher-tasks-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- SGCC | Control #teacher-task-grading-panel: div de acceso; JS asociado: vistas/acceso/js/secciones/19-render-activity-log.js, vistas/acceso/js/secciones/10-open-task-grading.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="card hidden" id="teacher-task-grading-panel">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title" id="teacher-task-grading-title">Calificar</h2>
+                                <p class="muted">Escala de 0 a 100. Deja vacío si aún no se evalúa.</p>
+                            </div>
+                            <div class="page-actions">
+                                <button onclick="closeTaskGrading()" class="btn btn-secondary btn-sm">Cerrar</button>
+                                <button onclick="saveTaskGrades()" class="btn btn-primary btn-sm">Guardar calificaciones</button>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Matrícula</th>
+                                        <th>Estudiante</th>
+                                        <th class="text-center">Calificación</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teacher-task-grading-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SGCC | Control #page-teacher-grades: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-teacher-grades">
+                    <div class="page-header">
+                        <div>
+                            <h1>Concentrado de calificaciones</h1>
+                            <p>Calculado automáticamente con las ponderaciones de tu rúbrica. Si algún criterio no tiene datos, la calificación final aparece como Pendiente.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead id="teacher-grades-thead"></thead>
+                                <tbody id="teacher-grades-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SGCC | Control #page-teacher-inventory: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-teacher-inventory">
+                    <div class="page-header">
+                        <div>
+                            <h1 id="teacher-inventory-title">Mi inventario</h1>
+                            <p>Solo el material de la disciplina del grupo seleccionado.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Artículo</th>
+                                        <th class="text-center">Stock</th>
+                                        <th class="text-center">En préstamo</th>
+                                        <th class="text-center">Disponible</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teacher-inventory-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ======================= INVITADO ======================= -->
+
+                <!-- SGCC | Control #page-guest-events: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-guest-events">
+                    <div class="page-header page-hero" data-banner="page-guest-events">
+                        <div>
+                            <h1>Eventos</h1>
+                            <p>Eventos futuros, presentes y pasados abiertos al público.</p>
+                        </div>
+                    </div>
+                    <!-- SGCC | Control #public-events-board: div de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js, vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="public-events-board"></div>
+                </section>
+
+                <!-- SGCC | Control #page-guest-catalog: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-guest-catalog">
+                    <div class="page-header page-hero" data-banner="page-guest-catalog">
+                        <div>
+                            <h1>Catálogo de actividades</h1>
+                            <p>Horarios Agosto-Diciembre 2026 y galería de lo que se ha hecho en eventos.</p>
+                        </div>
+                    </div>
+                    <div class="filters">
+                        <!-- SGCC | Control #catalog-search: input de acceso; JS asociado: vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="catalog-search" oninput="filterCatalogCards()" placeholder="Buscar por actividad, promotor o lugar" class="form-control">
+                        <!-- SGCC | Control #catalog-filter-type: select de acceso; JS asociado: vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="catalog-filter-type" onchange="cambiarCatalogoPublico()" class="form-control" aria-label="Categoría de actividad">
+                            <option value="all">Todas las categorías</option>
+                            <option value="Deportiva">Deportivas</option>
+                            <option value="Cultural">Culturales</option>
+                            <option value="Cívica">Cívicas</option>
+                            <option value="Académica">Académicas</option>
+                        </select>
+                        <select id="catalog-filter-group" onchange="cambiarCatalogoPublico()" class="form-control" aria-label="Tipo de grupo">
+                            <option value="all">Todos los tipos</option>
+                            <option value="Extraescolar">Extraescolares</option>
+                            <option value="Selectivo">Selectivos</option>
+                        </select>
+                    </div>
+                    <!-- SGCC | Control #public-activities-grid: div de acceso; JS asociado: vistas/acceso/js/secciones/13-handle-user-form-submit.js, vistas/acceso/js/secciones/10-open-task-grading.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="public-activities-grid" class="cards-grid"></div>
+                </section>
+
+                <!-- ======================= COMUNES: MI CUENTA ======================= -->
+
+                <!-- Consulta: ver información y estado de la cuenta -->
+                <!-- SGCC | Control #page-account-info: section de acceso; JS asociado: vistas/acceso/js/app.js, vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-account-info">
+                    <div class="page-header">
+                        <div>
+                            <h1>Mis datos</h1>
+                            <p>Información y estado de tu cuenta.</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="navigate('page-account-edit')">Editar mis datos</button>
+                    </div>
+                    <div class="account-grid">
+                        <div class="card">
+                            <h2 class="card-title">Información de la cuenta</h2>
+                            <dl class="info-list" id="account-info-list"></dl>
+                        </div>
+                        <div class="card">
+                            <h2 class="card-title">Lo que puedes hacer</h2>
+                            <ul class="permission-list" id="account-permissions-list"></ul>
+                            <button class="btn btn-secondary btn-sm btn-block" style="margin-top: 1rem;" onclick="navigate('page-permissions')">Ver roles y permisos</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Modificación: actualizar datos y contraseña -->
+                <!-- SGCC | Control #page-account-edit: section de acceso; JS asociado: vistas/acceso/js/app.js, vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-account-edit">
+                    <div class="page-header">
+                        <div>
+                            <h1>Editar mis datos</h1>
+                            <p>Actualiza tu información. Para cambiar la contraseña escribe la actual.</p>
+                        </div>
+                    </div>
+                    <!-- SGCC | Control #account-edit-form: form de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form class="card form-narrow" id="account-edit-form" onsubmit="handleAccountEdit(event)" novalidate>
+                        <h2 class="form-section-title">Datos personales</h2>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="acc-name">Nombre completo</label>
+                                <!-- SGCC | Control #acc-name: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="acc-name" class="form-control">
+                                <small class="field-error" id="acc-name-error"></small>
+                            </div>
+                            <div class="field">
+                                <label for="acc-email">Correo electrónico</label>
+                                <!-- SGCC | Control #acc-email: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="email" id="acc-email" class="form-control">
+                                <small class="field-error" id="acc-email-error"></small>
+                            </div>
+                            <!-- SGCC | Control #acc-career-field: div de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="field" id="acc-career-field">
+                                <label for="acc-career">Carrera</label>
+                                <!-- SGCC | Control #acc-career: select de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="acc-career" class="form-control career-select"></select>
+                                <small class="field-error" id="acc-career-error"></small>
+                            </div>
+                            <div class="field">
+                                <label for="acc-username">Usuario</label>
+                                <!-- SGCC | Control #acc-username: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="acc-username" class="form-control" disabled>
+                                <small class="field-hint">El usuario no se puede cambiar.</small>
+                            </div>
+                        </div>
+
+                        <h2 class="form-section-title">Cambiar contraseña (opcional)</h2>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="acc-current-password">Contraseña actual</label>
+                                <!-- SGCC | Control #acc-current-password: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="password" id="acc-current-password" class="form-control" autocomplete="current-password">
+                                <small class="field-error" id="acc-current-password-error"></small>
+                            </div>
+                            <div></div>
+                            <div class="field">
+                                <label for="acc-new-password">Nueva contraseña</label>
+                                <!-- SGCC | Control #acc-new-password: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="password" id="acc-new-password" class="form-control" autocomplete="new-password" oninput="updatePasswordMeter('acc-new-password', 'acc-password-rules')">
+                                <small class="field-error" id="acc-new-password-error"></small>
+                                <ul class="password-rules" id="acc-password-rules">
+                                    <li data-rule="length">Mínimo 8 caracteres</li>
+                                    <li data-rule="upper">Una letra mayúscula</li>
+                                    <li data-rule="lower">Una letra minúscula</li>
+                                    <li data-rule="number">Un número</li>
+                                </ul>
+                            </div>
+                            <div class="field">
+                                <label for="acc-new-password2">Confirmar nueva contraseña</label>
+                                <!-- SGCC | Control #acc-new-password2: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="password" id="acc-new-password2" class="form-control" autocomplete="new-password">
+                                <small class="field-error" id="acc-new-password2-error"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="navigate('page-account-info')">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Cancelación: dar de baja la propia cuenta -->
+                <!-- SGCC | Control #page-account-cancel: section de acceso; JS asociado: vistas/acceso/js/app.js, vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-account-cancel">
+                    <div class="page-header">
+                        <div>
+                            <h1>Cancelar mi cuenta</h1>
+                            <p>Esta acción desactiva tu acceso al sistema.</p>
+                        </div>
+                    </div>
+                    <!-- SGCC | Control #account-cancel-form: form de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form class="card form-narrow" id="account-cancel-form" onsubmit="handleAccountCancel(event)" novalidate>
+                        <div class="alert alert-warning">
+                            <strong>Antes de continuar:</strong>
+                            <ul id="account-cancel-consequences"></ul>
+                        </div>
+                        <div class="field">
+                            <label for="cancel-reason">Motivo (opcional)</label>
+                            <!-- SGCC | Control #cancel-reason: select de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="cancel-reason" class="form-control">
+                                <option value="">Prefiero no decirlo</option>
+                                <option>Ya terminé mis créditos complementarios</option>
+                                <option>Ya no estudio en la institución</option>
+                                <option>Tengo otra cuenta</option>
+                                <option>Otro</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="cancel-password">Escribe tu contraseña para confirmar</label>
+                            <!-- SGCC | Control #cancel-password: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="password" id="cancel-password" class="form-control" autocomplete="current-password">
+                            <small class="field-error" id="cancel-password-error"></small>
+                        </div>
+                        <label class="checkbox">
+                            <!-- SGCC | Control #cancel-confirm: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="checkbox" id="cancel-confirm">
+                            <span>Entiendo que perderé el acceso y que solo el administrador puede reactivar mi cuenta.</span>
+                        </label>
+                        <small class="field-error" id="cancel-confirm-error"></small>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="navigate('page-account-info')">Volver</button>
+                            <button type="submit" class="btn btn-danger">Cancelar mi cuenta</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- ======================= ESTUDIANTE E INVITADO: CÓMO LLEGAR ======================= -->
+                <!-- Mapas configurados en js/config.js (MAP_CONFIG): pestañas Plantel / Unidad Deportiva -->
+                <!-- SGCC | Control #page-map: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-map">
+                    <div class="page-header page-hero" data-banner="page-map">
+                        <div>
+                            <h1>Cómo llegar</h1>
+                            <p>Ubica el Instituto y los lugares donde se realizan las actividades.</p>
+                        </div>
+                    </div>
+                    <div class="map-layout">
+                        <div class="card map-card">
+                            <!-- SGCC | Control #map-tabs: div de acceso; JS asociado: vistas/acceso/js/secciones/14-open-gallery.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="map-tabs" id="map-tabs" role="tablist" aria-label="Elegir mapa"></div>
+                            <!-- SGCC | Control #map-frame: div de acceso; JS asociado: vistas/acceso/js/secciones/14-open-gallery.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="map-frame" id="map-frame"></div>
+                        </div>
+                        <aside class="map-side">
+                            <div class="card">
+                                <h2 class="card-title" id="map-institution">Instituto</h2>
+                                <p class="muted" id="map-address"></p>
+                                <a class="btn btn-primary btn-block hidden" id="map-directions" target="_blank" rel="noopener" style="margin-top: 1rem;">Abrir ruta en Google Maps</a>
+                            </div>
+                            <div class="card">
+                                <h2 class="card-title" id="map-places-title">Actividades</h2>
+                                <ol class="place-list" id="map-places"></ol>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- ======================= BITÁCORA (Jefe y Administrador) ======================= -->
+                <!-- SGCC | Control #page-log: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-log">
+                    <div class="page-header">
+                        <div>
+                            <h1>Bitácora</h1>
+                            <p>Quién hizo qué y cuándo dentro del sistema.</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="exportActivityLog()">Exportar a Excel</button>
+                    </div>
+                    <div class="card">
+                        <div class="filters">
+                            <!-- SGCC | Control #log-search: input de acceso; JS asociado: vistas/acceso/js/secciones/19-render-activity-log.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="log-search" class="form-control" placeholder="Buscar por usuario, acción o detalle" oninput="renderActivityLog()">
+                            <!-- SGCC | Control #log-role-filter: select de acceso; JS asociado: vistas/acceso/js/secciones/19-render-activity-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="log-role-filter" class="form-control" onchange="renderActivityLog()"></select>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Usuario</th>
+                                        <th>Rol</th>
+                                        <th>Acción</th>
+                                        <th>Detalle</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="log-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ======================= RESPALDO Y ESTADO (Administrador) ======================= -->
+                <!-- SGCC | Control #page-backup: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-backup">
+                    <div class="page-header">
+                        <div>
+                            <h1>Respaldo y estado del sistema</h1>
+                            <p>Mantenimiento: revisa cuántos registros hay y descarga un respaldo de la información.</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="downloadBackup()">Descargar respaldo</button>
+                    </div>
+                    <div class="account-grid">
+                        <div class="card">
+                            <h2 class="card-title">Registros por tabla</h2>
+                            <div class="table-wrapper">
+                                <table class="data-table">
+                                    <thead><tr><th>Tabla</th><th class="text-center">Registros</th></tr></thead>
+                                    <tbody id="backup-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h2 class="card-title">Último respaldo</h2>
+                            <p id="backup-last" class="muted"></p>
+                            <div class="alert alert-warning" style="margin-top: 1rem;">El respaldo no incluye contraseñas. Con la base de datos real, los respaldos automáticos se programan en el servidor.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ======================= COMÚN: ROLES Y PERMISOS ======================= -->
+                <!-- SGCC | Control #page-permissions: section de acceso; JS asociado: vistas/acceso/js/app.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<section class="page hidden" id="page-permissions">
+                    <div class="page-header">
+                        <div>
+                            <h1>Roles y permisos</h1>
+                            <p>Qué puede hacer cada tipo de usuario. Tu rol aparece resaltado.</p>
+                        </div>
+                    </div>
+                    <!-- SGCC | Control #permissions-matrix: div de acceso; JS asociado: vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="permissions-matrix"></div>
+                </section>
+
+                <!-- Contacto y redes: visible en todas las secciones -->
+                <footer class="site-footer" id="app-footer"></footer>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       MODALES
+       ========================================================================== -->
+
+    <!-- Recuperar contraseña -->
+    <!-- SGCC | Control #modal-forgot: div de acceso; JS asociado: vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-forgot" class="modal-overlay hidden">
+        <div class="modal-body">
+            <div class="modal-header">
+                <h3 class="modal-title">Recuperar contraseña</h3>
+                <button onclick="closeModal('modal-forgot')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <!-- SGCC | Control #forgot-form: form de acceso; JS asociado: vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form id="forgot-form" onsubmit="handleForgotPassword(event)" novalidate>
+                <p class="muted" style="margin-bottom: 1rem;">Escribe tu usuario o correo. La recuperación utiliza exclusivamente el correo previamente verificado en Mi cuenta. El código de 6 dígitos vence en 10 minutos. Si aún no verificaste tu correo, solicita ayuda a Administración.</p>
+                <div class="field">
+                    <label for="forgot-user">Usuario o correo</label>
+                    <!-- SGCC | Control #forgot-user: input de acceso; JS asociado: vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="forgot-user" class="form-control">
+                    <small class="field-error" id="forgot-user-error"></small>
+                </div>
+                <details id="forgot-codigo-seccion" style="margin:12px 0"><summary>Ya recibí mi código de 6 dígitos</summary>
+                  <p class="muted">Escribe el mismo usuario/correo de arriba, el código y tu nueva contraseña.</p>
+                  <div class="field"><label for="forgot-code">Código de recuperación</label><!-- SGCC | Control #forgot-code: input de acceso; JS asociado: vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input id="forgot-code" class="form-control" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></div>
+                  <div class="field"><label for="forgot-new-password">Contraseña nueva (mínimo 10, letras y números)</label><!-- SGCC | Control #forgot-new-password: input de acceso; JS asociado: vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input id="forgot-new-password" class="form-control" type="password" autocomplete="new-password" minlength="10" maxlength="128"><label for="forgot-confirm-password">Confirmar contraseña nueva</label><!-- SGCC | Control #forgot-confirm-password: input de acceso; JS asociado: vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input id="forgot-confirm-password" class="form-control" type="password" autocomplete="new-password" minlength="10" maxlength="128"></div>
+                  <button class="btn btn-secondary" type="button" onclick="handleForgotCode(event)">Restablecer con código</button>
+                </details>
+                <!-- SGCC | Control #forgot-result: div de acceso; JS asociado: vistas/acceso/js/secciones/11-cargar-opciones-publicas.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="forgot-result" class="alert alert-success hidden"></div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-forgot')">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Enviar código</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Galería de eventos de una actividad -->
+    <!-- SGCC | Control #modal-gallery: div de acceso; JS asociado: vistas/acceso/js/secciones/14-open-gallery.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-gallery" class="modal-overlay hidden">
+        <div class="modal-body modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title" id="gallery-title">Galería</h3>
+                <button onclick="closeModal('modal-gallery')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <!-- SGCC | Control #gallery-grid: div de acceso; JS asociado: vistas/acceso/js/secciones/14-open-gallery.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="gallery-grid" id="gallery-grid"></div>
+            <p class="muted" id="gallery-note" style="margin-top: 0.75rem;"></p>
+            <div class="form-actions">
+                <a class="btn btn-secondary hidden" id="gallery-album" target="_blank" rel="noopener">Ver álbum completo</a>
+                <button type="button" class="btn btn-primary" onclick="closeModal('modal-gallery')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Departamento: logo oficial y galería de una actividad -->
+    <!-- SGCC | Control #modal-media: div de acceso; JS asociado: vistas/acceso/js/secciones/14-open-gallery.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-media" class="modal-overlay hidden">
+        <div class="modal-body">
+            <div class="modal-header">
+                <h3 class="modal-title" id="media-title">Logo y galería</h3>
+                <button onclick="closeModal('modal-media')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <!-- SGCC | Control #media-form: form de acceso; JS asociado: vistas/acceso/js/secciones/14-open-gallery.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form id="media-form" onsubmit="handleMediaSubmit(event)" novalidate>
+                <h2 class="form-section-title">Logo oficial de la actividad</h2>
+                <div class="media-logo-row">
+                    <!-- SGCC | Control #media-logo-preview: div de acceso; JS asociado: vistas/acceso/js/secciones/14-open-gallery.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="media-logo-preview"></div>
+                    <div class="field" style="flex: 1;">
+                        <label for="media-logo">Imagen del logo (PNG, JPG o SVG)</label>
+                        <!-- SGCC | Control #media-logo: input de acceso; JS asociado: vistas/acceso/js/secciones/14-open-gallery.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="file" id="media-logo" accept="image/*" class="form-control file-control" onchange="previewMediaLogo(this)">
+                        <button type="button" class="link link-button" onclick="removeMediaLogo()">Quitar logo</button>
+                    </div>
+                </div>
+
+                <h2 class="form-section-title">Imagen representativa</h2>
+                <div class="field">
+                    <label for="media-cover">Imagen que aparece arriba de la tarjeta</label>
+                    <!-- SGCC | Control #media-cover: input de acceso; JS asociado: vistas/acceso/js/secciones/14-open-gallery.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="file" id="media-cover" accept="image/*" class="form-control file-control">
+                    <small class="field-hint">Recomendado: horizontal, por ejemplo 1200 × 600 px.</small>
+                </div>
+
+                <h2 class="form-section-title">Galería de eventos</h2>
+                <div class="field">
+                    <label for="media-photos">Agregar fotos</label>
+                    <!-- SGCC | Control #media-photos: input de acceso; JS asociado: vistas/acceso/js/secciones/14-open-gallery.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="file" id="media-photos" accept="image/*" multiple class="form-control file-control">
+                    <small class="field-hint" id="media-photo-count"></small>
+                    <!-- SGCC | Control #media-clear-photos: button de acceso; JS asociado: vistas/acceso/js/secciones/14-open-gallery.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button type="button" class="link link-button hidden" id="media-clear-photos" onclick="clearMediaPhotos()">Quitar todas las fotos</button>
+                </div>
+                <div class="field">
+                    <label for="media-album">Enlace a un álbum (opcional)</label>
+                    <!-- SGCC | Control #media-album: input de acceso; JS asociado: vistas/acceso/js/secciones/14-open-gallery.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="url" id="media-album" class="form-control" placeholder="https://www.facebook.com/...">
+                    <small class="field-error" id="media-album-error"></small>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-media')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Administrador: registrar / modificar usuario -->
+    <!-- SGCC | Control #modal-user: div de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-user" class="modal-overlay hidden">
+        <div class="modal-body">
+            <div class="modal-header">
+                <h3 class="modal-title" id="user-form-title">Nuevo usuario</h3>
+                <button onclick="closeModal('modal-user')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <!-- SGCC | Control #user-form: form de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form id="user-form" onsubmit="handleUserFormSubmit(event)" novalidate>
+                <div class="field">
+                    <label for="user-role">Rol</label>
+                    <!-- SGCC | Control #user-role: select de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="user-role" class="form-control" onchange="toggleUserRoleFields()"></select>
+                    <small class="field-error" id="user-role-error"></small>
+                </div>
+                <div class="field">
+                    <label for="user-name">Nombre completo</label>
+                    <!-- SGCC | Control #user-name: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="user-name" class="form-control">
+                    <small class="field-error" id="user-name-error"></small>
+                </div>
+                <div class="field">
+                    <label for="user-email">Correo electrónico</label>
+                    <!-- SGCC | Control #user-email: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="email" id="user-email" class="form-control">
+                    <small class="field-error" id="user-email-error"></small>
+                </div>
+                <!-- SGCC | Control #user-student-fields: div de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="form-grid" id="user-student-fields">
+                    <div class="field">
+                        <label for="user-nc">Matrícula</label>
+                        <!-- SGCC | Control #user-nc: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="user-nc" class="form-control" maxlength="8" inputmode="numeric">
+                        <small class="field-error" id="user-nc-error"></small>
+                    </div>
+                    <div class="field">
+                        <label for="user-gender">Género</label>
+                        <!-- SGCC | Control #user-gender: select de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- V20.28: NO fijar M/F. Opciones de SQL Server desde cargarOpcionesPublicas(). -->
+<select id="user-gender" class="form-control" aria-describedby="user-gender-ayuda">
+                            <option value="">— Prefiero no responder —</option>
+                        </select><small id="user-gender-ayuda">Opcional; el catálogo puede ampliarse por Jefatura.</small>
+                    </div>
+                    <div class="field field-full">
+                        <label for="user-career">Carrera</label>
+                        <!-- SGCC | Control #user-career: select de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="user-career" class="form-control career-select"></select>
+                        <small class="field-error" id="user-career-error"></small>
+                    </div>
+                </div>
+                <!-- SGCC | Control #user-teacher-field: div de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="field" id="user-teacher-field">
+                    <label for="user-teacher">Nombre como aparece en las actividades</label>
+                    <!-- SGCC | Control #user-teacher: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="user-teacher" class="form-control" list="teacher-options" placeholder="Prof. Ramírez">
+                    <datalist id="teacher-options"></datalist>
+                    <small class="field-hint">Con este nombre se le asignan sus grupos.</small>
+                    <small class="field-error" id="user-teacher-error"></small>
+                </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="user-username">Usuario</label>
+                        <!-- SGCC | Control #user-username: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="user-username" class="form-control">
+                        <small class="field-error" id="user-username-error"></small>
+                    </div>
+                    <div class="field">
+                        <label for="user-password">Contraseña</label>
+                        <!-- SGCC | Control #user-password: input de acceso; JS asociado: vistas/acceso/js/secciones/12-render-account-info.js, vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="password" id="user-password" class="form-control" autocomplete="new-password">
+                        <small class="field-hint" id="user-password-hint">Mínimo 8 caracteres, mayúscula, minúscula y número.</small>
+                        <small class="field-error" id="user-password-error"></small>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-user')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Administrador: consultar detalle de un usuario -->
+    <!-- SGCC | Control #modal-user-detail: div de acceso; JS asociado: vistas/acceso/js/secciones/13-handle-user-form-submit.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-user-detail" class="modal-overlay hidden">
+        <div class="modal-body">
+            <div class="modal-header">
+                <h3 class="modal-title">Detalle del usuario</h3>
+                <button onclick="closeModal('modal-user-detail')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <dl class="info-list" id="user-detail-list"></dl>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-user-detail')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Departamento: registrar actividad -->
+    <!-- SGCC | Control #modal-activity: div de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js, vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-activity" class="modal-overlay hidden">
+        <div class="modal-body">
+            <div class="modal-header">
+                <h3 id="modal-activity-title" class="modal-title">Nueva actividad</h3>
+                <button onclick="closeModal('modal-activity')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <!-- SGCC | Control #form-new-activity: form de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form id="form-new-activity" onsubmit="handleCreateActivity(event)">
+                <div class="field">
+                    <label for="act-name">Nombre de la actividad</label>
+                    <!-- SGCC | Control #act-name: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="act-name" required class="form-control" placeholder="Ej. Natación Varonil" maxlength="120">
+                </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="act-category">Categoría</label>
+                        <!-- Opciones reales: GET /api/jefe/datos/categorias -> dbo.categoria_actividad. -->
+                        <!-- SGCC | Control #act-category: select de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="act-category" class="form-control" required>
+                            <option value="">— Seleccionar categoría del catálogo —</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="act-type">Tipo de grupo</label>
+                        <!-- Selectivo: la inscripción requiere admisión del Departamento -->
+                        <!-- SGCC | Control #act-type: select de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="act-type" class="form-control">
+                            <option value="Extraescolar">Extraescolar</option>
+                            <option value="Selectivo">Selectivo (requiere admisión)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="act-discipline">Disciplina</label>
+                        <!-- SGCC | Control #act-discipline: select de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="act-discipline" required class="form-control">
+                            <option value="">— Seleccionar disciplina del catálogo —</option>
+                        </select>
+                        <small class="muted">Las opciones disponibles proceden de los catálogos de SQL Server.</small>
+                    </div>
+                    <div class="field">
+                        <label for="act-teacher">Profesor responsable</label>
+                        <!-- SGCC | Control #act-teacher: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="act-teacher" list="teacher-options" required class="form-control" placeholder="Prof. Ramírez" maxlength="150">
+                    </div>
+                    <div class="field">
+                        <label for="act-group">Grupo</label>
+                        <!-- SGCC | Control #act-group: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="act-group" required class="form-control"><option value="AUTO">Automático · A1</option><option value="A1">A1</option><option value="B1">B1</option><option value="C1">C1</option><option value="D1">D1</option><option value="E1">E1</option><option value="F1">F1</option><option value="A2">A2</option><option value="B2">B2</option><option value="C2">C2</option><option value="D2">D2</option><option value="E2">E2</option><option value="F2">F2</option></select>
+                    </div>
+                    <div class="field"><label for="act-periodo">Periodo</label><!-- SGCC | Control #act-periodo: select de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="act-periodo" class="form-control" required><option value="">Seleccionar periodo</option></select></div>
+                    <div class="field"><label for="act-turno">Turno</label><!-- SGCC | Control #act-turno: select de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="act-turno" class="form-control"><option value="">Sin turno asignado</option></select></div>
+                    <div class="field">
+                        <label for="act-capacity">Cupo máximo</label>
+                        <!-- SGCC | Control #act-capacity: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="number" id="act-capacity" min="1" max="5000" step="1" required class="form-control" placeholder="30">
+                    </div>
+                    <div class="field">
+                        <label for="act-close-date">Cierre de inscripciones</label>
+                        <!-- SGCC | Control #act-close-date: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="date" id="act-close-date" required class="form-control">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="act-schedule">Horario</label>
+                    <!-- SGCC | Control #act-schedule: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="act-schedule" required class="form-control" placeholder="Lun-Mié 14:00-16:00h" maxlength="150">
+                </div>
+                <div class="field">
+                    <label for="act-location">Lugar</label>
+                    <!-- SGCC | Control #act-location: input de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="act-location" required class="form-control" placeholder="Salón de Danza" maxlength="100">
+                </div>
+                <div class="field">
+                    <label for="act-map-point">Ubicación en el mapa</label>
+                    <!-- SGCC | Control #act-map-point: select de acceso; JS asociado: vistas/acceso/js/secciones/20-view-certificate.js, vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="act-map-point" class="form-control"></select>
+                    <small class="muted">Plantel o Unidad Deportiva. Con esto se traza la ruta en "Cómo llegar".</small>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="closeModal('modal-activity')" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar actividad</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Departamento: registrar material -->
+    <!-- SGCC | Control #modal-inventory: div de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-inventory" class="modal-overlay hidden">
+        <div class="modal-body">
+            <div class="modal-header">
+                <h3 class="modal-title">Registrar material</h3>
+                <button onclick="closeModal('modal-inventory')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <form onsubmit="handleCreateInventory(event)">
+                <div class="field">
+                    <label for="inv-name">Nombre del artículo</label>
+                    <!-- SGCC | Control #inv-name: input de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="inv-name" required class="form-control" placeholder="Ej. Balón de voleibol">
+                </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="inv-category">Categoría</label>
+                        <!-- SGCC | Control #inv-category: select de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="inv-category" class="form-control">
+                            <option value="Deportes">Deportes</option>
+                            <option value="Cultura">Cultura</option>
+                            <option value="Eventos">Eventos</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="inv-discipline">Disciplina</label>
+                        <!-- SGCC | Control #inv-discipline: select de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js, vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="inv-discipline" class="form-control"></select>
+                    </div>
+                    <div class="field">
+                        <label for="inv-qty">Cantidad</label>
+                        <!-- SGCC | Control #inv-qty: input de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="number" id="inv-qty" min="1" step="1" required class="form-control" placeholder="10">
+                    </div>
+                    <div class="field">
+                        <label for="inv-status">Estado físico</label>
+                        <!-- SGCC | Control #inv-status: select de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="inv-status" class="form-control">
+                            <!-- Mismos valores que la tabla estado_articulo de la BD -->
+                            <option value="Bueno">Bueno</option>
+                            <option value="Regular">Regular</option>
+                            <option value="Malo">Malo</option>
+                            <option value="Requiere reemplazo">Requiere reemplazo</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="closeModal('modal-inventory')" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar material</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Departamento: registrar evento -->
+    <!-- SGCC | Control #modal-event: div de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-event" class="modal-overlay hidden">
+        <div class="modal-body">
+            <div class="modal-header">
+                <h3 class="modal-title">Registrar evento</h3>
+                <button onclick="closeModal('modal-event')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <form onsubmit="handleCreateEvent(event)">
+                <div class="field">
+                    <label for="evt-title">Nombre del evento</label>
+                    <!-- SGCC | Control #evt-title: input de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="evt-title" required class="form-control">
+                </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="evt-category">Categoría</label>
+                        <!-- SGCC | Control #evt-category: select de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="evt-category" class="form-control">
+                            <option value="Deportivo">Deportivo</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="Cívico">Cívico</option>
+                            <option value="Académico">Académico</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="evt-audience">Dirigido a</label>
+                        <!-- SGCC | Control #evt-audience: select de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="evt-audience" class="form-control">
+                            <option value="Público">Público en general</option>
+                            <option value="Estudiantes">Solo estudiantes</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="evt-start">Fecha de inicio</label>
+                        <!-- SGCC | Control #evt-start: input de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="date" id="evt-start" required class="form-control">
+                    </div>
+                    <div class="field">
+                        <label for="evt-end">Fecha de término</label>
+                        <!-- SGCC | Control #evt-end: input de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="date" id="evt-end" required class="form-control">
+                    </div>
+                    <div class="field">
+                        <label for="evt-time">Horario</label>
+                        <!-- SGCC | Control #evt-time: input de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="evt-time" required class="form-control" placeholder="10:00-14:00h">
+                    </div>
+                    <div class="field">
+                        <label for="evt-location">Lugar</label>
+                        <!-- SGCC | Control #evt-location: input de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="evt-location" required class="form-control" placeholder="Gimnasio">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="evt-description">Descripción</label>
+                    <!-- SGCC | Control #evt-description: textarea de acceso; JS asociado: vistas/acceso/js/secciones/05-render-admin-requests-tables.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<textarea id="evt-description" rows="3" required class="form-control"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="closeModal('modal-event')" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar evento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Secretaria: registrar estudiante en el padrón -->
+    <!-- SGCC | Control #modal-student: div de acceso; JS asociado: vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js, vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-student" class="modal-overlay hidden">
+        <div class="modal-body">
+            <div class="modal-header">
+                <h3 id="modal-student-title" class="modal-title">Registrar estudiante en el padrón</h3>
+                <button onclick="closeModal('modal-student')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <!-- SGCC | Control #form-student: form de acceso; JS asociado: vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form id="form-student" onsubmit="handleCreateStudent(event)">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="stu-nc">Matrícula</label>
+                        <!-- SGCC | Control #stu-nc: input de acceso; JS asociado: vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js, vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="stu-nc" required pattern="[0-9]{8}" maxlength="8" autocomplete="off" inputmode="numeric" title="8 dígitos" class="form-control">
+                    </div>
+                    <div class="field">
+                        <label for="stu-name">Nombre(s)</label>
+                        <!-- SGCC | Control #stu-name: input de acceso; JS asociado: vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js, vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="stu-name" required maxlength="100" class="form-control">
+                    </div>
+                    <div class="field"><label for="stu-paterno">Primer apellido (si corresponde)</label><!-- SGCC | Control #stu-paterno: input de acceso; JS asociado: vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js, vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="stu-paterno" class="form-control" maxlength="80"></div>
+                    <div class="field"><label for="stu-materno">Segundo apellido (opcional)</label><!-- SGCC | Control #stu-materno: input de acceso; JS asociado: vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js, vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="stu-materno" class="form-control" maxlength="80"></div>
+                    <div class="field">
+                        <label for="stu-career">Carrera</label>
+                        <!-- SGCC | Control #stu-career: select de acceso; JS asociado: vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js, vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="stu-career" class="form-control career-select" required><option value="">— Seleccionar carrera del catálogo —</option></select>
+                    </div>
+                    <div class="field">
+                        <label for="stu-gender">Género</label>
+                        <!-- Las opciones reales se cargan desde dbo.genero_catalogo en app.js. -->
+                        <!-- SGCC | Control #stu-gender: select de acceso; JS asociado: vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js, vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="stu-gender" class="form-control" aria-describedby="stu-gender-ayuda">
+                            <option value="">— Prefiero no responder —</option>
+                        </select><small id="stu-gender-ayuda">Opcional. Sin respuesta se guarda como dato no proporcionado.</small>
+                    </div>
+                    <div class="field"><label for="stu-turno">Turno</label><!-- SGCC | Control #stu-turno: select de acceso; JS asociado: vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js, vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="stu-turno" class="form-control"><option value="">Sin turno asignado</option></select></div>
+                    <div class="field"><label for="stu-periodo">Periodo de ingreso</label><!-- SGCC | Control #stu-periodo: select de acceso; JS asociado: vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js, vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="stu-periodo" class="form-control"><option value="">Sin periodo</option></select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" onclick="closeModal('modal-student')" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar estudiante</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Secretaria: vista de constancia -->
+    <!-- SGCC | Control #modal-certificate: div de acceso; JS asociado: vistas/acceso/js/secciones/20-view-certificate.js, vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-certificate" class="modal-overlay hidden">
+        <div class="modal-body modal-lg">
+            <div class="modal-header">
+                <h3 class="modal-title">Constancia de crédito complementario</h3>
+                <button onclick="closeModal('modal-certificate')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <!-- SGCC | Control #sec-certificate-container: div de acceso; JS asociado: vistas/acceso/js/secciones/20-view-certificate.js, vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="sec-certificate-container"></div>
+            <div class="form-actions">
+                <button type="button" onclick="closeModal('modal-certificate')" class="btn btn-secondary">Cerrar</button>
+                <button type="button" onclick="printViewedCertificate()" class="btn btn-primary">Imprimir constancia</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estudiante: pantalla de confirmación de inscripción -->
+    <!-- SGCC | Control #modal-enroll: div de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-enroll" class="modal-overlay hidden">
+        <div class="modal-body">
+            <div class="modal-header">
+                <h3 class="modal-title">Confirma tu inscripción</h3>
+                <button onclick="closeModal('modal-enroll')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <!-- SGCC | Control #enroll-summary: div de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="enroll-summary"></div>
+            <label class="checkbox" style="margin-top: 1rem;">
+                <!-- SGCC | Control #enroll-email: input de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="checkbox" id="enroll-email" checked>
+                <span id="enroll-email-label">Enviarme la confirmación a mi correo</span>
+            </label>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-enroll')">Cancelar</button>
+                <button type="button" class="btn btn-primary" onclick="confirmEnrollment()">Confirmar inscripción</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estudiante: inscripción completada -->
+    <!-- SGCC | Control #modal-enroll-done: div de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-enroll-done" class="modal-overlay hidden">
+        <div class="modal-body">
+            <!-- SGCC | Control #enroll-done-content: div de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="enroll-done-content"></div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="printEnrollmentReceipt()">Imprimir comprobante</button>
+                <button type="button" class="btn btn-primary" onclick="closeModal('modal-enroll-done')">Listo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Baja de una inscripción (con causa de abandono) -->
+    <!-- SGCC | Control #modal-drop: div de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-drop" class="modal-overlay hidden">
+        <div class="modal-body">
+            <div class="modal-header">
+                <h3 class="modal-title">Registrar baja</h3>
+                <button onclick="closeModal('modal-drop')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <!-- SGCC | Control #drop-form: form de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form id="drop-form" onsubmit="handleDropSubmit(event)" novalidate>
+                <p class="muted" id="drop-summary" style="margin-bottom: 1rem;"></p>
+                <div class="field">
+                    <label for="drop-reason">Causa de la baja</label>
+                    <!-- SGCC | Control #drop-reason: select de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="drop-reason" class="form-control"></select>
+                    <small class="field-error" id="drop-reason-error"></small>
+                </div>
+                <div class="field">
+                    <label for="drop-note">Comentario (opcional)</label>
+                    <!-- SGCC | Control #drop-note: textarea de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<textarea id="drop-note" rows="2" class="form-control" maxlength="200"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-drop')">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Confirmar baja</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cambio de grupo (turno) -->
+    <!-- SGCC | Control #modal-change-group: div de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-change-group" class="modal-overlay hidden">
+        <div class="modal-body">
+            <div class="modal-header">
+                <h3 class="modal-title">Cambiar de grupo</h3>
+                <button onclick="closeModal('modal-change-group')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <!-- SGCC | Control #change-group-form: form de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form id="change-group-form" onsubmit="handleChangeGroupSubmit(event)" novalidate>
+                <p class="muted" id="change-group-summary" style="margin-bottom: 1rem;"></p>
+                <!-- SGCC | Control #change-group-options: div de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="option-list" id="change-group-options"></div>
+                <small class="field-error" id="change-group-error"></small>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-change-group')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Cambiar de grupo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Inventario: registrar movimiento -->
+    <!-- SGCC | Control #modal-movement: div de acceso; JS asociado: vistas/acceso/js/secciones/17-render-secretaria-lists.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="modal-movement" class="modal-overlay hidden">
+        <div class="modal-body">
+            <div class="modal-header">
+                <h3 class="modal-title" id="movement-title">Registrar movimiento</h3>
+                <button onclick="closeModal('modal-movement')" class="modal-close" aria-label="Cerrar">✕</button>
+            </div>
+            <!-- SGCC | Control #movement-form: form de acceso; JS asociado: vistas/acceso/js/secciones/17-render-secretaria-lists.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form id="movement-form" onsubmit="handleMovementSubmit(event)" novalidate>
+                <p class="muted" id="movement-stock" style="margin-bottom: 1rem;"></p>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="movement-type">Movimiento</label>
+                        <!-- SGCC | Control #movement-type: select de acceso; JS asociado: vistas/acceso/js/secciones/17-render-secretaria-lists.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<select id="movement-type" class="form-control"></select>
+                    </div>
+                    <div class="field">
+                        <label for="movement-qty">Cantidad</label>
+                        <!-- SGCC | Control #movement-qty: input de acceso; JS asociado: vistas/acceso/js/secciones/17-render-secretaria-lists.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="number" id="movement-qty" min="1" step="1" value="1" class="form-control">
+                        <small class="field-error" id="movement-qty-error"></small>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="movement-note">Nota (opcional)</label>
+                    <!-- SGCC | Control #movement-note: input de acceso; JS asociado: vistas/acceso/js/secciones/17-render-secretaria-lists.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<input type="text" id="movement-note" class="form-control" maxlength="120" placeholder="Ej. Préstamo al grupo A de vóleibol">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-movement')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Registrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Aviso breve (toast) -->
+    <!-- SGCC | Control #toast: div de acceso; JS asociado: vistas/acceso/js/secciones/02-show-screen.js, vistas/acceso/js/secciones/04-render-topbar.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="toast" class="toast hidden" role="status"></div>
+
+    <!-- Contenido que se imprime (listas, constancias, comprobantes y reportes) -->
+    <!-- SGCC | Control #print-root: div de acceso; JS asociado: vistas/acceso/js/secciones/16-open-change-group-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="print-root" aria-hidden="true"></div>
+
+    <!-- Orden de carga: configuración → datos → Excel → lógica -->
+    <script type="application/sgcc-script" data-src="/compartido/js/config.js?v=ui13.38"></script>
+    <script type="application/sgcc-script" data-src="/vistas/acceso/js/datos.js?v=ui13.38"></script>
+    <script type="application/sgcc-script" data-src="/compartido/js/excel.js"></script>   <!-- Genera los archivos de Excel (.xlsx) -->
+    <!-- Bloque 1/20 (app.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/app.js?v=ui13.38"></script>
+<!-- Bloque 2/20 (secciones/02-show-screen.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/02-show-screen.js?v=ui13.38"></script>
+<!-- Bloque 3/20 (secciones/03-cargar-catalogos-persona-sql.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js?v=ui13.38"></script>
+<!-- Bloque 4/20 (secciones/04-render-topbar.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/04-render-topbar.js?v=ui13.38"></script>
+<!-- Bloque 5/20 (secciones/05-render-admin-requests-tables.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/05-render-admin-requests-tables.js?v=ui13.38"></script>
+<!-- Bloque 6/20 (secciones/06-render-secretaria-certificates-table.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js?v=ui13.38"></script>
+<!-- Bloque 7/20 (secciones/07-render-student-view.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/07-render-student-view.js?v=ui13.38"></script>
+<!-- Bloque 8/20 (secciones/08-render-teacher-students-table.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/08-render-teacher-students-table.js?v=ui13.38"></script>
+<!-- Bloque 9/20 (secciones/09-render-teacher-rubric.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/09-render-teacher-rubric.js?v=ui13.38"></script>
+<!-- Bloque 10/20 (secciones/10-open-task-grading.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/10-open-task-grading.js?v=ui13.38"></script>
+<!-- Bloque 11/20 (secciones/11-cargar-opciones-publicas.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/11-cargar-opciones-publicas.js?v=ui13.38"></script>
+<!-- Bloque 12/20 (secciones/12-render-account-info.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/12-render-account-info.js?v=ui13.38"></script>
+<!-- Bloque 13/20 (secciones/13-handle-user-form-submit.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/13-handle-user-form-submit.js?v=ui13.38"></script>
+<!-- Bloque 14/20 (secciones/14-open-gallery.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/14-open-gallery.js?v=ui13.38"></script>
+<!-- Bloque 15/20 (secciones/15-render-contact-links.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/15-render-contact-links.js?v=ui13.38"></script>
+<!-- Bloque 16/20 (secciones/16-open-change-group-form.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/16-open-change-group-form.js?v=ui13.38"></script>
+<!-- Bloque 17/20 (secciones/17-render-secretaria-lists.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/17-render-secretaria-lists.js?v=ui13.38"></script>
+<!-- Bloque 18/20 (secciones/18-render-report-tables.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/18-render-report-tables.js?v=ui13.38"></script>
+<!-- Bloque 19/20 (secciones/19-render-activity-log.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/19-render-activity-log.js?v=ui13.38"></script>
+<!-- Bloque 20/20 (secciones/20-view-certificate.js): función y dependencias documentadas dentro del propio JS. -->
+<script type="application/sgcc-script"  data-src="/vistas/acceso/js/secciones/20-view-certificate.js?v=ui13.38"></script>
+    <script type="application/sgcc-script" data-src="/vistas/acceso/js/activacion.js?v=ui13.38"></script>
+    <script type="application/sgcc-script" data-src="/compartido/js/prefijos-telefonicos.js?v=ui13.38"></script>
+    <script type="application/sgcc-script" data-src="/vistas/acceso/js/autoregistro.js?v=ui13.38"></script>
+<script type="application/sgcc-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script><!-- Localizador V20.19: solo añade atributos data-sgcc-* para DevTools. No toca SQL ni sesión. -->
+<script type="application/sgcc-script" data-src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" data-defer></script>
+<script type="application/sgcc-script" data-src="/vistas/acceso/js/acceso-matricula-local.js?v=ui13.38" data-defer></script>
+<script type="application/json" id="sgcc-html-archivos">
+[
+  "/compartido/pestanas/plantillas/config.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/04-render-topbar.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/07-render-student-view.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/08-render-teacher-students-table.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/09-render-teacher-rubric.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/12-render-account-info.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/14-open-gallery.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/15-render-contact-links.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/16-open-change-group-form.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/17-render-secretaria-lists.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/18-render-report-tables.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/19-render-activity-log.html",
+  "/vistas/acceso/pestanas/plantillas/secciones/20-view-certificate.html",
+  "/compartido/pestanas/plantillas/prefijos-telefonicos.html"
+]
+</script>
+<script src="/compartido/js/paginas-rutas.js?v=ui13.38" defer></script>
+<script src="/compartido/js/subpaginas-rutas.js?v=ui13.38" defer></script>
+<script src="/compartido/js/paginas.js?v=ui13.38" defer></script>
+<script src="/compartido/js/vistas-html.js?v=ui13.38" defer></script>
+</body>
+</html>

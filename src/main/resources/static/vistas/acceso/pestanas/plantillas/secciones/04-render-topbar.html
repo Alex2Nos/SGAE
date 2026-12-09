@@ -1,0 +1,67 @@
+<!--
+  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: mostrar barra superior. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
+  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/04-render-topbar.html
+  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
+  Bloques: vistas/acceso/secciones/04-render-topbar#fragmento-1, vistas/acceso/secciones/04-render-topbar#fragmento-2, vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1, vistas/acceso/secciones/04-render-topbar#buildEventCard-1, vistas/acceso/secciones/04-render-topbar#buildEventCard-2.
+  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
+  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+-->
+<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/04-render-topbar.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#fragmento-1 --><button class="nav-item" data-page="{{sgcc_0}}" onclick="navigate('{{sgcc_1}}')">{{sgcc_2}}</button><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#fragmento-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#fragmento-2 -->
+        <button class="tab-btn {{sgcc_0}}" onclick="selectEventsTab('{{sgcc_1}}', '{{sgcc_2}}')">
+            {{sgcc_3}}<span class="tab-count">{{sgcc_4}}</span>
+        </button><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#fragmento-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1 --><div class="panel empty-state" style="grid-column: 1 / -1;">{{sgcc_0}}</div><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#buildEventCard-1 -->
+        <div class="activity-card">
+            <div>
+                <div class="activity-card-header">
+                    <span class="badge {{sgcc_0}}">{{sgcc_1}}</span>
+                    <span class="badge {{sgcc_2}}">{{sgcc_3}}</span>
+                </div>
+                <h3 class="activity-title">{{sgcc_4}}</h3>
+                <div class="activity-meta" style="margin-top: 0.5rem;">
+                    <span>📅 Fecha: <strong>{{sgcc_5}}</strong></span>
+                    <span>🕒 Horario: <strong>{{sgcc_6}}</strong></span>
+                    <span>📍 Lugar: <strong>{{sgcc_7}}</strong></span>
+                </div>
+                <p style="font-size: 0.8125rem; color: var(--slate-600);">{{sgcc_8}}</p>
+            </div>
+            <div style="margin-top: 1rem; font-size: 0.75rem; font-weight: 700; color: var(--slate-500);">{{sgcc_9}}</div>
+            {{sgcc_10}}
+        </div><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#buildEventCard-1 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#buildEventCard-2 --><button class="btn btn-secondary btn-sm btn-block" onclick="openEventGallery('{{sgcc_0}}')">Galería del evento{{sgcc_1}}</button><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#buildEventCard-2 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#fragmento-3 -->
+        <tr>
+            <td style="font-family: monospace; font-weight: 700;">{{sgcc_0}}</td>
+            <td>
+                <div class="table-activity">
+                    {{sgcc_1}}
+                    <strong>{{sgcc_2}}</strong>
+                </div>
+            </td>
+            <td><span class="badge {{sgcc_3}}">{{sgcc_4}}</span></td>
+            <td>{{sgcc_5}}</td>
+            <td>{{sgcc_6}}</td>
+            <td><strong>{{sgcc_7}}</strong> {{sgcc_8}} · {{sgcc_9}}</td>
+            <td>{{sgcc_10}}</td>
+            <td><strong>{{sgcc_11}} / {{sgcc_12}}</strong></td>
+            <td>{{sgcc_13}}</td>
+            <td><span class="badge {{sgcc_14}}">{{sgcc_15}}</span></td>
+            <td>
+                <button onclick="openMediaForm('{{sgcc_16}}')" class="btn btn-secondary btn-sm">Logo y galería</button>
+                {{sgcc_17}}
+                <button onclick="deleteActivity('{{sgcc_18}}')" class="btn btn-danger btn-sm">Desactivar</button>
+            </td>
+        </tr><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#fragmento-3 -->
+
+<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#fragmento-4 --><button onclick="editarActividadSQL({{sgcc_0}})" class="btn btn-secondary btn-sm">Modificar</button><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#fragmento-4 -->

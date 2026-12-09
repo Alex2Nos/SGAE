@@ -1,0 +1,36 @@
+/*
+ * GUÍA SGCC UI13.39 | Hoja de estilos de Verificación de correo: estilos locales. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
+ * Ubicación: src/main/resources/static/vistas/verificacion-correo/css/estilos-locales.css
+ * Ejemplos de selectores reales: body, main, input,button, button, p.
+ * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
+ * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ */
+
+
+/* SGCC V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/verificacion-correo/css/estilos-locales.css
+ * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
+ * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
+ * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
+ * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
+ * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
+ * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
+ */
+
+
+
+/* SGCC | Estilos que estaban embebidos en la vista verificacion-correo; se mantienen separados del HTML. */
+
+/* Selector: body | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: verificacion-correo. */
+body{font-family:system-ui,sans-serif;background:#f3f5f8;color:#1a2535;max-width:650px;margin:8vh auto;padding:25px}
+/* Selector: main | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: verificacion-correo. */
+main{background:#fff;padding:30px;border-radius:12px;box-shadow:0 3px 18px #0001}
+/* Selector: input,button | Campos de captura; las reglas finales se validan también en Java. Archivo: verificacion-correo. */
+input,button{font:inherit;display:block;width:100%;padding:12px;margin:8px 0 15px;box-sizing:border-box;border:1px solid #ccd2dd;border-radius:7px}
+/* Selector: button | Botón de acción; evento se asigna en JavaScript. Archivo: verificacion-correo. */
+button{background:#1655a4;color:#fff;cursor:pointer;border:0}
+/* Selector: p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: verificacion-correo. */
+p{line-height:1.55}
+/* Selector: .error | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: verificacion-correo. */
+.error{color:#ab233b}
+/* Selector: .ok | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: verificacion-correo. */
+.ok{color:#136c38}
