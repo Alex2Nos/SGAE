@@ -1,17 +1,25 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: guardar acceso docente. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/13-guardar-acceso-docente.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1.
-  Identificadores de ejemplo: doc-login, doc-correo, doc-pass.
-  Espacios de plantilla: sgcc_N, sgcc_0.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/13-guardar-acceso-docente.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra 13 guardar acceso docente.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L22 | Campo doc-login | prof.apellido | Elemento input; obligatorio | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:36 (Uso en JS)
+  L22 | Plantilla vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:28 (Usa plantilla)
+  L22 | Texto Usuario * | Elemento label
+  L23 | Campo doc-correo | Elemento input; tipo: email; obligatorio | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:36 (Uso en JS)
+  L23 | Texto Correo electrónico * | Elemento label
+  L24 | Campo doc-pass | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:36 (Uso en JS)
+  L24 | Texto Contraseña temporal * | Elemento label
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/docentes/13-guardar-acceso-docente.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/docentes/13-guardar-acceso-docente.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1 --><div class="field"><label for="doc-login">Usuario *</label><input id="doc-login" required pattern="[A-Za-z0-9._-]{3,80}" maxlength="80" autocomplete="off" placeholder="prof.apellido"></div>
- <div class="field"><label for="doc-correo">Correo electrónico *</label><input id="doc-correo" type="email" required maxlength="180" value="{{sgcc_0}}"></div>
+<!-- SGAE:plantilla vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1 --><div class="field"><label for="doc-login">Usuario *</label><input id="doc-login" required pattern="[A-Za-z0-9._-]{3,80}" maxlength="80" autocomplete="off" placeholder="prof.apellido"></div>
+ <div class="field"><label for="doc-correo">Correo electrónico *</label><input id="doc-correo" type="email" required maxlength="180" value="{{sgae_0}}"></div>
  <div class="field"><label for="doc-pass">Contraseña temporal *</label><input id="doc-pass" type="password" required minlength="8" autocomplete="new-password"></div>
- <p class="hint">El docente recibirá una verificación real por correo y deberá cambiar su contraseña al ingresar. Configura SMTP en el servidor antes de crear el acceso.</p><!-- SGCC:fin vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1 -->
+ <p class="hint">El docente recibirá una verificación real por correo y deberá cambiar su contraseña al ingresar. Configura SMTP en el servidor antes de crear el acceso.</p><!-- SGAE:fin vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1 -->

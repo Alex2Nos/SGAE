@@ -1,20 +1,29 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Jefatura: mostrar inventario. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: paginaSolicitudesInventario, renderInventario, chipEstado, paginador, abrirVentana, errorVentana.
- * Segmentos API: /api/jefe/datos/inventario, /api/jefe/datos/movimientos, /api/jefe/inventario/detalles, /api/jefe/inventario/prestamos, /api/jefe/inventario/solicitudes.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de jefatura: 03 render inventario. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   paginaSolicitudesInventario, renderInventario, chipEstado, paginador, abrirVentana, errorVentana
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   [data-inv-pagina], .inventario-seccion, tbody tr, [data-devolver]
+ *   [data-conf-devolucion], [data-rech-devolucion], [data-sol-autorizar], [data-sol-rechazar]
  */
 
-/* SGCC V20.30.6 | Hallazgos: G05, H08 | Ver docs/42_CORRECCIONES_V20_30_6.md antes de editar. */
+/* SGAE V20.30.6 | Hallazgos: G05, H08 | Ver docs/42_CORRECCIONES_V20_30_6.md antes de editar. */
 
 
 
 'use strict';
 
 
-/* SGCC V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderInventario()
+/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderInventario()
  * ARCHIVO REAL: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js
  * MENÚ: jefatura -> «Inventario / Artículos» (clave inventario). tablas y filtros; préstamos/devoluciones: 04-open-prestamo-form.js.
  * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
@@ -33,12 +42,6 @@ function paginaSolicitudesInventario(filas,pagina,tamano=50){
 }
 // K09: descartar respuestas tardías de otra página o pestaña.
 let secuenciaInventario=0;
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > INVENTARIO > Inventario / Artículos [inventario] | renderInventario
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 /* UI13.20 | JEFATURA > INVENTARIO / ARTÍCULOS. Recuadros, categorías, botones y tablas dinámicas se construyen en este archivo. Modal de préstamos en 04-open-prestamo-form.js; estilos locales en css/vistas.css y compartidos. No cambiar cantidades o estados técnicos al editar etiquetas. */
 // GUÍA: Prepara la presentación de inventario. Los cambios visuales deben respetar identificadores y datos recibidos.
 // Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
@@ -71,7 +74,7 @@ async function renderInventario(){
  const inventarioHTML=secciones.map(([clave,titulo])=>{
   const subset=rows.filter(r=>invSeccion(r)===clave);
   if(!subset.length&&(clave.startsWith('otro:')||(clave==='Otro'&&rows.length)))return '';
-  return SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#fragmento-1", [`${escapeH(clave)}`, `${escapeH(titulo)}`, `${subset.length}`, `${invTablaHTML(subset,m)}`]);
+  return SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#fragmento-1", [`${escapeH(clave)}`, `${escapeH(titulo)}`, `${subset.length}`, `${invTablaHTML(subset,m)}`]);
  }).join('');
  const pendientes=solicitudes.filter(s=>s.estado_solicitud==='Pendiente');
  const esc=escapeH;
@@ -84,29 +87,29 @@ chipEstado=e=>({'Prestado':'chip-info','Devolución parcial':'chip-aviso','Cerra
  const paginaDevolucion=paginaSolicitudesInventario(devolucionesSolicitadas,state.invPaginaDevolucion);
  state.invPaginaPrestamo=paginaPrestamo.actual;state.invPaginaDevolucion=paginaDevolucion.actual;
  // GUÍA: Auxiliar de paginador: revisar la transformación de entradas y el resultado utilizado por el módulo.
- // Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+ // Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
  // Entradas: p, t.
- const paginador=(p,t)=>SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#paginador-1", [`${t}`, `${p.actual-1}`, `${p.actual===0?'disabled':''}`, `${p.actual+1}`, `${p.paginas}`, `${t}`, `${p.actual+1}`, `${p.actual+1>=p.paginas?'disabled':''}`]);
- const solicitudesHTML=solicitudes.length?SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-1", [`${paginaPrestamo.filas.map(x=>SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#fragmento-2", [`${esc(x.docente)}`, `${esc(fechaSoloDia(x.fecha_solicitud))}`, `${esc(x.nombre_articulo)}`, `${esc(x.motivo||'')}`, `${esc(x.cantidad)}`, `${esc(Number(x.existencia)||0)}`, `${esc(fechaSoloDia(x.fecha_prevista)||'—')}`, `${chipEstado(x.estado_solicitud)}`, `${esc(x.estado_solicitud)}`, `${x.respuesta?`<div class="sub">${esc(x.respuesta)}</div>`:''}`, `${x.estado_solicitud==='Pendiente'?`<div class="icon-row">${SGCCIconos.boton('autorizar','Autorizar',`data-sol-autorizar="${Number(x.id)}"`,'activar')}${SGCCIconos.boton('rechazar','Rechazar',`data-sol-rechazar="${Number(x.id)}"`,'peligro')}</div>`:'—'}`])).join('')}`, `${SGCCIconos.leyenda(['autorizar','rechazar'])}`])
-   :SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-2", []);
+ const paginador=(p,t)=>SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#paginador-1", [`${t}`, `${p.actual-1}`, `${p.actual===0?'disabled':''}`, `${p.actual+1}`, `${p.paginas}`, `${t}`, `${p.actual+1}`, `${p.actual+1>=p.paginas?'disabled':''}`]);
+ const solicitudesHTML=solicitudes.length?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-1", [`${paginaPrestamo.filas.map(x=>SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#fragmento-2", [`${esc(x.docente)}`, `${esc(fechaSoloDia(x.fecha_solicitud))}`, `${esc(x.nombre_articulo)}`, `${esc(x.motivo||'')}`, `${esc(x.cantidad)}`, `${esc(Number(x.existencia)||0)}`, `${esc(fechaSoloDia(x.fecha_prevista)||'—')}`, `${chipEstado(x.estado_solicitud)}`, `${esc(x.estado_solicitud)}`, `${x.respuesta?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-1", [`${esc(x.respuesta)}`]):''}`, `${x.estado_solicitud==='Pendiente'?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-2", [`${SGAEIconos.boton('autorizar','Autorizar',`data-sol-autorizar="${Number(x.id)}"`,'activar')}`, `${SGAEIconos.boton('rechazar','Rechazar',`data-sol-rechazar="${Number(x.id)}"`,'peligro')}`]):'—'}`])).join('')}`, `${SGAEIconos.leyenda(['autorizar','rechazar'])}`])
+   :SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-2", []);
  const pendientesDevolucion=devolucionesSolicitadas.filter(x=>x.estado_solicitud==='Pendiente');
- const devolucionesHTML=devolucionesSolicitadas.length?SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-3", [`${paginaDevolucion.filas.map(x=>SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#fragmento-3", [`${esc(x.docente)}`, `${esc(x.nombre_articulo)}`, `${x.observaciones?`<div class="sub">${esc(x.observaciones)}</div>`:''}`, `${esc(x.cantidad)}`, `${esc(x.pendiente_real)}`, `${chipEstado(x.estado_solicitud)}`, `${esc(x.estado_solicitud)}`, `${x.respuesta?`<div class="sub">${esc(x.respuesta)}</div>`:''}`, `${x.estado_solicitud==='Pendiente'?`<div class="icon-row">${SGCCIconos.boton('devolver','Confirmar recepción',`data-conf-devolucion="${Number(x.id)}"`,'activar')}${SGCCIconos.boton('rechazar','Rechazar entrega',`data-rech-devolucion="${Number(x.id)}"`,'peligro')}</div>`:'—'}`])).join('')}`, `${SGCCIconos.leyenda([['devolver','Confirmar recepción'],['rechazar','Rechazar entrega']])}`]):
- SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-4", []);
- const prestamosHTML=prestamos.length?SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-5", [`${prestamos.map(x=>{
+ const devolucionesHTML=devolucionesSolicitadas.length?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-3", [`${paginaDevolucion.filas.map(x=>SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#fragmento-3", [`${esc(x.docente)}`, `${esc(x.nombre_articulo)}`, `${x.observaciones?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-3", [`${esc(x.observaciones)}`]):''}`, `${esc(x.cantidad)}`, `${esc(x.pendiente_real)}`, `${chipEstado(x.estado_solicitud)}`, `${esc(x.estado_solicitud)}`, `${x.respuesta?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-4", [`${esc(x.respuesta)}`]):''}`, `${x.estado_solicitud==='Pendiente'?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-5", [`${SGAEIconos.boton('devolver','Confirmar recepción',`data-conf-devolucion="${Number(x.id)}"`,'activar')}`, `${SGAEIconos.boton('rechazar','Rechazar entrega',`data-rech-devolucion="${Number(x.id)}"`,'peligro')}`]):'—'}`])).join('')}`, `${SGAEIconos.leyenda([['devolver','Confirmar recepción'],['rechazar','Rechazar entrega']])}`]):
+ SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-4", []);
+ const prestamosHTML=prestamos.length?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-5", [`${prestamos.map(x=>{
       const pend=Number(x.pendiente??(x.estado==='Prestado'?x.cantidad:0))||0;
       const detalle=[Number(x.cantidad_devuelta)?x.cantidad_devuelta+' devuelta(s)':'',Number(x.cantidad_faltante)?x.cantidad_faltante+' faltante(s)':''].filter(Boolean).join(' · ');
-      return SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#fragmento-4", [`${esc(x.nombre_articulo)}`, `${esc(x.tipo_otro||x.tipo_tablero||x.tipo_articulo||'')}`, `${esc(x.prestatario)}`, `${esc(fechaSoloDia(x.fecha_prestamo))}`, `${esc(x.dias_transcurridos)}`, `${pend}`, `${esc(x.cantidad)}`, `${detalle?`<div class="sub">${esc(detalle)}</div>`:''}`, `${esc(fechaSoloDia(x.fecha_prevista)||'—')}`, `${Number(x.dias_retraso)>0?` <span class="chip chip-alerta">${esc(x.dias_retraso)} día(s) tarde</span>`:''}`, `${chipEstado(x.estado)}`, `${esc(x.estado)}`, `${pend>0&&!x.fecha_devolucion?SGCCIconos.boton('devolver','Registrar devolución',`data-devolver="${Number(x.id)}"`,'primario'):'—'}`]);}).join('')}`, `${SGCCIconos.leyenda(['devolver'])}`])
-   :SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-6", []);
+      return SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#fragmento-4", [`${esc(x.nombre_articulo)}`, `${esc(x.tipo_otro||x.tipo_tablero||x.tipo_articulo||'')}`, `${esc(x.prestatario)}`, `${esc(fechaSoloDia(x.fecha_prestamo))}`, `${esc(x.dias_transcurridos)}`, `${pend}`, `${esc(x.cantidad)}`, `${detalle?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-6", [`${esc(detalle)}`]):''}`, `${esc(fechaSoloDia(x.fecha_prevista)||'—')}`, `${Number(x.dias_retraso)>0?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-7", [`${esc(x.dias_retraso)}`]):''}`, `${chipEstado(x.estado)}`, `${esc(x.estado)}`, `${pend>0&&!x.fecha_devolucion?SGAEIconos.boton('devolver','Registrar devolución',`data-devolver="${Number(x.id)}"`,'primario'):'—'}`]);}).join('')}`, `${SGAEIconos.leyenda(['devolver'])}`])
+   :SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-6", []);
  const movimientos=movimientosResult.data;
  const movCols=movimientos.length?Object.keys(movimientos[0]).filter(k=>!/^id/i.test(k)):[];
  const movRows=movimientos.slice(0,30);
  const totPrest=rows.reduce((a,r)=>a+(Number(r.prestadas)||0),0),totFalt=rows.reduce((a,r)=>a+(Number(r.faltantes)||0),0);
- el('page-body').innerHTML=SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-7", [`${estadoBase&&estadoBase.actualizado===false?SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-8", [`${esc(estadoBase.mensaje||'Falta actualizar la base de datos del inventario.')}`]):''}`, `${errorMigracion?SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-9", [`${esc(errorMigracion.message||'')}`]):''}`, `${metrics([['Artículos',rows.length],['Prestadas ahora',totPrest],['Faltantes',totFalt],['Solicitudes pendientes',pendientes.length]])}`, `${pendientes.length?`<span class="tag">${pendientes.length} pendiente(s)</span>`:''}`, `${solicitudesHTML}`, `${paginador(paginaPrestamo,"prestamo")}`, `${rows.length}`, `${pendientesDevolucion.length?`<span class="tag">${pendientesDevolucion.length} pendiente(s)</span>`:''}`, `${devolucionesResult.error?`<div class="notice">${esc(devolucionesResult.error.message||'No se pudo consultar la migración V20.10.')}</div>`:''}`, `${devolucionesHTML}`, `${paginador(paginaDevolucion,"devolucion")}`, `${inventarioHTML}`, `${prestamosHTML}`, `${movimientosResult.error?SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-10", [`${esc(movimientosResult.error.message||'Error de consulta')}`]):movRows.length?SGCCVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-11", [`${movCols.map(c=>`<th>${esc(c.replace(/_/g,' '))}</th>`).join('')}`, `${movRows.map(r=>`<tr>${movCols.map(c=>`<td>${displayValue(r[c],{name:c,type:esCampoFecha(c)?'datetime':c==='cantidad'?'int':'text'})}</td>`).join('')}</tr>`).join('')}`]):'<div class="empty">Sin movimientos registrados.</div>'}`]);
+ el('page-body').innerHTML=SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-7", [`${estadoBase&&estadoBase.actualizado===false?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-8", [`${esc(estadoBase.mensaje||'Falta actualizar la base de datos del inventario.')}`]):''}`, `${errorMigracion?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-9", [`${esc(errorMigracion.message||'')}`]):''}`, `${metrics([['Artículos',rows.length],['Prestadas ahora',totPrest],['Faltantes',totFalt],['Solicitudes pendientes',pendientes.length]])}`, `${pendientes.length?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-8", [`${pendientes.length}`]):''}`, `${solicitudesHTML}`, `${paginador(paginaPrestamo,"prestamo")}`, `${rows.length}`, `${pendientesDevolucion.length?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-9", [`${pendientesDevolucion.length}`]):''}`, `${devolucionesResult.error?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-10", [`${esc(devolucionesResult.error.message||'No se pudo consultar la migración V20.10.')}`]):''}`, `${devolucionesHTML}`, `${paginador(paginaDevolucion,"devolucion")}`, `${inventarioHTML}`, `${prestamosHTML}`, `${movimientosResult.error?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-10", [`${esc(movimientosResult.error.message||'Error de consulta')}`]):movRows.length?SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#renderInventario-11", [`${movCols.map(c=>SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-11", [`${esc(c.replace(/_/g,' '))}`])).join('')}`, `${movRows.map(r=>SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-12", [`${movCols.map(c=>SGAEVistaHTML.render("vistas/jefatura/inventario/03-render-inventario#html-local-13", [`${displayValue(r[c],{name:c,type:esCampoFecha(c)?'datetime':c==='cantidad'?'int':'text'})}`])).join('')}`])).join('')}`]):'<div class="empty">Sin movimientos registrados.</div>'}`]);
  el('page-body').querySelectorAll('[data-inv-pagina]').forEach(b=>b.addEventListener('click',()=>{
    if(b.disabled)return;
    if(b.dataset.invPagina==='prestamo')state.invPaginaPrestamo=Number(b.dataset.pagina);
    else state.invPaginaDevolucion=Number(b.dataset.pagina);
-   renderInventario().catch(e=>console.error('SGCC inventario: no se pudo cambiar de página',e));
+   renderInventario().catch(e=>console.error('SGAE inventario: no se pudo cambiar de página',e));
  }));
  el('search-rows').addEventListener('input',e=>{
    const q=e.target.value.toLocaleLowerCase('es').trim(); let count=0;
@@ -126,16 +129,10 @@ chipEstado=e=>({'Prestado':'chip-info','Devolución parcial':'chip-aviso','Cerra
  button('+ Registrar préstamo','line',()=>openPrestamoForm(rows));
  button('Actualizar','line',()=>renderInventario());
  const colsExport=[...cols.filter(c=>!['articulo_activo'].includes(c.name)),{name:'prestadas',label:'Prestadas'},{name:'faltantes',label:'Faltantes'},{name:'tipo_otro',label:'Tipo (escrito)'}];
- button('Exportar Excel','line',()=>downloadXLSX(state.displayRows,colsExport,'sgcc_inventario'));
+ button('Exportar Excel','line',()=>downloadXLSX(state.displayRows,colsExport,'sgae_inventario'));
 }
 /** Ventana emergente reutilizando el editor: título, campos y texto del botón. */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > INVENTARIO > Inventario / Artículos [inventario] | abrirVentana
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Control de acceso a la interfaz o flujo: abrir ventana. Conservar el contexto y los identificadores utilizados.
 // Actualiza el marcado del navegador.
 // Entradas: recurso, titulo, html, textoBoton.

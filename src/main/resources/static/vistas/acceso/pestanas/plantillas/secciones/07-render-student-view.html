@@ -1,39 +1,101 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: mostrar estudiante view. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/07-render-student-view.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/acceso/secciones/07-render-student-view#renderStudentActivitiesGrid-1, vistas/acceso/secciones/07-render-student-view#fragmento-1, vistas/acceso/secciones/07-render-student-view#fragmento-2, vistas/acceso/secciones/07-render-student-view#fragmento-3, vistas/acceso/secciones/07-render-student-view#renderStudentHistory-1.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/07-render-student-view.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal acceso. Muestra 07 render student view.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L26 | Plantilla vistas/acceso/secciones/07-render-student-view#renderStudentActivitiesGrid-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/07-render-student-view.js:84 (Usa plantilla)
+  L28 | Plantilla vistas/acceso/secciones/07-render-student-view#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/07-render-student-view.js:110 (Usa plantilla)
+  L29 | Botón Darme de baja | Elemento button; clases: btn btn-danger btn-sm; acción: onclick openDropForm('{ {sgae_1} }')
+  L31 | Botón Cambiar de grupo | Elemento button; clases: btn btn-secondary btn-sm; acción: onclick openChangeGroupForm('{ {sgae_0} }')
+  L31 | Plantilla vistas/acceso/secciones/07-render-student-view#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/07-render-student-view.js:110 (Usa plantilla)
+  L33 | Plantilla vistas/acceso/secciones/07-render-student-view#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/07-render-student-view.js:112 (Usa plantilla)
+  L44 | Plantilla vistas/acceso/secciones/07-render-student-view#renderStudentHistory-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/07-render-student-view.js:113 (Usa plantilla)
+  L46 | Plantilla vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/07-render-student-view.js:140 (Usa plantilla)
+  L48 | Plantilla vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/07-render-student-view.js:149 (Usa plantilla)
+  L52 | Botón Imprimir o guardar PDF | Elemento button; clases: btn btn-primary; acción: onclick printCertificate(selectedStudentCertificateId)
+  L52 | Plantilla vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/07-render-student-view.js:152 (Usa plantilla)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/07-render-student-view.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/acceso/secciones/07-render-student-view.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentActivitiesGrid-1 --><div class="card empty-state" style="grid-column: 1 / -1;">No hay oferta disponible en este momento.</div><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#renderStudentActivitiesGrid-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentActivitiesGrid-1 --><div class="card empty-state" style="grid-column: 1 / -1;">No hay oferta disponible en este momento.</div><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#renderStudentActivitiesGrid-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#fragmento-1 -->{{sgcc_0}}
-               <button onclick="openDropForm('{{sgcc_1}}')" class="btn btn-danger btn-sm">Darme de baja</button><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#fragmento-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#fragmento-1 -->{{sgae_0}}
+               <button onclick="openDropForm('{{sgae_1}}')" class="btn btn-danger btn-sm">Darme de baja</button><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#fragmento-2 --><button onclick="openChangeGroupForm('{{sgcc_0}}')" class="btn btn-secondary btn-sm">Cambiar de grupo</button><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#fragmento-2 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#fragmento-2 --><button onclick="openChangeGroupForm('{{sgae_0}}')" class="btn btn-secondary btn-sm">Cambiar de grupo</button><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#fragmento-3 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#fragmento-3 -->
             <tr>
-                <td><strong>{{sgcc_0}}</strong><div class="muted">Grupo {{sgcc_1}} {{sgcc_2}}</div></td>
-                <td>{{sgcc_3}}</td>
-                <td>{{sgcc_4}}</td>
-                <td>{{sgcc_5}}</td>
-                <td>{{sgcc_6}}</td>
-                <td><span class="badge {{sgcc_7}}">{{sgcc_8}}</span></td>
-                <td>{{sgcc_9}}</td>
-            </tr><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#fragmento-3 -->
+                <td><strong>{{sgae_0}}</strong><div class="muted">Grupo {{sgae_1}} {{sgae_2}}</div></td>
+                <td>{{sgae_3}}</td>
+                <td>{{sgae_4}}</td>
+                <td>{{sgae_5}}</td>
+                <td>{{sgae_6}}</td>
+                <td><span class="badge {{sgae_7}}">{{sgae_8}}</span></td>
+                <td>{{sgae_9}}</td>
+            </tr><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#fragmento-3 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentHistory-1 --><tr><td colspan="7" class="empty-state">Aún no tienes actividades registradas.</td></tr><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#renderStudentHistory-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentHistory-1 --><tr><td colspan="7" class="empty-state">Aún no tienes actividades registradas.</td></tr><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#renderStudentHistory-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-1 --><div class="panel empty-state">Aún no tienes constancias generadas. La Secretaría la emite cuando acreditas una actividad.</div><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-1 --><div class="panel empty-state">Aún no tienes constancias generadas. La Secretaría la emite cuando acreditas una actividad.</div><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-2 --><select class="form-control" style="width: auto;" onchange="selectedStudentCertificateId = this.value; renderStudentCertificate();">
-                {{sgcc_0}}
-           </select><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-2 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-2 --><select class="form-control" style="width: auto;" onchange="selectedStudentCertificateId = this.value; renderStudentCertificate();">
+                {{sgae_0}}
+           </select><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-2 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-3 -->{{sgcc_0}}<button onclick="printCertificate(selectedStudentCertificateId)" class="btn btn-primary">Imprimir o guardar PDF</button><!-- SGCC:fin vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-3 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-3 -->{{sgae_0}}<button onclick="printCertificate(selectedStudentCertificateId)" class="btn btn-primary">Imprimir o guardar PDF</button><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-3 -->
+
+<!-- BLOQUE html-local-1 | Elementos: strong.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/07-render-student-view.js.
+     {{sgae_0}}: enr.finalGrade
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#html-local-1 --><strong style="color: var(--primary-600);">{{sgae_0}} / 100</strong><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: strong.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/07-render-student-view.js.
+     {{sgae_0}}: pct
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#html-local-2 --><strong style="color: var(--success-600);">{{sgae_0}}%</strong><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/07-render-student-view.js.
+     {{sgae_0}}: c.id
+     {{sgae_1}}: c.id === selectedStudentCertificateId ? 'selected' : ''
+     {{sgae_2}}: escapeHTML(c.activityName)
+     {{sgae_3}}: formatPeriod(c.period)
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#html-local-3 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}} · {{sgae_3}}</option><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#html-local-3 -->
+
+<!-- BLOQUE html-local-4 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/07-render-student-view.js.
+     {{sgae_0}}: g.id_grupo
+     {{sgae_1}}: Number(g.id_grupo) === Number(currentTeacherGroupId) ? 'selected' : ''
+     {{sgae_2}}: escapeHTML(g.nombre_actividad)
+     {{sgae_3}}: escapeHTML(g.nombre_grupo)
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#html-local-4 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}} · {{sgae_3}}</option><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#html-local-4 -->
+
+<!-- BLOQUE html-local-5 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/07-render-student-view.js.
+     {{sgae_0}}: g.id
+     {{sgae_1}}: g.id === currentTeacherGroupId ? 'selected' : ''
+     {{sgae_2}}: escapeHTML(g.name)
+     {{sgae_3}}: escapeHTML(g.group)
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/07-render-student-view#html-local-5 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}} - Grupo {{sgae_3}}</option><!-- SGAE:fin vistas/acceso/secciones/07-render-student-view#html-local-5 -->

@@ -1,16 +1,41 @@
 /*
- * GUÍA SGCC UI13.39 | Reglas de validación visual, fechas, números y mensajes antes de enviar formularios. Mantener las comprobaciones del servidor aunque la interfaz ya valide.
- * Ubicación: src/main/resources/static/compartido/js/validacion-campos.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: esClaveNueva, fechaCampus, hoy, horaAhora, editando, fechaNueva, regla, configurar, aplicarMinFecha.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/compartido/js/validacion-campos.js
+ * PARA QUÉ SIRVE: Acciones de recursos compartidos: validacion campos. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L98–103 | Función esClaveNueva | Comprueba una condición que otras funciones utilizan. | Entradas: input | llamadas: /^(reg-password2?|acc-new-password2?|forgot-new-password|user-password|f-clave2?|clave|confirmar|doc-pass|edit-contrasenaNueva)$/.test | controles/rutas:
+ * L156–161 | Función fechaCampus | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: new Intl.DateTimeFormat('en-US',{timeZone:'America/Cancun',hourCycle:'h23', year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts, Object.fromEntries, partes.map | controles/rutas:
+ * L164 | Función hoy | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: fechaCampus().slice, fechaCampus | controles/rutas:
+ * L166 | Función horaAhora | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: fechaCampus | controles/rutas:
+ * L171–177 | Función editando | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: input | llamadas: input.closest, form?.querySelector, input.id.startsWith, document.getElementById('editor-title')?.textContent?.startsWith, document.getElementById | controles/rutas: #per-id, Modificar, editor-title | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html:22 (Botón); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html:26 (Botón); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/04-render-topbar.html:83 (Botón)
+ * L173 | Control #per-id | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:1057 (HTML); src/main/resources/static/vistas/acceso/index.html:1057 (Campo); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:240 (Control)
+ * L174 | Control editor-title | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:143 (Control); src/main/resources/static/vistas/administracion/activacion.html:143 (HTML); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:72 (Uso en JS)
+ * L182–196 | Función fechaNueva | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: input | llamadas: hoy, editando, ID_FECHAS_NUEVAS.has, input.id.startsWith, NOMBRES_FECHAS_NUEVAS.has, input.id.slice, document.getElementById | controles/rutas: editor-title | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:143 (Control); src/main/resources/static/vistas/administracion/activacion.html:143 (HTML); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:72 (Uso en JS)
+ * L193 | Control editor-title | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:143 (Control); src/main/resources/static/vistas/administracion/activacion.html:143 (HTML); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:72 (Uso en JS)
+ * L200–212 | Función regla | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: input | llamadas: MATRICULAS.has, CODIGOS.has, input.getAttribute, NOMBRES.has, ['nombres','primerApellido','segundoApellido','nombreLegalEstudiante', 'primerApellidoLegalEstudiante','segundoApellidoLegalEstudiante','name','paterno','materno'].includes, /telefono/i.test, /^(profile-telefono)$/.test, ['usuario_login','reg-username','user-username'].includes, ['reg-username','user-username'].includes | controles/rutas:
+ * L216–258 | Función configurar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: input | llamadas: configurados.has, configurados.add, regla, Number.isInteger, ['text','search','email','url','password','textarea'].includes, /(correo|email)/i.test, esClaveNueva, input.setAttribute, String, Number, Number.isFinite, Math.floor | controles/rutas:
+ * L262–270 | Función aplicarMinFecha | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: input | llamadas: NOMBRES_FECHAS_HISTORICAS.has, horaAhora, hoy, fechaNueva, input.removeAttribute | controles/rutas:
+ * L274–277 | Función vecino | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: input | llamadas: PARES_FECHAS.find, document.getElementById | controles/rutas:
+ * L281–321 | Función error | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: input | llamadas: input.value.trim, regla, /^\d{8}$/.test, /^\d{6}$/.test, /^\d+$/.test, Number, PERSONA.test, value.match, /^\d{10}$/.test, CUENTA.test, /^[A-Za-z0-9._@-]{3,80}$/.test, esClaveNueva | controles/rutas:
+ * L325–331 | Función mostrar | Prepara o actualiza lo que se muestra en pantalla. | Entradas: input, mensaje | llamadas: notas.get, input.setCustomValidity, input.removeAttribute, helper.remove, notas.delete, input.setAttribute, document.createElement, helper.setAttribute, input.insertAdjacentElement, notas.set | controles/rutas:
+ * L335–354 | Función validar | Comprueba condiciones; no quite una condición sin revisar los casos rechazados. | Entradas: input, visible | llamadas: configurar, input.setCustomValidity, error, mostrar, input.removeAttribute, notas.get, el.remove, notas.delete | controles/rutas:
+ * L358–361 | Función decorar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: root | llamadas: root.matches, configurar, root.querySelectorAll?.('input,textarea,select').forEach, root.querySelectorAll | controles/rutas: input,textarea,select
+ * L365–379 | Función limitarEdicion | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: e | llamadas: configurar, regla, ['entero','matricula','codigo','persona','telefono','usuario','usuario-admin'].includes, e.inputType?.startsWith, /^[\p{L}\p{M} .'-]+$/u.test, e.preventDefault, TELEFONO.test, (r==='usuario-admin'?/^[A-Za-z0-9._@-]+$/:/^[A-Za-z0-9._-]+$/).test, /^\d+$/.test, Number | controles/rutas:
+ * L383–394 | Función limpiarNumerico | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: input | llamadas: regla, ['matricula','codigo','entero'].includes, Number, /^\d*$/.test, input.value.slice, input.value.replace(/\D/g,'').slice, input.value.replace | controles/rutas:
+ * L399–407 | Función validarFormulario | Comprueba condiciones; no quite una condición sin revisar los casos rechazados. | Entradas: form | llamadas: decorar, form.querySelectorAll, validar, first.focus, first.reportValidity | controles/rutas: input,textarea,select
+ * L401 | Control input,textarea,select | Localiza este elemento en el documento HTML.
+ * L411–425 | Función iniciar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: document.createElement, document.head.appendChild, decorar, document.addEventListener, configurar, limpiarNumerico, validar, i.matches, aplicarMinFecha, validarFormulario, e.preventDefault, e.stopImmediatePropagation | controles/rutas: beforeinput, input, change, focusout, focusin, submit | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:22 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/listado.html:24 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/05-render-resource.html:68 (HTML)
  */
 
 /* V20.28.8: las claves nuevas respetan el límite BCrypt de 72 bytes UTF-8; no es un límite de caracteres. */
 
 
 
-/* SGCC V20.16 | REFERENCIAS ESPECÍFICAS DE validacion-campos.js
+/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE validacion-campos.js
  * Archivo: src/main/resources/static/compartido/js/validacion-campos.js
  * HTML: src/main/resources/static/vistas/acceso/index.html
  * HTML: src/main/resources/static/vistas/administracion/index.html
@@ -19,27 +44,27 @@
  * HTML: src/main/resources/static/vistas/jefatura/index.html
  * HTML: src/main/resources/static/vistas/recuperacion/index.html
  * HTML: src/main/resources/static/vistas/secretaria/index.html
- * Controller: src/main/java/sgcc/modulos/actividades/ActividadController.java
- * Controller: src/main/java/sgcc/modulos/administracion/AdministracionController.java
- * Controller: src/main/java/sgcc/modulos/alumnos/EstudianteController.java
- * Controller: src/main/java/sgcc/modulos/alumnos/PortalAlumnoController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AltaMasivaController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AuthController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AutorregistroController.java
- * Controller: src/main/java/sgcc/modulos/catalogos/CatalogoController.java
- * Controller: src/main/java/sgcc/modulos/constancias/ConstanciaHistoricaController.java
- * Controller: src/main/java/sgcc/modulos/eventos/EventoAsistenciaController.java
- * Controller: src/main/java/sgcc/modulos/inscripciones/InscripcionController.java
- * Controller: src/main/java/sgcc/modulos/inventario/InventarioPrestamosController.java
- * Controller: src/main/java/sgcc/modulos/inventario/SolicitudPrestamoDocenteController.java
- * Controller: src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java
- * Controller: src/main/java/sgcc/modulos/maestros/MaestroController.java
- * Controller: src/main/java/sgcc/modulos/matriculas/NoControlController.java
- * Controller: src/main/java/sgcc/modulos/notificaciones/NotificacionController.java
- * Controller: src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
- * Controller: src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java
- * Controller: src/main/java/sgcc/modulos/secretaria/SecretariaController.java
- * Controller: src/main/java/sgcc/modulos/usuarios/UsuarioController.java
+ * Controller: src/main/java/sgae/modulos/actividades/ActividadController.java
+ * Controller: src/main/java/sgae/modulos/administracion/AdministracionController.java
+ * Controller: src/main/java/sgae/modulos/alumnos/EstudianteController.java
+ * Controller: src/main/java/sgae/modulos/alumnos/PortalAlumnoController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AuthController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AutorregistroController.java
+ * Controller: src/main/java/sgae/modulos/catalogos/CatalogoController.java
+ * Controller: src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java
+ * Controller: src/main/java/sgae/modulos/eventos/EventoAsistenciaController.java
+ * Controller: src/main/java/sgae/modulos/inscripciones/InscripcionController.java
+ * Controller: src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java
+ * Controller: src/main/java/sgae/modulos/inventario/SolicitudPrestamoDocenteController.java
+ * Controller: src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/maestros/MaestroController.java
+ * Controller: src/main/java/sgae/modulos/matriculas/NoControlController.java
+ * Controller: src/main/java/sgae/modulos/notificaciones/NotificacionController.java
+ * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
+ * Controller: src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/secretaria/SecretariaController.java
+ * Controller: src/main/java/sgae/modulos/usuarios/UsuarioController.java
  * CSS: /compartido/css/panel.css
  * CSS: /vistas/acceso/css/style.css
  * CSS: /vistas/administracion/css/estilos-locales.css
@@ -54,7 +79,7 @@
  * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
  */
 
-/* SGCC V20.3.6 — Reglas de entrada comunes. No reemplaza las comprobaciones de Java/SQL.
+/* SGAE V20.3.6 — Reglas de entrada comunes. No reemplaza las comprobaciones de Java/SQL.
  * No aplica a filtros de búsqueda, IDs internos ni nombres de disciplinas.
  * Una fecha histórica legítima puede editarse; una fecha de creación futura no debe ser pasada.
  */
@@ -66,13 +91,13 @@
  const TELEFONO = /^[+0-9 ()-]+$/;
  const MATRICULAS = new Set(['reg-nc','user-nc','stu-nc','nc','edit-numero_control']);
  // UI13.1: los OTP de seis dígitos son texto numérico, no direcciones de correo.
- const CODIGOS = new Set(['forgot-code','sgcc-correo-codigo','autore-codigo','mis-datos-codigo']);
+ const CODIGOS = new Set(['forgot-code','sgae-correo-codigo','autore-codigo','mis-datos-codigo']);
   
 // GUÍA: Comprobación de es clave nueva. Revisar qué condición permite o impide continuar antes de modificarla.
 // Entradas: input.
 function esClaveNueva(input){
   const id=input.id||'',name=input.name||'';
-  return (input.type==='password'||input.dataset?.sgccPassword==='true') && (input.autocomplete==='new-password'||
+  return (input.type==='password'||input.dataset?.sgaePassword==='true') && (input.autocomplete==='new-password'||
    /^(reg-password2?|acc-new-password2?|forgot-new-password|user-password|f-clave2?|clave|confirmar|doc-pass|edit-contrasenaNueva)$/.test(id)||
    name==='nueva'||name==='contrasenaNueva');
  }
@@ -148,7 +173,7 @@ function editando(input){
   if(form?.querySelector('#per-id')?.value)return true;
   if(input.id.startsWith('edit-')&&document.getElementById('editor-title')?.textContent?.startsWith('Modificar'))return true;
   // Formularios expresamente destinados a rectificación y consulta de expedientes históricos.
-  return input.dataset.sgccHistorico==='true';
+  return input.dataset.sgaeHistorico==='true';
  }
   
 // GUÍA: Auxiliar de fecha nueva: revisar la transformación de entradas y el resultado utilizado por el módulo.
@@ -157,8 +182,8 @@ function editando(input){
 function fechaNueva(input){
   // UI13.3: plazos de Periodos escolares. Un valor pasado ya guardado puede
   // conservarse, pero cualquier nueva asignación debe ser de hoy en adelante.
-  if(input.dataset.sgccPeriodoPlazo==='true'){
-   const original=input.dataset.sgccFechaOriginal;
+  if(input.dataset.sgaePeriodoPlazo==='true'){
+   const original=input.dataset.sgaeFechaOriginal;
    return !(original && original<hoy() && input.value===original);
   }
   if(input.dataset.futureDate==='true')return !editando(input);
@@ -177,7 +202,7 @@ function regla(input){
   if(MATRICULAS.has(id)||name==='numero_control'||name==='nc')return 'matricula';
   if(CODIGOS.has(id)||(input.getAttribute('pattern')==='[0-9]{6}'&&input.maxLength===6))return 'codigo';
   if(input.type==='number' && (input.step==='1'||input.step===''||input.step==='any'))return 'entero';
-  if(input.dataset.sgccEntero==='true')return 'entero';
+  if(input.dataset.sgaeEntero==='true')return 'entero';
   if(NOMBRES.has(id) || ['nombres','primerApellido','segundoApellido','nombreLegalEstudiante',
       'primerApellidoLegalEstudiante','segundoApellidoLegalEstudiante','name','paterno','materno'].includes(name))return 'persona';
   if(/telefono/i.test(name)||/^(profile-telefono)$/.test(id))return 'telefono';
@@ -207,13 +232,13 @@ function configurar(input){
    input.maxLength=r==='matricula'?8:6;
    input.setAttribute('pattern',r==='matricula'?'[0-9]{8}':'[0-9]{6}');
    input.title=r==='matricula'?'La matrícula debe tener exactamente 8 dígitos':'El código debe tener exactamente 6 dígitos';
-   input.dataset.sgccSoloDigitos='true';
+   input.dataset.sgaeSoloDigitos='true';
   } else if(r==='entero'){
    input.inputMode='numeric';input.step='1';
    const range=RANGOS[id]??RANGOS_NOMBRE[name];if(range){input.min=String(range[0]);input.max=String(range[1]);}
    const max=Number(input.max);
-   input.dataset.sgccMaxDigitos=Number.isFinite(max)&&max>0?String(Math.floor(max)).length:'10';
-   input.dataset.sgccEntero='true';
+   input.dataset.sgaeMaxDigitos=Number.isFinite(max)&&max>0?String(Math.floor(max)).length:'10';
+   input.dataset.sgaeEntero='true';
   } else if(r==='persona'){
    input.autocomplete=input.autocomplete||'name';
   } else if(r==='telefono'){
@@ -227,7 +252,7 @@ function configurar(input){
    aplicarMinFecha(input);
    if(NOMBRES_FECHAS_HISTORICAS.has(name)){
     input.max=input.type==='datetime-local'?horaAhora():hoy();
-    input.dataset.sgccMaxHistorico='true';
+    input.dataset.sgaeMaxHistorico='true';
    }
   }
  }
@@ -238,10 +263,10 @@ function aplicarMinFecha(input){
   if(NOMBRES_FECHAS_HISTORICAS.has(input.name)){
    input.max=input.type==='datetime-local'?horaAhora():hoy();
   }
-  if(!fechaNueva(input)){if(input.dataset.sgccMinAuto){input.removeAttribute('min');delete input.dataset.sgccMinAuto;}return;}
+  if(!fechaNueva(input)){if(input.dataset.sgaeMinAuto){input.removeAttribute('min');delete input.dataset.sgaeMinAuto;}return;}
   const m=input.type==='datetime-local'?horaAhora():hoy();
   // Una fecha mínima establecida por el formulario se respeta si es posterior.
-  if(!input.min||input.dataset.sgccMinAuto||input.min<m){input.min=m;input.dataset.sgccMinAuto='true';}
+  if(!input.min||input.dataset.sgaeMinAuto||input.min<m){input.min=m;input.dataset.sgaeMinAuto='true';}
  }
   
 // GUÍA: Auxiliar de vecino: revisar la transformación de entradas y el resultado utilizado por el módulo.
@@ -260,7 +285,7 @@ function error(input){
   if(r==='codigo'&&!/^\d{6}$/.test(value))return 'El código debe tener exactamente 6 dígitos.';
   if(r==='entero'){
    if(!/^\d+$/.test(value))return 'Este campo solo admite números enteros, sin letras, signos ni decimales.';
-   if(value.length>Number(input.dataset.sgccMaxDigitos||10))return 'Se superó la longitud máxima de este número.';
+   if(value.length>Number(input.dataset.sgaeMaxDigitos||10))return 'Se superó la longitud máxima de este número.';
    if(input.min!==''&&Number(value)<Number(input.min))return 'El valor mínimo permitido es '+input.min+'.';
    if(input.max!==''&&Number(value)>Number(input.max))return 'El valor máximo permitido es '+input.max+'.';
   }
@@ -301,7 +326,7 @@ function mostrar(input,mensaje){
   let helper=notas.get(input);
   if(!mensaje){input.setCustomValidity('');input.removeAttribute('aria-invalid');if(helper)helper.remove();notas.delete(input);return;}
   input.setCustomValidity(mensaje);input.setAttribute('aria-invalid','true');
-  if(!helper){helper=document.createElement('small');helper.className='sgcc-error-campo';helper.setAttribute('role','alert');input.insertAdjacentElement('afterend',helper);notas.set(input,helper);}
+  if(!helper){helper=document.createElement('small');helper.className='sgae-error-campo';helper.setAttribute('role','alert');input.insertAdjacentElement('afterend',helper);notas.set(input,helper);}
   helper.textContent=mensaje;
  }
   
@@ -346,7 +371,7 @@ function limitarEdicion(e){
   if(r==='telefono'){if(!TELEFONO.test(e.data))e.preventDefault();return;}
   if(r==='usuario'||r==='usuario-admin'){if(!(r==='usuario-admin'?/^[A-Za-z0-9._@-]+$/:/^[A-Za-z0-9._-]+$/).test(e.data))e.preventDefault();return;}
   if(!/^\d+$/.test(e.data)){e.preventDefault();return;}
-  const max=r==='entero'?Number(input.dataset.sgccMaxDigitos||10):r==='codigo'?6:8;
+  const max=r==='entero'?Number(input.dataset.sgaeMaxDigitos||10):r==='codigo'?6:8;
   // selectionStart no existe para input number: la longitud real se valida después de introducir.
   if(input.type==='number')return; // Los number no exponen la selección; se limita en input.
   const selected=input.selectionEnd-input.selectionStart;
@@ -358,7 +383,7 @@ function limitarEdicion(e){
 function limpiarNumerico(input){
   const r=regla(input);
   if(!['matricula','codigo','entero'].includes(r))return;
-  const max=r==='entero'?Number(input.dataset.sgccMaxDigitos||10):r==='codigo'?6:8;
+  const max=r==='entero'?Number(input.dataset.sgaeMaxDigitos||10):r==='codigo'?6:8;
   if(input.type==='number'){
    if(!/^\d*$/.test(input.value))input.value='';
    else if(input.value.length>max)input.value=input.value.slice(0,max);
@@ -385,7 +410,7 @@ function validarFormulario(form){
 // Conecta eventos del navegador con acciones.
 function iniciar(){
   const style=document.createElement('style');style.textContent=`
-  .sgcc-error-campo{display:block;color:#a91e2b;font-size:.78rem;line-height:1.35;margin-top:4px}
+  .sgae-error-campo{display:block;color:#a91e2b;font-size:.78rem;line-height:1.35;margin-top:4px}
   input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{border-color:#b91c1c!important;box-shadow:0 0 0 2px rgba(185,28,28,.1)}
   input:focus-visible,textarea:focus-visible,select:focus-visible{outline-offset:2px}`;
   document.head.appendChild(style);decorar();
@@ -398,6 +423,6 @@ function iniciar(){
   const observer=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)decorar(n);});
   observer.observe(document.body,{childList:true,subtree:true});
  }
- window.SGCCValidacionCampos={iniciar,validarFormulario,validar,decorar,hoy,regla};
+ window.SGAEValidacionCampos={iniciar,validarFormulario,validar,decorar,hoy,regla};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
 })();

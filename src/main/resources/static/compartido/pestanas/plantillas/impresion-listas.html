@@ -1,21 +1,49 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: impresion listas. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: compartido/impresion-listas#abrir-1, compartido/impresion-listas#fragmento-1, compartido/impresion-listas#fragmento-2, compartido/impresion-listas#fragmento-3, compartido/impresion-listas#fragmento-4.
-  Identificadores de ejemplo: sdl-periodo, sdl-seccion, sdl-texto, sdl-grupos, sdl-vigentes.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Muestra impresion listas.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L42 | Plantilla compartido/impresion-listas#abrir-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:83 (Usa plantilla)
+  L43 | Botón Cerrar × | Elemento button; clases: btn btn-line btn-small; tipo: button
+  L43 | Texto Imprimir listas por sección | Elemento h2
+  L46 | Campo sdl-periodo | Elemento select | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:86 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:91 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:100 (Uso en JS)
+  L46 | Texto Periodo Todos { {sgae_0} } | Elemento label
+  L47 | Campo sdl-seccion | Elemento select | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:91 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:102 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:103 (Uso en JS)
+  L47 | Texto Sección Todas | Elemento label
+  L48 | Campo sdl-texto | Actividad, grupo, turno o docente | Elemento input; tipo: search | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:91 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:129 (Uso en JS)
+  L48 | Texto Buscar grupo | Elemento label; clases: sdl-buscar
+  L50 | Control sdl-grupos | Elemento div; clases: sdl-grupos | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:107 (Uso en JS)
+  L52 | Campo sdl-vigentes | Elemento input; tipo: checkbox | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:140 (Uso en JS)
+  L52 | Texto Solo inscripciones vigentes | Elemento label
+  L53 | Campo sdl-firma | Elemento input; tipo: checkbox | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:140 (Uso en JS)
+  L53 | Texto Agregar columna de firma | Elemento label
+  L55 | Control sdl-error | Elemento div; clases: notice error hidden | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:134 (Uso en JS)
+  L56 | Botón Cancelar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/iconos.js:108 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:182 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:1851 (Botón)
+  L56 | Botón sdl-imprimir | Imprimir | Elemento button; clases: btn btn-primary; tipo: submit | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:126 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:137 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:144 (Uso en JS)
+  L56 | Control sdl-cuenta | Elemento span; clases: hint | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:125 (Uso en JS)
+  L59 | Plantilla compartido/impresion-listas#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:107 (Usa plantilla)
+  L60 | Texto { {sgae_1} } ({ {sgae_2} } grupo(s)) | Elemento label
+  L60 | Texto { {sgae_1} } ({ {sgae_2} } grupo(s)) | Elemento legend
+  L64 | Plantilla compartido/impresion-listas#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:107 (Usa plantilla)
+  L64 | Texto { {sgae_2} } · { {sgae_3} } { {sgae_4} } | Elemento label; clases: sdl-grupo
+  L67 | Plantilla compartido/impresion-listas#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:160 (Usa plantilla)
+  L68 | Texto { {sgae_0} } | Elemento h1
+  L71 | Plantilla compartido/impresion-listas#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:162 (Usa plantilla)
+  L71 | Texto { {sgae_0} } · { {sgae_1} } | Elemento h2
 -->
-<!-- SGCC UI13.35 | Plantillas de compartido/impresion-listas.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de compartido/impresion-listas.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla compartido/impresion-listas#abrir-1 --><form method="dialog" novalidate>
+<!-- SGAE:plantilla compartido/impresion-listas#abrir-1 --><form method="dialog" novalidate>
       <div class="sdl-head"><h2>Imprimir listas por sección</h2><button type="button" class="btn btn-line btn-small" data-cerrar>Cerrar ×</button></div>
       <p class="hint">1) Filtra por periodo, sección o texto. 2) Marca los grupos (puedes elegir varios de cada sección). 3) Imprime: cada sección empieza en hoja nueva, en vertical.</p>
       <div class="sdl-filtros">
-        <label>Periodo<select id="sdl-periodo"><option value="">Todos</option>{{sgcc_0}}</select></label>
+        <label>Periodo<select id="sdl-periodo"><option value="">Todos</option>{{sgae_0}}</select></label>
         <label>Sección<select id="sdl-seccion"><option value="">Todas</option></select></label>
         <label class="sdl-buscar">Buscar grupo<input id="sdl-texto" type="search" placeholder="Actividad, grupo, turno o docente"></label>
       </div>
@@ -26,21 +54,67 @@
       </div>
       <div id="sdl-error" class="notice error hidden" role="alert"></div>
       <div class="sdl-acciones"><span id="sdl-cuenta" class="hint"></span><button type="button" class="btn btn-line" data-cerrar>Cancelar</button><button type="submit" class="btn btn-primary" id="sdl-imprimir">Imprimir</button></div>
-    </form><!-- SGCC:fin compartido/impresion-listas#abrir-1 -->
+    </form><!-- SGAE:fin compartido/impresion-listas#abrir-1 -->
 
-<!-- SGCC:plantilla compartido/impresion-listas#fragmento-1 -->
-        <fieldset class="sdl-seccion"><legend><label><input type="checkbox" data-toda="{{sgcc_0}}"> {{sgcc_1}} <span class="hint">({{sgcc_2}} grupo(s))</span></label></legend>
-        {{sgcc_3}}
-        </fieldset><!-- SGCC:fin compartido/impresion-listas#fragmento-1 -->
+<!-- SGAE:plantilla compartido/impresion-listas#fragmento-1 -->
+        <fieldset class="sdl-seccion"><legend><label><input type="checkbox" data-toda="{{sgae_0}}"> {{sgae_1}} <span class="hint">({{sgae_2}} grupo(s))</span></label></legend>
+        {{sgae_3}}
+        </fieldset><!-- SGAE:fin compartido/impresion-listas#fragmento-1 -->
 
-<!-- SGCC:plantilla compartido/impresion-listas#fragmento-2 --><label class="sdl-grupo"><input type="checkbox" value="{{sgcc_0}}" {{sgcc_1}}>
-          <span><strong>{{sgcc_2}}</strong> · {{sgcc_3}}<small>{{sgcc_4}}</small></span></label><!-- SGCC:fin compartido/impresion-listas#fragmento-2 -->
+<!-- SGAE:plantilla compartido/impresion-listas#fragmento-2 --><label class="sdl-grupo"><input type="checkbox" value="{{sgae_0}}" {{sgae_1}}>
+          <span><strong>{{sgae_2}}</strong> · {{sgae_3}}<small>{{sgae_4}}</small></span></label><!-- SGAE:fin compartido/impresion-listas#fragmento-2 -->
 
-<!-- SGCC:plantilla compartido/impresion-listas#fragmento-3 -->
-      <section class="lista-impresion-seccion"><header><h1>{{sgcc_0}}</h1><p>TecNM Campus Chetumal · Actividades Extraescolares · {{sgcc_1}} · {{sgcc_2}}</p></header>
-      {{sgcc_3}}</section><!-- SGCC:fin compartido/impresion-listas#fragmento-3 -->
+<!-- SGAE:plantilla compartido/impresion-listas#fragmento-3 -->
+      <section class="lista-impresion-seccion"><header><h1>{{sgae_0}}</h1><p>TecNM Campus Chetumal · Actividades Extraescolares · {{sgae_1}} · {{sgae_2}}</p></header>
+      {{sgae_3}}</section><!-- SGAE:fin compartido/impresion-listas#fragmento-3 -->
 
-<!-- SGCC:plantilla compartido/impresion-listas#fragmento-4 --><div class="lista-impresion-grupo"><h2>{{sgcc_0}} · {{sgcc_1}}</h2>
-          <p>{{sgcc_2}} · {{sgcc_3}} estudiante(s)</p>
-          <table><thead><tr><th>No.</th><th>Matrícula</th><th>Estudiante</th>{{sgcc_4}}<th>Estado</th>{{sgcc_5}}</tr></thead>
-          <tbody>{{sgcc_6}}</tbody></table></div><!-- SGCC:fin compartido/impresion-listas#fragmento-4 -->
+<!-- SGAE:plantilla compartido/impresion-listas#fragmento-4 --><div class="lista-impresion-grupo"><h2>{{sgae_0}} · {{sgae_1}}</h2>
+          <p>{{sgae_2}} · {{sgae_3}} estudiante(s)</p>
+          <table><thead><tr><th>No.</th><th>Matrícula</th><th>Estudiante</th>{{sgae_4}}<th>Estado</th>{{sgae_5}}</tr></thead>
+          <tbody>{{sgae_6}}</tbody></table></div><!-- SGAE:fin compartido/impresion-listas#fragmento-4 -->
+
+<!-- BLOQUE html-local-1 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/impresion-listas.js.
+     {{sgae_0}}: esc(p)
+-->
+<!-- SGAE:plantilla compartido/impresion-listas#html-local-1 --><option>{{sgae_0}}</option><!-- SGAE:fin compartido/impresion-listas#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/impresion-listas.js.
+     {{sgae_0}}: s === actual ? 'selected' : ''
+     {{sgae_1}}: esc(s)
+-->
+<!-- SGAE:plantilla compartido/impresion-listas#html-local-2 --><option {{sgae_0}}>{{sgae_1}}</option><!-- SGAE:fin compartido/impresion-listas#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: tr, td.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/impresion-listas.js.
+     {{sgae_0}}: i + 1
+     {{sgae_1}}: esc(r.matricula)
+     {{sgae_2}}: esc(r.nombre)
+     {{sgae_3}}: rows.some(x => x.carrera) ? `<td>${esc(r.carrera || '')}</td>` : ''
+     {{sgae_4}}: esc(r.estado)
+     {{sgae_5}}: firma ? '<td></td>' : ''
+-->
+<!-- SGAE:plantilla compartido/impresion-listas#html-local-3 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td>{{sgae_3}}<td>{{sgae_4}}</td>{{sgae_5}}</tr><!-- SGAE:fin compartido/impresion-listas#html-local-3 -->
+
+<!-- BLOQUE html-local-4 | Elementos: td.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/impresion-listas.js.
+     {{sgae_0}}: esc(r.carrera || '')
+-->
+<!-- SGAE:plantilla compartido/impresion-listas#html-local-4 --><td>{{sgae_0}}</td><!-- SGAE:fin compartido/impresion-listas#html-local-4 -->
+
+<!-- BLOQUE html-local-5 | Elementos: tr, td.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/impresion-listas.js.
+     {{sgae_0}}: vigentes ? ' vigentes' : ''
+-->
+<!-- SGAE:plantilla compartido/impresion-listas#html-local-5 --><tr><td colspan="6">Sin estudiantes{{sgae_0}}.</td></tr><!-- SGAE:fin compartido/impresion-listas#html-local-5 -->

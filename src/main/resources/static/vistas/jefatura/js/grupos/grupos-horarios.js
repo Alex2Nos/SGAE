@@ -1,40 +1,66 @@
 /*
- * GUÍA SGCC UI13.39 | Editor del horario semanal: interpreta textos, presenta días y horas, calcula duración y valida intervalos. Conserva el texto original si no se modifica; no resuelve por sí solo empalmes institucionales.
- * Ubicación: src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: normalizarDia, hora, escape, interpretar, opcionesLegadas, crear, html, cargar, inhabilitarFin.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js
+ * PARA QUÉ SIRVE: Acciones de jefatura: grupos horarios. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L77–78 | Función normalizarDia | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: s | llamadas: String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase, String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim, String(s).normalize('NFD').replace, String(s).normalize, String | controles/rutas:
+ * L82 | Función hora | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: text | llamadas: /^([01]\d|2[0-3]):[0-5]\d$/.test | controles/rutas:
+ * L86 | Función escape | Comprueba una condición que otras funciones utilizan. | Entradas: s | llamadas: String(s ?? '').replace, String | controles/rutas:
+ * L94–112 | Función interpretar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: texto | llamadas: String(texto??'').trim, String, txt.split, bloque.match, m[2].padStart, m[3].padStart, hora, m[1].split, normalizarDia, encontrados.has, encontrados.set | controles/rutas:
+ * L116–127 | Función opcionesLegadas | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: original | llamadas: String(original??'').trim().match, String(original??'').trim, String, DIAS.findIndex, normalizarDia, m[3].padStart, m[4].padStart, hora, indices.map(i=>DIAS[i][1]).join, indices.map, indices.map(i=>`${DIAS[i][0]} ${inicio}-${fin}`).join, Array.from | controles/rutas:
+ * L124 | Función crear | Recibe o prepara una operación de registro; revise las llamadas y el resultado. | Entradas: indices | llamadas: indices.map(i=>DIAS[i][1]).join, indices.map, indices.map(i=>`${DIAS[i][0]} ${inicio}-${fin}`).join | controles/rutas:
+ * L132–134 | Función html | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: inputId, original | llamadas: SGAEVistaHTML.render, escape, DIAS.map(([clave,nombre])=>SGAEVistaHTML.render ("vistas/jefatura/grupos/grupos-horarios#fragmento-1", [`${clave}`, `${clave}`, `${nombre}`, `${clave}`, `${nombre}`, `${clave}`, `${nombre}`])).join, DIAS.map | controles/rutas: vistas/jefatura/grupos/grupos-horarios#html-1, , vistas/jefatura/grupos/grupos-horarios#fragmento-1 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html:24 (Plantilla); src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html:34 (Plantilla)
+ * L139–158 | Función cargar | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: raiz, original | llamadas: raiz.matches, raiz.querySelector, String, interpretar, editor.querySelector, m?.get, inhabilitarFin, actualizarAviso | controles/rutas: [data-horario-editor], [data-horario-activo="${dia}"], [data-horario-inicio="${dia}"], [data-horario-fin="${dia}"], [name="horario_texto"]
+ * L140 | Control [data-horario-editor] | Localiza este elemento en el documento HTML.
+ * L155 | Control [name= | Localiza este elemento en el documento HTML.
+ * L163–166 | Función inhabilitarFin | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: desde, hasta | llamadas: hora | controles/rutas:
+ * L170–178 | Función totalHoras | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: editor | llamadas: editor.querySelector, hora, b.slice, a.slice | controles/rutas: [data-horario-activo="${dia}"], [data-horario-inicio="${dia}"], [data-horario-fin="${dia}"]
+ * L183–202 | Función actualizarAviso | Interviene en una modificación; revise qué datos recibe y a dónde los envía. | Entradas: editor, legado | llamadas: editor.querySelector, opcionesLegadas, document.createElement, boton.addEventListener, cargar, actualizarAviso, aviso.append, DIAS.filter, totalHoras | controles/rutas: .horario-leyenda, click, [data-horario-activo="${d}"]
+ * L184 | Control .horario-leyenda | Localiza este elemento en el documento HTML.
+ * L207–232 | Función montar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: raiz | llamadas: raiz.matches, raiz.querySelector, cargar, e.target.matches, editor.querySelector, inhabilitarFin, actualizarAviso, editor.addEventListener | controles/rutas: [data-horario-editor], [data-horario-activo="${dia}"], [data-horario-inicio="${dia}"], [data-horario-fin="${dia}"], change, input | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:22 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/listado.html:24 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/05-render-resource.html:68 (HTML)
+ * L208 | Control [data-horario-editor] | Localiza este elemento en el documento HTML.
+ * L217–227 | Función actualizar | Interviene en una modificación; revise qué datos recibe y a dónde los envía. | Entradas: e | llamadas: e.target.matches, editor.querySelector, inhabilitarFin, actualizarAviso | controles/rutas: [data-horario-activo="${dia}"], [data-horario-inicio="${dia}"], [data-horario-fin="${dia}"]
+ * L237–270 | Función valor | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: raiz, {obligatorio=false} | llamadas: raiz.matches, raiz.querySelector, Error, editor.querySelector, hora, desde.focus, hasta.focus, Number, hasta.value.slice, desde.value.slice, partes.push, partes.join | controles/rutas: [data-horario-editor], [data-horario-activo="${dia}"], [data-horario-inicio="${dia}"], [data-horario-fin="${dia}"]
+ * L238 | Control [data-horario-editor] | Localiza este elemento en el documento HTML.
+ * L275 | Control [data-horario-editor] | Localiza este elemento en el documento HTML.
+ * L275 | Control [data-horario-fin] | Localiza este elemento en el documento HTML.
+ * L275 | Control [data-horario-inicio] | Localiza este elemento en el documento HTML.
+ * L275 | Función tipoGrupo | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: raiz, tipo | llamadas: raiz.matches, raiz.querySelector, String, editor.querySelectorAll('[data-horario-inicio]').forEach, editor.querySelectorAll, editor.querySelectorAll('[data-horario-fin]').forEach | controles/rutas: [data-horario-editor], [data-horario-inicio], [data-horario-fin]
  */
 
 
 
-/* SGCC V20.17 | Referencia de mantenimiento
+/* SGAE V20.17 | Referencia de mantenimiento
  * JavaScript: src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js
  * Vista(s): jefatura
  * HTML: src/main/resources/static/vistas/jefatura/index.html
  * CSS: /compartido/css/panel.css y /vistas/<rol>/css/ cuando aplica
  * Controllers: AltaMasivaController.java, ConstanciaHistoricaController.java, InventarioPrestamosController.java, JefeDepartamentoController.java, NoControlController.java, OfertaGestionController.java (y catálogo backend)
  */
-/* SGCC V20.16 | REFERENCIAS ESPECÍFICAS DE grupos-horarios.js
+/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE grupos-horarios.js
  * Archivo: src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js
  * HTML: src/main/resources/static/vistas/jefatura/index.html
- * Controller: src/main/java/sgcc/modulos/autenticacion/AltaMasivaController.java
- * Controller: src/main/java/sgcc/modulos/constancias/ConstanciaHistoricaController.java
- * Controller: src/main/java/sgcc/modulos/inventario/InventarioPrestamosController.java
- * Controller: src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java
- * Controller: src/main/java/sgcc/modulos/matriculas/NoControlController.java
- * Controller: src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java
+ * Controller: src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java
+ * Controller: src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java
+ * Controller: src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/matriculas/NoControlController.java
+ * Controller: src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java
  * CSS: /compartido/css/panel.css
  * CSS: /vistas/jefatura/css/vistas.css
  * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
  */
 
 /**
- * SGCC - grupos-horarios.js | Vista jefatura.
- * Depende de: DOM + fetch/API SGCC.
- * Backend: endpoints SGCC bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
+ * SGAE - grupos-horarios.js | Vista jefatura.
+ * Depende de: DOM + fetch/API SGAE.
+ * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
  */
-/* SGCC · Jefatura: único editor de horario para grupos y actividades.
+/* SGAE · Jefatura: único editor de horario para grupos y actividades.
  * Persistencia: dbo.grupo.horario_texto, sin nueva tabla ni migración.
  * Horarios antiguos ilegibles se preservan hasta modificación explícita.
  * Cada día seleccionado dispone de inicio y fin independientes.
@@ -100,18 +126,11 @@ function interpretar(texto){
    return b-a>1?[crear(extremos),crear(rango)]:[crear(rango)];
  }
   
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > OFERTA > Grupos y cupos [grupos] | html
- * Jefe de Departamento > OFERTA > Horarios y lugares [horarios-lugares] | html
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: inputId='edit-horario_texto', original=''.
 function html(inputId='edit-horario_texto',original=''){
-   return SGCCVistaHTML.render("vistas/jefatura/grupos/grupos-horarios#html-1", [`${escape(original)}`, `${escape(inputId)}`, `${escape(original)}`, `${DIAS.map(([clave,nombre])=>SGCCVistaHTML.render("vistas/jefatura/grupos/grupos-horarios#fragmento-1", [`${clave}`, `${clave}`, `${nombre}`, `${clave}`, `${nombre}`, `${clave}`, `${nombre}`])).join('')}`]);
+   return SGAEVistaHTML.render("vistas/jefatura/grupos/grupos-horarios#html-1", [`${escape(original)}`, `${escape(inputId)}`, `${escape(original)}`, `${DIAS.map(([clave,nombre])=>SGAEVistaHTML.render("vistas/jefatura/grupos/grupos-horarios#fragmento-1", [`${clave}`, `${clave}`, `${nombre}`, `${clave}`, `${nombre}`, `${clave}`, `${nombre}`])).join('')}`]);
  }
   
 // GUÍA: Consulta o preparación de cargar. Revisar los criterios de selección y el resultado que usa la función llamadora.
@@ -246,7 +265,7 @@ function valor(raiz,{obligatorio=false}={}){
    }
    if(obligatorio&&!partes.length)throw Error('Selecciona al menos un día de clase.');
    const texto=partes.join('; ');
-   if(texto.length>150)throw Error('El horario excede los 150 caracteres permitidos por SGCC_DB.');
+   if(texto.length>150)throw Error('El horario excede los 150 caracteres permitidos por la base de datos.');
    return texto;
  }
  // UI5: el límite se ajusta al tipo de grupo, no se elimina la validación.

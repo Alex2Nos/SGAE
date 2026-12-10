@@ -1,10 +1,22 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: abrir change grupo formulario. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: enrollInActivity, confirmEnrollment, printEnrollmentReceipt, openChangeGroupForm, handleChangeGroupSubmit, canManageEnrollment, openDropForm, handleDropSubmit, printDocument.
- * Segmentos API: /api/mis-inscripciones, /api/mis-inscripciones/${enr.idSql}/grupo, /api/mis-inscripciones/${enr.idSql}/baja.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 16 open change group form. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/16-open-change-group-form.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   enrollInActivity, confirmEnrollment, printEnrollmentReceipt, openChangeGroupForm, handleChangeGroupSubmit, canManageEnrollment
+ *   openDropForm, handleDropSubmit, printDocument, cleanup
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   enroll-summary, enroll-email, enroll-email-label, enroll-done-content
+ *   change-group-summary, change-group-options, input[name=, change-group-error
+ *   drop-form, drop-summary, drop-reason, drop-note
+ *   print-root
  */
 
 
@@ -20,7 +32,7 @@
  */
 
 // GUÍA: Auxiliar de enroll in actividad: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 // Entradas: activityId.
 function enrollInActivity(activityId) {
     if (!requirePermission('inscripcion.registrar')) return;
@@ -35,7 +47,7 @@ function enrollInActivity(activityId) {
     }
 
     pendingEnrollActivityId = activityId;
-    document.getElementById('enroll-summary').innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-1", [`${buildActivityLogo(act.name, 'sm')}`, `${escapeHTML(act.name)}`, `${buildScheduleChip(act.schedule, true)}`, `${escapeHTML(act.group)}`, `${buildGroupTypeBadge(act)}`, `${act.type === GROUP_TYPES.SELECTIVO ? SGCCVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-2", []) : ''}`, `${escapeHTML(act.location)}`, `${escapeHTML(act.teacher)}`, `${formatPeriod(act.period)}`]);
+    document.getElementById('enroll-summary').innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-1", [`${buildActivityLogo(act.name, 'sm')}`, `${escapeHTML(act.name)}`, `${buildScheduleChip(act.schedule, true)}`, `${escapeHTML(act.group)}`, `${buildGroupTypeBadge(act)}`, `${act.type === GROUP_TYPES.SELECTIVO ? SGAEVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-2", []) : ''}`, `${escapeHTML(act.location)}`, `${escapeHTML(act.teacher)}`, `${formatPeriod(act.period)}`]);
     document.getElementById('enroll-email').checked = true;
     document.getElementById('enroll-email-label').textContent = `Enviarme la confirmación a mi correo (${currentUser.email})`;
     openModal('modal-enroll');
@@ -78,9 +90,9 @@ async function confirmEnrollment() {
             lastEnrollmentId = 'ENR-' + String(data.id).padStart(3, '0');
             const receipt = `INS-${SYSTEM_CONFIG.currentPeriod}-${String(data.id).padStart(4, '0')}`;
             const emailNote = emailConfirmation && currentUser.email
-                ? SGCCVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-1", [`${escapeHTML(currentUser.email)}`])
+                ? SGAEVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-1", [`${escapeHTML(currentUser.email)}`])
                 : '';
-            document.getElementById('enroll-done-content').innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-2", [`${status === 'Inscrito' ? '¡Quedaste inscrito!' : 'Solicitud enviada'}`, `${status === 'Inscrito'
+            document.getElementById('enroll-done-content').innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-2", [`${status === 'Inscrito' ? '¡Quedaste inscrito!' : 'Solicitud enviada'}`, `${status === 'Inscrito'
                         ? 'Tu lugar quedó apartado. Preséntate el día y la hora de tu grupo.'
                         : isSelective
                             ? 'El Departamento revisará tu admisión al selectivo. Mientras tanto no puedes inscribirte a una extraescolar; si no eres aceptado, podrás elegir una.'
@@ -113,10 +125,10 @@ async function confirmEnrollment() {
     lastEnrollmentId = enr.id;
 
     const emailNote = enr.emailConfirmation
-        ? SGCCVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-3", [`${escapeHTML(currentUser.email)}`])
+        ? SGAEVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-3", [`${escapeHTML(currentUser.email)}`])
         : '';
 
-    document.getElementById('enroll-done-content').innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-4", [`${status === 'Inscrito' ? '¡Quedaste inscrito!' : 'Solicitud enviada'}`, `${status === 'Inscrito'
+    document.getElementById('enroll-done-content').innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-4", [`${status === 'Inscrito' ? '¡Quedaste inscrito!' : 'Solicitud enviada'}`, `${status === 'Inscrito'
                 ? 'Tu lugar quedó apartado. Preséntate el día y la hora de tu grupo.'
                 : isSelective
                     ? 'El Departamento revisará tu admisión al selectivo. Mientras tanto no puedes inscribirte a una extraescolar; si no eres aceptado, podrás elegir una.'
@@ -131,12 +143,12 @@ async function confirmEnrollment() {
 /** Comprobante imprimible de la última inscripción (ahorra papel: opcional). */
 
 // GUÍA: Auxiliar de imprimir inscripción receipt: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 function printEnrollmentReceipt() {
     const enr = findEnrollment(lastEnrollmentId);
     if (!enr) return;
     const student = findStudent(enr.nc);
-    printDocument(SGCCVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#printEnrollmentReceipt-1", [`${buildPrintHeader('Comprobante de inscripción')}`, `${escapeHTML(student?.name || '')}`, `${enr.nc}`, `${escapeHTML(enr.activityName)}`, `${escapeHTML(enr.group)}`, `${escapeHTML(enr.schedule)}`, `${formatPeriod(enr.period)}`, `${formatDate(enr.requestDate)}`, `${enr.receipt || enr.id}`, `${enr.status}`]));
+    printDocument(SGAEVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#printEnrollmentReceipt-1", [`${buildPrintHeader('Comprobante de inscripción')}`, `${escapeHTML(student?.name || '')}`, `${enr.nc}`, `${escapeHTML(enr.activityName)}`, `${escapeHTML(enr.group)}`, `${escapeHTML(enr.schedule)}`, `${formatPeriod(enr.period)}`, `${formatDate(enr.requestDate)}`, `${enr.receipt || enr.id}`, `${enr.status}`]));
 }
 
 /* ---------- 23.4 Cambio de grupo ---------- */
@@ -151,7 +163,7 @@ let changeGroupEnrollmentId = null;
  */
 
 // GUÍA: Control de acceso a la interfaz o flujo: abrir change grupo formulario. Conservar el contexto y los identificadores utilizados.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 // Entradas: enrollmentId.
 function openChangeGroupForm(enrollmentId) {
     const enr = findEnrollment(enrollmentId);
@@ -170,8 +182,8 @@ function openChangeGroupForm(enrollmentId) {
 
     document.getElementById('change-group-options').innerHTML = options.length ? options.map(act => {
         const block = getEnrollmentBlock(enr.nc, act, enr.id);
-        return SGCCVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#fragmento-1", [`${block ? 'is-disabled' : ''}`, `${act.id}`, `${block ? 'disabled' : ''}`, `${buildScheduleChip(act.schedule)}`, `${escapeHTML(act.group)}`, `${act.taken}`, `${act.capacity}`, `${block ? ` · ${block.short}` : ''}`]);
-    }).join('') : SGCCVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#openChangeGroupForm-1", []);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#fragmento-1", [`${block ? 'is-disabled' : ''}`, `${act.id}`, `${block ? 'disabled' : ''}`, `${buildScheduleChip(act.schedule)}`, `${escapeHTML(act.group)}`, `${act.taken}`, `${act.capacity}`, `${block ? ` · ${block.short}` : ''}`]);
+    }).join('') : SGAEVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#openChangeGroupForm-1", []);
 
     setFieldError('change-group', '', false);
     openModal('modal-change-group');
@@ -272,7 +284,7 @@ function openDropForm(enrollmentId) {
     document.getElementById('drop-summary').textContent =
         `${student?.name || enr.nc} · ${enr.activityName}, grupo ${enr.group} (${enr.schedule}). El lugar quedará libre para otro estudiante.`;
     document.getElementById('drop-reason').innerHTML = '<option value="">Selecciona la causa...</option>' +
-        ABANDON_REASONS.map(r => `<option>${r}</option>`).join('');
+        ABANDON_REASONS.map(r => SGAEVistaHTML.render("vistas/acceso/secciones/16-open-change-group-form#html-local-1", [`${r}`])).join('');
     openModal('modal-drop');
 }
 

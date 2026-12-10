@@ -1,28 +1,37 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Docente: eventos. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/docente/js/pestanas/eventos.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: bool, formatoFecha, renderEventos, vigente.
- * Segmentos API: /api/maestro/eventos.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de docente: eventos. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   bool, formatoFecha, renderEventos, vigente
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   evento-seleccion, refrescar-eventos, guardar-lista-evento, [data-lista-evento]:checked
+ *   [data-registrar], [data-quitar]
  */
 
 
 
-/* SGCC V20.17 | Referencia de mantenimiento
+/* SGAE V20.17 | Referencia de mantenimiento
  * JavaScript: src/main/resources/static/vistas/docente/js/pestanas/eventos.js
  * Vista(s): docente
  * HTML: src/main/resources/static/vistas/docente/index.html
  * CSS: /compartido/css/panel.css y /vistas/<rol>/css/ cuando aplica
  * Controllers: AuthController.java, EventoAsistenciaController.java, MaestroController.java, RecuperacionController.java, SolicitudPrestamoDocenteController.java
  */
-/* SGCC V20.16 | REFERENCIAS ESPECÍFICAS DE eventos.js
+/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE eventos.js
  * Archivo: src/main/resources/static/vistas/docente/js/pestanas/eventos.js
  * HTML: src/main/resources/static/vistas/docente/index.html
- * Controller: src/main/java/sgcc/modulos/eventos/EventoAsistenciaController.java
- * Controller: src/main/java/sgcc/modulos/inventario/SolicitudPrestamoDocenteController.java
- * Controller: src/main/java/sgcc/modulos/maestros/MaestroController.java
- * Controller: src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
+ * Controller: src/main/java/sgae/modulos/eventos/EventoAsistenciaController.java
+ * Controller: src/main/java/sgae/modulos/inventario/SolicitudPrestamoDocenteController.java
+ * Controller: src/main/java/sgae/modulos/maestros/MaestroController.java
+ * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
  * CSS: /compartido/css/panel.css
  * CSS: /vistas/docente/css/estilos-locales.css
  * CSS: /vistas/docente/css/portal.css
@@ -30,11 +39,11 @@
  */
 
 /**
- * SGCC - eventos.js | Vista maestros.
+ * SGAE - eventos.js | Vista maestros.
  * Depende de: ./comun.js.
- * Backend: endpoints SGCC bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
+ * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
  */
-/** SGCC V20.2 · Eventos y asistencia verificable (alumnos distintos, no clics).
+/** SGAE V20.2 · Eventos y asistencia verificable (alumnos distintos, no clics).
  * Contrato: /api/maestro/eventos y /{id}/alumnos, POST /{id}/asistencia.
  * Nunca afecta la asistencia a clases o las calificaciones.
  */
@@ -46,7 +55,7 @@ const bool=v=>v===true||v===1||v==='true';
 // Entradas: v.
 function formatoFecha(v){return String(v||'').replace('T',' ');}
 
-/* SGCC V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderEventos()
+/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderEventos()
  * ARCHIVO REAL: src/main/resources/static/vistas/docente/js/pestanas/eventos.js
  * MENÚ: docente -> «Eventos y asistencia» (clave eventos). listado de eventos, fecha y asistencia.
  * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
@@ -54,18 +63,12 @@ function formatoFecha(v){return String(v||'').replace('T',' ');}
  * Botones y ventanas: buscar addEventListener, onclick, button, modal, openForm y funciones invocadas aquí.
  * NO CAMBIAR para renombrar: IDs DOM, claves del menú, nombres JSON/SQL ni rutas /api/.
  */
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Docentes > EVENTOS > Eventos y asistencia [eventos] | renderEventos
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 export async function renderEventos(){
  // GUÍA: Auxiliar de vigente: revisar la transformación de entradas y el resultado utilizado por el módulo.
  const version=++versionEvento,vigente=()=>version===versionEvento&&estado.seccion==='eventos';
  if(!vigente())return;
  dibujar(titulo('Eventos y asistencia','Consulta eventos y confirma únicamente a estudiantes que realmente asistieron.')+
-  SGCCVistaHTML.render("vistas/docente/pestanas/eventos#renderEventos-1", []));
+  SGAEVistaHTML.render("vistas/docente/pestanas/eventos#renderEventos-1", []));
  try{
   const eventos=await api('/maestro/eventos');
   if(!vigente())return;
@@ -74,7 +77,7 @@ export async function renderEventos(){
   const idEvento=eventoElegido,elegido=eventos.find(e=>Number(e.id)===idEvento);
   const alumnos=await api(`/maestro/eventos/${idEvento}/alumnos`);
   if(!vigente()||eventoElegido!==idEvento)return;
-  dibujar(SGCCVistaHTML.render("vistas/docente/pestanas/eventos#renderEventos-2", [`${titulo('Eventos y asistencia','Pase de lista o constatación presencial de tus propios estudiantes.')}`, `${eventos.map(e=>`<option value="${Number(e.id)}" ${Number(e.id)===eventoElegido?'selected':''}>${esc(e.nombre)} · ${esc(e.estado)}</option>`).join('')}`, `${esc(elegido.nombre)}`, `${esc(formatoFecha(elegido.inicio))}`, `${esc(formatoFecha(elegido.fin))}`, `${esc(elegido.lugar)}`, `${esc(elegido.estado)}`, `${Number(elegido.asistentesConfirmados)||0}`, `${alumnos.map(a=>SGCCVistaHTML.render("vistas/docente/pestanas/eventos#fragmento-1", [`${bool(a.asistio)?'✓':SGCCVistaHTML.render("vistas/docente/pestanas/eventos#fragmento-2", [`${Number(a.id)}`, `${esc(a.alumno)}`])}`, `${esc(a.matricula)}`, `${esc(a.alumno)}`, `${bool(a.asistio)?'Confirmada':'Sin confirmar'}`, `${bool(a.asistio)?esc(a.metodo):SGCCVistaHTML.render("vistas/docente/pestanas/eventos#fragmento-3", [`${Number(a.id)}`, `${esc(a.alumno)}`])}`, `${bool(a.asistio)?(bool(a.esMio)?SGCCVistaHTML.render("vistas/docente/pestanas/eventos#fragmento-4", [`${Number(a.id)}`]):'Registrado por otro docente'):SGCCVistaHTML.render("vistas/docente/pestanas/eventos#fragmento-5", [`${Number(a.id)}`])}`])).join('')||SGCCVistaHTML.render("vistas/docente/pestanas/eventos#renderEventos-3", [])}`]));
+  dibujar(SGAEVistaHTML.render("vistas/docente/pestanas/eventos#renderEventos-2", [`${titulo('Eventos y asistencia','Pase de lista o constatación presencial de tus propios estudiantes.')}`, `${eventos.map(e=>SGAEVistaHTML.render("vistas/docente/pestanas/eventos#html-local-1", [`${Number(e.id)}`, `${Number(e.id)===eventoElegido?'selected':''}`, `${esc(e.nombre)}`, `${esc(e.estado)}`])).join('')}`, `${esc(elegido.nombre)}`, `${esc(formatoFecha(elegido.inicio))}`, `${esc(formatoFecha(elegido.fin))}`, `${esc(elegido.lugar)}`, `${esc(elegido.estado)}`, `${Number(elegido.asistentesConfirmados)||0}`, `${alumnos.map(a=>SGAEVistaHTML.render("vistas/docente/pestanas/eventos#fragmento-1", [`${bool(a.asistio)?'✓':SGAEVistaHTML.render("vistas/docente/pestanas/eventos#fragmento-2", [`${Number(a.id)}`, `${esc(a.alumno)}`])}`, `${esc(a.matricula)}`, `${esc(a.alumno)}`, `${bool(a.asistio)?'Confirmada':'Sin confirmar'}`, `${bool(a.asistio)?esc(a.metodo):SGAEVistaHTML.render("vistas/docente/pestanas/eventos#fragmento-3", [`${Number(a.id)}`, `${esc(a.alumno)}`])}`, `${bool(a.asistio)?(bool(a.esMio)?SGAEVistaHTML.render("vistas/docente/pestanas/eventos#fragmento-4", [`${Number(a.id)}`]):'Registrado por otro docente'):SGAEVistaHTML.render("vistas/docente/pestanas/eventos#fragmento-5", [`${Number(a.id)}`])}`])).join('')||SGAEVistaHTML.render("vistas/docente/pestanas/eventos#renderEventos-3", [])}`]));
   document.getElementById('evento-seleccion').onchange=e=>{eventoElegido=Number(e.target.value);renderEventos();};
   document.getElementById('refrescar-eventos').onclick=renderEventos;
   document.getElementById('guardar-lista-evento').onclick=async()=>{
@@ -98,5 +101,5 @@ export async function renderEventos(){
     try{await api(`/maestro/eventos/${idEvento}/asistencia/${Number(b.dataset.quitar)}`,{method:'DELETE'});aviso('Registro retirado.');if(vigente()&&eventoElegido===idEvento)await renderEventos();}
     catch(e){aviso(e.message,true);b.disabled=false;}
   });
- }catch(e){if(!vigente())return;aviso('No se pudieron cargar los eventos: '+e.message,true);dibujar(titulo('Eventos y asistencia')+SGCCVistaHTML.render("vistas/docente/pestanas/eventos#renderEventos-4", []));}
+ }catch(e){if(!vigente())return;aviso('No se pudieron cargar los eventos: '+e.message,true);dibujar(titulo('Eventos y asistencia')+SGAEVistaHTML.render("vistas/docente/pestanas/eventos#renderEventos-4", []));}
 }

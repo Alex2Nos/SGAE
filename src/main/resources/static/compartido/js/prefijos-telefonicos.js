@@ -1,25 +1,30 @@
 /*
- * GUÍA SGCC UI13.39 | Normaliza y separa texto telefónico y prefijos de país; monta el selector de prefijos. Coordinar con validación de teléfono en Java.
- * Ubicación: src/main/resources/static/compartido/js/prefijos-telefonicos.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: limpiarTexto, normalizar, separar, listaHtml, renderControl, montar, ocultar, sugerir.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de recursos compartidos: prefijos telefonicos. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/compartido/pestanas/plantillas/prefijos-telefonicos.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   limpiarTexto, normalizar, separar, listaHtml, renderControl, montar
+ *   ocultar, sugerir
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   [data-sgae-phone-picker], #edit-telefono-prefijo, #edit-telefono_internacional, #edit-telefono-sugerencias
+ *   button
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > ESTUDIANTES > Estudiantes [alumnos] | prefijos-telefonicos.js
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
-/* SGCC V20.28.2 | PREFIJOS DE TELÉFONO: DÓNDE EDITAR
+/* SGAE V20.28.2 | PREFIJOS DE TELÉFONO: DÓNDE EDITAR
  * Archivo: src/main/resources/static/compartido/js/prefijos-telefonicos.js
  * ¿QUÉ HACE? Añade selector de país/prefijo junto al número del estudiante.
  * NO usa nacionalidad para adivinar el código; el teléfono se guarda en formato E.164.
  * El catálogo cubre los 249 países/territorios ISO; unos pocos territorios sin
  * numeración pública propia se muestran deshabilitados (no inventar prefijos).
  * Varias regiones COMPARTEN +1, +44, +7, etc.; elegir país NO prueba titularidad.
- * Para cambiar la apariencia: vistas/jefatura/css/vistas.css :: .sgcc-phone-*
+ * Para cambiar la apariencia: vistas/jefatura/css/vistas.css :: .sgae-phone-*
  * Para cambiar las reglas de guardado: 10-render-inscripcion-form.js :: saveForm,
  * servidor: IdentidadInclusiva.java :: telefonoValido.
  * Para actualizar los códigos: consultar ITU E.164/libphonenumber y regenerar el catálogo.
@@ -76,7 +81,7 @@
    const coincide=!q||limpiarTexto(p.nombre).includes(q)||limpiarTexto(p.iso).includes(q)||p.prefijo.includes(q);
    if(coincide)hallados++;
    return coincide||p.iso===actual;
-  }).map(p=>`<option value="${p.iso}" ${p.prefijo?'':'disabled'}>${p.nombre} · ${p.prefijo||'sin prefijo propio'}</option>`).join('');
+  }).map(p=>SGAEVistaHTML.render("compartido/prefijos-telefonicos#html-local-1", [`${p.iso}`, `${p.prefijo?'':'disabled'}`, `${p.nombre}`, `${p.prefijo||'sin prefijo propio'}`])).join('');
   return {html,hallados};
  }
  /** V20.28.3: el usuario escribe el primer dígito del prefijo (+5, +50, etc.)
@@ -85,16 +90,16 @@
   * Mantener #edit-telefono_internacional: ese id lo usa saveForm() de Jefatura.
   */
  // GUÍA: Prepara la presentación de control. Los cambios visuales deben respetar identificadores y datos recibidos.
- // Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+ // Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
  // Entradas: inputHtml.
  function renderControl(inputHtml){
-  return SGCCVistaHTML.render("compartido/prefijos-telefonicos#renderControl-1", [`${inputHtml}`]);
+  return SGAEVistaHTML.render("compartido/prefijos-telefonicos#renderControl-1", [`${inputHtml}`]);
  }
  // GUÍA: Auxiliar de montar: revisar la transformación de entradas y el resultado utilizado por el módulo.
- // Conecta eventos del navegador con acciones. Busca elementos: [data-sgcc-phone-picker], #edit-telefono-prefijo, #edit-telefono_internacional, #edit-telefono-sugerencias, button.
+ // Conecta eventos del navegador con acciones. Busca elementos: [data-sgae-phone-picker], #edit-telefono-prefijo, #edit-telefono_internacional, #edit-telefono-sugerencias, button.
  // Entradas: raiz.
  function montar(raiz){
-  const picker=raiz?.querySelector('[data-sgcc-phone-picker]');
+  const picker=raiz?.querySelector('[data-sgae-phone-picker]');
   if(!picker||picker.dataset.montado==='1')return;
   picker.dataset.montado='1';
   const prefijo=picker.querySelector('#edit-telefono-prefijo');
@@ -118,7 +123,7 @@
    // No limitar el resultado total a 8 porque +1 lo comparten muchas regiones.
    for(const p of encontrados){
     const boton=document.createElement('button');boton.type='button';
-    boton.className='sgcc-phone-option';boton.setAttribute('role','option');
+    boton.className='sgae-phone-option';boton.setAttribute('role','option');
     boton.textContent=p.nombre+' · '+p.prefijo;
     boton.addEventListener('click',()=>{prefijo.value=p.prefijo;ocultar();numero.focus();});
     opciones.appendChild(boton);
@@ -151,6 +156,6 @@
   picker.inputNumero=numero;
  }
  const api=Object.freeze({paises:PAISES,normalizar,separar,renderControl,montar});
- global.SGCCPrefijos=api;
+ global.SGAEPrefijos=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

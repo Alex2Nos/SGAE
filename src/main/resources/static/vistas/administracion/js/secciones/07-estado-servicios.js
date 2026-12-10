@@ -1,9 +1,16 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Administración: estado servicios. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: renderServicios.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de administracion: 07 estado servicios. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/07-estado-servicios.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   renderServicios
  */
 
 'use strict';
@@ -11,30 +18,24 @@
  * Para cambiar textos o botones, editar aquí; para renombrar el menú, editar navegacion/menu.js.
  * El servidor comprueba el rol y devuelve estados, no credenciales ni datos personales.
  * GET revisa configuración; POST prueba conexiones sin enviar correo ni SMS. */
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Administración > Servidor > Estado de servicios [servicios] | renderServicios
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Prepara la presentación de servicios. Los cambios visuales deben respetar identificadores y datos recibidos.
 // Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
 // Entradas: probar=false.
 async function renderServicios(probar=false){
     const body=$('page-body');
     body.innerHTML=head('Servidor','Estado de servicios','Diagnóstico del registro ordinario y excepcional. No se envían mensajes durante esta comprobación.',
-        SGCCVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-1", []))+
-        SGCCVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-2", []);
+        SGAEVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-1", []))+
+        SGAEVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-2", []);
     const resultado=$('servicios-resultado'),actualizar=$('servicios-actualizar'),prueba=$('servicios-probar');
     actualizar.disabled=prueba.disabled=true;
     try{
         const data=await api(probar?'/admin/servicios/comprobar':'/admin/servicios',probar?{method:'POST'}:{});
         if(S.section!=='servicios'||!resultado.isConnected)return;
-        resultado.innerHTML=SGCCVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-3", [])+
+        resultado.innerHTML=SGAEVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-3", [])+
             (data.configuracionLista?'Configuración básica del registro presente. La entrega de códigos aún debe probarse.':'El registro ordinario requiere revisar los servicios indicados.')+
-            SGCCVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-4", [])+
-            (data.servicios||[]).map(f=>`<tr><td>${esc(f.servicio)}</td><td>${esc(f.estado)}</td><td>${esc(f.detalle)}</td></tr>`).join('')+
-            SGCCVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-5", []);
+            SGAEVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-4", [])+
+            (data.servicios||[]).map(f=>SGAEVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#html-local-1", [`${esc(f.servicio)}`, `${esc(f.estado)}`, `${esc(f.detalle)}`])).join('')+
+            SGAEVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-5", []);
     }catch(error){if(resultado.isConnected)resultado.textContent=error.message;}
     finally{actualizar.disabled=prueba.disabled=false;}
     actualizar.onclick=()=>renderServicios(false);prueba.onclick=()=>renderServicios(true);

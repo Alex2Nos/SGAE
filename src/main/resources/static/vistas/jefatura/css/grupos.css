@@ -1,18 +1,35 @@
 /*
- * GUÍA SGCC UI13.39 | Hoja de estilos de Jefatura: grupos. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
- * Ubicación: src/main/resources/static/vistas/jefatura/css/grupos.css
- * Ejemplos de selectores reales: .grupos-lista-filtros, .grupos-lista-filtros input, .grupos-lista-filtros select,.reporte-filtros select, .categoria-grupo, .categoria-grupo h2,.reporte-seccion h2.
- * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
- * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/jefatura/css/grupos.css
+ * PARA QUÉ SIRVE: Apariencia de jefatura: grupos. Los selectores de abajo indican qué elementos se modifican.
+ * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L35 | Selector .grupos-lista-filtros | display = flex; gap = 10px; align-items = center; flex-wrap = wrap; padding = 16px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:21 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/listado.html:23 (HTML)
+ * L38 | Selector .grupos-lista-filtros input | flex = 1; min-width = 220px; max-width = 450px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:21 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/listado.html:23 (HTML)
+ * L41 | Selector .grupos-lista-filtros select,.reporte-filtros select | padding = 9px; border = 1px solid #cbd5e1; border-radius = 7px; background = #fff; min-width = 180px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:21 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/listado.html:23 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:44 (HTML)
+ * L44 | Selector .categoria-grupo | padding = 12px 16px; border-top = 1px solid #edf0f3 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html:16 (HTML)
+ * L46 | Selector .categoria-grupo h2,.reporte-seccion h2 | font-size = 1.08rem; margin = 6px 0 14px; color = #1b396a | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html:16 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:56 (HTML)
+ * L49 | Selector .categoria-grupo[hidden],.categoria-grupo tr[hidden] | display = none | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html:16 (HTML)
+ * L52 | Selector .grupos-tabla .hint | font-size = .75rem; margin = 3px 0 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html:18 (HTML); src/main/resources/static/vistas/jefatura/pestanas/grupos/fila.html:17 (HTML); src/main/resources/static/vistas/jefatura/pestanas/grupos/fila.html:18 (HTML)
+ * L54 | Selector .grupos-tabla td | vertical-align = middle | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html:18 (HTML)
+ * L57 | Selector .grupos-progress | height = 7px; max-width = 130px; background = #e7ebf1; border-radius = 5px; overflow = hidden; margin-top = 5px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html:27 (HTML)
+ * L60 | Selector .grupos-progress i | display = block; height = 100%; background = #1b396a | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html:27 (HTML)
+ * L63 | Selector .grupos-acciones | min-width = 210px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/fila.html:21 (HTML)
+ * L65 | Selector .grupos-acciones .btn | margin = 2px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/fila.html:21 (HTML); src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html:87 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/ajuste.html:46 (HTML)
+ * L74 | Selector .sgae-jefatura #grupos-secciones .categoria-grupo > .table-scroll | Dentro de @media screen | position = relative; max-height = none; overflow-x = auto; overflow-y = hidden | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:187 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:190 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:190 (HTML)
+ * L77 | Selector .sgae-jefatura #grupos-secciones .grupos-tabla > thead > tr > th | Dentro de @media screen | position = static | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:187 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:190 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:190 (HTML)
+ * L80 | Selector .sgae-jefatura .grupos-acciones | Dentro de @media screen | min-width = 0 | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:187 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:190 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:190 (HTML)
+ * L84 | Selector #edit-sesion_conjunta | width = 18px; height = 18px; min-height = 0; accent-color = #1b396a; align-self = flex-start | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:88 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:88 (Campo)
+ * L86 | Selector .grupos-tipo-seccion | margin = 12px 16px 24px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html:29 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html:28 (HTML)
+ * L87 | Selector .grupos-tipo-seccion>h2 | font-size = 1.15rem; margin = 0 0 12px; padding = 10px 12px; background = #eef4fa; border-left = 4px solid #315a86; border-radius = 5px; color = #18364f | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html:29 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html:28 (HTML)
+ * L88 | Selector .grupos-tipo-seccion[hidden] | display = none | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html:29 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html:28 (HTML)
+ * L89 | Selector #edit-nombre_grupo[readonly] | background = #f1f5f9; color = #334155; cursor = default | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:270 (Uso en JS); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:72 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:72 (Campo)
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > OFERTA > Grupos y cupos [grupos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
-/* SGCC V13.1 · listas y reportes */
+/* SGAE V13.1 · listas y reportes */
 
 /* Selector: .grupos-lista-filtros | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
 .grupos-lista-filtros{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px}
@@ -54,13 +71,13 @@
  * Conserva scroll horizontal local como último recurso; tablas-adaptables.js
  * sigue apilando los registros en pantallas estrechas. No ocultar filas. */
 @media screen {
-  .sgcc-jefatura #grupos-secciones .categoria-grupo > .table-scroll {
+  .sgae-jefatura #grupos-secciones .categoria-grupo > .table-scroll {
     position:relative; max-height:none; overflow-x:auto; overflow-y:hidden;
   }
-  .sgcc-jefatura #grupos-secciones .grupos-tabla > thead > tr > th {
+  .sgae-jefatura #grupos-secciones .grupos-tabla > thead > tr > th {
     position:static;
   }
-  .sgcc-jefatura .grupos-acciones { min-width:0; }
+  .sgae-jefatura .grupos-acciones { min-width:0; }
 }
 
 /* UI13.24: casilla compacta para autorizar sesiones conjuntas. */

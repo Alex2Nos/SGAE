@@ -1,54 +1,105 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: reportes personalizados. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/jefatura/reportes/reportes-personalizados#reporteSelect-1, vistas/jefatura/reportes/reportes-personalizados#abrirConfiguracionReporte-1, vistas/jefatura/reportes/reportes-personalizados#fragmento-1, vistas/jefatura/reportes/reportes-personalizados#fragmento-2, vistas/jefatura/reportes/reportes-personalizados#fragmento-3.
-  Identificadores de ejemplo: {{sgcc_2}}, btn-reporte-config, btn-reporte-actualizar, btn-reporte-xlsx, btn-reporte-csv.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra reportes personalizados.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L40 | Campo { {sgae_2} } | Elemento select
+  L40 | Plantilla vistas/jefatura/reportes/reportes-personalizados#reporteSelect-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:81 (Usa plantilla)
+  L40 | Texto { {sgae_1} } | Elemento label
+  L42 | Plantilla vistas/jefatura/reportes/reportes-personalizados#abrirConfiguracionReporte-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:91 (Usa plantilla)
+  L42 | Texto ¿Cómo deseas organizar el reporte? (elige una o varias opciones) | Elemento legend
+  L44 | Texto Filtros opcionales (se pueden combinar) | Elemento legend
+  L54 | Campo dimension | Elemento input; campo: dimension; tipo: checkbox | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:98 (Uso en JS)
+  L54 | Plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:91 (Usa plantilla)
+  L54 | Texto { {sgae_2} } | Elemento label; clases: reporte-opcion
+  L56 | Plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:120 (Usa plantilla)
+  L56 | Texto { {sgae_0} } { {sgae_1} } inscripción(es) | Elemento h2
+  L59 | Plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:133 (Usa plantilla)
+  L59 | Texto { {sgae_0} } { {sgae_1} } fila(s) · Promedio: { {sgae_2} } | Elemento h3
+  L64 | Plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:133 (Usa plantilla)
+  L66 | Plantilla vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:136 (Usa plantilla)
+  L71 | Plantilla vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:136 (Usa plantilla)
+  L73 | Plantilla vistas/jefatura/reportes/reportes-personalizados#renderReports-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:161 (Usa plantilla)
+  L73 | Texto Reporte personalizado | Elemento h2
+  L74 | Botón btn-reporte-config | Elegir tipo de reporte | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:162 (Uso en JS)
+  L75 | Botón btn-reporte-actualizar | Actualizar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:163 (Uso en JS)
+  L76 | Botón btn-reporte-xlsx | Excel (.xlsx) | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:138 (Uso en JS); src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:164 (Uso en JS)
+  L77 | Botón btn-reporte-csv | CSV | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:139 (Uso en JS); src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:165 (Uso en JS)
+  L78 | Botón btn-reporte-imprimir | Imprimir | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:140 (Uso en JS); src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:166 (Uso en JS)
+  L79 | Botón btn-reporte-archivar | Archivar corte | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:141 (Uso en JS); src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:167 (Uso en JS)
+  L80 | Control reporte-resultado | Elemento div; clases: reporte-resultado | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:136 (Uso en JS)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/reportes/reportes-personalizados.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/reportes/reportes-personalizados.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#reporteSelect-1 --><label for="{{sgcc_0}}">{{sgcc_1}}</label><select id="{{sgcc_2}}"><option value="">Todos</option>{{sgcc_3}}</select><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#reporteSelect-1 -->
+<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#reporteSelect-1 --><label for="{{sgae_0}}">{{sgae_1}}</label><select id="{{sgae_2}}"><option value="">Todos</option>{{sgae_3}}</select><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#reporteSelect-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#abrirConfiguracionReporte-1 --><fieldset><legend>¿Cómo deseas organizar el reporte? (elige una o varias opciones)</legend>
-   {{sgcc_0}}
+<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#abrirConfiguracionReporte-1 --><fieldset><legend>¿Cómo deseas organizar el reporte? (elige una o varias opciones)</legend>
+   {{sgae_0}}
    </fieldset><fieldset><legend>Filtros opcionales (se pueden combinar)</legend><div class="reporte-filtros">
-     {{sgcc_1}}
-     {{sgcc_2}}
-     {{sgcc_3}}
-     {{sgcc_4}}
-     {{sgcc_5}}
-     {{sgcc_6}}
-     {{sgcc_7}}
-   </div></fieldset><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#abrirConfiguracionReporte-1 -->
+     {{sgae_1}}
+     {{sgae_2}}
+     {{sgae_3}}
+     {{sgae_4}}
+     {{sgae_5}}
+     {{sgae_6}}
+     {{sgae_7}}
+   </div></fieldset><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#abrirConfiguracionReporte-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-1 --><label class="reporte-opcion"><input type="checkbox" name="dimension" value="{{sgcc_0}}" {{sgcc_1}}><span>{{sgcc_2}}</span></label><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-1 -->
+<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-1 --><label class="reporte-opcion"><input type="checkbox" name="dimension" value="{{sgae_0}}" {{sgae_1}}><span>{{sgae_2}}</span></label><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-2 --><section class="reporte-seccion"><h2>{{sgcc_0}} <span class="tag">{{sgcc_1}} inscripción(es)</span></h2>
-   {{sgcc_2}}</section><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-2 -->
+<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-2 --><section class="reporte-seccion"><h2>{{sgae_0}} <span class="tag">{{sgae_1}} inscripción(es)</span></h2>
+   {{sgae_2}}</section><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-3 --><div class="reporte-subgrupo"><h3>{{sgcc_0}} <span class="tag">{{sgcc_1}} fila(s) · Promedio: {{sgcc_2}}</span></h3>
-      <div class="table-scroll"><table class="data-table tabla-compacta"><thead><tr><th>Matrícula</th><th>Estudiante</th>{{sgcc_3}}<th class="num">Calif.</th><th class="num">Faltas</th><th>Estatus</th><th>Crédito / folio</th></tr></thead><tbody>
-      {{sgcc_4}}
-      </tbody></table></div></div><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-3 -->
+<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-3 --><div class="reporte-subgrupo"><h3>{{sgae_0}} <span class="tag">{{sgae_1}} fila(s) · Promedio: {{sgae_2}}</span></h3>
+      <div class="table-scroll"><table class="data-table tabla-compacta"><thead><tr><th>Matrícula</th><th>Estudiante</th>{{sgae_3}}<th class="num">Calif.</th><th class="num">Faltas</th><th>Estatus</th><th>Crédito / folio</th></tr></thead><tbody>
+      {{sgae_4}}
+      </tbody></table></div></div><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-3 -->
 
-<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-4 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}{{sgcc_2}}</td>{{sgcc_3}}<td class="num">{{sgcc_4}}</td><td class="num">{{sgcc_5}}</td><td>{{sgcc_6}}</td><td>{{sgcc_7}}</td></tr><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-4 -->
+<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-4 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}{{sgae_2}}</td>{{sgae_3}}<td class="num">{{sgae_4}}</td><td class="num">{{sgae_5}}</td><td>{{sgae_6}}</td><td>{{sgae_7}}</td></tr><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-4 -->
 
-<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-1 --><div class="reporte-descripcion"><strong>{{sgcc_0}} registros encontrados</strong><span>{{sgcc_1}} créditos distintos representados por sus evidencias (según filtros)</span>
-   <span>Agrupado por {{sgcc_2}}</span>
-   <span>Filtros: {{sgcc_3}}</span></div>
-   {{sgcc_4}}<!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-1 -->
+<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-1 --><div class="reporte-descripcion"><strong>{{sgae_0}} registros encontrados</strong><span>{{sgae_1}} créditos distintos representados por sus evidencias (según filtros)</span>
+   <span>Agrupado por {{sgae_2}}</span>
+   <span>Filtros: {{sgae_3}}</span></div>
+   {{sgae_4}}<!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-2 --><div class="empty">No hay inscripciones que coincidan con estos filtros.</div><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-2 -->
+<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-2 --><div class="empty">No hay inscripciones que coincidan con estos filtros.</div><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-2 -->
 
-<!-- SGCC:plantilla vistas/jefatura/reportes/reportes-personalizados#renderReports-1 --><section class="panel reporte-panel"><div class="panel-head"><h2>Reporte personalizado</h2><div class="tool-row">
+<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#renderReports-1 --><section class="panel reporte-panel"><div class="panel-head"><h2>Reporte personalizado</h2><div class="tool-row">
    <button type="button" class="btn btn-primary" id="btn-reporte-config">Elegir tipo de reporte</button>
    <button type="button" class="btn btn-line" id="btn-reporte-actualizar">Actualizar</button>
    <button type="button" class="btn btn-line" id="btn-reporte-xlsx" disabled>Excel (.xlsx)</button>
    <button type="button" class="btn btn-line" id="btn-reporte-csv" disabled>CSV</button>
    <button type="button" class="btn btn-line" id="btn-reporte-imprimir" disabled>Imprimir</button>
    <button type="button" class="btn btn-line" id="btn-reporte-archivar" disabled>Archivar corte</button>
-  </div></div><div id="reporte-resultado" class="reporte-resultado"><p class="hint">Selecciona grupo, actividad, género, estudiante individual o una combinación de ellos.</p></div></section><!-- SGCC:fin vistas/jefatura/reportes/reportes-personalizados#renderReports-1 -->
+  </div></div><div id="reporte-resultado" class="reporte-resultado"><p class="hint">Selecciona grupo, actividad, género, estudiante individual o una combinación de ellos.</p></div></section><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#renderReports-1 -->
+
+<!-- BLOQUE html-local-1 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/reportes/reportes-personalizados.js.
+     {{sgae_0}}: escapeH(x)
+     {{sgae_1}}: escapeH(x)
+-->
+<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#html-local-1 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/reportes/reportes-personalizados.js.
+     {{sgae_0}}: escapeH(detalleEstudiante(r))
+-->
+<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#html-local-2 --><div class="sub">{{sgae_0}}</div><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: td.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/reportes/reportes-personalizados.js.
+     {{sgae_0}}: escapeH(clase(r))
+-->
+<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#html-local-3 --><td>{{sgae_0}}</td><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#html-local-3 -->

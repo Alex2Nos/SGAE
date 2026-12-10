@@ -1,92 +1,195 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: altas cuentas. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: compartido/altas-cuentas#ventana-1, compartido/altas-cuentas#ventana-2, compartido/altas-cuentas#padron-1, compartido/altas-cuentas#fragmento-1, compartido/altas-cuentas#fragmento-2.
-  Identificadores de ejemplo: sgcc-ventana-form, sgcc-ven-inicio, sgcc-ven-fin, sgcc-ven-habilitado, sgcc-credenciales-cierre.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Muestra altas cuentas.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L70 | Plantilla compartido/altas-cuentas#ventana-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:202 (Usa plantilla)
+  L72 | Plantilla compartido/altas-cuentas#ventana-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:204 (Usa plantilla)
+  L72 | Texto Periodo único de inscripción y activación | Elemento h2
+  L74 | Control sgae-ventana-form | Elemento form; clases: sgae-altas-grid | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:213 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:213 (Uso en JS)
+  L75 | Campo sgae-ven-inicio | Elemento input; tipo: date; obligatorio | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:214 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:214 (Control)
+  L75 | Texto Fecha inicial | Elemento label
+  L76 | Campo sgae-ven-fin | Elemento input; tipo: date; obligatorio | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:214 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:214 (Control)
+  L76 | Texto Fecha final | Elemento label
+  L77 | Campo sgae-ven-habilitado | Elemento input; tipo: checkbox | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:217 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:217 (Control)
+  L77 | Texto Habilitar inscripción ordinaria en esas fechas | Elemento label; clases: sgae-altas-checkbox
+  L78 | Botón Guardar apertura o cierre | Elemento button; clases: btn btn-primary; tipo: submit
+  L80 | Botón sgae-credenciales-cierre | Generar contraseñas de inscritos | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:205 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:205 (Control)
+  L80 | Control sgae-credenciales-salida | Elemento div | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:207 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:207 (Uso en JS)
+  L83 | Plantilla compartido/altas-cuentas#padron-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:229 (Usa plantilla)
+  L83 | Texto Padrón institucional · inscripciones ordinarias | Elemento h2
+  L87 | Botón sgae-padron-plantilla | Plantilla padrón institucional | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:240 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:240 (Uso en JS)
+  L88 | Campo sgae-padron-archivo | Seleccionar padrón institucional CSV | Elemento input; tipo: file | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:231 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:231 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:234 (Control)
+  L89 | Botón sgae-padron-previa-btn | 1. Previsualizar padrón | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:242 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:242 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:261 (Control)
+  L90 | Botón sgae-padron-confirmar | 2. Autorizar padrón | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:241 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:241 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:243 (Control)
+  L91 | Botón sgae-padron-consultar | Consultar padrón y cuentas | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:238 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:238 (Control)
+  L91 | Botón sgae-padron-exportar | Exportar padrón completo CSV | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:239 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:239 (Uso en JS)
+  L92 | Control sgae-padron-cuentas | Elemento div | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:238 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:238 (Control)
+  L93 | Control sgae-padron-resultado | Elemento div; clases: sgae-altas-resultado | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:241 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:241 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:254 (Control)
+  L96 | Plantilla compartido/altas-cuentas#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:238 (Usa plantilla)
+  L98 | Plantilla compartido/altas-cuentas#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:254 (Usa plantilla)
+  L98 | Texto Vista previa SQL: { {sgae_0} } aspirantes (sin guardar) | Elemento h3
+  L103 | Plantilla compartido/altas-cuentas#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:254 (Usa plantilla)
+  L105 | Plantilla compartido/altas-cuentas#importar-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:275 (Usa plantilla)
+  L105 | Texto Alta masiva administrativa (contingencia) | Elemento h2
+  L109 | Botón sgae-plantilla | Descargar plantilla CSV | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:285 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:285 (Uso en JS)
+  L110 | Campo sgae-csv | Seleccionar CSV de estudiantes | Elemento input; tipo: file | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:281 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:281 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:284 (Uso en JS)
+  L111 | Botón sgae-previsualizar | 1. Validar archivo | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:287 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:287 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:305 (Control)
+  L112 | Botón sgae-aplicar | 2. Confirmar importación | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:286 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:286 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:288 (Control)
+  L113 | Control sgae-previa | Elemento div; clases: sgae-altas-resultado | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:286 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:286 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:297 (Control)
+  L116 | Control sgae-padron-importador | Elemento div | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:277 (Uso en JS)
+  L116 | Plantilla compartido/altas-cuentas#importar-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:276 (Usa plantilla)
+  L118 | Control sgae-oficial-importador | Elemento div | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:279 (Uso en JS)
+  L118 | Plantilla compartido/altas-cuentas#importar-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:278 (Usa plantilla)
+  L120 | Plantilla compartido/altas-cuentas#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:297 (Usa plantilla)
+  L120 | Texto Vista previa · { {sgae_0} } estudiantes (sin guardar) | Elemento h3
+  L125 | Plantilla compartido/altas-cuentas#fragmento-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:297 (Usa plantilla)
+  L127 | Plantilla compartido/altas-cuentas#fragmento-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:312 (Usa plantilla)
+  L127 | Texto Importación completada | Elemento h3
+  L131 | Plantilla compartido/altas-cuentas#noControl-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:325 (Usa plantilla)
+  L131 | Texto Transición de matrícula o usuario provisional a NoControl oficial | Elemento h2
+  L136 | Botón sgae-nc-plantilla | Descargar plantilla NoControl | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:331 (Uso en JS)
+  L137 | Campo sgae-nc-csv | Cargar relación oficial del alumno provisional a NoControl | Elemento input; tipo: file | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:327 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:327 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:330 (Control)
+  L138 | Botón sgae-nc-validar | 1. Verificar equivalencias | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:355 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:373 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:373 (Uso en JS)
+  L139 | Botón sgae-nc-cargar | 2. Guardar equivalencias | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:332 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:356 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:356 (Uso en JS)
+  L140 | Botón sgae-nc-aplicar | Aplicar NoControl (7 días después del cierre) | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:377 (Uso en JS)
+  L142 | Control sgae-nc-resultados | Elemento div; clases: sgae-altas-resultado | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:332 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:365 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:374 (Uso en JS)
+  L143 | Control sgae-nc-estado | Elemento div; clases: detail | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:339 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:344 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:347 (Uso en JS)
+  L146 | Plantilla compartido/altas-cuentas#estado-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:351 (Usa plantilla)
+  L148 | Plantilla compartido/altas-cuentas#fragmento-7 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:365 (Usa plantilla)
+  L148 | Texto Equivalencias oficiales: { {sgae_0} } (sin guardar) | Elemento h3
 -->
-<!-- SGCC UI13.35 | Plantillas de compartido/altas-cuentas.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de compartido/altas-cuentas.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#ventana-1 --><div class="panel"><div class="detail">Consultando apertura…</div></div><!-- SGCC:fin compartido/altas-cuentas#ventana-1 -->
+<!-- SGAE:plantilla compartido/altas-cuentas#ventana-1 --><div class="panel"><div class="detail">Consultando apertura…</div></div><!-- SGAE:fin compartido/altas-cuentas#ventana-1 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#ventana-2 --><div class="panel"><div class="panel-head"><h2>Periodo único de inscripción y activación</h2></div><div class="detail">
-      <p class="ghost-note"><strong>Estado actual:</strong> {{sgcc_0}}. Solo puede existir una ventana configurada a la vez.</p>
-      <form id="sgcc-ventana-form" class="sgcc-altas-grid">
-        <label>Fecha inicial <input type="date" id="sgcc-ven-inicio" value="{{sgcc_1}}" required></label>
-        <label>Fecha final <input type="date" id="sgcc-ven-fin" value="{{sgcc_2}}" required></label>
-        <label class="sgcc-altas-checkbox"><input type="checkbox" id="sgcc-ven-habilitado" {{sgcc_3}}> Habilitar inscripción ordinaria en esas fechas</label>
+<!-- SGAE:plantilla compartido/altas-cuentas#ventana-2 --><div class="panel"><div class="panel-head"><h2>Periodo único de inscripción y activación</h2></div><div class="detail">
+      <p class="ghost-note"><strong>Estado actual:</strong> {{sgae_0}}. Solo puede existir una ventana configurada a la vez.</p>
+      <form id="sgae-ventana-form" class="sgae-altas-grid">
+        <label>Fecha inicial <input type="date" id="sgae-ven-inicio" value="{{sgae_1}}" required></label>
+        <label>Fecha final <input type="date" id="sgae-ven-fin" value="{{sgae_2}}" required></label>
+        <label class="sgae-altas-checkbox"><input type="checkbox" id="sgae-ven-habilitado" {{sgae_3}}> Habilitar inscripción ordinaria en esas fechas</label>
         <div><button class="btn btn-primary" type="submit">Guardar apertura o cierre</button></div>
       </form><p class="hint">La ventana habilita la inscripción presencial de nuevo ingreso. Al cerrarla, genera las credenciales de los inscritos. Los grupos deben estar activos, publicados y con cupo.</p>
-      <div><button class="btn btn-primary" id="sgcc-credenciales-cierre" {{sgcc_4}}>Generar contraseñas de inscritos</button></div><p class="hint">Entrega presencial. Se emiten hasta 25 por operación, no se regeneran cuentas existentes.</p><div id="sgcc-credenciales-salida" aria-live="polite"></div>
-    </div></div><!-- SGCC:fin compartido/altas-cuentas#ventana-2 -->
+      <div><button class="btn btn-primary" id="sgae-credenciales-cierre" {{sgae_4}}>Generar contraseñas de inscritos</button></div><p class="hint">Entrega presencial. Se emiten hasta 25 por operación, no se regeneran cuentas existentes.</p><div id="sgae-credenciales-salida" aria-live="polite"></div>
+    </div></div><!-- SGAE:fin compartido/altas-cuentas#ventana-2 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#padron-1 --><div class="panel"><div class="panel-head"><h2>Padrón institucional · inscripciones ordinarias</h2></div>
+<!-- SGAE:plantilla compartido/altas-cuentas#padron-1 --><div class="panel"><div class="panel-head"><h2>Padrón institucional · inscripciones ordinarias</h2></div>
     <div class="detail">
       <p>Importa hasta 1,500 registros por lote. Usa CSV UTF-8 con Matricula o NoControl. Importa solamente datos contrastados con Admisiones/Servicios Escolares. Los aspirantes de primer semestre del periodo actual podrán inscribirse presencialmente sin contraseña durante la ventana autorizada. Después del cierre, Jefatura podrá emitir las credenciales de los inscritos.</p>
       <p class="ghost-note"><strong>Campos:</strong> Matricula, Nombres, ApellidoPaterno, ApellidoMaterno, Correo, Carrera, Genero, Turno, Semestre, PeriodoIngreso y Situacion. Para estudiantes de continuidad nuevos en el padrón, indica el periodo de ingreso oficial. Los apellidos y género son opcionales. <strong>Matricula, Nombres, Correo, Carrera, Turno y Semestre</strong> son obligatorios.</p>
-      <div class="tool-row"><button type="button" class="btn btn-line" id="sgcc-padron-plantilla">Plantilla padrón institucional</button>
-        <input id="sgcc-padron-archivo" type="file" accept=".csv,text/csv,text/plain" aria-label="Seleccionar padrón institucional CSV">
-        <button type="button" id="sgcc-padron-previa-btn" class="btn btn-primary">1. Previsualizar padrón</button>
-        <button type="button" id="sgcc-padron-confirmar" class="btn btn-primary" disabled>2. Autorizar padrón</button></div>
-      <div class="tool-row"><button type="button" id="sgcc-padron-consultar" class="btn btn-line">Consultar padrón y cuentas</button><button type="button" id="sgcc-padron-exportar" class="btn btn-line">Exportar padrón completo CSV</button></div>
-      <div id="sgcc-padron-cuentas"></div>
-      <div class="sgcc-altas-resultado" id="sgcc-padron-resultado" role="status">Ningún archivo seleccionado.</div>
-    </div></div><!-- SGCC:fin compartido/altas-cuentas#padron-1 -->
+      <div class="tool-row"><button type="button" class="btn btn-line" id="sgae-padron-plantilla">Plantilla padrón institucional</button>
+        <input id="sgae-padron-archivo" type="file" accept=".csv,text/csv,text/plain" aria-label="Seleccionar padrón institucional CSV">
+        <button type="button" id="sgae-padron-previa-btn" class="btn btn-primary">1. Previsualizar padrón</button>
+        <button type="button" id="sgae-padron-confirmar" class="btn btn-primary" disabled>2. Autorizar padrón</button></div>
+      <div class="tool-row"><button type="button" id="sgae-padron-consultar" class="btn btn-line">Consultar padrón y cuentas</button><button type="button" id="sgae-padron-exportar" class="btn btn-line">Exportar padrón completo CSV</button></div>
+      <div id="sgae-padron-cuentas"></div>
+      <div class="sgae-altas-resultado" id="sgae-padron-resultado" role="status">Ningún archivo seleccionado.</div>
+    </div></div><!-- SGAE:fin compartido/altas-cuentas#padron-1 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-1 --><p>{{sgcc_0}} registros de padrón · {{sgcc_1}} cuentas activas.</p><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Nombre</th><th>Cuenta</th><th>Situación académica</th></tr></thead><tbody>{{sgcc_2}}</tbody></table></div><!-- SGCC:fin compartido/altas-cuentas#fragmento-1 -->
+<!-- SGAE:plantilla compartido/altas-cuentas#fragmento-1 --><p>{{sgae_0}} registros de padrón · {{sgae_1}} cuentas activas.</p><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Nombre</th><th>Cuenta</th><th>Situación académica</th></tr></thead><tbody>{{sgae_2}}</tbody></table></div><!-- SGAE:fin compartido/altas-cuentas#fragmento-1 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-2 --><h3>Vista previa SQL: {{sgcc_0}} aspirantes (sin guardar)</h3>
+<!-- SGAE:plantilla compartido/altas-cuentas#fragmento-2 --><h3>Vista previa SQL: {{sgae_0}} aspirantes (sin guardar)</h3>
           <div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Nombres y apellidos</th><th>Correo autorizado</th><th>Carrera</th><th>Turno</th><th>Semestre</th></tr></thead><tbody>
-          {{sgcc_1}}
-          </tbody></table></div><p class="hint">Confirma únicamente si las matrículas, nombres y correos fueron verificados con el padrón oficial.</p><!-- SGCC:fin compartido/altas-cuentas#fragmento-2 -->
+          {{sgae_1}}
+          </tbody></table></div><p class="hint">Confirma únicamente si las matrículas, nombres y correos fueron verificados con el padrón oficial.</p><!-- SGAE:fin compartido/altas-cuentas#fragmento-2 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-3 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td></tr><!-- SGCC:fin compartido/altas-cuentas#fragmento-3 -->
+<!-- SGAE:plantilla compartido/altas-cuentas#fragmento-3 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td><td>{{sgae_4}}</td><td>{{sgae_5}}</td></tr><!-- SGAE:fin compartido/altas-cuentas#fragmento-3 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#importar-1 --><div class="panel"><div class="panel-head"><h2>Alta masiva administrativa (contingencia)</h2></div>
+<!-- SGAE:plantilla compartido/altas-cuentas#importar-1 --><div class="panel"><div class="panel-head"><h2>Alta masiva administrativa (contingencia)</h2></div>
     <div class="detail">
       <p>Guarda el archivo de Excel como <strong>CSV UTF-8</strong>. Campos requeridos: <strong>NoControl, Nombres</strong>. Para cambiar una matrícula existente, indica además <strong>MatriculaAnterior</strong>. Apellidos opcionales (NULL). Carrera, género, turno y periodo deben existir y estar activos en SQL Server; los nombres de turno pueden ser Matutino/Vespertino o M/V. Los registros existentes conservan su información anterior.</p>
       <p class="ghost-note"><strong>Seguridad:</strong> el sistema conservará las cuentas ya activas. Creará cuentas inactivas con un código único para cada estudiante nuevo. Los códigos solo se entregan una vez a Jefatura.</p>
-      <div class="tool-row"><button class="btn btn-line" type="button" id="sgcc-plantilla">Descargar plantilla CSV</button>
-         <input type="file" id="sgcc-csv" accept=".csv,text/csv,text/plain" aria-label="Seleccionar CSV de estudiantes">
-         <button class="btn btn-primary" id="sgcc-previsualizar" type="button">1. Validar archivo</button>
-         <button class="btn btn-primary" id="sgcc-aplicar" type="button" disabled>2. Confirmar importación</button></div>
-      <div id="sgcc-previa" class="sgcc-altas-resultado" role="status">No se ha seleccionado un archivo.</div>
-    </div></div><!-- SGCC:fin compartido/altas-cuentas#importar-1 -->
+      <div class="tool-row"><button class="btn btn-line" type="button" id="sgae-plantilla">Descargar plantilla CSV</button>
+         <input type="file" id="sgae-csv" accept=".csv,text/csv,text/plain" aria-label="Seleccionar CSV de estudiantes">
+         <button class="btn btn-primary" id="sgae-previsualizar" type="button">1. Validar archivo</button>
+         <button class="btn btn-primary" id="sgae-aplicar" type="button" disabled>2. Confirmar importación</button></div>
+      <div id="sgae-previa" class="sgae-altas-resultado" role="status">No se ha seleccionado un archivo.</div>
+    </div></div><!-- SGAE:fin compartido/altas-cuentas#importar-1 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#importar-2 --><div id="sgcc-padron-importador" style="margin-bottom:24px"></div><!-- SGCC:fin compartido/altas-cuentas#importar-2 -->
+<!-- SGAE:plantilla compartido/altas-cuentas#importar-2 --><div id="sgae-padron-importador" style="margin-bottom:24px"></div><!-- SGAE:fin compartido/altas-cuentas#importar-2 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#importar-3 --><details style="margin-top:24px"><summary>Conciliación histórica de expedientes provisionales</summary><div id="sgcc-oficial-importador"></div></details><!-- SGCC:fin compartido/altas-cuentas#importar-3 -->
+<!-- SGAE:plantilla compartido/altas-cuentas#importar-3 --><details style="margin-top:24px"><summary>Conciliación histórica de expedientes provisionales</summary><div id="sgae-oficial-importador"></div></details><!-- SGAE:fin compartido/altas-cuentas#importar-3 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-4 --><h3>Vista previa · {{sgcc_0}} estudiantes (sin guardar)</h3>
+<!-- SGAE:plantilla compartido/altas-cuentas#fragmento-4 --><h3>Vista previa · {{sgae_0}} estudiantes (sin guardar)</h3>
           <div class="table-scroll"><table class="data-table"><thead><tr><th>Fila</th><th>NoControl</th><th>Matrícula anterior</th><th>Nombre</th><th>Carrera</th><th>Género</th><th>Turno</th><th>Periodo</th><th>Semestre</th><th>Situación</th><th>Acción</th></tr></thead><tbody>
-          {{sgcc_1}}
-          </tbody></table></div><p class="hint">Comprueba nombres, matrícula anterior, NoControl y catálogos antes de confirmar. Los datos de expedientes existentes no se sobrescriben.</p><!-- SGCC:fin compartido/altas-cuentas#fragmento-4 -->
+          {{sgae_1}}
+          </tbody></table></div><p class="hint">Comprueba nombres, matrícula anterior, NoControl y catálogos antes de confirmar. Los datos de expedientes existentes no se sobrescriben.</p><!-- SGAE:fin compartido/altas-cuentas#fragmento-4 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-5 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td>{{sgcc_6}}</td><td>{{sgcc_7}}</td><td>{{sgcc_8}}</td><td>{{sgcc_9}}</td><td>{{sgcc_10}}</td></tr><!-- SGCC:fin compartido/altas-cuentas#fragmento-5 -->
+<!-- SGAE:plantilla compartido/altas-cuentas#fragmento-5 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td><td>{{sgae_4}}</td><td>{{sgae_5}}</td><td>{{sgae_6}}</td><td>{{sgae_7}}</td><td>{{sgae_8}}</td><td>{{sgae_9}}</td><td>{{sgae_10}}</td></tr><!-- SGAE:fin compartido/altas-cuentas#fragmento-5 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-6 --><h3>Importación completada</h3><p>{{sgcc_0}} estudiantes nuevos · {{sgcc_1}} matrículas actualizadas · {{sgcc_2}} registros existentes.</p>
+<!-- SGAE:plantilla compartido/altas-cuentas#fragmento-6 --><h3>Importación completada</h3><p>{{sgae_0}} estudiantes nuevos · {{sgae_1}} matrículas actualizadas · {{sgae_2}} registros existentes.</p>
           <p class="ghost-note"><strong>Se descargó automáticamente el comprobante con códigos de activación.</strong> Protégelo y entrégalo personalmente mediante un canal institucional seguro. No lo subas a carpetas públicas.</p>
-          <p>Los códigos no se vuelven a mostrar por consulta y se regeneran si Jefatura reimporta una cuenta pendiente.</p><!-- SGCC:fin compartido/altas-cuentas#fragmento-6 -->
+          <p>Los códigos no se vuelven a mostrar por consulta y se regeneran si Jefatura reimporta una cuenta pendiente.</p><!-- SGAE:fin compartido/altas-cuentas#fragmento-6 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#noControl-1 --><div class="panel"><div class="panel-head"><h2>Transición de matrícula o usuario provisional a NoControl oficial</h2></div>
+<!-- SGAE:plantilla compartido/altas-cuentas#noControl-1 --><div class="panel"><div class="panel-head"><h2>Transición de matrícula o usuario provisional a NoControl oficial</h2></div>
       <div class="detail">
-        <p>La conciliación conserva expedientes provisionales históricos. <strong>La inscripción ordinaria requiere NoControl oficial y expediente activo.</strong> Al cerrar el periodo, SGCC cambia el acceso a su <strong>NoControl</strong>, solamente si se cargó la equivalencia oficial de Servicios Escolares. Se conservan contraseña, expediente y constancias.</p>
-        <p class="ghost-note"><strong>Archivo:</strong> Matricula;NoControl. En Matricula coloca la matrícula previa o el identificador REG-... que generó SGCC. NoControl debe tener ocho dígitos oficiales, únicos. Puedes cargar hasta 200 equivalencias por archivo. <strong>No se generarán números ficticios.</strong></p>
+        <p>La conciliación conserva expedientes provisionales históricos. <strong>La inscripción ordinaria requiere NoControl oficial y expediente activo.</strong> Al cerrar el periodo, SGAE cambia el acceso a su <strong>NoControl</strong>, solamente si se cargó la equivalencia oficial de Servicios Escolares. Se conservan contraseña, expediente y constancias.</p>
+        <p class="ghost-note"><strong>Archivo:</strong> Matricula;NoControl. En Matricula coloca la matrícula previa o el identificador REG-... que generó SGAE. NoControl debe tener ocho dígitos oficiales, únicos. Puedes cargar hasta 200 equivalencias por archivo. <strong>No se generarán números ficticios.</strong></p>
         <div class="tool-row">
-          <button class="btn btn-line" id="sgcc-nc-plantilla" type="button">Descargar plantilla NoControl</button>
-          <input type="file" id="sgcc-nc-csv" accept=".csv,text/csv,text/plain" aria-label="Cargar relación oficial del alumno provisional a NoControl">
-          <button class="btn btn-primary" type="button" id="sgcc-nc-validar">1. Verificar equivalencias</button>
-          <button class="btn btn-primary" type="button" id="sgcc-nc-cargar" disabled>2. Guardar equivalencias</button>
-          <button class="btn btn-line" type="button" id="sgcc-nc-aplicar">Aplicar NoControl (7 días después del cierre)</button>
+          <button class="btn btn-line" id="sgae-nc-plantilla" type="button">Descargar plantilla NoControl</button>
+          <input type="file" id="sgae-nc-csv" accept=".csv,text/csv,text/plain" aria-label="Cargar relación oficial del alumno provisional a NoControl">
+          <button class="btn btn-primary" type="button" id="sgae-nc-validar">1. Verificar equivalencias</button>
+          <button class="btn btn-primary" type="button" id="sgae-nc-cargar" disabled>2. Guardar equivalencias</button>
+          <button class="btn btn-line" type="button" id="sgae-nc-aplicar">Aplicar NoControl (7 días después del cierre)</button>
         </div>
-        <div class="sgcc-altas-resultado" id="sgcc-nc-resultados" role="status">No se ha validado ninguna relación oficial.</div>
-        <div id="sgcc-nc-estado" class="detail" style="margin-top:14px"></div>
-      </div></div><!-- SGCC:fin compartido/altas-cuentas#noControl-1 -->
+        <div class="sgae-altas-resultado" id="sgae-nc-resultados" role="status">No se ha validado ninguna relación oficial.</div>
+        <div id="sgae-nc-estado" class="detail" style="margin-top:14px"></div>
+      </div></div><!-- SGAE:fin compartido/altas-cuentas#noControl-1 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#estado-1 --><p class="ghost-note">Revisa estos casos con Servicios Escolares y el expediente original. Para reintentar, corrige la causa y carga nuevamente la misma equivalencia:</p><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>NoControl</th><th>Estado</th></tr></thead><tbody>{{sgcc_0}}</tbody></table></div><!-- SGCC:fin compartido/altas-cuentas#estado-1 -->
+<!-- SGAE:plantilla compartido/altas-cuentas#estado-1 --><p class="ghost-note">Revisa estos casos con Servicios Escolares y el expediente original. Para reintentar, corrige la causa y carga nuevamente la misma equivalencia:</p><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>NoControl</th><th>Estado</th></tr></thead><tbody>{{sgae_0}}</tbody></table></div><!-- SGAE:fin compartido/altas-cuentas#estado-1 -->
 
-<!-- SGCC:plantilla compartido/altas-cuentas#fragmento-7 --><h3>Equivalencias oficiales: {{sgcc_0}} (sin guardar)</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula o usuario provisional</th><th>NoControl oficial</th><th>Comprobación</th></tr></thead><tbody>{{sgcc_1}}</tbody></table></div><!-- SGCC:fin compartido/altas-cuentas#fragmento-7 -->
+<!-- SGAE:plantilla compartido/altas-cuentas#fragmento-7 --><h3>Equivalencias oficiales: {{sgae_0}} (sin guardar)</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula o usuario provisional</th><th>NoControl oficial</th><th>Comprobación</th></tr></thead><tbody>{{sgae_1}}</tbody></table></div><!-- SGAE:fin compartido/altas-cuentas#fragmento-7 -->
+
+<!-- BLOQUE html-local-1 | Elementos: tr, td.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/altas-cuentas.js.
+     {{sgae_0}}: E(x.matricula)
+     {{sgae_1}}: E([x.nombres,x.apellido_paterno,x.apellido_materno].filter(Boolean).join(' '))
+     {{sgae_2}}: E(x.estado_cuenta)
+     {{sgae_3}}: E(x.situacion_registro||'Sin expediente activado')
+-->
+<!-- SGAE:plantilla compartido/altas-cuentas#html-local-1 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td></tr><!-- SGAE:fin compartido/altas-cuentas#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: p, ul.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/altas-cuentas.js.
+     {{sgae_0}}: E(err.message)
+     {{sgae_1}}: (err.errores||[]).map(x=>`<li>${E(x)}</li>`).join('')
+-->
+<!-- SGAE:plantilla compartido/altas-cuentas#html-local-2 --><p>{{sgae_0}}</p><ul>{{sgae_1}}</ul><!-- SGAE:fin compartido/altas-cuentas#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: li.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/altas-cuentas.js.
+     {{sgae_0}}: E(x)
+-->
+<!-- SGAE:plantilla compartido/altas-cuentas#html-local-3 --><li>{{sgae_0}}</li><!-- SGAE:fin compartido/altas-cuentas#html-local-3 -->
+
+<!-- BLOQUE html-local-4 | Elementos: tr, td.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/altas-cuentas.js.
+     {{sgae_0}}: E(x.matricula)
+     {{sgae_1}}: E(x.noControl)
+-->
+<!-- SGAE:plantilla compartido/altas-cuentas#html-local-4 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>Revisión manual</td></tr><!-- SGAE:fin compartido/altas-cuentas#html-local-4 -->
+
+<!-- BLOQUE html-local-5 | Elementos: tr, td.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/altas-cuentas.js.
+     {{sgae_0}}: E(x.matricula)
+     {{sgae_1}}: E(x.noControl)
+     {{sgae_2}}: E(x.estado)
+-->
+<!-- SGAE:plantilla compartido/altas-cuentas#html-local-5 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td></tr><!-- SGAE:fin compartido/altas-cuentas#html-local-5 -->

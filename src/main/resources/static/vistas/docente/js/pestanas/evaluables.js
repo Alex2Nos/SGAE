@@ -1,27 +1,38 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Docente: evaluables. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: renderEvaluables, crear, desactivar, dibujarCalificacion, guardarNotas.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de docente: evaluables. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   renderEvaluables, crear, desactivar, dibujarCalificacion, guardarNotas
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   form-tarea, [data-grade], [data-off], criterio-tarea
+ *   nombre-tarea, panel-calificar, cerrar-calificaciones, guardar-notas-tarea
+ *   [data-tarea-alumno]
  */
 
 
 
-/* SGCC V20.17 | Referencia de mantenimiento
+/* SGAE V20.17 | Referencia de mantenimiento
  * JavaScript: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js
  * Vista(s): docente
  * HTML: src/main/resources/static/vistas/docente/index.html
  * CSS: /compartido/css/panel.css y /vistas/<rol>/css/ cuando aplica
  * Controllers: AuthController.java, EventoAsistenciaController.java, MaestroController.java, RecuperacionController.java, SolicitudPrestamoDocenteController.java
  */
-/* SGCC V20.16 | REFERENCIAS ESPECÍFICAS DE evaluables.js
+/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE evaluables.js
  * Archivo: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js
  * HTML: src/main/resources/static/vistas/docente/index.html
- * Controller: src/main/java/sgcc/modulos/eventos/EventoAsistenciaController.java
- * Controller: src/main/java/sgcc/modulos/inventario/SolicitudPrestamoDocenteController.java
- * Controller: src/main/java/sgcc/modulos/maestros/MaestroController.java
- * Controller: src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
+ * Controller: src/main/java/sgae/modulos/eventos/EventoAsistenciaController.java
+ * Controller: src/main/java/sgae/modulos/inventario/SolicitudPrestamoDocenteController.java
+ * Controller: src/main/java/sgae/modulos/maestros/MaestroController.java
+ * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
  * CSS: /compartido/css/panel.css
  * CSS: /vistas/docente/css/estilos-locales.css
  * CSS: /vistas/docente/css/portal.css
@@ -29,15 +40,15 @@
  */
 
 /**
- * SGCC - evaluables.js | Vista maestros.
+ * SGAE - evaluables.js | Vista maestros.
  * Depende de: ./comun.js.
- * Backend: endpoints SGCC bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
+ * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
  */
 /** Altas, baja lógica y calificación de actividades evaluables del grupo. */
 import {estado,api,aviso,esc,dibujar,grupoId,titulo,entero} from '../comun.js?v=ui13.38';
 let tareaActiva=null;
 
-/* SGCC V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderEvaluables()
+/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderEvaluables()
  * ARCHIVO REAL: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js
  * MENÚ: docente -> «Actividades evaluables» (clave evaluables). tareas, formulario crear y guardarNotas.
  * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
@@ -46,17 +57,11 @@ let tareaActiva=null;
  * NO CAMBIAR para renombrar: IDs DOM, claves del menú, nombres JSON/SQL ni rutas /api/.
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Docentes > DOCENCIA > Actividades evaluables [evaluables] | renderEvaluables
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 export function renderEvaluables(){
  const criterios=estado.rubrica.filter(r=>r.tipo_criterio!=='asistencia');
- const opciones=criterios.map(r=>`<option value="${Number(r.id_rubrica)}">${esc(r.nombre_criterio)}</option>`).join('');
- const rows=estado.evaluables.map(t=>SGCCVistaHTML.render("vistas/docente/pestanas/evaluables#fragmento-1", [`${esc(t.nombre_evaluable)}`, `${esc(estado.rubrica.find(r=>Number(r.id_rubrica)===Number(t.id_rubrica))?.nombre_criterio||'—')}`, `${esc(t.fecha_entrega||'—')}`, `${window.SGCCIconos.boton('calificar','Calificar',`data-grade="${Number(t.id_evaluable)}"`,'primario')}`, `${window.SGCCIconos.boton('eliminar','Eliminar',`data-off="${Number(t.id_evaluable)}"`,'peligro')}`])).join('');
- dibujar(SGCCVistaHTML.render("vistas/docente/pestanas/evaluables#renderEvaluables-1", [`${titulo('Actividades evaluables','Registra actividades del grupo y asigna calificaciones de 0 a 100, sin subir archivos.')}`, `${opciones||'<option value="">Primero crea tu rúbrica</option>'}`, `${!opciones?'disabled':''}`, `${estado.evaluables.length}`, `${rows||SGCCVistaHTML.render("vistas/docente/pestanas/evaluables#renderEvaluables-2", [])}`]));
+ const opciones=criterios.map(r=>SGAEVistaHTML.render("vistas/docente/pestanas/evaluables#html-local-1", [`${Number(r.id_rubrica)}`, `${esc(r.nombre_criterio)}`])).join('');
+ const rows=estado.evaluables.map(t=>SGAEVistaHTML.render("vistas/docente/pestanas/evaluables#fragmento-1", [`${esc(t.nombre_evaluable)}`, `${esc(estado.rubrica.find(r=>Number(r.id_rubrica)===Number(t.id_rubrica))?.nombre_criterio||'—')}`, `${esc(t.fecha_entrega||'—')}`, `${window.SGAEIconos.boton('calificar','Calificar',`data-grade="${Number(t.id_evaluable)}"`,'primario')}`, `${window.SGAEIconos.boton('eliminar','Eliminar',`data-off="${Number(t.id_evaluable)}"`,'peligro')}`])).join('');
+ dibujar(SGAEVistaHTML.render("vistas/docente/pestanas/evaluables#renderEvaluables-1", [`${titulo('Actividades evaluables','Registra actividades del grupo y asigna calificaciones de 0 a 100, sin subir archivos.')}`, `${opciones||'<option value="">Primero crea tu rúbrica</option>'}`, `${!opciones?'disabled':''}`, `${estado.evaluables.length}`, `${rows||SGAEVistaHTML.render("vistas/docente/pestanas/evaluables#renderEvaluables-2", [])}`]));
  document.getElementById('form-tarea').onsubmit=crear;
  document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{tareaActiva=estado.evaluables.find(t=>Number(t.id_evaluable)===Number(b.dataset.grade));dibujarCalificacion();});
  document.querySelectorAll('[data-off]').forEach(b=>b.onclick=()=>desactivar(Number(b.dataset.off)));
@@ -79,12 +84,12 @@ async function desactivar(id){if(!confirm('¿Eliminar esta actividad evaluable? 
 }
 
 // GUÍA: Prepara la presentación de calificacion. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function dibujarCalificacion(){
  const t=tareaActiva;if(!t)return;
- document.getElementById('panel-calificar').innerHTML=SGCCVistaHTML.render("vistas/docente/pestanas/evaluables#dibujarCalificacion-1", [`${esc(t.nombre_evaluable)}`, `${estado.alumnos.map(a=>{
+ document.getElementById('panel-calificar').innerHTML=SGAEVistaHTML.render("vistas/docente/pestanas/evaluables#dibujarCalificacion-1", [`${esc(t.nombre_evaluable)}`, `${estado.alumnos.map(a=>{
  const v=estado.notas.find(n=>Number(n.id_evaluable)===Number(t.id_evaluable)&&Number(n.id_inscripcion)===Number(a.id_inscripcion))?.calificacion;
- return SGCCVistaHTML.render("vistas/docente/pestanas/evaluables#fragmento-2", [`${esc(a.numero_control)}`, `${esc(a.nombre)}`, `${v??''}`, `${estado.calificaciones.some(c=>Number(c.id_inscripcion)===Number(a.id_inscripcion))||a.estado_inscripcion==='Acreditado'?'disabled title="Resultado final registrado"':''}`, `${v??''}`, `${Number(a.id_inscripcion)}`]);
+ return SGAEVistaHTML.render("vistas/docente/pestanas/evaluables#fragmento-2", [`${esc(a.numero_control)}`, `${esc(a.nombre)}`, `${v??''}`, `${estado.calificaciones.some(c=>Number(c.id_inscripcion)===Number(a.id_inscripcion))||a.estado_inscripcion==='Acreditado'?'disabled title="Resultado final registrado"':''}`, `${v??''}`, `${Number(a.id_inscripcion)}`]);
  }).join('')||'<tr><td colspan="3">Sin estudiantes inscritos.</td></tr>'}`]);
  document.getElementById('cerrar-calificaciones').onclick=()=>{tareaActiva=null;document.getElementById('panel-calificar').innerHTML='';};
  document.getElementById('guardar-notas-tarea').onclick=guardarNotas;

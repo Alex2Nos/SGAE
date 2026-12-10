@@ -1,26 +1,17 @@
 /*
- * GUÍA SGCC UI13.39 | Hoja de estilos de Administración: personalizacion. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
- * Ubicación: src/main/resources/static/vistas/administracion/css/personalizacion.css
- * Ejemplos de selectores reales: #sgcc-anexo.
- * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
- * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/administracion/css/personalizacion.css
+ * PARA QUÉ SIRVE: Apariencia de administracion: personalizacion. Los selectores de abajo indican qué elementos se modifican.
+ * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L17 | Selector #sgae-anexo | margin-top = 16px; padding = 16px | Buscar también: src/main/resources/static/compartido/js/anexos.js:43 (Uso en JS); src/main/resources/static/compartido/js/anexos.js:43 (Control); src/main/resources/static/compartido/js/anexos.js:53 (Uso en JS)
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Administración > Accesos > Cuentas y accesos [usuarios] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Administración > Accesos > Periodo de inscripciones [activacion] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Administración > Accesos > Roles y permisos [permisos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Administración > Auditoría > Bitácora [bitacora] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Administración > Servidor > Estado del sistema [estado] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Administración > Servidor > Estado de servicios [servicios] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Administración > Servidor > Respaldos [respaldos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Administración > Personal > Mi cuenta [cuenta] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
-/* SGCC UI13.17 | Estilos opcionales SOLO del portal administracion.
- * Ejemplo: #sgcc-anexo[data-pestana="usuarios"] .anexo-titulo { color: #1b396a; }
+/* SGAE UI13.17 | Estilos opcionales SOLO del portal administracion.
+ * Ejemplo: #sgae-anexo[data-pestana="usuarios"] .anexo-titulo { color: #1b396a; }
  * Agrega clases propias aquí. No cambies reglas globales sin revisar otras vistas.
  */
-#sgcc-anexo { margin-top: 16px; padding: 16px; }
+#sgae-anexo { margin-top: 16px; padding: 16px; }

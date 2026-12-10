@@ -1,13 +1,36 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: config. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/compartido/pestanas/plantillas/config.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: compartido/config#controlesZoomUnidad-1.
-  Espacios de plantilla: sgcc_N.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/compartido/pestanas/plantillas/config.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Muestra config.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L18 | Campo Ampliación del mapa | Elemento select; acción: onchange zoomUnidadDeportiva(this)
+  L18 | Plantilla compartido/config#controlesZoomUnidad-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/config.js:499 (Usa plantilla)
+  L18 | Texto Ampliar plano 100% 150% 200% | Elemento label; clases: ud-map-zoom
 -->
-<!-- SGCC UI13.35 | Plantillas de compartido/config.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de compartido/config.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla compartido/config#controlesZoomUnidad-1 --><label class="ud-map-zoom">Ampliar plano <select aria-label="Ampliación del mapa" onchange="zoomUnidadDeportiva(this)"><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select></label><!-- SGCC:fin compartido/config#controlesZoomUnidad-1 -->
+<!-- SGAE:plantilla compartido/config#controlesZoomUnidad-1 --><label class="ud-map-zoom">Ampliar plano <select aria-label="Ampliación del mapa" onchange="zoomUnidadDeportiva(this)"><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select></label><!-- SGAE:fin compartido/config#controlesZoomUnidad-1 -->
+
+<!-- BLOQUE html-local-1 | Elementos: optgroup.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/config.js.
+     {{sgae_0}}: esc(g)
+-->
+<!-- SGAE:plantilla compartido/config#html-local-1 --><optgroup label="{{sgae_0}}"><!-- SGAE:fin compartido/config#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/config.js.
+     {{sgae_0}}: esc(o.value)
+     {{sgae_1}}: o.value === selected ? 'selected' : ''
+     {{sgae_2}}: esc(o.label)
+-->
+<!-- SGAE:plantilla compartido/config#html-local-2 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin compartido/config#html-local-2 -->

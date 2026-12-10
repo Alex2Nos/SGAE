@@ -1,10 +1,20 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: abrir tarea grading. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: openTaskGrading, closeTaskGrading, renderTaskGradingPanel, saveTaskGrades, renderTeacherGradesTable, renderTeacherInventory, renderPublicActivitiesGrid, buildCertificateHTML, openModal.
- * Segmentos API: /api/maestro/evaluables/${task.id_evaluable}/calificaciones.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 10 open task grading. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   openTaskGrading, closeTaskGrading, renderTaskGradingPanel, saveTaskGrades, renderTeacherGradesTable, renderTeacherInventory
+ *   renderPublicActivitiesGrid, buildCertificateHTML, openModal, closeModal, getPasswordIssues
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   teacher-task-grading-panel, teacher-task-grading-title, teacher-task-grading-tbody, teacher-grades-thead
+ *   teacher-grades-tbody, teacher-inventory-tbody, teacher-inventory-title
  */
 
 
@@ -35,7 +45,7 @@ function closeTaskGrading() {
 /** Dibuja el panel de captura con un campo por estudiante. */
 
 // GUÍA: Prepara la presentación de tarea grading panel. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderTaskGradingPanel() {
     const panel = document.getElementById('teacher-task-grading-panel');
     const groupId = currentTeacherGroupId;
@@ -49,8 +59,8 @@ function renderTaskGradingPanel() {
 
         const roster = sqlTeacherRoster[groupId] || [];
         const gradesForTask = (sqlTaskGrades[groupId] || {})[task.id_evaluable] || {};
-        document.getElementById('teacher-task-grading-tbody').innerHTML = roster.length ? roster.map(enr => SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#fragmento-1", [`${escapeHTML(enr.numero_control)}`, `${escapeHTML(enr.nombre)}`, `${enr.id_inscripcion}`, `${gradesForTask[enr.id_inscripcion] ?? ''}`])).join('')
-            : SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-1", []);
+        document.getElementById('teacher-task-grading-tbody').innerHTML = roster.length ? roster.map(enr => SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#fragmento-1", [`${escapeHTML(enr.numero_control)}`, `${escapeHTML(enr.nombre)}`, `${enr.id_inscripcion}`, `${gradesForTask[enr.id_inscripcion] ?? ''}`])).join('')
+            : SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-1", []);
         return;
     }
 
@@ -61,8 +71,8 @@ function renderTaskGradingPanel() {
     document.getElementById('teacher-task-grading-title').innerText = `Calificar: ${task.name}`;
 
     const roster = getGroupRoster(groupId);
-    document.getElementById('teacher-task-grading-tbody').innerHTML = roster.length ? roster.map(enr => SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#fragmento-2", [`${enr.nc}`, `${escapeHTML(findStudent(enr.nc)?.name || enr.nc)}`, `${enr.id}`, `${task.grades[enr.id] ?? ''}`])).join('')
-        : SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-2", []);
+    document.getElementById('teacher-task-grading-tbody').innerHTML = roster.length ? roster.map(enr => SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#fragmento-2", [`${enr.nc}`, `${escapeHTML(findStudent(enr.nc)?.name || enr.nc)}`, `${enr.id}`, `${task.grades[enr.id] ?? ''}`])).join('')
+        : SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-2", []);
 }
 
 /**
@@ -158,7 +168,7 @@ async function saveTaskGrades() {
 /** Tabla de estudiantes por criterio con la calificación final calculada. */
 
 // GUÍA: Prepara la presentación de docente calificaciones tabla. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderTeacherGradesTable() {
     const groupId = currentTeacherGroupId;
 
@@ -167,12 +177,12 @@ function renderTeacherGradesTable() {
         const rubric = sqlRubric[groupId];
         const roster = sqlTeacherRoster[groupId] || [];
 
-        document.getElementById('teacher-grades-thead').innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-1", [`${rubric.map(c => `<th style="text-align: center;">${escapeHTML(c.nombre_criterio)} · ${c.ponderacion}%</th>`).join('')}`]);
+        document.getElementById('teacher-grades-thead').innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-1", [`${rubric.map(c => SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#html-local-1", [`${escapeHTML(c.nombre_criterio)}`, `${c.ponderacion}`])).join('')}`]);
 
         document.getElementById('teacher-grades-tbody').innerHTML = roster.length ? roster.map(enr => {
             const result = computeFinalGrade(groupId, enr);
-            return SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#fragmento-3", [`${escapeHTML(enr.numero_control)}`, `${escapeHTML(enr.nombre)}`, `${rubric.map(c => `<td style="text-align: center;">${result.breakdown[c.id_rubrica] ?? '<span style="color: var(--slate-400);">—</span>'}</td>`).join('')}`, `${formatGradeBadge(result.value)}`]);
-        }).join('') : SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-2", [`${rubric.length + 3}`]);
+            return SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#fragmento-3", [`${escapeHTML(enr.numero_control)}`, `${escapeHTML(enr.nombre)}`, `${rubric.map(c => SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#html-local-2", [`${result.breakdown[c.id_rubrica] ?? '<span style="color: var(--slate-400);">—</span>'}`])).join('')}`, `${formatGradeBadge(result.value)}`]);
+        }).join('') : SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-2", [`${rubric.length + 3}`]);
         return;
     }
 
@@ -180,12 +190,12 @@ function renderTeacherGradesTable() {
     const rubric = rubricsState[groupId] || [];
     const roster = getGroupRoster(groupId);
 
-    document.getElementById('teacher-grades-thead').innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-3", [`${rubric.map(c => `<th style="text-align: center;">${escapeHTML(c.name)} · ${c.weight}%</th>`).join('')}`]);
+    document.getElementById('teacher-grades-thead').innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-3", [`${rubric.map(c => SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#html-local-3", [`${escapeHTML(c.name)}`, `${c.weight}`])).join('')}`]);
 
     document.getElementById('teacher-grades-tbody').innerHTML = roster.length ? roster.map(enr => {
         const result = computeFinalGrade(groupId, enr);
-        return SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#fragmento-4", [`${enr.nc}`, `${escapeHTML(findStudent(enr.nc)?.name || enr.nc)}`, `${rubric.map(c => `<td style="text-align: center;">${result.breakdown[c.id] ?? '<span style="color: var(--slate-400);">—</span>'}</td>`).join('')}`, `${formatGradeBadge(result.value)}`]);
-    }).join('') : SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-4", [`${rubric.length + 3}`]);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#fragmento-4", [`${enr.nc}`, `${escapeHTML(findStudent(enr.nc)?.name || enr.nc)}`, `${rubric.map(c => SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#html-local-4", [`${result.breakdown[c.id] ?? '<span style="color: var(--slate-400);">—</span>'}`])).join('')}`, `${formatGradeBadge(result.value)}`]);
+    }).join('') : SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-4", [`${rubric.length + 3}`]);
 }
 
 /* ---------- 10.6 Inventario de la disciplina ---------- */
@@ -196,7 +206,7 @@ function renderTeacherGradesTable() {
  */
 
 // GUÍA: Prepara la presentación de docente inventario. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderTeacherInventory() {
     const act = findActivity(currentTeacherGroupId);
     const tbody = document.getElementById('teacher-inventory-tbody');
@@ -208,8 +218,8 @@ function renderTeacherInventory() {
     document.getElementById('teacher-inventory-title').innerText = `Material de ${act.discipline}`;
     const items = inventoryState.filter(item => item.discipline === act.discipline);
 
-    tbody.innerHTML = items.length ? items.map(item => SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#fragmento-5", [`${item.id}`, `${escapeHTML(item.name)}`, `${item.qty}`, `${item.loan}`, `${item.qty - item.loan}`, `${ITEM_STATUS_BADGES[item.status] || 'badge-neutral'}`, `${escapeHTML(item.status)}`])).join('')
-        : SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTeacherInventory-1", [`${escapeHTML(act.discipline)}`]);
+    tbody.innerHTML = items.length ? items.map(item => SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#fragmento-5", [`${item.id}`, `${escapeHTML(item.name)}`, `${item.qty}`, `${item.loan}`, `${item.qty - item.loan}`, `${ITEM_STATUS_BADGES[item.status] || 'badge-neutral'}`, `${escapeHTML(item.status)}`])).join('')
+        : SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#renderTeacherInventory-1", [`${escapeHTML(act.discipline)}`]);
 }
 
 /* ==========================================================================
@@ -234,13 +244,13 @@ function renderPublicActivitiesGrid() {
  */
 
 // GUÍA: Auxiliar de construir constancia HTML: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: enr.
 function buildCertificateHTML(enr) {
     const student = findStudent(enr.nc);
     const name = (student?.name || enr.nc).toUpperCase();
     const pct = getAttendancePct(enr);
-    return SGCCVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#buildCertificateHTML-1", [`${escapeHTML(name)}`, `${enr.nc}`, `${escapeHTML(enr.activityName)}`, `${escapeHTML(enr.group)}`, `${escapeHTML(enr.schedule)}`, `${formatPeriod(enr.period)}`, `${enr.finalGrade}`, `${pct}`, `${formatLongDate(enr.constancia.date)}`, `${enr.constancia.folio}`]);
+    return SGAEVistaHTML.render("vistas/acceso/secciones/10-open-task-grading#buildCertificateHTML-1", [`${escapeHTML(name)}`, `${enr.nc}`, `${escapeHTML(enr.activityName)}`, `${escapeHTML(enr.group)}`, `${escapeHTML(enr.schedule)}`, `${formatPeriod(enr.period)}`, `${enr.finalGrade}`, `${pct}`, `${formatLongDate(enr.constancia.date)}`, `${enr.constancia.folio}`]);
 }
 
 /* ==========================================================================

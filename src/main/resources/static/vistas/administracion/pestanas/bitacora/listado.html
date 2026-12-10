@@ -1,14 +1,31 @@
 <!--
-  GUÍA SGCC UI13.39 | Fragmento HTML de Administración: listado. Contiene marcado que se inserta en la interfaz; no es una ruta de navegación independiente.
-  Archivo: src/main/resources/static/vistas/administracion/pestanas/bitacora/listado.html
-  Puedes editar textos y clases visuales; conserva las claves {{...}}, ids y atributos data-* que utiliza JavaScript.
-  Identificadores de ejemplo: log-filters, l-usuario, l-accion, l-tabla, l-desde.
-  Espacios de plantilla: acciones, tablas.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/bitacora/listado.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal administracion. Muestra listado.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L29 | Control log-filters | Elemento form; clases: filters | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:46 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:47 (Uso en JS); tests/v20313-ui1317-edicion.test.cjs:43 (Uso en JS)
+  L30 | Campo l-usuario | contiene… | Elemento input | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:59 (Uso en JS)
+  L30 | Texto Usuario | Elemento label
+  L31 | Campo l-accion | Elemento select | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:59 (Uso en JS)
+  L31 | Texto Acción | Elemento label
+  L32 | Campo l-tabla | Elemento select | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:59 (Uso en JS)
+  L32 | Texto Tabla | Elemento label
+  L33 | Campo l-desde | Elemento input; tipo: date | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:59 (Uso en JS); src/main/resources/static/compartido/js/validacion-campos.js:151 (Uso en JS)
+  L33 | Texto Desde | Elemento label
+  L34 | Campo l-hasta | Elemento input; tipo: date | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:59 (Uso en JS); src/main/resources/static/compartido/js/validacion-campos.js:151 (Uso en JS)
+  L34 | Texto Hasta | Elemento label
+  L35 | Botón Filtrar | Elemento button; clases: btn btn-primary; tipo: submit
+  L35 | Botón l-clear | Limpiar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:47 (Uso en JS)
+  L36 | Control log-count | Elemento div; clases: panel-desc | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:66 (Uso en JS)
+  L36 | Control log-table | Elemento div; clases: table-scroll | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:56 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:61 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:64 (Uso en JS)
 -->
 
 
-<!-- SGCC UI13.17 | administracion / bitacora / listado. Edita textos y estructura; conserva IDs, data-* y espacios {{...}}. -->
+<!-- SGAE UI13.17 | administracion / bitacora / listado. Edita textos y estructura; conserva IDs, data-* y espacios {{...}}. -->
 <div class="panel"><form class="filters" id="log-filters">
             <div><label for="l-usuario">Usuario</label><input id="l-usuario" placeholder="contiene…"></div>
             <div><label for="l-accion">Acción</label><select id="l-accion"><option value="">Todas</option>{{acciones}}</select></div>

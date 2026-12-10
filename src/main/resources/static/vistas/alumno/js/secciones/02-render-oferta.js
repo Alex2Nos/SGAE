@@ -1,9 +1,19 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Estudiante: mostrar oferta. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: renderOferta, renderInscripciones, jsArg.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de alumno: 02 render oferta. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   renderOferta, renderInscripciones, jsArg
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   page-body, buscar-oferta, categoria-oferta, baja-info
+ *   baja-overlay, avisos-count
  */
 
 
@@ -13,7 +23,7 @@
 
 
 
-/* SGCC V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderOferta()
+/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderOferta()
  * ARCHIVO REAL: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js
  * MENÚ: alumno -> «Oferta de actividades» (clave oferta). tarjetas, filtros y botones de inscripción; reglas en alumno.js.
  * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
@@ -22,16 +32,10 @@
  * NO CAMBIAR para renombrar: IDs DOM, claves del menú, nombres JSON/SQL ni rutas /api/.
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Estudiantes > MI PORTAL > Oferta de actividades [oferta] | renderOferta
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Prepara la presentación de oferta. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderOferta() {
-    const f=globalThis.SGCCPaginas?.filtro('alumno','oferta');if(f?.cat)filtroCategoria=f.cat;
+    const f=globalThis.SGAEPaginas?.filtro('alumno','oferta');if(f?.cat)filtroCategoria=f.cat;
     const body = document.getElementById('page-body');
     const yaInscrito = tieneInscripcionActiva();
     const actsFiltradas = actividades.filter(a =>
@@ -40,8 +44,8 @@ function renderOferta() {
         && [a.name,a.teacher,a.discipline,a.location,a.group].join(' ').toLowerCase().includes(filtroBusqueda.toLowerCase()));
 
     const alertaBanner = yaInscrito
-        ? SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-1", [])
-        : (!datosInscripcionListos?SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-2", []):ventanaInscripcion?.abierta!==true?SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-3", []):'');
+        ? SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-1", [])
+        : (!datosInscripcionListos?SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-2", []):ventanaInscripcion?.abierta!==true?SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-3", []):'');
 
     const cards = actsFiltradas.map(a => {
         const disponibles = Number(a.capacity || 0) - Number(a.taken || 0);
@@ -50,8 +54,8 @@ function renderOferta() {
         const tipoValido = ['Selectivo','Extraescolar'].includes(a.type);
         const otroPeriodo = !periodo || periodo.id == null || Number(a.periodoId) !== Number(periodo.id);
 
-        let capBadge = `<span class="capacity-badge${disponibles <= 3 ? ' low' : ''}">${disponibles} lugar${disponibles !== 1 ? 'es' : ''}</span>`;
-        if (disponibles <= 0) capBadge = `<span class="capacity-badge full">Sin cupo</span>`;
+        let capBadge = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-1", [`${disponibles <= 3 ? ' low' : ''}`, `${disponibles}`, `${disponibles !== 1 ? 'es' : ''}`]);
+        if (disponibles <= 0) capBadge = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-2", []);
 
         let btn = '';
         if (estaInscrito) {
@@ -59,36 +63,36 @@ function renderOferta() {
             const registro=inscripciones.find(i=>esDelPeriodoActual(i)&&Number(i.idGrupo)===Number(a.idSql)&&!['cancelada','rechazada','baja'].includes(String(i.estado||'').toLowerCase()));
             const estado=String(registro?.estado||'');
             const etiqueta=estado.toLowerCase()==='pendiente'?'Pendiente de aceptación':estado||'Estado por confirmar';
-            btn = `<span class="status-chip${['inscrito','activo','acreditado'].includes(estado.toLowerCase())?' activa':''}">${escHtml(etiqueta)}</span>`;
+            btn = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-3", [`${['inscrito','activo','acreditado'].includes(estado.toLowerCase())?' activa':''}`, `${escHtml(etiqueta)}`]);
         } else if (String(a.status||'').toLowerCase() === 'sin grupo') {
-            btn = SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-1", []);
+            btn = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-1", []);
         } else if (!tipoValido) {
-            btn = `<span class="tag">Tipo de actividad en revisión</span>`;
+            btn = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-4", []);
         } else if (otroPeriodo) {
-            btn = SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-2", []);
+            btn = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-2", []);
         } else if (cerrado) {
-            btn = SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-3", []);
+            btn = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-3", []);
         } else if (disponibles <= 0) {
-            btn = SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-4", []);
+            btn = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-4", []);
         } else if (!datosInscripcionListos) {
-            btn = `<span class="tag">Elegibilidad por comprobar</span>`;
+            btn = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-5", []);
         } else if (ventanaInscripcion?.abierta!==true) {
-            btn = `<span class="tag">Inscripción cerrada</span>`;
+            btn = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-6", []);
         } else if (expediente?.avanceCreditos?.requiereRevision) {
-            btn = SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-5", []);
+            btn = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-5", []);
         } else if (expediente?.avanceCreditos?.limite) {
-            btn = `<span class="tag">Límite de créditos alcanzado</span>`;
+            btn = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-7", []);
         } else if (yaInscrito) {
-            btn = SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-6", []);
+            btn = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-6", []);
         } else {
-            btn = SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-7", [`${Number(a.idSql)}`, `${jsArg(a.name)}`]);
+            btn = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-7", [`${Number(a.idSql)}`, `${jsArg(a.name)}`]);
         }
 
         const tipoBadge = a.type === 'Selectivo'
-            ? SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-8", [])
-            : tipoValido ? SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-9", []) : `<span class="tag">Tipo desconocido</span>`;
+            ? SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-8", [])
+            : tipoValido ? SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-9", []) : SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-8", []);
 
-        return SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-10", [`${escHtml(a.name)}`, `${a.group ? ` <span class="tag" style="font-weight:400">${escHtml(a.group)}</span>` : ''}`, `${tipoBadge}`, `${a.period ? `<span>🗓️ ${escHtml(a.period)}</span>` : ''}`, `${a.discipline ? `<span>🎯 ${escHtml(a.discipline)}</span>` : ''}`, `${a.teacher ? `<span>👤 ${escHtml(a.teacher)}</span>` : ''}`, `${a.schedule ? `<span>🕐 ${escHtml(a.schedule)}</span>` : ''}`, `${a.turno ? `<span>🌅 ${escHtml(a.turno)}</span>` : ''}`, `${a.location ? `<span>📍 ${escHtml(a.location)}</span>` : ''}`, `${capBadge}`, `${btn}`]);
+        return SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-10", [`${escHtml(a.name)}`, `${a.group ? SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-9", [`${escHtml(a.group)}`]) : ''}`, `${tipoBadge}`, `${a.period ? SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-10", [`${escHtml(a.period)}`]) : ''}`, `${a.discipline ? SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-11", [`${escHtml(a.discipline)}`]) : ''}`, `${a.teacher ? SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-12", [`${escHtml(a.teacher)}`]) : ''}`, `${a.schedule ? SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-13", [`${escHtml(a.schedule)}`]) : ''}`, `${a.turno ? SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-14", [`${escHtml(a.turno)}`]) : ''}`, `${a.location ? SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-15", [`${escHtml(a.location)}`]) : ''}`, `${capBadge}`, `${btn}`]);
     }).join('');
 
     const perfil=expediente?.perfil||{};
@@ -96,11 +100,11 @@ function renderOferta() {
     const avance=expediente?.avanceCreditos;
     const liberados=(avance?.revisionRequerida||avance?.requiereRevision)?'En revisión':Number.isInteger(avance?.creditosValidados)?`${avance.creditosValidados} registrados`:'No disponible';
     const cats=[...new Set(actividades.map(a=>String(a.category||'Sin categoría')))];
-    const cabecera=SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-4", [`${escHtml(nombre)}`, `${escHtml(perfil.matricula||me?.nc||me?.username||'')}`, `${escHtml(perfil.carrera||'Sin carrera')}`, `${escHtml(perfil.semestre??'Sin dato')}`, `${escHtml(perfil.turno||'Sin dato')}`, `${escHtml(perfil.periodoIngreso||'Sin dato')}`, `${escHtml(liberados)}`]);
-    const controles=SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-5", [`${escHtml(filtroBusqueda)}`, `${cats.map(c=>`<option value="${escHtml(c)}" ${filtroCategoria===c?'selected':''}>${escHtml(c)}</option>`).join('')}`]);
-    body.innerHTML = SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-6", [`${cabecera}`, `${actsFiltradas.length}`, `${controles}`, `${alertaBanner}`, `${cards||SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-7", [])}`]);
+    const cabecera=SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-4", [`${escHtml(nombre)}`, `${escHtml(perfil.matricula||me?.nc||me?.username||'')}`, `${escHtml(perfil.carrera||'Sin carrera')}`, `${escHtml(perfil.semestre??'Sin dato')}`, `${escHtml(perfil.turno||'Sin dato')}`, `${escHtml(perfil.periodoIngreso||'Sin dato')}`, `${escHtml(liberados)}`]);
+    const controles=SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-5", [`${escHtml(filtroBusqueda)}`, `${cats.map(c=>SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-16", [`${escHtml(c)}`, `${filtroCategoria===c?'selected':''}`, `${escHtml(c)}`])).join('')}`]);
+    body.innerHTML = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-6", [`${cabecera}`, `${actsFiltradas.length}`, `${controles}`, `${alertaBanner}`, `${cards||SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderOferta-7", [])}`]);
     document.getElementById('buscar-oferta').oninput=e=>{filtroBusqueda=e.target.value;const pos=e.target.selectionStart;renderOferta();const input=document.getElementById('buscar-oferta');input.focus();input.setSelectionRange(pos,pos);};
-    document.getElementById('categoria-oferta').onchange=e=>{if(globalThis.SGCCPaginas?.filtrar('alumno','oferta',e.target.value))return;filtroCategoria=e.target.value;renderOferta();};
+    document.getElementById('categoria-oferta').onchange=e=>{if(globalThis.SGAEPaginas?.filtrar('alumno','oferta',e.target.value))return;filtroCategoria=e.target.value;renderOferta();};
 }
 
 let inscripcionEnCurso=false;
@@ -122,8 +126,8 @@ window.inscribirse = async function(idGrupo, nombre) {
         renderSection(vistaActual);
         if(consultaMatriculaLocal && r?.id){
             // Comprobante local descargable; no contiene contraseñas ni se envía automáticamente.
-            const texto=['SGCC · Departamento de Actividades Extraescolares','Comprobante de '+(r.estado==='Pendiente'?'solicitud (pendiente de aceptación)':'inscripción'), 'Folio: '+r.id,'Matrícula: '+(expediente?.perfil?.matricula||''),'Nombre: '+(expediente?.perfil?.nombre||''),'Actividad: '+nombre,'Grupo: '+(candidato.group||''),'Horario: '+(candidato.schedule||''),'Periodo: '+(periodo?.nombre||''),'Estado: '+r.estado].join('\n');
-            const url=URL.createObjectURL(new Blob([texto],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='SGCC-comprobante-'+r.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+            const texto=['SGAE · Departamento de Actividades Extraescolares','Comprobante de '+(r.estado==='Pendiente'?'solicitud (pendiente de aceptación)':'inscripción'), 'Folio: '+r.id,'Matrícula: '+(expediente?.perfil?.matricula||''),'Nombre: '+(expediente?.perfil?.nombre||''),'Actividad: '+nombre,'Grupo: '+(candidato.group||''),'Horario: '+(candidato.schedule||''),'Periodo: '+(periodo?.nombre||''),'Estado: '+r.estado].join('\n');
+            const url=URL.createObjectURL(new Blob([texto],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='SGAE-comprobante-'+r.id+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
         }
     } catch (e) {
         showNotice('error', e.message);
@@ -133,7 +137,7 @@ window.inscribirse = async function(idGrupo, nombre) {
 // ── Mis inscripciones ────────────────────────────────────────────────────────
 
 
-/* SGCC V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderInscripciones()
+/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderInscripciones()
  * ARCHIVO REAL: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js
  * MENÚ: alumno -> «Mis inscripciones» (clave inscripciones). lista de inscripciones y controles de baja; modal en index.html.
  * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
@@ -142,18 +146,12 @@ window.inscribirse = async function(idGrupo, nombre) {
  * NO CAMBIAR para renombrar: IDs DOM, claves del menú, nombres JSON/SQL ni rutas /api/.
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Estudiantes > MI PORTAL > Mis inscripciones [inscripciones] | renderInscripciones
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Prepara la presentación de inscripciones. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderInscripciones() {
     const body = document.getElementById('page-body');
     if (inscripciones.length === 0) {
-        body.innerHTML = SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderInscripciones-1", []);
+        body.innerHTML = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderInscripciones-1", []);
         return;
     }
 
@@ -166,13 +164,13 @@ function renderInscripciones() {
         // Mismo criterio que el servidor: solo una inscripción Inscrito o Pendiente puede darse de baja.
         const esBajaDisponible = !consultaMatriculaLocal && ['inscrito', 'activo', 'pendiente'].includes(e);
         const btnBaja = esBajaDisponible
-            ? (window.SGCCIconos ? SGCCIconos.boton('baja','Consultar procedimiento de baja',`onclick="abrirBaja(${Number(i.id)},${jsArg(i.actividad)})"`)
-               : SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-11", [`${Number(i.id)}`, `${jsArg(i.actividad)}`]))
+            ? (window.SGAEIconos ? SGAEIconos.boton('baja','Consultar procedimiento de baja',`onclick="abrirBaja(${Number(i.id)},${jsArg(i.actividad)})"`)
+               : SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-11", [`${Number(i.id)}`, `${jsArg(i.actividad)}`]))
             : '';
-        return SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-12", [`${escHtml(i.actividad || '')}`, `${i.tipoGrupo?`<div><small>${escHtml(i.tipoGrupo)}</small></div>`:''}`, `${!consultaMatriculaLocal?`<div><small>Docente: ${escHtml(i.docente||'Por definir')}</small></div>`:''}`, `${escHtml(i.grupo || '')}`, `${escHtml(i.horario || '')}`, `${i.lugar?`<div><small>Lugar: ${escHtml(i.lugar)}</small></div>`:''}`, `${i.ambitoLugar==='Interno' && i.lugar && resolvePlaceForMap(i.lugar).map==='unidad' && window.SGCCMapa ? SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-13", [`${jsArg(i.lugar)}`]) : ''}`, `${(i.ajustes||[]).map(a=>SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-14", [`${escHtml(a.fecha)}`, `${escHtml(a.tipo==='SUSPENDIDA'?'Suspendida':a.inicio+'–'+a.fin)}`, `${escHtml(a.nombre_lugar||'')}`, `${escHtml(a.motivo||'')}`])).join('')}`, `${escHtml(i.periodo || '')}`, `${window.SGCCIconos ? SGCCIconos.estatus(estado) : `<span class="status-chip ${estadoClass}">${escHtml(estado)}</span>`}`, `${escHtml(fechaISOVisible(i.fechaInscripcion))}`, `${btnBaja}`]);
+        return SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-12", [`${escHtml(i.actividad || '')}`, `${i.tipoGrupo?SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-17", [`${escHtml(i.tipoGrupo)}`]):''}`, `${!consultaMatriculaLocal?SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-18", [`${escHtml(i.docente||'Por definir')}`]):''}`, `${escHtml(i.grupo || '')}`, `${escHtml(i.horario || '')}`, `${i.lugar?SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-19", [`${escHtml(i.lugar)}`]):''}`, `${i.ambitoLugar==='Interno' && i.lugar && resolvePlaceForMap(i.lugar).map==='unidad' && window.SGAEMapa ? SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-13", [`${jsArg(i.lugar)}`]) : ''}`, `${(i.ajustes||[]).map(a=>SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#fragmento-14", [`${escHtml(a.fecha)}`, `${escHtml(a.tipo==='SUSPENDIDA'?'Suspendida':a.inicio+'–'+a.fin)}`, `${escHtml(a.nombre_lugar||'')}`, `${escHtml(a.motivo||'')}`])).join('')}`, `${escHtml(i.periodo || '')}`, `${window.SGAEIconos ? SGAEIconos.estatus(estado) : SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#html-local-20", [`${estadoClass}`, `${escHtml(estado)}`])}`, `${escHtml(fechaISOVisible(i.fechaInscripcion))}`, `${btnBaja}`]);
     }).join('');
 
-    body.innerHTML = SGCCVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderInscripciones-2", [`${inscripciones.length}`, `${inscripciones.length !== 1 ? 's' : ''}`, `${filas}`, `${window.SGCCIconos ? SGCCIconos.leyendaEstatus() + (inscripciones.some(i => ['inscrito','activo','pendiente'].includes(String(i.estado||'').toLowerCase())) ? SGCCIconos.leyenda(['baja']) : '') : ''}`]);
+    body.innerHTML = SGAEVistaHTML.render("vistas/alumno/secciones/02-render-oferta#renderInscripciones-2", [`${inscripciones.length}`, `${inscripciones.length !== 1 ? 's' : ''}`, `${filas}`, `${window.SGAEIconos ? SGAEIconos.leyendaEstatus() + (inscripciones.some(i => ['inscrito','activo','pendiente'].includes(String(i.estado||'').toLowerCase())) ? SGAEIconos.leyenda(['baja']) : '') : ''}`]);
 }
 
 window.abrirBaja = function(id, nombre) {
@@ -180,7 +178,7 @@ window.abrirBaja = function(id, nombre) {
     document.getElementById('baja-overlay').classList.remove('hidden');
 };
 
-SGCCVistaHTML.alListo(() => {
+SGAEVistaHTML.alListo(() => {
     init();
     // Avisos de eventos nuevos y recordatorios visibles sin volver a iniciar sesión.
     // Polling liviano; los envíos se deduplican y guardan del lado de SQL Server.

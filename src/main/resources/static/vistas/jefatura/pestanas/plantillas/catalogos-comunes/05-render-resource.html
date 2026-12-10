@@ -1,58 +1,110 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: mostrar resource. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/05-render-resource.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-1, vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-2, vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-3, vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-4, vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-5.
-  Identificadores de ejemplo: search-rows, row-counter, result-table, paginacion-estudiantes, baja-todos.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/05-render-resource.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra 05 render resource.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L50 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:185 (Usa plantilla)
+  L52 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:186 (Usa plantilla)
+  L54 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:187 (Usa plantilla)
+  L56 | Campo search-rows | { {sgae_7} } | Elemento input; tipo: search | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:194 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:196 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:216 (Uso en JS)
+  L56 | Control result-table | Elemento div; clases: table-scroll { {sgae_9} } | Buscar también: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:164 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:235 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:299 (Uso en JS)
+  L56 | Control row-counter | Elemento span; clases: search-counter | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:246 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:298 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js:221 (Uso en JS)
+  L56 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:192 (Usa plantilla)
+  L56 | Texto { {sgae_5} } | Elemento h2
+  L59 | Control paginacion-estudiantes | Paginación de estudiantes | Elemento div; clases: sgae-paginacion | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:217 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:231 (Uso en JS)
+  L59 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:192 (Usa plantilla)
+  L61 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#mostrarControles-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:247 (Usa plantilla)
+  L62 | Botón Anterior | Elemento button; clases: sgae-pagina-anterior; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html:47 (Botón)
+  L63 | Botón Siguiente | Elemento button; clases: sgae-pagina-siguiente; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html:47 (Botón)
+  L65 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:274 (Usa plantilla)
+  L67 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:292 (Usa plantilla)
+  L67 | Texto { {sgae_0} } · { {sgae_1} } | Elemento h2
+  L68 | Campo search-rows | Buscar por matrícula o estudiante… | Elemento input; clases: input; tipo: search | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:194 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:196 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:216 (Uso en JS)
+  L68 | Control row-counter | Elemento span; clases: search-counter | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:246 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:298 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js:221 (Uso en JS)
+  L71 | Control result-table | Elemento div; clases: table-scroll | Buscar también: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:164 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:235 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:299 (Uso en JS)
+  L73 | Botón baja-limpiar | Limpiar selección | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:323 (Uso en JS)
+  L73 | Botón baja-seleccion | Dar de baja seleccionados (0) | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:303 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:321 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:323 (Uso en JS)
+  L73 | Botón baja-todos | Seleccionar disponibles | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:323 (Uso en JS)
+  L73 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:292 (Usa plantilla)
+  L75 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#mostrar-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:299 (Usa plantilla)
+  L77 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:301 (Usa plantilla)
+  L83 | Campo Seleccionar { {sgae_0} } | Elemento input; tipo: checkbox
+  L83 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:301 (Usa plantilla)
+  L85 | Botón Dar de baja | Elemento button; clases: btn btn-line; tipo: button
+  L85 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:301 (Usa plantilla)
+  L87 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:327 (Usa plantilla)
+  L89 | Plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderInscripcionesDelPeriodo-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:353 (Usa plantilla)
+  L90 | Texto Inscripciones registradas | Elemento h2
+  L91 | Campo search-rows | Buscar… | Elemento input; tipo: search | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:194 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:196 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:216 (Uso en JS)
+  L91 | Control row-counter | Elemento span; clases: search-counter | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:246 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:298 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js:221 (Uso en JS)
+  L93 | Control result-table | Elemento div; clases: table-scroll | Buscar también: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:164 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:235 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:299 (Uso en JS)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/catalogos-comunes/05-render-resource.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/catalogos-comunes/05-render-resource.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-1 --><div class="ghost-note"><strong>Solo TecNM Campus Chetumal:</strong> aulas, talleres, laboratorios, canchas, gimnasio y áreas del campus. Las sedes para viajes se registran en <strong>Lugares externos</strong>.</div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-1 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-1 --><div class="ghost-note"><strong>Solo TecNM Campus Chetumal:</strong> aulas, talleres, laboratorios, canchas, gimnasio y áreas del campus. Las sedes para viajes se registran en <strong>Lugares externos</strong>.</div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-2 --><div class="ghost-note" style="margin-bottom:12px"><strong>Periodos escolares:</strong> crea el semestre y configura sus plazos comunes. Los cupos se administran en Grupos y cupos. La ventana de acceso por matrícula se controla en Periodo de inscripciones. Al marcar "Periodo actual: Sí", el sistema desmarca el periodo anterior. Los grupos existentes conservan su periodo original.</div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-2 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-2 --><div class="ghost-note" style="margin-bottom:12px"><strong>Periodos escolares:</strong> crea el semestre y configura sus plazos comunes. Los cupos se administran en Grupos y cupos. La ventana de acceso por matrícula se controla en Periodo de inscripciones. Al marcar "Periodo actual: Sí", el sistema desmarca el periodo anterior. Los grupos existentes conservan su periodo original.</div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-2 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-3 --><div class="ghost-note" style="margin-bottom:12px"><strong>Acceso de estudiantes:</strong> por seguridad, conocer una matrícula no habilita una cuenta automáticamente. Nuevo ingreso usa padrón local durante inscripciones; al cierre se emiten credenciales. Semestres avanzados: registro excepcional autorizado con contraseña temporal.</div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-3 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-3 --><div class="ghost-note" style="margin-bottom:12px"><strong>Acceso de estudiantes:</strong> por seguridad, conocer una matrícula no habilita una cuenta automáticamente. Nuevo ingreso usa padrón local durante inscripciones; al cierre se emiten credenciales. Semestres avanzados: registro excepcional autorizado con contraseña temporal.</div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-3 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-4 -->{{sgcc_0}}{{sgcc_1}}{{sgcc_2}}<div class="panel" data-sgcc-archivo="/vistas/jefatura/js/catalogos-comunes/05-render-resource.js" data-sgcc-funcion="renderResource" data-sgcc-recurso="{{sgcc_3}}"><div class="panel-head"><h2 data-sgcc-archivo="src/main/java/sgcc/modulos/jefatura/JefeDepartamentoCatalogo.java" data-sgcc-funcion="spec({{sgcc_4}}).title" data-sgcc-js="/vistas/jefatura/js/catalogos-comunes/05-render-resource.js: renderResource">{{sgcc_5}}</h2><div class="tool-row"><input type="search" id="search-rows" {{sgcc_6}} placeholder="{{sgcc_7}}"><span id="row-counter" class="search-counter">{{sgcc_8}} registro(s)</span></div></div><div class="table-scroll {{sgcc_9}}" id="result-table">{{sgcc_10}}</div></div>
- <div class="hint">{{sgcc_11}}</div>{{sgcc_12}}<!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-4 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-4 -->{{sgae_0}}{{sgae_1}}{{sgae_2}}<div class="panel" data-sgae-archivo="/vistas/jefatura/js/catalogos-comunes/05-render-resource.js" data-sgae-funcion="renderResource" data-sgae-recurso="{{sgae_3}}"><div class="panel-head"><h2 data-sgae-archivo="src/main/java/sgae/modulos/jefatura/JefeDepartamentoCatalogo.java" data-sgae-funcion="spec({{sgae_4}}).title" data-sgae-js="/vistas/jefatura/js/catalogos-comunes/05-render-resource.js: renderResource">{{sgae_5}}</h2><div class="tool-row"><input type="search" id="search-rows" {{sgae_6}} placeholder="{{sgae_7}}"><span id="row-counter" class="search-counter">{{sgae_8}} registro(s)</span></div></div><div class="table-scroll {{sgae_9}}" id="result-table">{{sgae_10}}</div></div>
+ <div class="hint">{{sgae_11}}</div>{{sgae_12}}<!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-4 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-5 --><div id="paginacion-estudiantes" class="sgcc-paginacion" aria-label="Paginación de estudiantes"></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-5 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-5 --><div id="paginacion-estudiantes" class="sgae-paginacion" aria-label="Paginación de estudiantes"></div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderResource-5 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#mostrarControles-1 --><span role="status">Página {{sgcc_0}} de {{sgcc_1}} · {{sgcc_2}} coincidencia(s)</span>
-    <button type="button" class="sgcc-pagina-anterior" {{sgcc_3}} aria-label="Página anterior de estudiantes">Anterior</button>
-    <button type="button" class="sgcc-pagina-siguiente" {{sgcc_4}} aria-label="Página siguiente de estudiantes">Siguiente</button><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#mostrarControles-1 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#mostrarControles-1 --><span role="status">Página {{sgae_0}} de {{sgae_1}} · {{sgae_2}} coincidencia(s)</span>
+    <button type="button" class="sgae-pagina-anterior" {{sgae_3}} aria-label="Página anterior de estudiantes">Anterior</button>
+    <button type="button" class="sgae-pagina-siguiente" {{sgae_4}} aria-label="Página siguiente de estudiantes">Siguiente</button><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#mostrarControles-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-1 --><div class="panel"><div class="loading">Cargando estudiantes…</div></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-1 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-1 --><div class="panel"><div class="loading">Cargando estudiantes…</div></div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-2 --><section class="panel"><div class="panel-head"><h2>{{sgcc_0}} · {{sgcc_1}}</h2>
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-2 --><section class="panel"><div class="panel-head"><h2>{{sgae_0}} · {{sgae_1}}</h2>
     <div class="tool-row"><input class="input" type="search" id="search-rows" placeholder="Buscar por matrícula o estudiante…"><span id="row-counter" class="search-counter"></span></div></div>
     <div style="padding:12px 16px" class="hint">Dar de baja cancela la inscripción y libera el cupo. No elimina al estudiante ni su historial. Los registros con evidencia académica están protegidos.</div>
-    {{sgcc_2}}
-    <div class="table-scroll" id="result-table"></div></section><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-2 -->
+    {{sgae_2}}
+    <div class="table-scroll" id="result-table"></div></section><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-2 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-3 --><div class="tool-row" style="padding:0 16px 12px;flex-wrap:wrap"><button class="btn btn-line" type="button" id="baja-todos">Seleccionar disponibles</button><button class="btn btn-line" type="button" id="baja-limpiar">Limpiar selección</button><button class="btn btn-primary" type="button" id="baja-seleccion" disabled>Dar de baja seleccionados (0)</button></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-3 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-3 --><div class="tool-row" style="padding:0 16px 12px;flex-wrap:wrap"><button class="btn btn-line" type="button" id="baja-todos">Seleccionar disponibles</button><button class="btn btn-line" type="button" id="baja-limpiar">Limpiar selección</button><button class="btn btn-primary" type="button" id="baja-seleccion" disabled>Dar de baja seleccionados (0)</button></div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-3 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#mostrar-1 --><table class="data-table" data-sgcc-recurso="alumnos-grupo"><thead><tr>{{sgcc_0}}<th>Estudiante</th><th>Inscripción / admisión</th><th>Calificación / faltas</th><th>Acciones</th></tr></thead><tbody>{{sgcc_1}}</tbody></table><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#mostrar-1 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#mostrar-1 --><table class="data-table" data-sgae-recurso="alumnos-grupo"><thead><tr>{{sgae_0}}<th>Estudiante</th><th>Inscripción / admisión</th><th>Calificación / faltas</th><th>Acciones</th></tr></thead><tbody>{{sgae_1}}</tbody></table><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#mostrar-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-1 --><tr>{{sgcc_0}}
-     <td><strong>{{sgcc_1}}</strong><div class="hint">{{sgcc_2}}</div></td>
-     <td>{{sgcc_3}}<div class="hint">Admisión: {{sgcc_4}}</div>{{sgcc_5}}</td>
-     <td>{{sgcc_6}} / {{sgcc_7}}<div class="hint">{{sgcc_8}}</div></td>
-     <td>{{sgcc_9}}</td></tr><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-1 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-1 --><tr>{{sgae_0}}
+     <td><strong>{{sgae_1}}</strong><div class="hint">{{sgae_2}}</div></td>
+     <td>{{sgae_3}}<div class="hint">Admisión: {{sgae_4}}</div>{{sgae_5}}</td>
+     <td>{{sgae_6}} / {{sgae_7}}<div class="hint">{{sgae_8}}</div></td>
+     <td>{{sgae_9}}</td></tr><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-2 --><td><input type="checkbox" aria-label="Seleccionar {{sgcc_0}}" data-baja-id="{{sgcc_1}}" {{sgcc_2}} {{sgcc_3}}></td><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-2 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-2 --><td><input type="checkbox" aria-label="Seleccionar {{sgae_0}}" data-baja-id="{{sgae_1}}" {{sgae_2}} {{sgae_3}}></td><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-3 --><button type="button" class="btn btn-line" data-baja-uno="{{sgcc_0}}">Dar de baja</button><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-3 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-3 --><button type="button" class="btn btn-line" data-baja-uno="{{sgae_0}}">Dar de baja</button><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#fragmento-3 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-4 --><div class="panel"><div class="empty" role="alert">No se pudo cargar la lista de estudiantes: {{sgcc_0}}. Usa Actualizar para reintentar.</div></div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-4 -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-4 --><div class="panel"><div class="empty" role="alert">No se pudo cargar la lista de estudiantes: {{sgae_0}}. Usa Actualizar para reintentar.</div></div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderGroupStudents-4 -->
 
-<!-- SGCC:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderInscripcionesDelPeriodo-1 --><div class="panel">
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#renderInscripcionesDelPeriodo-1 --><div class="panel">
   <div class="panel-head"><h2>Inscripciones registradas</h2>
-   <div class="tool-row"><input type="search" id="search-rows" placeholder="Buscar…"><span id="row-counter" class="search-counter">{{sgcc_0}} inscripción(es)</span></div>
+   <div class="tool-row"><input type="search" id="search-rows" placeholder="Buscar…"><span id="row-counter" class="search-counter">{{sgae_0}} inscripción(es)</span></div>
   </div>
-  <div class="table-scroll " id="result-table">{{sgcc_1}}</div>
- </div><!-- SGCC:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderInscripcionesDelPeriodo-1 -->
+  <div class="table-scroll " id="result-table">{{sgae_1}}</div>
+ </div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#renderInscripcionesDelPeriodo-1 -->
+
+<!-- BLOQUE html-local-1 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/05-render-resource.js.
+     {{sgae_0}}: escapeH(r.motivo_baja)
+-->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#html-local-1 --><div class="hint">Motivo: {{sgae_0}}</div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/05-render-resource.js.
+     {{sgae_0}}: escapeH(r.proteccion||'Sin permiso de edición')
+-->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/05-render-resource#html-local-2 --><span class="hint">{{sgae_0}}</span><!-- SGAE:fin vistas/jefatura/catalogos-comunes/05-render-resource#html-local-2 -->

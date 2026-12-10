@@ -1,10 +1,35 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: mostrar secretaria constancias tabla. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: getMissingData, renderSecretariaCertificatesTable, renderSecretariaValidationTable, renderSecretariaStudentsTable, viewCertificate, handleCreateStudent, exportHistoryExcel, exportCertificatesExcel.
- * Segmentos API: /api/estudiantes, /api/estudiantes/${id}.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js
+ * PARA QUÉ SIRVE: Acciones de acceso: 06 render secretaria certificates table. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L48–54 | Función getMissingData | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: enr | llamadas: findStudent, missing.push, getAttendancePct | controles/rutas:
+ * L70–78 | Función renderSecretariaCertificatesTable | Prepara o actualiza lo que se muestra en pantalla. | Entradas: | llamadas: document.getElementById, SGAEVistaHTML.render | controles/rutas: sec-certificates-tbody, vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaCertificatesTable-1, sec-kpi-certificates | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html:30 (Plantilla); src/main/resources/static/vistas/acceso/index.html:1258 (Control); src/main/resources/static/vistas/acceso/index.html:1258 (HTML)
+ * L71 | Control sec-certificates-tbody | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:1302 (Control); src/main/resources/static/vistas/acceso/index.html:1302 (HTML)
+ * L76 | Control sec-kpi-certificates | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:1258 (Control); src/main/resources/static/vistas/acceso/index.html:1258 (HTML)
+ * L90–93 | Función renderSecretariaValidationTable | Prepara o actualiza lo que se muestra en pantalla. | Entradas: | llamadas: document.getElementById, SGAEVistaHTML.render | controles/rutas: sec-validation-tbody, vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaValidationTable-1 | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html:32 (Plantilla); src/main/resources/static/vistas/acceso/index.html:1367 (Control); src/main/resources/static/vistas/acceso/index.html:1367 (HTML)
+ * L91 | Control sec-validation-tbody | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:1367 (Control); src/main/resources/static/vistas/acceso/index.html:1367 (HTML)
+ * L101–127 | Función renderSecretariaStudentsTable | Prepara o actualiza lo que se muestra en pantalla. | Entradas: | llamadas: document.getElementById, SGAEVistaHTML.render, peticionSQL, alumnos.map(st => { // Contamos cuántas actividades tiene el estudiante const count = enrollmentsState.filter(e => e.nc === st.nc).length; return SGAEVistaHTML.render ("vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-1", [`${st.nc}`, `${escapeHTML(st.name)}`, `${escapeHTML(st.career || '—')}`, `${GENDERS[st.gender] || st.gender || '—'}`, `${escapeHTML(st.turno || 'Sin turno')}`, `${escapeHTML(st.periodo || 'Sin periodo')}`, `${st.estado === 'Baja' ? '(Baja)' : ''}`, `${count}`, `${(currentRole === 'departamento' || currentRole === 'secretaria') && st.idSql ? SGAEVistaHTML.render ("vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-2", [`${st.idSql}`, `${st.idSql}`]) : ''}`]); }).join, alumnos.map, enrollmentsState.filter, escapeHTML | controles/rutas: sec-students-tbody, vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-1, /api/estudiantes, , vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-1, vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-2, vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-2, vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-3 | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html:34 (Plantilla); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html:36 (Plantilla); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html:48 (Plantilla)
+ * L102 | Control sec-students-tbody | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:1395 (HTML); src/main/resources/static/vistas/acceso/index.html:1395 (Control)
+ * L109 | Ruta /api/estudiantes | Solicitud al servidor; mantenga los nombres y datos acordados.
+ * L150–152 | Función viewCertificate | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: enrollmentId | llamadas: window.location.assign | controles/rutas:
+ * L159–198 | Función handleCreateStudent | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: event | llamadas: event.preventDefault, event.currentTarget.reportValidity, requirePermission, document.getElementById('stu-nc').value.trim, document.getElementById, document.getElementById('stu-name').value.trim, document.getElementById('stu-paterno').value.trim, document.getElementById('stu-materno').value.trim, Number, peticionSQL, JSON.stringify, closeModal | controles/rutas: stu-nc, stu-name, stu-paterno, stu-materno, stu-career, stu-gender, stu-turno, stu-periodo | Buscar también: src/main/resources/static/vistas/acceso/index.html:2448 (Campo); src/main/resources/static/vistas/acceso/index.html:2448 (HTML); src/main/resources/static/vistas/acceso/index.html:2453 (HTML)
+ * L166 | Control stu-nc | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2448 (HTML); src/main/resources/static/vistas/acceso/index.html:2448 (Campo); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:160 (Control)
+ * L167 | Control stu-name | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2453 (Campo); src/main/resources/static/vistas/acceso/index.html:2453 (HTML); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:161 (Control)
+ * L168 | Control stu-paterno | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2456 (HTML); src/main/resources/static/vistas/acceso/index.html:2456 (Campo); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:162 (Uso en JS)
+ * L169 | Control stu-materno | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2458 (Campo); src/main/resources/static/vistas/acceso/index.html:2458 (HTML); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:163 (Uso en JS)
+ * L170 | Control stu-career | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2462 (Campo); src/main/resources/static/vistas/acceso/index.html:2462 (HTML); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:123 (Control)
+ * L171 | Control stu-gender | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2468 (HTML); src/main/resources/static/vistas/acceso/index.html:2468 (Campo); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:124 (Uso en JS)
+ * L172 | Control stu-turno | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2473 (HTML); src/main/resources/static/vistas/acceso/index.html:2473 (Campo); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:102 (Uso en JS)
+ * L173 | Control stu-periodo | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2475 (HTML); src/main/resources/static/vistas/acceso/index.html:2475 (Campo); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:95 (Uso en JS)
+ * L178 | Ruta /api/estudiantes | Solicitud al servidor; mantenga los nombres y datos acordados.
+ * L178 | Ruta /api/estudiantes/${id} | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/alumnos/EstudianteController.java:61 (Ruta Java Put); src/main/java/sgae/modulos/alumnos/EstudianteController.java:75 (Ruta Java Delete)
+ * L210–213 | Función exportHistoryExcel | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: requirePermission, window.location.assign | controles/rutas:
+ * L219–222 | Función exportCertificatesExcel | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: requirePermission, window.location.assign | controles/rutas:
  */
 
 
@@ -47,7 +72,7 @@ async function renderSecretariaCertificatesTable() {
     if (!tbody) return;
 
     // N01: la interfaz antigua usa un almacén local, incompatible con folios históricos y el libro real.
-    tbody.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaCertificatesTable-1", []);
+    tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaCertificatesTable-1", []);
     const kpi=document.getElementById('sec-kpi-certificates');if(kpi)kpi.innerText='—';
 
 }
@@ -64,7 +89,7 @@ async function renderSecretariaCertificatesTable() {
 // Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
 async function renderSecretariaValidationTable() {
     const tbody=document.getElementById('sec-validation-tbody');
-    if(tbody)tbody.innerHTML=SGCCVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaValidationTable-1", []);
+    if(tbody)tbody.innerHTML=SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaValidationTable-1", []);
 }
 
 /** Tabla del padrón de estudiantes. */
@@ -77,7 +102,7 @@ async function renderSecretariaStudentsTable() {
     const tbody = document.getElementById('sec-students-tbody');
     if (!tbody) return;
 
-    tbody.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-1", []);
+    tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-1", []);
 
     try {
         // Consumimos el Endpoint POO (GET /api/estudiantes)
@@ -90,14 +115,14 @@ async function renderSecretariaStudentsTable() {
                 // Contamos cuántas actividades tiene el estudiante
                 const count = enrollmentsState.filter(e => e.nc === st.nc).length;
 
-                return SGCCVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-1", [`${st.nc}`, `${escapeHTML(st.name)}`, `${escapeHTML(st.career || '—')}`, `${GENDERS[st.gender] || st.gender || '—'}`, `${escapeHTML(st.turno || 'Sin turno')}`, `${escapeHTML(st.periodo || 'Sin periodo')}`, `${st.estado === 'Baja' ? '(Baja)' : ''}`, `${count}`, `${(currentRole === 'departamento' || currentRole === 'secretaria') && st.idSql ?
-                    SGCCVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-2", [`${st.idSql}`, `${st.idSql}`])
+                return SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-1", [`${st.nc}`, `${escapeHTML(st.name)}`, `${escapeHTML(st.career || '—')}`, `${GENDERS[st.gender] || st.gender || '—'}`, `${escapeHTML(st.turno || 'Sin turno')}`, `${escapeHTML(st.periodo || 'Sin periodo')}`, `${st.estado === 'Baja' ? '(Baja)' : ''}`, `${count}`, `${(currentRole === 'departamento' || currentRole === 'secretaria') && st.idSql ?
+                    SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-2", [`${st.idSql}`, `${st.idSql}`])
                     : ''}`]);
             }).join('')
-            : SGCCVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-2", []);
+            : SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-2", []);
 
     } catch (error) {
-        tbody.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-3", [`${escapeHTML(error.message)}`]);
+        tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-3", [`${escapeHTML(error.message)}`]);
     }
 }
 /** Marca un registro como validado si sus datos están completos. */

@@ -1,67 +1,121 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: mostrar barra superior. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/04-render-topbar.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/acceso/secciones/04-render-topbar#fragmento-1, vistas/acceso/secciones/04-render-topbar#fragmento-2, vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1, vistas/acceso/secciones/04-render-topbar#buildEventCard-1, vistas/acceso/secciones/04-render-topbar#buildEventCard-2.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/04-render-topbar.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal acceso. Muestra 04 render topbar.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L29 | Botón { {sgae_2} } | Elemento button; clases: nav-item; acción: onclick navigate('{ {sgae_1} }')
+  L29 | Plantilla vistas/acceso/secciones/04-render-topbar#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js:118 (Usa plantilla)
+  L31 | Plantilla vistas/acceso/secciones/04-render-topbar#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js:297 (Usa plantilla)
+  L32 | Botón { {sgae_3} } { {sgae_4} } | Elemento button; clases: tab-btn { {sgae_0} }; acción: onclick selectEventsTab('{ {sgae_1} }', '{ {sgae_2} }')
+  L36 | Plantilla vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js:301 (Usa plantilla)
+  L38 | Plantilla vistas/acceso/secciones/04-render-topbar#buildEventCard-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js:344 (Usa plantilla)
+  L45 | Texto { {sgae_4} } | Elemento h3; clases: activity-title
+  L57 | Botón Galería del evento{ {sgae_1} } | Elemento button; clases: btn btn-secondary btn-sm btn-block; acción: onclick openEventGallery('{ {sgae_0} }')
+  L57 | Plantilla vistas/acceso/secciones/04-render-topbar#buildEventCard-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js:344 (Usa plantilla)
+  L59 | Plantilla vistas/acceso/secciones/04-render-topbar#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js:378 (Usa plantilla)
+  L77 | Botón Logo y galería | Elemento button; clases: btn btn-secondary btn-sm; acción: onclick openMediaForm('{ {sgae_16} }')
+  L79 | Botón Desactivar | Elemento button; clases: btn btn-danger btn-sm; acción: onclick deleteActivity('{ {sgae_18} }') | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html:26 (Botón); src/main/resources/static/compartido/js/iconos.js:106 (Uso en JS)
+  L83 | Botón Modificar | Elemento button; clases: btn btn-secondary btn-sm; acción: onclick editarActividadSQL({ {sgae_0} }) | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html:22 (Botón); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html:26 (Botón); src/main/resources/static/compartido/js/validacion-campos.js:174 (Uso en JS)
+  L83 | Plantilla vistas/acceso/secciones/04-render-topbar#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js:378 (Usa plantilla)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/04-render-topbar.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/acceso/secciones/04-render-topbar.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#fragmento-1 --><button class="nav-item" data-page="{{sgcc_0}}" onclick="navigate('{{sgcc_1}}')">{{sgcc_2}}</button><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#fragmento-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/04-render-topbar#fragmento-1 --><button class="nav-item" data-page="{{sgae_0}}" onclick="navigate('{{sgae_1}}')">{{sgae_2}}</button><!-- SGAE:fin vistas/acceso/secciones/04-render-topbar#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#fragmento-2 -->
-        <button class="tab-btn {{sgcc_0}}" onclick="selectEventsTab('{{sgcc_1}}', '{{sgcc_2}}')">
-            {{sgcc_3}}<span class="tab-count">{{sgcc_4}}</span>
-        </button><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#fragmento-2 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/04-render-topbar#fragmento-2 -->
+        <button class="tab-btn {{sgae_0}}" onclick="selectEventsTab('{{sgae_1}}', '{{sgae_2}}')">
+            {{sgae_3}}<span class="tab-count">{{sgae_4}}</span>
+        </button><!-- SGAE:fin vistas/acceso/secciones/04-render-topbar#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1 --><div class="panel empty-state" style="grid-column: 1 / -1;">{{sgcc_0}}</div><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1 --><div class="panel empty-state" style="grid-column: 1 / -1;">{{sgae_0}}</div><!-- SGAE:fin vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#buildEventCard-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/04-render-topbar#buildEventCard-1 -->
         <div class="activity-card">
             <div>
                 <div class="activity-card-header">
-                    <span class="badge {{sgcc_0}}">{{sgcc_1}}</span>
-                    <span class="badge {{sgcc_2}}">{{sgcc_3}}</span>
+                    <span class="badge {{sgae_0}}">{{sgae_1}}</span>
+                    <span class="badge {{sgae_2}}">{{sgae_3}}</span>
                 </div>
-                <h3 class="activity-title">{{sgcc_4}}</h3>
+                <h3 class="activity-title">{{sgae_4}}</h3>
                 <div class="activity-meta" style="margin-top: 0.5rem;">
-                    <span>📅 Fecha: <strong>{{sgcc_5}}</strong></span>
-                    <span>🕒 Horario: <strong>{{sgcc_6}}</strong></span>
-                    <span>📍 Lugar: <strong>{{sgcc_7}}</strong></span>
+                    <span>📅 Fecha: <strong>{{sgae_5}}</strong></span>
+                    <span>🕒 Horario: <strong>{{sgae_6}}</strong></span>
+                    <span>📍 Lugar: <strong>{{sgae_7}}</strong></span>
                 </div>
-                <p style="font-size: 0.8125rem; color: var(--slate-600);">{{sgcc_8}}</p>
+                <p style="font-size: 0.8125rem; color: var(--slate-600);">{{sgae_8}}</p>
             </div>
-            <div style="margin-top: 1rem; font-size: 0.75rem; font-weight: 700; color: var(--slate-500);">{{sgcc_9}}</div>
-            {{sgcc_10}}
-        </div><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#buildEventCard-1 -->
+            <div style="margin-top: 1rem; font-size: 0.75rem; font-weight: 700; color: var(--slate-500);">{{sgae_9}}</div>
+            {{sgae_10}}
+        </div><!-- SGAE:fin vistas/acceso/secciones/04-render-topbar#buildEventCard-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#buildEventCard-2 --><button class="btn btn-secondary btn-sm btn-block" onclick="openEventGallery('{{sgcc_0}}')">Galería del evento{{sgcc_1}}</button><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#buildEventCard-2 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/04-render-topbar#buildEventCard-2 --><button class="btn btn-secondary btn-sm btn-block" onclick="openEventGallery('{{sgae_0}}')">Galería del evento{{sgae_1}}</button><!-- SGAE:fin vistas/acceso/secciones/04-render-topbar#buildEventCard-2 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#fragmento-3 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/04-render-topbar#fragmento-3 -->
         <tr>
-            <td style="font-family: monospace; font-weight: 700;">{{sgcc_0}}</td>
+            <td style="font-family: monospace; font-weight: 700;">{{sgae_0}}</td>
             <td>
                 <div class="table-activity">
-                    {{sgcc_1}}
-                    <strong>{{sgcc_2}}</strong>
+                    {{sgae_1}}
+                    <strong>{{sgae_2}}</strong>
                 </div>
             </td>
-            <td><span class="badge {{sgcc_3}}">{{sgcc_4}}</span></td>
-            <td>{{sgcc_5}}</td>
-            <td>{{sgcc_6}}</td>
-            <td><strong>{{sgcc_7}}</strong> {{sgcc_8}} · {{sgcc_9}}</td>
-            <td>{{sgcc_10}}</td>
-            <td><strong>{{sgcc_11}} / {{sgcc_12}}</strong></td>
-            <td>{{sgcc_13}}</td>
-            <td><span class="badge {{sgcc_14}}">{{sgcc_15}}</span></td>
+            <td><span class="badge {{sgae_3}}">{{sgae_4}}</span></td>
+            <td>{{sgae_5}}</td>
+            <td>{{sgae_6}}</td>
+            <td><strong>{{sgae_7}}</strong> {{sgae_8}} · {{sgae_9}}</td>
+            <td>{{sgae_10}}</td>
+            <td><strong>{{sgae_11}} / {{sgae_12}}</strong></td>
+            <td>{{sgae_13}}</td>
+            <td><span class="badge {{sgae_14}}">{{sgae_15}}</span></td>
             <td>
-                <button onclick="openMediaForm('{{sgcc_16}}')" class="btn btn-secondary btn-sm">Logo y galería</button>
-                {{sgcc_17}}
-                <button onclick="deleteActivity('{{sgcc_18}}')" class="btn btn-danger btn-sm">Desactivar</button>
+                <button onclick="openMediaForm('{{sgae_16}}')" class="btn btn-secondary btn-sm">Logo y galería</button>
+                {{sgae_17}}
+                <button onclick="deleteActivity('{{sgae_18}}')" class="btn btn-danger btn-sm">Desactivar</button>
             </td>
-        </tr><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#fragmento-3 -->
+        </tr><!-- SGAE:fin vistas/acceso/secciones/04-render-topbar#fragmento-3 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/04-render-topbar#fragmento-4 --><button onclick="editarActividadSQL({{sgcc_0}})" class="btn btn-secondary btn-sm">Modificar</button><!-- SGCC:fin vistas/acceso/secciones/04-render-topbar#fragmento-4 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/04-render-topbar#fragmento-4 --><button onclick="editarActividadSQL({{sgae_0}})" class="btn btn-secondary btn-sm">Modificar</button><!-- SGAE:fin vistas/acceso/secciones/04-render-topbar#fragmento-4 -->
+
+<!-- BLOQUE html-local-1 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/04-render-topbar.js.
+     {{sgae_0}}: group.title
+     {{sgae_1}}: group.items.map(item => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-1", [`${item.page}`, `${item.page}`, `${item.label}`])).join(''
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/04-render-topbar#html-local-1 -->
+        <div class="nav-group-title">{{sgae_0}}</div>
+        {{sgae_1}}
+    <!-- SGAE:fin vistas/acceso/secciones/04-render-topbar#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: nav, div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/04-render-topbar.js.
+     {{sgae_0}}: tabsHTML
+     {{sgae_1}}: cardsHTML
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/04-render-topbar#html-local-2 --><nav class="tabs-nav">{{sgae_0}}</nav><div class="cards-grid">{{sgae_1}}</div><!-- SGAE:fin vistas/acceso/secciones/04-render-topbar#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/04-render-topbar.js.
+     {{sgae_0}}: escapeHTML(d)
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/04-render-topbar#html-local-3 --><option value="{{sgae_0}}"><!-- SGAE:fin vistas/acceso/secciones/04-render-topbar#html-local-3 -->
+
+<!-- BLOQUE html-local-4 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/04-render-topbar.js.
+     {{sgae_0}}: escapeHTML(d)
+     {{sgae_1}}: escapeHTML(d)
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/04-render-topbar#html-local-4 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/acceso/secciones/04-render-topbar#html-local-4 -->

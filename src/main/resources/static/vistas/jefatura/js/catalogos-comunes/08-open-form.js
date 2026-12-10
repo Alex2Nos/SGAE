@@ -1,10 +1,18 @@
 /*
- * GUÍA SGCC UI13.39 | Prepara el formulario genérico de altas y modificaciones a partir de metadatos, referencias y valores del registro. Coordina campos especiales (horarios, nombres y teléfonos) con sus módulos auxiliares.
- * Ubicación: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: normalizarTelefonos, atributosCampo, openForm, limiteHorario, actualizarNombres.
- * Segmentos API: /api/jefe/datos/${key}/${id}, /api/jefe/inventario/opciones, /api/jefe/lugares/por-ambito, /api/jefe/carreras, /api/jefe/generos.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de jefatura: 08 open form. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   normalizarTelefonos, atributosCampo, openForm, limiteHorario, actualizarNombres
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   [data-solo-digitos]
  */
 
 
@@ -34,8 +42,8 @@ function atributosCampo(f){
  if (CAMPO_MAX[f.name] && f.name!=='telefono_internacional') out.push(`maxlength="${CAMPO_MAX[f.name]}"`);
  if (f.name==='numero_control') out.push('pattern="[0-9]{8}" inputmode="numeric" title="La matrícula debe contener 8 dígitos"');
  if (f.name==='usuario_login') out.push('pattern="[A-Za-z0-9._-]{3,80}" title="Letras, números, puntos, guiones y guiones bajos" autocomplete="username"');
- // SGCC V20.28.2 | Prefijo mundial + número nacional, E.164 al guardar.
- // SGCC V20.28.2: el prefijo se elige a la izquierda; aquí se escribe el número nacional.
+ // SGAE V20.28.2 | Prefijo mundial + número nacional, E.164 al guardar.
+ // SGAE V20.28.2: el prefijo se elige a la izquierda; aquí se escribe el número nacional.
  // El servidor seguirá recibiendo +prefijo+número en el campo telefono_internacional.
  if (f.name==='telefono_internacional') out.push('pattern="[0-9 ()-]{4,20}" inputmode="tel" placeholder="Número, con código de área" title="Elige el país a la izquierda y escribe solo el número nacional; también puedes pegar +prefijo y número" maxlength="20"');
  else if (f.name.toLowerCase().includes('telefono')) out.push('pattern="[0-9]{10}" inputmode="numeric" data-solo-digitos="10" title="10 dígitos, solo números"');
@@ -45,24 +53,7 @@ function atributosCampo(f){
 }
 
 
-/* SGCC V20.24 | PUNTO EXACTO PARA EDITAR: FORMULARIO MODAL: aquí se generan inputs, labels y selects según metadatos de JefeDepartamentoCatalogo.java. Cambiar etiqueta en catálogo; no alterar name/ID sin actualizar guardado. */
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > OFERTA > Actividades [actividades] | openForm
- * Jefe de Departamento > OFERTA > Grupos y cupos [grupos] | openForm
- * Jefe de Departamento > OFERTA > Periodos escolares [periodos] | openForm
- * Jefe de Departamento > OFERTA > Horarios y lugares [horarios-lugares] | openForm
- * Jefe de Departamento > OFERTA > Turnos [turnos] | openForm
- * Jefe de Departamento > OFERTA > Categorías [categorias] | openForm
- * Jefe de Departamento > OFERTA > Lugares internos [lugares] | openForm
- * Jefe de Departamento > OFERTA > Lugares externos [planteles] | openForm
- * Jefe de Departamento > OFERTA > Eventos [eventos] | openForm
- * Jefe de Departamento > INVENTARIO > Inventario / Artículos [inventario] | openForm
- * Jefe de Departamento > ESTUDIANTES > Estudiantes [alumnos] | openForm
- * Jefe de Departamento > PERSONAL > Docentes y empleados [docentes] | openForm
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
+/* SGAE V20.24 | PUNTO EXACTO PARA EDITAR: FORMULARIO MODAL: aquí se generan inputs, labels y selects según metadatos de JefeDepartamentoCatalogo.java. Cambiar etiqueta en catálogo; no alterar name/ID sin actualizar guardado. */
 /* UI13.20 | NUEVO / EDITAR: abre #edit-overlay de index.html y rellena #edit-fields. Para actividades y grupos usa las plantillas formulario.html; los controles se crean según f.name y metadatos de Java. Para Lugares internos busca edit-map-buttons y mapa-lugar-form; para cupos, edit-cupo_liberado; para título profesional, edit-titulo. No cambies los nombres técnicos. */
 // GUÍA: Prepara o abre un formulario; inspecciona los parámetros para distinguir registro y edición y conservar el identificador si corresponde.
 // Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
@@ -71,11 +62,11 @@ async function openForm(key,id=null,preset={}){
  const m=findMeta(key);if(!m||!m.editable)return;
  const externo=key==='lugares'&&state.page==='planteles';const ruta=externo?(id===null?'lugar-registrar':'lugar-editar'):preset.soloCupos?'cupos':id===null?'registrar':'editar';
  const params={};if(id!==null)params.id=String(id);for(const k of ['id_grupo','ambito_espacio','tipo_plantel','nombre_lugar','entidad_federativa','municipio','localidad','institucion','id_plantel_destino','nombre_plantel','id_estudiante','id_actividad'])if(preset[k]!=null)params[k]=String(preset[k]);
- if(window.SGCCPaginas?.abrir('jefatura',externo?'planteles':key,ruta,params))return;
+ if(window.SGAEPaginas?.abrir('jefatura',externo?'planteles':key,ruta,params))return;
  // Grupos y cupos presenta una proyección resumida sin IDs de periodo/turno/docente.
  // Consultar por ID el registro persistido evita editar campos vacíos o guardar NULL accidentales.
  let existing=id!==null&&!externo?state.rows.find(x=>Number(x.id)===id):null;
- if(id!==null && (key==='grupos'||(!existing&&window.SGCCPaginas?.sub('jefatura')?.action==='form'))){
+ if(id!==null && (key==='grupos'||(!existing&&window.SGAEPaginas?.sub('jefatura')?.action==='form'))){
   try{existing=await api(`/api/jefe/datos/${key}/${id}`);}
   catch(error){notify('No se pudo cargar el grupo completo: '+error.message,true);return;}
  }
@@ -93,7 +84,7 @@ async function openForm(key,id=null,preset={}){
   if(key==='grupos'&&preset.soloCupos===true&&id!==null){
    // UI4: formulario exclusivo; saveForm no enviará otros campos ni horario.
    el('editor-title').textContent='Administrar cupos · '+(existing.nombre_grupo||'Grupo');
-   el('edit-fields').innerHTML=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-1", [`${Number(existing.cupo_maximo)}`, `${Number(existing.cupo_maximo)}`, `${escapeH(existing.cupo_liberado??'')}`]);
+   el('edit-fields').innerHTML=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-1", [`${Number(existing.cupo_maximo)}`, `${Number(existing.cupo_maximo)}`, `${escapeH(existing.cupo_liberado??'')}`]);
    return;
   }
   const fields=m.fields.filter(f=>!f.readonly && !(id!==null && f.name==='contrasenaNueva')
@@ -103,7 +94,7 @@ async function openForm(key,id=null,preset={}){
   // UI13.16: Actividades y Grupos ya tienen su propio formulario HTML.
   // El servidor conserva la definición de campos y JS genera controles con sus restricciones.
   const plantillaLocal=['actividades','grupos'].includes(key), controles={};
-  let html=key==='alumnos' && id===null?SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-2", []):'';
+  let html=key==='alumnos' && id===null?SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-2", []):'';
   // Inventario: opciones base + las escritas por usuarios (quedan disponibles para todos).
   const invOpc=key==='inventario'?await api('/api/jefe/inventario/opciones').catch(()=>null):null;
   for(const f of fields){
@@ -129,12 +120,12 @@ async function openForm(key,id=null,preset={}){
       ?items.filter(x=>String(x.EstadoEmpleado||'').toLowerCase()==='activo'||String(x.id)===String(val))
       :key==='grupos'&&f.name==='id_lugar'?items.filter(x=>x.lugar_activo===true||x.lugar_activo===1||String(x.id)===String(val)):items;
     const encontrado=opciones.some(x=>String(x.id)===String(val));
-    control=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-3", [`${f.name}`, `${f.name}`, `${f.required?'required':''}`])+
-      opciones.map(x=>`<option value="${x.id}" ${String(x.id)===String(val)?'selected':''}>${escapeH(optionLabel(x,refMeta))}</option>`).join('')+
-      (val!==''&&val!==null&&!encontrado?SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-4", [`${escapeH(val)}`, `${escapeH(val)}`]):'')+'</select>';
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-3", [`${f.name}`, `${f.name}`, `${f.required?'required':''}`])+
+      opciones.map(x=>SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#html-local-1", [`${x.id}`, `${String(x.id)===String(val)?'selected':''}`, `${escapeH(optionLabel(x,refMeta))}`])).join('')+
+      (val!==''&&val!==null&&!encontrado?SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-4", [`${escapeH(val)}`, `${escapeH(val)}`]):'')+'</select>';
    }else if(key==='grupos'&&f.name==='nombre_grupo'){
     // UI13.25: solo lectura; el servidor asigna el nombre definitivo al guardar.
-    control=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-5", [`${escapeH(val||'AUTO')}`]);
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-5", [`${escapeH(val||'AUTO')}`]);
    }else if(key==='grupos'&&f.name==='horario_texto'){
     const horario=HorarioGrupo.html('edit-horario_texto',val);
     controles[f.name]=horario;
@@ -142,31 +133,31 @@ async function openForm(key,id=null,preset={}){
    }else if(f.type==='carrera'){
     const items=await api('/api/jefe/carreras');
     const visible=items.filter(x=>x.activo===true||x.activo===1||String(x.codigo)===String(val));
-    control=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-6", [`${f.name}`, `${f.name}`, `${f.required?'required':''}`])+
-      visible.map(x=>`<option value="${escapeH(x.codigo)}" ${String(x.codigo)===String(val)?'selected':''}>${escapeH(x.nombre)}</option>`).join('')+'</select>';
-    if(val&&!visible.some(x=>String(x.codigo)===String(val)))control=control.replace('</select>',SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-7", [`${escapeH(val)}`, `${escapeH(val)}`]));
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-6", [`${f.name}`, `${f.name}`, `${f.required?'required':''}`])+
+      visible.map(x=>SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#html-local-2", [`${escapeH(x.codigo)}`, `${String(x.codigo)===String(val)?'selected':''}`, `${escapeH(x.nombre)}`])).join('')+'</select>';
+    if(val&&!visible.some(x=>String(x.codigo)===String(val)))control=control.replace('</select>',SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-7", [`${escapeH(val)}`, `${escapeH(val)}`]));
    }else if(f.type==='pais'){
-    // SGCC V20.28 | Sólo las claves ISO viajan al servidor; nunca un nombre escrito libremente.
+    // SGAE V20.28 | Sólo las claves ISO viajan al servidor; nunca un nombre escrito libremente.
     // El listado está en compartido/datos/paises-iso3166.json. No se consulta un servicio externo.
     const respuesta=await fetch('/compartido/datos/paises-iso3166.json',{credentials:'same-origin'});
     if(!respuesta.ok)throw Error('No se pudo cargar el catálogo de países (ISO 3166).');
     const paises=await respuesta.json();
     const actual=String(val||'').toUpperCase();
-    control=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-8", [`${f.name}`, `${f.name}`])+
-      paises.map(x=>`<option value="${escapeH(x.codigo)}" ${String(x.codigo)===actual?'selected':''}>${escapeH(x.nombre)} (${escapeH(x.codigo)})</option>`).join('')+
-      (actual&&!paises.some(x=>x.codigo===actual)?SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-9", [`${escapeH(actual)}`, `${escapeH(actual)}`]):'')+'</select>';
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-8", [`${f.name}`, `${f.name}`])+
+      paises.map(x=>SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#html-local-3", [`${escapeH(x.codigo)}`, `${String(x.codigo)===actual?'selected':''}`, `${escapeH(x.nombre)}`, `${escapeH(x.codigo)}`])).join('')+
+      (actual&&!paises.some(x=>x.codigo===actual)?SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-9", [`${escapeH(actual)}`, `${escapeH(actual)}`]):'')+'</select>';
    }else if(f.type==='genero'){
     const items=await api('/api/jefe/generos');
     const visible=items.filter(x=>x.activo===true||x.activo===1||String(x.codigo)===String(val));
-    control=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-10", [`${f.name}`, `${f.name}`, `${f.required?'required':''}`])+
-      visible.map(x=>`<option value="${escapeH(x.codigo)}" ${String(x.codigo)===String(val)?'selected':''}>${escapeH(x.nombre)}${x.activo===false||x.activo===0?' (inactivo)':''}</option>`).join('')+'</select>';
-   }else if(f.name==='titulo'&&window.SGCCIconos){
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-10", [`${f.name}`, `${f.name}`, `${f.required?'required':''}`])+
+      visible.map(x=>SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#html-local-4", [`${escapeH(x.codigo)}`, `${String(x.codigo)===String(val)?'selected':''}`, `${escapeH(x.nombre)}`, `${x.activo===false||x.activo===0?' (inactivo)':''}`])).join('')+'</select>';
+   }else if(f.name==='titulo'&&window.SGAEIconos){
     // V20.7: solo títulos oficiales. En la lista se ve completo; se guarda y se muestra la abreviatura.
-    const lista=SGCCIconos.TITULOS,valido=lista.some(([a])=>a===val);
-    control=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-11", [`${val&&!valido?`— Valor anterior «${escapeH(val)}»: elige un título oficial —`:'— Sin título —'}`])+
-      lista.map(([a,c])=>`<option value="${escapeH(a)}" ${a===val?'selected':''}>${escapeH(c)} (${escapeH(a)})</option>`).join('')+'</select>';
+    const lista=SGAEIconos.TITULOS,valido=lista.some(([a])=>a===val);
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-11", [`${val&&!valido?`— Valor anterior «${escapeH(val)}»: elige un título oficial —`:'— Sin título —'}`])+
+      lista.map(([a,c])=>SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#html-local-5", [`${escapeH(a)}`, `${a===val?'selected':''}`, `${escapeH(c)}`, `${escapeH(a)}`])).join('')+'</select>';
    }else if(key==='eventos'&&f.name==='estado_evento'){
-    control=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-12", [`${f.name}`, `${f.name}`, `${escapeH(val)}`]);
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-12", [`${f.name}`, `${f.name}`, `${escapeH(val)}`]);
 
    }else if(f.type==='enum'){
     let options=String(f.ref||'').split('|');
@@ -177,21 +168,21 @@ async function openForm(key,id=null,preset={}){
     const tipoLegado=key==='grupos'&&f.name==='tipo_grupo'&&val&&!options.includes(String(val));
     if(val && !options.includes(String(val)) && !unidadLegada&&!tipoLegado)options=[String(val),...options];
     const aviso=tipoLegado?`— Tipo anterior ${escapeH(val)}: selecciona tipo válido —`:unidadLegada?`— Valor anterior ${escapeH(val)}: selecciona una unidad válida —`:'— Seleccionar —';
-    control=`<select name="${f.name}" id="edit-${f.name}" ${f.required||tipoLegado?'required':''}><option value="" ${unidadLegada||tipoLegado?'selected':''}>${aviso}</option>`+
-      options.map(x=>`<option value="${escapeH(x)}" ${String(x)===String(val)?'selected':''}>${escapeH(x)}</option>`).join('')+'</select>';
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#html-local-6", [`${f.name}`, `${f.name}`, `${f.required||tipoLegado?'required':''}`, `${unidadLegada||tipoLegado?'selected':''}`, `${aviso}`])+
+      options.map(x=>SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#html-local-7", [`${escapeH(x)}`, `${String(x)===String(val)?'selected':''}`, `${escapeH(x)}`])).join('')+'</select>';
    }else if(key==='grupos'&&f.name==='sesion_conjunta'){
     // UI13.24: autorización explícita; un grupo nuevo siempre comienza sin autorización.
-    control=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-13", [`${val===true||val===1?'checked':''}`]);
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-13", [`${val===true||val===1?'checked':''}`]);
    }else if(f.type==='bool'){
     // UI13.24: las sesiones conjuntas nunca se autorizan de forma predeterminada.
     const valorBool=id===null?(!['periodo_actual','sesion_conjunta'].includes(f.name)):val;
-    control=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-14", [`${f.name}`, `${f.name}`, `${valorBool===false||valorBool===0||valorBool==='false'||valorBool==='0'?'':'checked'}`]);
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-14", [`${f.name}`, `${f.name}`, `${valorBool===false||valorBool===0||valorBool==='false'||valorBool==='0'?'':'checked'}`]);
     }else if(key==='alumnos'&&f.name==='idioma_comunicacion'){
-    control=window.SGCCFormularios.idiomaHTML(val,atributosCampo(f),escapeH);
+    control=window.SGAEFormularios.idiomaHTML(val,atributosCampo(f),escapeH);
    }else if(key==='alumnos'&&f.name==='semestre_actual'&&id===null){
-    control=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-15", [`${f.name}`, `${f.name}`, `${Array.from({length:11},(_,i)=>i+2).map(n=>`<option value="${n}" ${String(n)===String(val)?'selected':''}>${n}</option>`).join('')}`]);
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-15", [`${f.name}`, `${f.name}`, `${Array.from({length:11},(_,i)=>i+2).map(n=>SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#html-local-8", [`${n}`, `${String(n)===String(val)?'selected':''}`, `${n}`])).join('')}`]);
    }else if(f.type==='textarea'){
-    control=`<textarea name="${f.name}" id="edit-${f.name}" ${atributosCampo(f)} ${f.required?'required':''}>${escapeH(val)}</textarea>`;
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#html-local-9", [`${f.name}`, `${f.name}`, `${atributosCampo(f)}`, `${f.required?'required':''}`, `${escapeH(val)}`]);
    }else{
     let type={int:'number',decimal:'number',date:'date',datetime:'datetime-local',time:'time',password:'password'}[f.type]||'text';
     if(f.name.toLowerCase().includes('correo')) type='email';
@@ -205,33 +196,33 @@ async function openForm(key,id=null,preset={}){
     // Los otros plazos se validan también al editar; se conserva un valor histórico intacto.
     const fechaPeriodo=key==='periodos'&&type==='date'&&f.name==='fecha_inicio';
     const plazoPeriodo=key==='periodos'&&type==='date'&&['fecha_fin','fecha_limite_cambios','fecha_cierre_inscripcion','fecha_limite_calificaciones'].includes(f.name);
-    const marcaPlazo=plazoPeriodo?`data-sgcc-periodo-plazo="true" data-sgcc-fecha-original="${id!==null?escapeH(fechaSoloDia(existing?.[f.name]??'')):''}"`:'';
-    control=`<input ${fechaPeriodo?'data-sgcc-historico="true"':''} ${marcaPlazo} id="edit-${f.name}" name="${f.name}" type="${type}" value="${escapeH(value)}" ${provisional?'disabled title="Se vincula mediante NoControl"':atributosCampo(f)} ${step?'step="'+step+'"':''} ${f.required?'required':''} ${type==='password'?'autocomplete="new-password" minlength="8"':''}>`;
-    // SGCC V20.28.2 | Se integra sin cambiar el id/name del campo SQL.
+    const marcaPlazo=plazoPeriodo?`data-sgae-periodo-plazo="true" data-sgae-fecha-original="${id!==null?escapeH(fechaSoloDia(existing?.[f.name]??'')):''}"`:'';
+    control=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#html-local-10", [`${fechaPeriodo?'data-sgae-historico="true"':''}`, `${marcaPlazo}`, `${f.name}`, `${f.name}`, `${type}`, `${escapeH(value)}`, `${provisional?'disabled title="Se vincula mediante NoControl"':atributosCampo(f)}`, `${step?'step="'+step+'"':''}`, `${f.required?'required':''}`, `${type==='password'?'autocomplete="new-password" minlength="8"':''}`]);
+    // SGAE V20.28.2 | Se integra sin cambiar el id/name del campo SQL.
     // El prefijo del país es solo una ayuda visual y NO se guarda aparte.
-    if(key==='alumnos'&&f.name==='telefono_internacional'&&window.SGCCPrefijos)
-     control=SGCCPrefijos.renderControl(control);
+    if(key==='alumnos'&&f.name==='telefono_internacional'&&window.SGAEPrefijos)
+     control=SGAEPrefijos.renderControl(control);
     if(key==='inventario'&&f.name==='tipo_otro'){
      control=control.replace('<input ','<input list="dl-tipo-otro" maxlength="60" placeholder="Ej. Balones, Instrumentos" ')+
-      SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-16", [`${(invOpc?.tipo_otro||[]).map(x=>`<option value="${escapeH(x)}">`).join('')}`]);
+      SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-16", [`${(invOpc?.tipo_otro||[]).map(x=>SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#html-local-11", [`${escapeH(x)}`])).join('')}`]);
     }
    }
    /* Los campos del formulario NO están escritos en el HTML estático.
     * Su etiqueta y tipo provienen de JefeDepartamentoCatalogo.java, mediante /api/jefe/meta.
-    * Al inspeccionar verás data-sgcc-campo para hallar el 'Campo' exacto en spec(key).
+    * Al inspeccionar verás data-sgae-campo para hallar el 'Campo' exacto en spec(key).
     * Para validar longitudes/tipos, revisar JefeDepartamentoService y ValidacionesEntrada.
     */
    // V20.28.3: la cuenta excepcional exige ambos canales para enviar códigos.
    if(key==='alumnos' && id===null && ['correoEstudiante','telefono_internacional'].includes(f.name))
      control=control.replace(/(<input\b[^>]*)(>)/, '$1 required$2');
    // UI13.14: explicar que el valor nominal no equivale a un crédito ya otorgado.
-   if(key==='actividades'&&f.name==='creditos')control+=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-17", []);
+   if(key==='actividades'&&f.name==='creditos')control+=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-17", []);
    if(plantillaLocal){controles[f.name]=control;continue;}
-   html+=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-18", [`${f.type==='textarea'?'full':''}`, `${escapeH(f.name)}`, `${escapeH(key)}`, `${escapeH(f.name)}`, `${f.name}`, `${escapeH(['Estado','Situación'].includes(f.label)?'Estatus':f.label)}`, `${f.required||(key==='alumnos'&&id===null&&['correoEstudiante','telefono_internacional'].includes(f.name))?' *':''}`, `${control}`]);
-   // SGCC V20.28.2: la ayuda sobre teléfono se genera DENTRO del selector compacto.
-   if(key==='eventos'&&f.name==='id_lugar')html+=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-19", []);
+   html+=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-18", [`${f.type==='textarea'?'full':''}`, `${escapeH(f.name)}`, `${escapeH(key)}`, `${escapeH(f.name)}`, `${f.name}`, `${escapeH(['Estado','Situación'].includes(f.label)?'Estatus':f.label)}`, `${f.required||(key==='alumnos'&&id===null&&['correoEstudiante','telefono_internacional'].includes(f.name))?' *':''}`, `${control}`]);
+   // SGAE V20.28.2: la ayuda sobre teléfono se genera DENTRO del selector compacto.
+   if(key==='eventos'&&f.name==='id_lugar')html+=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-19", []);
    if(key==='inventario'&&['tipo_baile','estilo_vestuario','tipo_tablero'].includes(f.name))
-    html+=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-20", [`${f.name}`, `${f.name}`, `${escapeH(f.label.toLowerCase())}`, `${f.name}`]);
+    html+=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-20", [`${f.name}`, `${f.name}`, `${escapeH(f.label.toLowerCase())}`, `${f.name}`]);
   }
   // El periodo también se puede crear desde el selector del formulario de grupo.
   // UI13.16: la ayuda y el botón de creación de periodo están en pestanas/grupos/formulario.html.
@@ -239,31 +230,31 @@ async function openForm(key,id=null,preset={}){
    const current=existing?.nombre_lugar||'';
    // UI13.11: primero la sede, después el punto. Al editar se recupera el mapa del código guardado.
    const point=mapPointValueFor(current), mapType=point.split(':')[0];
-   html+=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-21", [`${mapType==='campus'}`, `${mapType==='unidad'}`, `${mapType==='campus'?'selected':''}`, `${mapType==='unidad'?'selected':''}`, `${mapType?'':'disabled'}`, `${mapPointOptionsHTML(point,mapType)}`]);
+   html+=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-21", [`${mapType==='campus'}`, `${mapType==='unidad'}`, `${mapType==='campus'?'selected':''}`, `${mapType==='unidad'?'selected':''}`, `${mapType?'':'disabled'}`, `${mapPointOptionsHTML(point,mapType)}`]);
   }
-  if(key==='inventario')html+=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-22", []);
-  if(key==='movimientos')html+=SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-23", []);
+  if(key==='inventario')html+=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-22", []);
+  if(key==='movimientos')html+=SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-23", []);
   // UI13.16: si la plantilla no incluye un campo nuevo, se informa el error en lugar de ocultarlo.
-  if(plantillaLocal)html=await SGCCPlantillas.render(key+'/formulario',controles);
+  if(plantillaLocal)html=await SGAEPlantillas.render(key+'/formulario',controles);
   el('edit-fields').innerHTML=html;
-  if(key==='alumnos'){window.SGCCFormularios.organizarEstudiante(el('edit-fields'));window.SGCCFormularios.montarIdioma(el('edit-fields'));}
-  if(key==='eventos')window.SGCCFormularios.organizarEvento(el('edit-fields'),existing?.estado_evento==='Cancelado');
+  if(key==='alumnos'){window.SGAEFormularios.organizarEstudiante(el('edit-fields'));window.SGAEFormularios.montarIdioma(el('edit-fields'));}
+  if(key==='eventos')window.SGAEFormularios.organizarEvento(el('edit-fields'),existing?.estado_evento==='Cancelado');
   normalizarTelefonos(el('edit-fields'));
-  // SGCC V20.28.2 | Reconoce el prefijo de números anteriores sin alterar SQL.
-  if(key==='alumnos')window.SGCCPrefijos?.montar(el('edit-fields'));
+  // SGAE V20.28.2 | Reconoce el prefijo de números anteriores sin alterar SQL.
+  if(key==='alumnos')window.SGAEPrefijos?.montar(el('edit-fields'));
   // V20.7: ver en el mapa dónde está el lugar elegido y la ruta desde la entrada.
-  if(window.SGCCMapa&&(key==='grupos'||key==='eventos')){
-   SGCCMapa.vincular(el('edit-id_lugar'),el('mapa-lugar-form'),x=>{
+  if(window.SGAEMapa&&(key==='grupos'||key==='eventos')){
+   SGAEMapa.vincular(el('edit-id_lugar'),el('mapa-lugar-form'),x=>{
     const lugar=(key==='grupos'?lugaresGrupo:(state.refCache.lugares||[])).find(l=>String(l.id)===x.value);
     return lugar||'';
    });
   }
-  if(window.SGCCMapa&&key==='lugares'&&el('edit-map-point')){
-   el('edit-map-point').closest('.field').insertAdjacentHTML('afterend',SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-24", []));
+  if(window.SGAEMapa&&key==='lugares'&&el('edit-map-point')){
+   el('edit-map-point').closest('.field').insertAdjacentHTML('afterend',SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/08-open-form#openForm-24", []));
    // UI13.9: elegir directamente en el plano o en el directorio, sin crear registros por adelantado.
-   SGCCMapa.vincularSelectorLugar(el('edit-map-point'),el('mapa-lugar-form'),el('edit-nombre_lugar'),el('edit-ambito_espacio'),el('edit-map-type'));
+   SGAEMapa.vincularSelectorLugar(el('edit-map-point'),el('mapa-lugar-form'),el('edit-nombre_lugar'),el('edit-ambito_espacio'),el('edit-map-type'));
    // UI13.13: botones de texto; el selector oculto conserva el contrato de guardado.
-   SGCCMapa.vincularBotonesSede(el('edit-map-type'),el('edit-map-buttons'));
+   SGAEMapa.vincularBotonesSede(el('edit-map-type'),el('edit-map-buttons'));
   }
   if(key==='constancias'&&id===null)await limitarConstanciasElegibles(preset);
   if(key==='grupos'){
@@ -300,13 +291,13 @@ async function openForm(key,id=null,preset={}){
   }
   el('crear-periodo-desde-grupo')?.addEventListener('click',async()=>{
    if(!confirm('Se cerrará el formulario de grupo para crear el periodo escolar. Los datos del grupo que no guardaste se perderán. ¿Continuar?'))return;
-   if(window.SGCCPaginas?.abrir('jefatura','periodos','registrar'))return;closeForm();if(window.SGCCPaginas?.cambio('jefatura','periodos',{nuevo:'1'}))return;await navigate('periodos');await openForm('periodos');
+   if(window.SGAEPaginas?.abrir('jefatura','periodos','registrar'))return;closeForm();if(window.SGAEPaginas?.cambio('jefatura','periodos',{nuevo:'1'}))return;await navigate('periodos');await openForm('periodos');
   });
   if(key==='inventario')configurarCamposVestuario();
   if(key==='lugares'){
    configurarLugarInternoExterno();
    if(state.page==='lugares'){
-    // SGCC V20.26: el formulario de Lugares internos no puede registrar viajes.
+    // SGAE V20.26: el formulario de Lugares internos no puede registrar viajes.
     const ambito=el('edit-ambito_espacio');
     if(ambito){ambito.value='Interno';ambito.dispatchEvent(new Event('change'));
      ambito.disabled=true;ambito.closest('.field')?.classList.add('hidden');}

@@ -1,10 +1,19 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: mostrar reporte tables. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/18-render-report-tables.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: build, count, getAbandonData, reportCell, buildReportTableHTML, renderReportTables, exportReporteGenero, buildReportSheet, downloadReport.
- * Segmentos API: /api/secretaria/reportes/genero.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 18 render report tables. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/18-render-report-tables.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   build, count, getAbandonData, reportCell, buildReportTableHTML, renderReportTables
+ *   exportReporteGenero, buildReportSheet, downloadReport, buildReportPrintHTML, toggleAllCertificates, getSelectedCertificateIds
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   report-cards, .cert-check, .cert-check:checked
  */
 
 
@@ -119,20 +128,20 @@ function reportCell(value, tag = 'td') {
  */
 
 // GUÍA: Auxiliar de construir reporte tabla HTML: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: table, forPrint.
 function buildReportTableHTML(table, forPrint) {
     const cols = table.columns.length;
     const rowClass = { section: forPrint ? 'cat' : 'module-row', subtotal: forPrint ? 'sub' : 'subtotal-row', total: forPrint ? 'sub' : 'total-row' };
     const hasRows = table.sections.some(sec => sec.rows.length);
     const body = !hasRows
-        ? `<tr><td colspan="${cols}" class="empty-state">${table.empty || 'Sin datos en el periodo.'}</td></tr>`
+        ? SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#html-local-1", [`${cols}`, `${table.empty || 'Sin datos en el periodo.'}`])
         : table.sections.map(sec => `
-            ${sec.title ? `<tr class="${rowClass.section}"><td colspan="${cols}">${escapeHTML(sec.title)}</td></tr>` : ''}
-            ${sec.rows.map(r => `<tr>${r.map(v => reportCell(v)).join('')}</tr>`).join('')}
-            ${sec.subtotal ? `<tr class="${rowClass.subtotal}">${sec.subtotal.map(v => reportCell(v)).join('')}</tr>` : ''}`).join('') +
-          (table.total ? `<tr class="${rowClass.total}">${table.total.map(v => reportCell(v)).join('')}</tr>` : '');
-    return SGCCVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#buildReportTableHTML-1", [`${forPrint ? 'print-table report' : 'data-table report-table'}`, `${table.columns.map((c, i) => `<th${i ? ' class="text-center"' : ''}>${escapeHTML(c)}</th>`).join('')}`, `${body}`, `${table.note ? `<p class="muted" style="margin-top: 0.5rem;">${escapeHTML(table.note)}</p>` : ''}`]);
+            ${sec.title ? SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#html-local-2", [`${rowClass.section}`, `${cols}`, `${escapeHTML(sec.title)}`]) : ''}
+            ${sec.rows.map(r => SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#html-local-3", [`${r.map(v => reportCell(v)).join('')}`])).join('')}
+            ${sec.subtotal ? SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#html-local-4", [`${rowClass.subtotal}`, `${sec.subtotal.map(v => reportCell(v)).join('')}`]) : ''}`).join('') +
+          (table.total ? SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#html-local-5", [`${rowClass.total}`, `${table.total.map(v => reportCell(v)).join('')}`]) : '');
+    return SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#buildReportTableHTML-1", [`${forPrint ? 'print-table report' : 'data-table report-table'}`, `${table.columns.map((c, i) => `<th${i ? ' class="text-center"' : ''}>${escapeHTML(c)}</th>`).join('')}`, `${body}`, `${table.note ? SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#html-local-6", [`${escapeHTML(table.note)}`]) : ''}`]);
 }
 
 /** Dibuja todas las tablas de la página de reportes (cada una con Excel y PDF). */
@@ -156,7 +165,7 @@ async function renderReportTables() {
     const box = document.getElementById('report-cards');
     if (!box) return;
 
-    box.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#renderReportTables-1", []);
+    box.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#renderReportTables-1", []);
 
     try {
         const datosGenero = await peticionSQL('/api/secretaria/reportes/genero');
@@ -185,15 +194,15 @@ async function renderReportTables() {
             totalSinDato += cantSinDato;
             totalGeneral += cantTotal;
 
-            filasGenero += SGCCVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#fragmento-1", [`${escapeHTML(d.actividad)}`, `${cantMujeres}`, `${cantHombres}`, `${cantNoBinarios}`, `${cantOtros}`, `${cantSinDato}`, `${cantTotal}`]);
+            filasGenero += SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#fragmento-1", [`${escapeHTML(d.actividad)}`, `${cantMujeres}`, `${cantHombres}`, `${cantNoBinarios}`, `${cantOtros}`, `${cantSinDato}`, `${cantTotal}`]);
         });
 
-        filasGenero += SGCCVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#renderReportTables-2", [`${totalMujeres}`, `${totalHombres}`, `${totalNoBinarios}`, `${totalOtros}`, `${totalSinDato}`, `${totalGeneral}`]);
+        filasGenero += SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#renderReportTables-2", [`${totalMujeres}`, `${totalHombres}`, `${totalNoBinarios}`, `${totalOtros}`, `${totalSinDato}`, `${totalGeneral}`]);
 
-        box.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#renderReportTables-3", [`${filasGenero || SGCCVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#renderReportTables-4", [])}`]);
+        box.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#renderReportTables-3", [`${filasGenero || SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#renderReportTables-4", [])}`]);
 
     } catch (error) {
-        box.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#renderReportTables-5", [`${escapeHTML(error.message)}`]);
+        box.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#renderReportTables-5", [`${escapeHTML(error.message)}`]);
     }
 }
 
@@ -305,10 +314,10 @@ function downloadReport(format, key) {
 /** HTML imprimible (se guarda como PDF desde el diálogo de impresión). */
 
 // GUÍA: Auxiliar de construir reporte imprimir HTML: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: reports.
 function buildReportPrintHTML(reports) {
-    return SGCCVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#buildReportPrintHTML-1", [`${buildPrintHeader(`${reports.length === 1 ? reports[0].title : 'Reporte del periodo'} · ${formatPeriod(SYSTEM_CONFIG.currentPeriod)}`)}`, `${formatLongDate(todayISO())}`, `${reports.map(r => `${reports.length > 1 ? `<h3>${escapeHTML(r.title)}</h3>` : ''}${buildReportTableHTML(r.build(), true)}`).join('')}`]);
+    return SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#buildReportPrintHTML-1", [`${buildPrintHeader(`${reports.length === 1 ? reports[0].title : 'Reporte del periodo'} · ${formatPeriod(SYSTEM_CONFIG.currentPeriod)}`)}`, `${formatLongDate(todayISO())}`, `${reports.map(r => `${reports.length > 1 ? SGAEVistaHTML.render("vistas/acceso/secciones/18-render-report-tables#html-local-7", [`${escapeHTML(r.title)}`]) : ''}${buildReportTableHTML(r.build(), true)}`).join('')}`]);
 }
 
 /* ---------- 23.10 Secretaría: constancias por bloque ---------- */

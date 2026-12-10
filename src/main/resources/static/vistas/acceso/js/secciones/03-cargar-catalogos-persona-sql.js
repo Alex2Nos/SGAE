@@ -1,10 +1,28 @@
 /*
- * GUÍA SGCC UI13.39 | Conecta catálogos y formularios de Acceso con API Java; loginAsGuest obtiene oferta y eventos públicos. El código no se conecta directamente a SQL Server.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: fillCatalogoSelects, cargarCatalogosPersonaSQL, openRegistroAlumno, editarAlumnoSQL, bajaAlumnoSQL, datosActividadForm, openRegistroActividad, editarActividadSQL, renderCatalogosSQL.
- * Segmentos API: /api/jefe/carreras, /api/jefe/generos, /api/estudiantes, /api/catalogos/periodos, /api/catalogos/turnos.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 03 cargar catalogos persona sql. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   fillCatalogoSelects, cargarCatalogosPersonaSQL, openRegistroAlumno, editarAlumnoSQL, bajaAlumnoSQL, datosActividadForm
+ *   openRegistroActividad, editarActividadSQL, renderCatalogosSQL, guardarPeriodoSQL, editarPeriodoSQL, eliminarPeriodoSQL
+ *   guardarTurnoSQL, editarTurnoSQL, eliminarTurnoSQL, loginAsGuest
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   stu-career, stu-gender, form-student, modal-student-title
+ *   stu-nc, stu-name, stu-paterno, stu-materno
+ *   stu-turno, stu-periodo, act-name, act-category
+ *   act-discipline, act-teacher, act-group, act-schedule
+ *   act-location, act-map-point, act-capacity, act-close-date
+ *   act-type, act-periodo, act-turno, dept-periodos-tbody
+ *   dept-turnos-tbody, per-id, per-name, per-end
+ *   per-start, per-current, tur-id, tur-end
+ *   tur-name, tur-start
  */
 
 
@@ -20,14 +38,14 @@ function fillCatalogoSelects() {
         const select=document.getElementById(id);if(!select)continue;
         const old=select.value;
         select.innerHTML='<option value="">Seleccionar periodo</option>'+
-            periodosSQL.map(x=>`<option value="${x.id}">${escapeHTML(x.nombre)}</option>`).join('');
+            periodosSQL.map(x=>SGAEVistaHTML.render("vistas/acceso/secciones/03-cargar-catalogos-persona-sql#html-local-1", [`${x.id}`, `${escapeHTML(x.nombre)}`])).join('');
         select.value=old;
     }
     for (const id of ['stu-turno','act-turno']) {
         const select=document.getElementById(id);if(!select)continue;
         const old=select.value;
         select.innerHTML='<option value="">Sin turno asignado</option>'+
-            turnosSQL.map(x=>`<option value="${x.id}">${escapeHTML(x.nombre)}</option>`).join('');
+            turnosSQL.map(x=>SGAEVistaHTML.render("vistas/acceso/secciones/03-cargar-catalogos-persona-sql#html-local-2", [`${x.id}`, `${escapeHTML(x.nombre)}`])).join('');
         select.value=old;
     }
 }
@@ -50,11 +68,11 @@ async function cargarCatalogosPersonaSQL() {
         const c=carreras.filter(x=>x.activo===true||x.activo===1);
         const g=generos.filter(x=>x.activo===true||x.activo===1);
         selectCarrera.innerHTML='<option value="">— Seleccionar carrera —</option>'+
-          c.map(x=>`<option value="${escapeHTML(x.codigo)}">${escapeHTML(x.nombre)}</option>`).join('');
+          c.map(x=>SGAEVistaHTML.render("vistas/acceso/secciones/03-cargar-catalogos-persona-sql#html-local-3", [`${escapeHTML(x.codigo)}`, `${escapeHTML(x.nombre)}`])).join('');
         selectGenero.innerHTML='<option value="">— Prefiero no responder —</option>'+
-          g.map(x=>`<option value="${escapeHTML(x.codigo)}">${escapeHTML(x.nombre)}</option>`).join('');
+          g.map(x=>SGAEVistaHTML.render("vistas/acceso/secciones/03-cargar-catalogos-persona-sql#html-local-4", [`${escapeHTML(x.codigo)}`, `${escapeHTML(x.nombre)}`])).join('');
         if(!c.length || !g.length) {
-            notify('Faltan carreras o géneros activos en SGCC_DB. Solicita cargar los catálogos.');
+            notify('Faltan carreras o géneros activos en la base de datos. Solicita cargar los catálogos.');
             return false;
         }
         return true;
@@ -148,12 +166,12 @@ async function editarActividadSQL(id) {
 
 
 // GUÍA: Prepara la presentación de catalogos SQL. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderCatalogosSQL() {
     const pt=document.getElementById('dept-periodos-tbody');
     const tt=document.getElementById('dept-turnos-tbody');
-    if(pt)pt.innerHTML=periodosSQL.map(p=>SGCCVistaHTML.render("vistas/acceso/secciones/03-cargar-catalogos-persona-sql#fragmento-1", [`${escapeHTML(p.nombre)}`, `${String(p.inicio).slice(0,10)}`, `${String(p.fin).slice(0,10)}`, `${p.actual?'Sí':'No'}`, `${p.id}`, `${p.id}`])).join('') || SGCCVistaHTML.render("vistas/acceso/secciones/03-cargar-catalogos-persona-sql#renderCatalogosSQL-1", []);
-    if(tt)tt.innerHTML=turnosSQL.map(t=>SGCCVistaHTML.render("vistas/acceso/secciones/03-cargar-catalogos-persona-sql#fragmento-2", [`${escapeHTML(t.nombre)}`, `${escapeHTML(t.inicio||'—')}`, `${escapeHTML(t.fin||'—')}`, `${t.id}`, `${t.id}`])).join('');
+    if(pt)pt.innerHTML=periodosSQL.map(p=>SGAEVistaHTML.render("vistas/acceso/secciones/03-cargar-catalogos-persona-sql#fragmento-1", [`${escapeHTML(p.nombre)}`, `${String(p.inicio).slice(0,10)}`, `${String(p.fin).slice(0,10)}`, `${p.actual?'Sí':'No'}`, `${p.id}`, `${p.id}`])).join('') || SGAEVistaHTML.render("vistas/acceso/secciones/03-cargar-catalogos-persona-sql#renderCatalogosSQL-1", []);
+    if(tt)tt.innerHTML=turnosSQL.map(t=>SGAEVistaHTML.render("vistas/acceso/secciones/03-cargar-catalogos-persona-sql#fragmento-2", [`${escapeHTML(t.nombre)}`, `${escapeHTML(t.inicio||'—')}`, `${escapeHTML(t.fin||'—')}`, `${t.id}`, `${t.id}`])).join('');
 }
 
 // GUÍA: Operación de guardar periodo SQL. Revisar sus entradas y las comprobaciones que preceden a la operación.
@@ -230,7 +248,7 @@ async function eliminarTurnoSQL(id){
 // GUÍA: Inicia la sesión de invitado y solicita oferta y eventos públicos. Si falla la petición, informa del error sin reconstruir datos ficticios.
 // Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/oferta-publica, /api/eventos-publicos.
 async function loginAsGuest() {
-    if(window.SGCCPaginas&&!window.SGCCPaginas.actual('acceso')){window.SGCCPaginas.ir('acceso','page-guest-events');return;}
+    if(window.SGAEPaginas&&!window.SGAEPaginas.actual('acceso')){window.SGAEPaginas.ir('acceso','page-guest-events');return;}
     // No se muestran los eventos de demostración de datos.js como eventos reales.
     activitiesState=[];
     eventsState=[];

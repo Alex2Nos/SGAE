@@ -1,46 +1,52 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Jefatura: constancias historicas. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/jefatura/js/constancias/constancias-historicas.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: renderHistoricasPendientes.
- * Segmentos API: /api/constancias-historicas/pendientes, /api/constancias-historicas/${id}/autorizar.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/jefatura/js/constancias/constancias-historicas.js
+ * PARA QUÉ SIRVE: Acciones de jefatura: constancias historicas. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L60–80 | Función renderHistoricasPendientes | Prepara o actualiza lo que se muestra en pantalla. | Entradas: | llamadas: setHeading, api, el, SGAEVistaHTML.render, rows.map(x=>SGAEVistaHTML.render ("vistas/jefatura/constancias/constancias-historicas#fragmento-1", [`${escapeH(x.matricula)}`, `${escapeH(x.alumno)}`, `${escapeH(x.actividad)}`, `${escapeH(x.calificacion)}`, `${escapeH(x.folio)}`, `${Number(x.autorizada)===1?'<span class="tag">Autorizada, pendiente de emisión</span>':SGAEIconos.boton('validar','Revisar expediente',`data-autorizar-hist="${Number(x.id)}"`,'primario')}`])).join, rows.map, escapeH, Number, SGAEIconos.boton, el('page-body').querySelectorAll('[data-autorizar-hist]').forEach, el('page-body').querySelectorAll, btn.addEventListener | controles/rutas: /api/constancias-historicas/pendientes, vistas/jefatura/constancias/constancias-historicas#renderHistoricasPendientes-1, , vistas/jefatura/constancias/constancias-historicas#fragmento-1, [data-autorizar-hist], click, /api/constancias-historicas/${id}/autorizar | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/constancias-historicas.html:18 (Plantilla); src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/constancias-historicas.html:24 (Plantilla)
+ * L62 | Ruta /api/constancias-historicas/pendientes | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java:39 (Ruta Java Get)
+ * L64 | Control [data-autorizar-hist] | Localiza este elemento en el documento HTML.
+ * L74 | Ruta /api/constancias-historicas/${id}/autorizar | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java:51 (Ruta Java Post)
  */
 
-/* SGCC V20.30.6 | Hallazgos: E05 | Ver docs/42_CORRECCIONES_V20_30_6.md antes de editar. */
+/* SGAE V20.30.6 | Hallazgos: E05 | Ver docs/42_CORRECCIONES_V20_30_6.md antes de editar. */
 
 
-/* SGCC V20.17 | Referencia de mantenimiento
+/* SGAE V20.17 | Referencia de mantenimiento
  * JavaScript: src/main/resources/static/vistas/jefatura/js/constancias/constancias-historicas.js
  * Vista(s): jefatura
  * HTML: src/main/resources/static/vistas/jefatura/index.html
  * CSS: /compartido/css/panel.css y /vistas/<rol>/css/ cuando aplica
  * Controllers: AltaMasivaController.java, ConstanciaHistoricaController.java, InventarioPrestamosController.java, JefeDepartamentoController.java, NoControlController.java, OfertaGestionController.java (y catálogo backend)
  */
-/* SGCC V20.16 | REFERENCIAS ESPECÍFICAS DE constancias-historicas.js
+/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE constancias-historicas.js
  * Archivo: src/main/resources/static/vistas/jefatura/js/constancias/constancias-historicas.js
  * HTML: src/main/resources/static/vistas/jefatura/index.html
- * Controller: src/main/java/sgcc/modulos/autenticacion/AltaMasivaController.java
- * Controller: src/main/java/sgcc/modulos/constancias/ConstanciaHistoricaController.java
- * Controller: src/main/java/sgcc/modulos/inventario/InventarioPrestamosController.java
- * Controller: src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java
- * Controller: src/main/java/sgcc/modulos/matriculas/NoControlController.java
- * Controller: src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java
+ * Controller: src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java
+ * Controller: src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java
+ * Controller: src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/matriculas/NoControlController.java
+ * Controller: src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java
  * CSS: /compartido/css/panel.css
  * CSS: /vistas/jefatura/css/vistas.css
  * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
  */
 
 /**
- * SGCC - constancias-historicas.js | Vista jefatura.
- * Depende de: DOM + fetch/API SGCC.
- * Backend: endpoints SGCC bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
+ * SGAE - constancias-historicas.js | Vista jefatura.
+ * Depende de: DOM + fetch/API SGAE.
+ * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
  */
-/* SGCC V13.1 — Revisión documental extraordinaria desde Jefatura.
+/* SGAE V13.1 — Revisión documental extraordinaria desde Jefatura.
    No acredita sin revisión manual ni cambia automáticamente los datos al consultar. */
 'use strict';
 
-/* SGCC V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderHistoricasPendientes()
+/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderHistoricasPendientes()
  * ARCHIVO REAL: src/main/resources/static/vistas/jefatura/js/constancias/constancias-historicas.js
  * MENÚ: jefatura -> «Regularización histórica» (clave historicas). pendientes de regularización; Controller ConstanciaHistoricaController.java.
  * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
@@ -49,18 +55,12 @@
  * NO CAMBIAR para renombrar: IDs DOM, claves del menú, nombres JSON/SQL ni rutas /api/.
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > CONSTANCIAS > Regularización histórica [historicas] | renderHistoricasPendientes
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Prepara la presentación de historicas pendientes. Los cambios visuales deben respetar identificadores y datos recibidos.
 // Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
 async function renderHistoricasPendientes(){
  setHeading('Regularización histórica','Constancias','Autoriza el cotejo de identidad y evidencia de folios antiguos antes de que Secretaría los emita.');
  const rows=await api('/api/constancias-historicas/pendientes');
- el('page-body').innerHTML=SGCCVistaHTML.render("vistas/jefatura/constancias/constancias-historicas#renderHistoricasPendientes-1", [`${rows.map(x=>SGCCVistaHTML.render("vistas/jefatura/constancias/constancias-historicas#fragmento-1", [`${escapeH(x.matricula)}`, `${escapeH(x.alumno)}`, `${escapeH(x.actividad)}`, `${escapeH(x.calificacion)}`, `${escapeH(x.folio)}`, `${Number(x.autorizada)===1?'<span class="tag">Autorizada, pendiente de emisión</span>':SGCCIconos.boton('validar','Revisar expediente',`data-autorizar-hist="${Number(x.id)}"`,'primario')}`])).join('')||'<tr><td colspan="6">No hay folios pendientes.</td></tr>'}`]);
+ el('page-body').innerHTML=SGAEVistaHTML.render("vistas/jefatura/constancias/constancias-historicas#renderHistoricasPendientes-1", [`${rows.map(x=>SGAEVistaHTML.render("vistas/jefatura/constancias/constancias-historicas#fragmento-1", [`${escapeH(x.matricula)}`, `${escapeH(x.alumno)}`, `${escapeH(x.actividad)}`, `${escapeH(x.calificacion)}`, `${escapeH(x.folio)}`, `${Number(x.autorizada)===1?'<span class="tag">Autorizada, pendiente de emisión</span>':SGAEIconos.boton('validar','Revisar expediente',`data-autorizar-hist="${Number(x.id)}"`,'primario')}`])).join('')||'<tr><td colspan="6">No hay folios pendientes.</td></tr>'}`]);
  el('page-body').querySelectorAll('[data-autorizar-hist]').forEach(btn=>btn.addEventListener('click',async()=>{
    const id=Number(btn.dataset.autorizarHist),x=rows.find(r=>Number(r.id)===id);
    const inscripcion=prompt(`Selecciona el ID de la inscripción del documento original (${x?.fecha_original||'sin fecha registrada'}): ${x?.inscripciones||'sin opciones'}`);

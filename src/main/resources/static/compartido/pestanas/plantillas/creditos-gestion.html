@@ -1,30 +1,141 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: creditos gestion. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/compartido/pestanas/plantillas/creditos-gestion.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: compartido/creditos-gestion#render-1, compartido/creditos-gestion#cargar-1, compartido/creditos-gestion#cargar-2, compartido/creditos-gestion#fragmento-1, compartido/creditos-gestion#fragmento-2.
-  Identificadores de ejemplo: creditos-buscar, creditos-q, creditos-regla, creditos-mensaje, creditos-tabla.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/compartido/pestanas/plantillas/creditos-gestion.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Muestra creditos gestion.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L45 | Botón Buscar | Elemento button; clases: btn btn-primary
+  L45 | Campo creditos-q | Elemento input | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:49 (Uso en JS); tests/v20302-regresiones.test.cjs:79 (Uso en JS); tests/v20302-regresiones.test.cjs:79 (Control)
+  L45 | Control creditos-buscar | Elemento form; clases: tool-row | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:49 (Uso en JS); tests/v20302-regresiones.test.cjs:79 (Uso en JS); tests/v20302-regresiones.test.cjs:79 (Control)
+  L45 | Control creditos-mensaje | Elemento div | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:32 (Uso en JS); tests/v20302-regresiones.test.cjs:79 (Uso en JS); tests/v20302-regresiones.test.cjs:79 (Control)
+  L45 | Control creditos-regla | Elemento div | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:35 (Uso en JS); src/main/resources/static/compartido/js/creditos-gestion.js:36 (Uso en JS)
+  L45 | Control creditos-tabla | Elemento div | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:35 (Uso en JS); src/main/resources/static/compartido/js/creditos-gestion.js:40 (Uso en JS); tests/v20302-regresiones.test.cjs:76 (Uso en JS)
+  L45 | Plantilla compartido/creditos-gestion#render-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:29 (Usa plantilla)
+  L45 | Texto Matrícula o nombre | Elemento label
+  L45 | Texto { {sgae_0} } | Elemento h2
+  L47 | Botón creditos-cambiar-regla | Cambiar regla para nuevas acreditaciones | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:37 (Uso en JS)
+  L47 | Plantilla compartido/creditos-gestion#cargar-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:36 (Usa plantilla)
+  L49 | Botón creditos-next | Siguiente | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:41 (Uso en JS); tests/v20302-regresiones.test.cjs:76 (Uso en JS); tests/v20302-regresiones.test.cjs:76 (Control)
+  L49 | Botón creditos-prev | Anterior | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:41 (Uso en JS)
+  L49 | Control creditos-conciliacion | Elemento div | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:47 (Uso en JS)
+  L49 | Plantilla compartido/creditos-gestion#cargar-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:40 (Usa plantilla)
+  L51 | Plantilla compartido/creditos-gestion#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:40 (Usa plantilla)
+  L53 | Plantilla compartido/creditos-gestion#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:40 (Usa plantilla)
+  L55 | Botón Conciliar histórica | Elemento button; clases: btn btn-line; tipo: button
+  L55 | Plantilla compartido/creditos-gestion#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:40 (Usa plantilla)
+  L57 | Botón Validar siguiente crédito | Elemento button; clases: btn btn-primary; tipo: button
+  L57 | Plantilla compartido/creditos-gestion#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:40 (Usa plantilla)
+  L59 | Botón Confirmar relación histórica | Elemento button; clases: btn btn-primary
+  L59 | Campo historica | Elemento select; campo: historica; obligatorio | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:47 (Uso en JS)
+  L59 | Control credito-conciliar-form | Elemento form
+  L59 | Plantilla compartido/creditos-gestion#fragmento-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:47 (Usa plantilla)
+  L59 | Texto Constancia anterior { {sgae_1} } | Elemento label
+  L59 | Texto Relacionar constancia anterior: { {sgae_0} } | Elemento h3
+  L61 | Campo ev{ {sgae_1} } | Elemento select; campo: ev{ {sgae_1} }; obligatorio
+  L61 | Plantilla compartido/creditos-gestion#fragmento-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:47 (Usa plantilla)
+  L61 | Texto Evidencia { {sgae_0} } Seleccionar { {sgae_2} } | Elemento label
 -->
-<!-- SGCC UI13.35 | Plantillas de compartido/creditos-gestion.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de compartido/creditos-gestion.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla compartido/creditos-gestion#render-1 --><div class="panel"><h2>{{sgcc_0}}</h2><p>Dos actividades aprobadas de periodos distintos por crédito. Máximo dos créditos; una actividad por semestre. Las constancias antiguas se concilian sin cambiar el folio.</p><form id="creditos-buscar" class="tool-row"><label for="creditos-q">Matrícula o nombre</label><input id="creditos-q" maxlength="100"><button class="btn btn-primary">Buscar</button></form><div id="creditos-regla"></div><div id="creditos-mensaje" role="status"></div><div id="creditos-tabla"></div></div><!-- SGCC:fin compartido/creditos-gestion#render-1 -->
+<!-- SGAE:plantilla compartido/creditos-gestion#render-1 --><div class="panel"><h2>{{sgae_0}}</h2><p>Dos actividades aprobadas de periodos distintos por crédito. Máximo dos créditos; una actividad por semestre. Las constancias antiguas se concilian sin cambiar el folio.</p><form id="creditos-buscar" class="tool-row"><label for="creditos-q">Matrícula o nombre</label><input id="creditos-q" maxlength="100"><button class="btn btn-primary">Buscar</button></form><div id="creditos-regla"></div><div id="creditos-mensaje" role="status"></div><div id="creditos-tabla"></div></div><!-- SGAE:fin compartido/creditos-gestion#render-1 -->
 
-<!-- SGCC:plantilla compartido/creditos-gestion#cargar-1 --><button type="button" class="btn btn-line" id="creditos-cambiar-regla">Cambiar regla para nuevas acreditaciones</button><!-- SGCC:fin compartido/creditos-gestion#cargar-1 -->
+<!-- SGAE:plantilla compartido/creditos-gestion#cargar-1 --><button type="button" class="btn btn-line" id="creditos-cambiar-regla">Cambiar regla para nuevas acreditaciones</button><!-- SGAE:fin compartido/creditos-gestion#cargar-1 -->
 
-<!-- SGCC:plantilla compartido/creditos-gestion#cargar-2 --><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Avance</th><th>Seguimiento</th><th>Acción</th></tr></thead><tbody>{{sgcc_0}}</tbody></table></div><div class="tool-row"><button class="btn btn-line" id="creditos-prev" {{sgcc_1}}>Anterior</button><span>Página {{sgcc_2}} · {{sgcc_3}} estudiantes</span><button class="btn btn-line" id="creditos-next" {{sgcc_4}}>Siguiente</button></div><div id="creditos-conciliacion"></div><!-- SGCC:fin compartido/creditos-gestion#cargar-2 -->
+<!-- SGAE:plantilla compartido/creditos-gestion#cargar-2 --><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Avance</th><th>Seguimiento</th><th>Acción</th></tr></thead><tbody>{{sgae_0}}</tbody></table></div><div class="tool-row"><button class="btn btn-line" id="creditos-prev" {{sgae_1}}>Anterior</button><span>Página {{sgae_2}} · {{sgae_3}} estudiantes</span><button class="btn btn-line" id="creditos-next" {{sgae_4}}>Siguiente</button></div><div id="creditos-conciliacion"></div><!-- SGAE:fin compartido/creditos-gestion#cargar-2 -->
 
-<!-- SGCC:plantilla compartido/creditos-gestion#fragmento-1 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>En revisión</td><td>Libro de créditos inconsistente. Solicita revisión institucional.</td><td>—</td></tr><!-- SGCC:fin compartido/creditos-gestion#fragmento-1 -->
+<!-- SGAE:plantilla compartido/creditos-gestion#fragmento-1 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>En revisión</td><td>Libro de créditos inconsistente. Solicita revisión institucional.</td><td>—</td></tr><!-- SGAE:fin compartido/creditos-gestion#fragmento-1 -->
 
-<!-- SGCC:plantilla compartido/creditos-gestion#fragmento-2 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}/2 créditos · {{sgcc_3}} aprobaciones totales · {{sgcc_4}} crédito(s) elegible(s)</td><td>{{sgcc_5}}<details><summary>Evidencias e historial</summary>{{sgcc_6}}{{sgcc_7}}{{sgcc_8}}{{sgcc_9}}{{sgcc_10}}</details></td><td>{{sgcc_11}}</td></tr><!-- SGCC:fin compartido/creditos-gestion#fragmento-2 -->
+<!-- SGAE:plantilla compartido/creditos-gestion#fragmento-2 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}/2 créditos · {{sgae_3}} aprobaciones totales · {{sgae_4}} crédito(s) elegible(s)</td><td>{{sgae_5}}<details><summary>Evidencias e historial</summary>{{sgae_6}}{{sgae_7}}{{sgae_8}}{{sgae_9}}{{sgae_10}}</details></td><td>{{sgae_11}}</td></tr><!-- SGAE:fin compartido/creditos-gestion#fragmento-2 -->
 
-<!-- SGCC:plantilla compartido/creditos-gestion#fragmento-3 --><button type="button" class="btn btn-line" data-conciliar="{{sgcc_0}}">Conciliar histórica</button><!-- SGCC:fin compartido/creditos-gestion#fragmento-3 -->
+<!-- SGAE:plantilla compartido/creditos-gestion#fragmento-3 --><button type="button" class="btn btn-line" data-conciliar="{{sgae_0}}">Conciliar histórica</button><!-- SGAE:fin compartido/creditos-gestion#fragmento-3 -->
 
-<!-- SGCC:plantilla compartido/creditos-gestion#fragmento-4 --><button type="button" class="btn btn-primary" data-acreditar="{{sgcc_0}}">Validar siguiente crédito</button><!-- SGCC:fin compartido/creditos-gestion#fragmento-4 -->
+<!-- SGAE:plantilla compartido/creditos-gestion#fragmento-4 --><button type="button" class="btn btn-primary" data-acreditar="{{sgae_0}}">Validar siguiente crédito</button><!-- SGAE:fin compartido/creditos-gestion#fragmento-4 -->
 
-<!-- SGCC:plantilla compartido/creditos-gestion#fragmento-5 --><h3>Relacionar constancia anterior: {{sgcc_0}}</h3><form id="credito-conciliar-form"><label>Constancia anterior<select required name="historica">{{sgcc_1}}</select></label>{{sgcc_2}}<button class="btn btn-primary">Confirmar relación histórica</button></form><!-- SGCC:fin compartido/creditos-gestion#fragmento-5 -->
+<!-- SGAE:plantilla compartido/creditos-gestion#fragmento-5 --><h3>Relacionar constancia anterior: {{sgae_0}}</h3><form id="credito-conciliar-form"><label>Constancia anterior<select required name="historica">{{sgae_1}}</select></label>{{sgae_2}}<button class="btn btn-primary">Confirmar relación histórica</button></form><!-- SGAE:fin compartido/creditos-gestion#fragmento-5 -->
 
-<!-- SGCC:plantilla compartido/creditos-gestion#fragmento-6 --><label>Evidencia {{sgcc_0}}<select required name="ev{{sgcc_1}}"><option value="">Seleccionar</option>{{sgcc_2}}</select></label><!-- SGCC:fin compartido/creditos-gestion#fragmento-6 -->
+<!-- SGAE:plantilla compartido/creditos-gestion#fragmento-6 --><label>Evidencia {{sgae_0}}<select required name="ev{{sgae_1}}"><option value="">Seleccionar</option>{{sgae_2}}</select></label><!-- SGAE:fin compartido/creditos-gestion#fragmento-6 -->
+
+<!-- BLOQUE html-local-1 | Elementos: p.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/creditos-gestion.js.
+     {{sgae_0}}: d.mismaDisciplina?'misma disciplina':'disciplinas diferentes permitidas'
+     {{sgae_1}}: jefe?SGAEVistaHTML.render("compartido/creditos-gestion#cargar-1", []):''
+-->
+<!-- SGAE:plantilla compartido/creditos-gestion#html-local-1 --><p>Regla vigente: {{sgae_0}}</p>{{sgae_1}}<!-- SGAE:fin compartido/creditos-gestion#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: p.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/creditos-gestion.js.
+     {{sgae_0}}: e(c.numero)
+     {{sgae_1}}: e(c.folio)
+-->
+<!-- SGAE:plantilla compartido/creditos-gestion#html-local-2 --><p>Crédito {{sgae_0}} · {{sgae_1}}</p><!-- SGAE:fin compartido/creditos-gestion#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: p.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/creditos-gestion.js.
+     {{sgae_0}}: e(x.numero)
+     {{sgae_1}}: e(x.actividad)
+     {{sgae_2}}: e(x.periodo)
+     {{sgae_3}}: e(x.calificacion)
+-->
+<!-- SGAE:plantilla compartido/creditos-gestion#html-local-3 --><p>Crédito {{sgae_0}}: {{sgae_1}} · {{sgae_2}} · {{sgae_3}}</p><!-- SGAE:fin compartido/creditos-gestion#html-local-3 -->
+
+<!-- BLOQUE html-local-4 | Elementos: p.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/creditos-gestion.js.
+     {{sgae_0}}: e(x.id)
+     {{sgae_1}}: e(x.actividad)
+     {{sgae_2}}: e(x.periodo)
+     {{sgae_3}}: e(x.calificacion)
+-->
+<!-- SGAE:plantilla compartido/creditos-gestion#html-local-4 --><p>ID {{sgae_0}} · {{sgae_1}} · {{sgae_2}} · {{sgae_3}}</p><!-- SGAE:fin compartido/creditos-gestion#html-local-4 -->
+
+<!-- BLOQUE html-local-5 | Elementos: p.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/creditos-gestion.js.
+     {{sgae_0}}: e(x.id)
+     {{sgae_1}}: e(x.actividad)
+     {{sgae_2}}: e(x.periodo)
+-->
+<!-- SGAE:plantilla compartido/creditos-gestion#html-local-5 --><p>En revisión · ID {{sgae_0}} · {{sgae_1}} · {{sgae_2}}</p><!-- SGAE:fin compartido/creditos-gestion#html-local-5 -->
+
+<!-- BLOQUE html-local-6 | Elementos: p.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/creditos-gestion.js.
+     {{sgae_0}}: e(x.folio)
+     {{sgae_1}}: e(x.id)
+-->
+<!-- SGAE:plantilla compartido/creditos-gestion#html-local-6 --><p>Constancia anterior {{sgae_0}} · ID {{sgae_1}}</p><!-- SGAE:fin compartido/creditos-gestion#html-local-6 -->
+
+<!-- BLOQUE html-local-7 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/creditos-gestion.js.
+     {{sgae_0}}: e(x.id)
+     {{sgae_1}}: e(x.folio)
+     {{sgae_2}}: e(x.estado)
+-->
+<!-- SGAE:plantilla compartido/creditos-gestion#html-local-7 --><option value="{{sgae_0}}">{{sgae_1}} · {{sgae_2}}</option><!-- SGAE:fin compartido/creditos-gestion#html-local-7 -->
+
+<!-- BLOQUE html-local-8 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/creditos-gestion.js.
+     {{sgae_0}}: e(x.id)
+     {{sgae_1}}: e(x.actividad)
+     {{sgae_2}}: e(x.periodo)
+     {{sgae_3}}: e(x.calificacion)
+-->
+<!-- SGAE:plantilla compartido/creditos-gestion#html-local-8 --><option value="{{sgae_0}}">{{sgae_1}} · {{sgae_2}} · {{sgae_3}}</option><!-- SGAE:fin compartido/creditos-gestion#html-local-8 -->

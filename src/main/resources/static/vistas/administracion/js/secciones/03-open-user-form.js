@@ -1,9 +1,16 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Administración: abrir usuario formulario. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: openUserForm, ajustarDocente, esRolDocente, openCorreoForm, openRoleForm, openResetForm.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de administracion: 03 open user form. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   openUserForm, ajustarDocente, esRolDocente, openCorreoForm, openRoleForm, openResetForm
  */
 
 /* V20.28.8: las claves nuevas respetan el límite BCrypt de 72 bytes UTF-8; no es un límite de caracteres. */
@@ -13,18 +20,12 @@
 'use strict';
 
 
-/* SGCC V20.24 | PUNTO EXACTO PARA EDITAR: MODAL CREAR/EDITAR USUARIO: etiquetas y campos aquí; roles/validaciones en servicios de Administración, no solo en HTML. */
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Administración > Accesos > Cuentas y accesos [usuarios] | openUserForm
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
+/* SGAE V20.24 | PUNTO EXACTO PARA EDITAR: MODAL CREAR/EDITAR USUARIO: etiquetas y campos aquí; roles/validaciones en servicios de Administración, no solo en HTML. */
 // GUÍA: Control de acceso a la interfaz o flujo: abrir usuario formulario. Conservar el contexto y los identificadores utilizados.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function openUserForm() {
-    if(window.SGCCPaginas?.abrir('administracion','usuarios','registrar',{}))return;
-    openForm('Nueva cuenta', SGCCVistaHTML.render("vistas/administracion/secciones/03-open-user-form#openUserForm-1", [`${roleOptions(null)}`, `${(window.SGCCIconos?.TITULOS||[]).map(([a,c])=>`<option value="${a}">${c} (${a})</option>`).join('')}`]),
+    if(window.SGAEPaginas?.abrir('administracion','usuarios','registrar',{}))return;
+    openForm('Nueva cuenta', SGAEVistaHTML.render("vistas/administracion/secciones/03-open-user-form#openUserForm-1", [`${roleOptions(null)}`, `${(window.SGAEIconos?.TITULOS||[]).map(([a,c])=>SGAEVistaHTML.render("vistas/administracion/secciones/03-open-user-form#html-local-1", [`${a}`, `${c}`, `${a}`])).join('')}`]),
         async () => {
             if ($('f-clave').value !== $('f-clave2').value) throw new Error('Las contraseñas no coinciden.');
             const datos = { usuario: $('f-usuario').value.trim(), idRol: $('f-rol').value, contrasena: $('f-clave').value, requiereCambio: $('f-cambio').checked, correo:$('f-correo').value.trim(), metodo:$('f-metodo').value, diferirCorreo:$('f-envio-correo').value === 'despues' };
@@ -50,7 +51,7 @@ ajustarDocente = async () => {
             $('f-empleado').dataset.cargado = '1';
             try {
                 const libres = await api('/admin/usuarios/empleados-sin-cuenta');
-                $('f-empleado').insertAdjacentHTML('beforeend', libres.map(e => `<option value="${Number(e.id)}">${esc([e.titulo, e.nombres, e.primerApellido, e.segundoApellido].filter(Boolean).join(' '))}${e.numero ? ' · ' + esc(e.numero) : ''}</option>`).join(''));
+                $('f-empleado').insertAdjacentHTML('beforeend', libres.map(e => SGAEVistaHTML.render("vistas/administracion/secciones/03-open-user-form#html-local-2", [`${Number(e.id)}`, `${esc([e.titulo, e.nombres, e.primerApellido, e.segundoApellido].filter(Boolean).join(' '))}`, `${e.numero ? ' · ' + esc(e.numero) : ''}`])).join(''));
             } catch (err) { /* sin lista: se registra como docente nuevo */ }
         }
     };
@@ -62,18 +63,12 @@ ajustarDocente = async () => {
 // Entradas: idRol.
 function esRolDocente(idRol) { return S.roles.some(r => Number(r.id) === Number(idRol) && r.nombre === 'Docente'); }
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Administración > Accesos > Cuentas y accesos [usuarios] | openCorreoForm
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Control de acceso a la interfaz o flujo: abrir correo formulario. Conservar el contexto y los identificadores utilizados.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: u.
 function openCorreoForm(u) {
-    if(window.SGCCPaginas?.abrir('administracion','usuarios','correo',{id:String(u.id)}))return;
-    openForm(`Correo y recuperación · ${u.usuario}`, SGCCVistaHTML.render("vistas/administracion/secciones/03-open-user-form#openCorreoForm-1", [`${esc(u.correo || '')}`, `${isTrue(u.correoVerificado) ? 'verificado' : 'pendiente de verificación'}`]),
+    if(window.SGAEPaginas?.abrir('administracion','usuarios','correo',{id:String(u.id)}))return;
+    openForm(`Correo y recuperación · ${u.usuario}`, SGAEVistaHTML.render("vistas/administracion/secciones/03-open-user-form#openCorreoForm-1", [`${esc(u.correo || '')}`, `${isTrue(u.correoVerificado) ? 'verificado' : 'pendiente de verificación'}`]),
         async () => {
             const x=await api(`/admin/usuarios/${u.id}/recuperacion`, {method:'PUT',body:JSON.stringify({correo:$('f-correo').value.trim(),metodo:$('f-metodo').value})});
             return x.mensaje;
@@ -81,18 +76,12 @@ function openCorreoForm(u) {
 }
 
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Administración > Accesos > Cuentas y accesos [usuarios] | openRoleForm
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Control de acceso a la interfaz o flujo: abrir rol formulario. Conservar el contexto y los identificadores utilizados.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: u.
 function openRoleForm(u) {
-    if(window.SGCCPaginas?.abrir('administracion','usuarios','editar-rol',{id:String(u.id)}))return;
-    openForm(`Cambiar rol · ${u.usuario}`, SGCCVistaHTML.render("vistas/administracion/secciones/03-open-user-form#openRoleForm-1", [`${roleOptions(u.idRol)}`]),
+    if(window.SGAEPaginas?.abrir('administracion','usuarios','editar-rol',{id:String(u.id)}))return;
+    openForm(`Cambiar rol · ${u.usuario}`, SGAEVistaHTML.render("vistas/administracion/secciones/03-open-user-form#openRoleForm-1", [`${roleOptions(u.idRol)}`]),
         async () => {
             if (Number($('f-rol').value) === Number(u.idRol)) return 'Sin cambios.';
             await api(`/admin/usuarios/${u.id}`, { method: 'PUT', body: JSON.stringify({ idRol: $('f-rol').value }) });
@@ -100,18 +89,12 @@ function openRoleForm(u) {
         });
 }
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Administración > Accesos > Cuentas y accesos [usuarios] | openResetForm
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Control de acceso a la interfaz o flujo: abrir restablecer formulario. Conservar el contexto y los identificadores utilizados.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: u.
 function openResetForm(u) {
-    if(window.SGCCPaginas?.abrir('administracion','usuarios','restablecer',{id:String(u.id)}))return;
-    openForm(`Restablecer contraseña · ${u.usuario}`, SGCCVistaHTML.render("vistas/administracion/secciones/03-open-user-form#openResetForm-1", []),
+    if(window.SGAEPaginas?.abrir('administracion','usuarios','restablecer',{id:String(u.id)}))return;
+    openForm(`Restablecer contraseña · ${u.usuario}`, SGAEVistaHTML.render("vistas/administracion/secciones/03-open-user-form#openResetForm-1", []),
         async () => {
             const pass = $('f-clave').value;
             if (pass.length < 10 || pass.length > 128 || !/[A-Za-z]/.test(pass) || !/[0-9]/.test(pass) || pass === u.usuario)

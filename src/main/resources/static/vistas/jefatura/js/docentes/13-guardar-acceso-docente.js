@@ -1,10 +1,15 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Jefatura: guardar acceso docente. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: abrirAccesoDocente, guardarAccesoDocente.
- * Segmentos API: /api/jefe/docentes/${id}/acceso.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js
+ * PARA QUÉ SIRVE: Acciones de jefatura: 13 guardar acceso docente. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L24–30 | Función abrirAccesoDocente | Abre el apartado, formulario o ventana indicado por su nombre. | Entradas: persona | llamadas: Number, el, SGAEVistaHTML.render, escapeH, el('edit-overlay').classList.remove | controles/rutas: vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/13-guardar-acceso-docente.html:22 (Plantilla)
+ * L34–42 | Función guardarAccesoDocente | Recibe o prepara una operación de registro; revise las llamadas y el resultado. | Entradas: | llamadas: Number.isInteger, el('doc-login').value.trim, el, el('doc-correo').value.trim, api, JSON.stringify, closeForm, navigate, notify | controles/rutas: /api/jefe/docentes/${id}/acceso
+ * L38 | Ruta /api/jefe/docentes/${id}/acceso | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java:436 (Ruta Java Post)
  */
 
 
@@ -13,29 +18,17 @@
 'use strict';
 
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > PERSONAL > Docentes y empleados [docentes] | abrirAccesoDocente
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Control de acceso a la interfaz o flujo: abrir acceso docente. Conservar el contexto y los identificadores utilizados.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 // Entradas: persona.
 function abrirAccesoDocente(persona){
  state.editing=Number(persona.id_empleado);state.formResource='acceso-docente';state.formMeta=null;
  el('editor-title').textContent=`Habilitar acceso · ${persona.nombres} ${persona.primerApellido||''}`;
  el('form-message').className='error hidden';
- el('edit-fields').innerHTML=SGCCVistaHTML.render("vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1", [`${escapeH(persona.correo||'')}`]);
+ el('edit-fields').innerHTML=SGAEVistaHTML.render("vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1", [`${escapeH(persona.correo||'')}`]);
  el('edit-overlay').classList.remove('hidden');
 }
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > PERSONAL > Docentes y empleados [docentes] | guardarAccesoDocente
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Operación de guardar acceso docente. Revisar sus entradas y las comprobaciones que preceden a la operación.
 // Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/docentes/${id}/acceso.
 async function guardarAccesoDocente(){

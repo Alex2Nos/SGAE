@@ -1,9 +1,22 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: procesar usuario formulario enviar. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: handleUserFormSubmit, value, canManageAccount, viewUser, cancelUser, reactivateUser, getActivityFamilies, buildGroupTypeBadge, getInitials.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 13 handle user form submit. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   handleUserFormSubmit, value, canManageAccount, viewUser, cancelUser, reactivateUser
+ *   getActivityFamilies, buildGroupTypeBadge, getInitials, buildActivityLogo, buildCatalogSections, buildActivityFamilyCard
+ *   filterActivityCards, filterStudentCards, filterCatalogCards, normalizar, cambiarCatalogoPublico
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   user-role, user-password, user-career, user-gender
+ *   user-detail-list, public-activities-grid, catalog-filter-type, catalog-filter-group
+ *   catalog-search, .filter-empty
  */
 
 
@@ -124,7 +137,7 @@ function viewUser(userId) {
         ['Usuario', escapeHTML(u.username)],
         ['Rol', ROLE_LABELS[u.role]],
         ['Correo', escapeHTML(u.email)],
-        ['Estado', `<span class="badge ${u.status === 'Activo' ? 'badge-success' : 'badge-danger'}">${u.status}</span>`],
+        ['Estado', SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#html-local-1", [`${u.status === 'Activo' ? 'badge-success' : 'badge-danger'}`, `${u.status}`])],
         ['Cuenta creada', formatDate(u.createdAt)],
         ['Último acceso', formatDateTime(u.lastLogin)]
     ];
@@ -132,7 +145,7 @@ function viewUser(userId) {
     if (u.teacherName) rows.push(['Nombre en actividades', escapeHTML(u.teacherName)]);
     if (u.status === 'Cancelado') rows.push(['Cancelada el', formatDate(u.cancelledAt)], ['Motivo', escapeHTML(u.cancelReason || '—')]);
 
-    document.getElementById('user-detail-list').innerHTML = rows.map(([l, v]) => `<dt>${l}</dt><dd>${v}</dd>`).join('');
+    document.getElementById('user-detail-list').innerHTML = rows.map(([l, v]) => SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#html-local-2", [`${l}`, `${v}`])).join('');
     openModal('modal-user-detail');
 }
 
@@ -211,11 +224,11 @@ const CATEGORY_BADGES = Object.fromEntries(ACTIVITY_CATEGORIES.map(c => [c.id, c
 /** Etiqueta "Selectivo" para los grupos que requieren admisión. */
 
 // GUÍA: Auxiliar de construir grupo type badge: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: act.
 function buildGroupTypeBadge(act) {
     return (act.type || act.groupType) === GROUP_TYPES.SELECTIVO
-        ? SGCCVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#buildGroupTypeBadge-1", [])
+        ? SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#buildGroupTypeBadge-1", [])
         : '';
 }
 
@@ -234,13 +247,13 @@ function getInitials(name) {
  */
 
 // GUÍA: Auxiliar de construir actividad logo: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: name, size = ''.
 function buildActivityLogo(name, size = '') {
     const media = getActivityMedia(name);
     // Las iniciales quedan debajo; si la imagen no existe se quita y se ven ellas
-    const img = media.logo ? `<img src="${escapeHTML(media.logo)}" alt="Logo de ${escapeHTML(name)}" onerror="this.remove()">` : '';
-    return SGCCVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#buildActivityLogo-1", [`${size}`, `${escapeHTML(name)}`, `${getInitials(name)}`, `${img}`]);
+    const img = media.logo ? SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#html-local-3", [`${escapeHTML(media.logo)}`, `${escapeHTML(name)}`]) : '';
+    return SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#buildActivityLogo-1", [`${size}`, `${escapeHTML(name)}`, `${getInitials(name)}`, `${img}`]);
 }
 
 /**
@@ -259,14 +272,14 @@ const PUBLIC_ACTIVITY_CATEGORIES = [
     {id:'Académica',label:'Actividades académicas'}
 ];
 // GUÍA: Auxiliar de construir catalog sections: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: families, mode.
 function buildCatalogSections(families, mode) {
     const categorias = mode==='public' ? PUBLIC_ACTIVITY_CATEGORIES : ACTIVITY_CATEGORIES;
     return [...categorias, ...[...new Set(families.map(f=>f.category))].filter(id=>!categorias.some(c=>c.id===id)).map(id=>({id,label:id}))].map(cat => {
         const list = families.filter(f => f.category === cat.id);
         if (!list.length) return '';
-        return SGCCVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#fragmento-1", [`${escapeHTML(cat.id)}`, `${escapeHTML(cat.label)}`, `${list.length}`, `${list.map(f => buildActivityFamilyCard(f, mode)).join('')}`]);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#fragmento-1", [`${escapeHTML(cat.id)}`, `${escapeHTML(cat.label)}`, `${list.length}`, `${list.map(f => buildActivityFamilyCard(f, mode)).join('')}`]);
     }).join('');
 }
 
@@ -277,7 +290,7 @@ function buildCatalogSections(families, mode) {
  */
 
 // GUÍA: Auxiliar de construir actividad family card: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: family, mode.
 function buildActivityFamilyCard(family, mode) {
     const media = getActivityMedia(family.name);
@@ -290,30 +303,30 @@ function buildActivityFamilyCard(family, mode) {
             const existing = getActiveEnrollment(nc, act.id);
             let button;
             if (existing && existing.activityId === act.id) {
-                button = `<button disabled class="btn btn-success btn-sm">${existing.status === 'Pendiente' ? 'En revisión' : 'Inscrito'}</button>`;
+                button = SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#html-local-4", [`${existing.status === 'Pendiente' ? 'En revisión' : 'Inscrito'}`]);
             } else {
                 const block = getEnrollmentBlock(nc, act);
                 button = block
-                    ? SGCCVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#fragmento-2", [`${escapeHTML(block.long)}`, `${block.short}`])
-                    : SGCCVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#fragmento-3", [`${act.id}`]);
+                    ? SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#fragmento-2", [`${escapeHTML(block.long)}`, `${block.short}`])
+                    : SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#fragmento-3", [`${act.id}`]);
             }
-            side = `<div class="group-row-side">${button}</div>`;
+            side = SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#html-local-5", [`${button}`]);
         }
         const seats = mode === 'student'
-            ? ` · <span class="group-seats ${act.taken >= act.capacity ? 'is-full' : ''}">${Math.max(act.capacity - act.taken, 0)} lugares</span>`
+            ? SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#html-local-6", [`${act.taken >= act.capacity ? 'is-full' : ''}`, `${Math.max(act.capacity - act.taken, 0)}`])
             : '';
-        return SGCCVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#fragmento-4", [`${buildScheduleChip(act.schedule)}`, `${escapeHTML(act.group)}`, `${buildGroupTypeBadge(act)}`, `${seats}`, `${side}`]);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#fragmento-4", [`${buildScheduleChip(act.schedule)}`, `${escapeHTML(act.group)}`, `${buildGroupTypeBadge(act)}`, `${seats}`, `${side}`]);
     }).join('');
 
     const closeInfo = mode === 'student'
-        ? `<span>Inscripciones hasta: <strong>${formatDate(periodCalendar.enrollmentEnd < family.groups[0].closeDate ? periodCalendar.enrollmentEnd : family.groups[0].closeDate)}</strong></span>`
+        ? SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#html-local-7", [`${formatDate(periodCalendar.enrollmentEnd < family.groups[0].closeDate ? periodCalendar.enrollmentEnd : family.groups[0].closeDate)}`])
         : '';
 
     // Imagen representativa de la actividad (requisitos 12 y 42)
-    const coverImg = media.cover ? `<img src="${escapeHTML(media.cover)}" alt="${escapeHTML(family.name)}" onerror="this.remove()">` : '';
-    const cover = SGCCVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-1", [`${escapeHTML(family.name)}`, `${coverImg}`]);
+    const coverImg = media.cover ? SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#html-local-8", [`${escapeHTML(media.cover)}`, `${escapeHTML(family.name)}`]) : '';
+    const cover = SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-1", [`${escapeHTML(family.name)}`, `${coverImg}`]);
 
-    return SGCCVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-2", [`${escapeHTML([family.name, ...family.teachers, ...family.locations].join(' ').toLowerCase())}`, `${escapeHTML(family.category)}`, `${family.groups.some(g => g.type === GROUP_TYPES.SELECTIVO) ? '1' : '0'}`, `${cover}`, `${buildActivityLogo(family.name)}`, `${CATEGORY_BADGES[family.category] || 'badge-info'}`, `${escapeHTML(family.category)}`, `${escapeHTML(family.name)}`, `${groupsHTML}`, `${escapeHTML(family.teachers.join(', '))}`, `${escapeHTML(family.locations.join(' / '))}`, `${closeInfo}`, `${escapeHTML(family.name)}`, `${photoCount ? ` · ${photoCount} fotos` : ''}`, `${media.albumUrl ? ' · álbum' : ''}`]);
+    return SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-2", [`${escapeHTML([family.name, ...family.teachers, ...family.locations].join(' ').toLowerCase())}`, `${escapeHTML(family.category)}`, `${family.groups.some(g => g.type === GROUP_TYPES.SELECTIVO) ? '1' : '0'}`, `${cover}`, `${buildActivityLogo(family.name)}`, `${CATEGORY_BADGES[family.category] || 'badge-info'}`, `${escapeHTML(family.category)}`, `${escapeHTML(family.name)}`, `${groupsHTML}`, `${escapeHTML(family.teachers.join(', '))}`, `${escapeHTML(family.locations.join(' / '))}`, `${closeInfo}`, `${escapeHTML(family.name)}`, `${photoCount ? ` · ${photoCount} fotos` : ''}`, `${media.albumUrl ? ' · álbum' : ''}`]);
 }
 
 /**
@@ -367,7 +380,7 @@ function filterCatalogCards() {
     // marcador «Sin grupo abierto» no representa un grupo Extraescolar.
     const grid=document.getElementById('public-activities-grid');
     const cat=document.getElementById('catalog-filter-type');
-    const f=window.SGCCPaginas?.filtro('acceso','page-guest-catalog')||{};
+    const f=window.SGAEPaginas?.filtro('acceso','page-guest-catalog')||{};
     const grupo=document.getElementById('catalog-filter-group');if(f.tipo)grupo.value=f.tipo;
     const tipo=grupo.value;
     // GUÍA: Auxiliar de normalizar: revisar la transformación de entradas y el resultado utilizado por el módulo.
@@ -380,7 +393,7 @@ function filterCatalogCards() {
     const adicionales=[...new Set(families.map(f=>f.category))].filter(c=>c&&!known.has(c)).sort((a,b)=>a.localeCompare(b,'es'));
     const anterior=f.cat||cat.value;
     cat.replaceChildren(new Option('Todas las categorías','all'),...PUBLIC_ACTIVITY_CATEGORIES.map(c=>new Option(c.label,c.id)),...adicionales.map(c=>new Option(c,c)));
-    if(f.cat)window.SGCCPaginas?.seleccionar(cat,f.cat);else cat.value=[...cat.options].some(o=>o.value===anterior)?anterior:'all';
+    if(f.cat)window.SGAEPaginas?.seleccionar(cat,f.cat);else cat.value=[...cat.options].some(o=>o.value===anterior)?anterior:'all';
     const visibles=families.filter(f=>cat.value==='all'||f.category===cat.value).map(f=>{
         const groups=tipo==='all'?f.groups:f.groups.filter(g=>g.status!=='Sin grupo'&&g.idSql!==null&&(g.type||g.groupType)===tipo);
         return {...f,groups,teachers:[...new Set(groups.map(g=>g.teacher))],locations:[...new Set(groups.map(g=>g.location))]};
@@ -390,7 +403,7 @@ function filterCatalogCards() {
 }
 
 /** Mensaje que aparece cuando ningún filtro coincide. */
-const FILTER_EMPTY_HTML = SGCCVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#constante-1", []);
+const FILTER_EMPTY_HTML = SGAEVistaHTML.render("vistas/acceso/secciones/13-handle-user-form-submit#constante-1", []);
 // GUÍA: Auxiliar de cambiar catalogo publico: revisar la transformación de entradas y el resultado utilizado por el módulo.
 // Busca elementos: catalog-filter-type, catalog-filter-group.
-function cambiarCatalogoPublico(){const c=document.getElementById('catalog-filter-type').value,t=document.getElementById('catalog-filter-group').value;if(!window.SGCCPaginas?.filtrar('acceso','page-guest-catalog',c,t))filterCatalogCards();}
+function cambiarCatalogoPublico(){const c=document.getElementById('catalog-filter-type').value,t=document.getElementById('catalog-filter-group').value;if(!window.SGAEPaginas?.filtrar('acceso','page-guest-catalog',c,t))filterCatalogCards();}

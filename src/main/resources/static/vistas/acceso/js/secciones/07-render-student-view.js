@@ -1,10 +1,22 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: mostrar estudiante view. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/07-render-student-view.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: renderStudentView, renderStudentActivitiesGrid, renderStudentHistory, isGradePublished, renderStudentCertificate, resetSqlTeacherState, loadTeacherGroups, loadTeacherGroupData, calcAttendancePct.
- * Segmentos API: /api/maestro/mis-grupos, /api/maestro/grupos/${idGrupo}/alumnos, /api/maestro/grupos/${idGrupo}/asistencias, /api/maestro/grupos/${idGrupo}/calificaciones, /api/maestro/grupos/${idGrupo}/rubrica.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 07 render student view. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/07-render-student-view.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   renderStudentView, renderStudentActivitiesGrid, renderStudentHistory, isGradePublished, renderStudentCertificate, resetSqlTeacherState
+ *   loadTeacherGroups, loadTeacherGroupData, calcAttendancePct, getTeacherGroups, initTeacherGroup, switchTeacherGroup
+ *   renderTeacherView
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   student-welcome, student-subtitle, student-credits, student-activities-grid
+ *   student-history-tbody, student-certificate-toolbar, student-certificate-container, teacher-group-selector
+ *   teacher-session-title, teacher-group-info
  */
 
 
@@ -37,20 +49,20 @@ function renderStudentView() {
  */
 
 // GUÍA: Prepara la presentación de estudiante actividades grid. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderStudentActivitiesGrid() {
     const grid = document.getElementById('student-activities-grid');
     const families = getActivityFamilies();
     grid.innerHTML = families.length
         ? buildCatalogSections(families, 'student') + FILTER_EMPTY_HTML
-        : SGCCVistaHTML.render("vistas/acceso/secciones/07-render-student-view#renderStudentActivitiesGrid-1", []);
+        : SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#renderStudentActivitiesGrid-1", []);
     filterStudentCards();
 }
 
 /** Historial y calificaciones del estudiante (UC-07, UC-09). */
 
 // GUÍA: Prepara la presentación de estudiante historial. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderStudentHistory() {
     const tbody = document.getElementById('student-history-tbody');
     const records = enrollmentsState
@@ -64,15 +76,15 @@ function renderStudentHistory() {
         let grade = '<span class="muted">Pendiente</span>';
         if (enr.finalGrade !== null) {
             grade = isGradePublished(enr)
-                ? `<strong style="color: var(--primary-600);">${enr.finalGrade} / 100</strong>`
+                ? SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#html-local-1", [`${enr.finalGrade}`])
                 : '<span class="muted">En revisión</span>';
         }
         const canChange = enr.status === 'Inscrito' && enr.period === SYSTEM_CONFIG.currentPeriod;
         const actions = canChange
-            ? SGCCVistaHTML.render("vistas/acceso/secciones/07-render-student-view#fragmento-1", [`${isEnrollmentWindowOpen() ? SGCCVistaHTML.render("vistas/acceso/secciones/07-render-student-view#fragmento-2", [`${enr.id}`]) : ''}`, `${enr.id}`])
+            ? SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#fragmento-1", [`${isEnrollmentWindowOpen() ? SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#fragmento-2", [`${enr.id}`]) : ''}`, `${enr.id}`])
             : '<span class="muted">—</span>';
-        return SGCCVistaHTML.render("vistas/acceso/secciones/07-render-student-view#fragmento-3", [`${escapeHTML(enr.activityName)}`, `${escapeHTML(enr.group)}`, `${buildGroupTypeBadge(enr)}`, `${formatPeriod(enr.period)}`, `${buildScheduleChip(enr.schedule)}`, `${pct === null ? '—' : `<strong style="color: var(--success-600);">${pct}%</strong>`}`, `${grade}`, `${STATUS_BADGES[enr.status]}`, `${enr.status}`, `${actions}`]);
-    }).join('') : SGCCVistaHTML.render("vistas/acceso/secciones/07-render-student-view#renderStudentHistory-1", []);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#fragmento-3", [`${escapeHTML(enr.activityName)}`, `${escapeHTML(enr.group)}`, `${buildGroupTypeBadge(enr)}`, `${formatPeriod(enr.period)}`, `${buildScheduleChip(enr.schedule)}`, `${pct === null ? '—' : SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#html-local-2", [`${pct}`])}`, `${grade}`, `${STATUS_BADGES[enr.status]}`, `${enr.status}`, `${actions}`]);
+    }).join('') : SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#renderStudentHistory-1", []);
 }
 
 /** La calificación es oficial cuando la Secretaría la validó o ya hay estado final. */
@@ -89,7 +101,7 @@ function isGradePublished(enr) {
  */
 
 // GUÍA: Prepara la presentación de estudiante constancia. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderStudentCertificate() {
     const toolbar = document.getElementById('student-certificate-toolbar');
     const container = document.getElementById('student-certificate-container');
@@ -99,7 +111,7 @@ function renderStudentCertificate() {
 
     if (!certificates.length) {
         toolbar.innerHTML = '';
-        container.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-1", []);
+        container.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-1", []);
         return;
     }
 
@@ -108,10 +120,10 @@ function renderStudentCertificate() {
     }
 
     const selector = certificates.length > 1
-        ? SGCCVistaHTML.render("vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-2", [`${certificates.map(c => `<option value="${c.id}" ${c.id === selectedStudentCertificateId ? 'selected' : ''}>${escapeHTML(c.activityName)} · ${formatPeriod(c.period)}</option>`).join('')}`])
+        ? SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-2", [`${certificates.map(c => SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#html-local-3", [`${c.id}`, `${c.id === selectedStudentCertificateId ? 'selected' : ''}`, `${escapeHTML(c.activityName)}`, `${formatPeriod(c.period)}`])).join('')}`])
         : '';
 
-    toolbar.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-3", [`${selector}`]);
+    toolbar.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#renderStudentCertificate-3", [`${selector}`]);
     container.innerHTML = buildCertificateHTML(findEnrollment(selectedStudentCertificateId));
 }
 
@@ -281,7 +293,7 @@ function renderTeacherView() {
             return;
         }
         selector.innerHTML = sqlTeacherGroups.map(g =>
-            `<option value="${g.id_grupo}" ${Number(g.id_grupo) === Number(currentTeacherGroupId) ? 'selected' : ''}>${escapeHTML(g.nombre_actividad)} · ${escapeHTML(g.nombre_grupo)}</option>`
+            SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#html-local-4", [`${g.id_grupo}`, `${Number(g.id_grupo) === Number(currentTeacherGroupId) ? 'selected' : ''}`, `${escapeHTML(g.nombre_actividad)}`, `${escapeHTML(g.nombre_grupo)}`])
         ).join('');
         const act = sqlTeacherGroups.find(g => Number(g.id_grupo) === Number(currentTeacherGroupId));
         if (act) {
@@ -302,7 +314,7 @@ function renderTeacherView() {
     // Fallback: datos ficticios
     const groups = getTeacherGroups();
     selector.innerHTML = groups.map(g =>
-        `<option value="${g.id}" ${g.id === currentTeacherGroupId ? 'selected' : ''}>${escapeHTML(g.name)} - Grupo ${escapeHTML(g.group)}</option>`
+        SGAEVistaHTML.render("vistas/acceso/secciones/07-render-student-view#html-local-5", [`${g.id}`, `${g.id === currentTeacherGroupId ? 'selected' : ''}`, `${escapeHTML(g.name)}`, `${escapeHTML(g.group)}`])
     ).join('');
 
     if (!currentTeacherGroupId || !findActivity(currentTeacherGroupId)) {

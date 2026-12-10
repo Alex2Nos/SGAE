@@ -1,29 +1,51 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Docente: asistencia. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/docente/pestanas/asistencia#fragmento-1, vistas/docente/pestanas/asistencia#fragmento-2, vistas/docente/pestanas/asistencia#renderAsistencia-1, vistas/docente/pestanas/asistencia#renderAsistencia-2.
-  Identificadores de ejemplo: fecha-asistencia, btn-imprimir-asistencia, btn-exportar-asistencia, guardar-asistencia.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal docente. Muestra asistencia.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L26 | Plantilla vistas/docente/pestanas/asistencia#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:68 (Usa plantilla)
+  L28 | Campo Asistencia de { {sgae_5} } | Elemento select
+  L31 | Plantilla vistas/docente/pestanas/asistencia#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:68 (Usa plantilla)
+  L33 | Plantilla vistas/docente/pestanas/asistencia#renderAsistencia-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:70 (Usa plantilla)
+  L34 | Texto Registro de asistencia | Elemento h1
+  L35 | Campo fecha-asistencia | Elemento input; tipo: date | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:71 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:71 (Control)
+  L35 | Texto Fecha de clase | Elemento label
+  L36 | Botón btn-exportar-asistencia | Descargar CSV compatible con Excel | Elemento button; clases: btn | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:74 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:74 (Control)
+  L36 | Botón btn-imprimir-asistencia | Imprimir lista | Elemento button; clases: btn | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:73 (Control); src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:73 (Uso en JS)
+  L36 | Botón guardar-asistencia | Guardar asistencia | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:72 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:72 (Control); src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:84 (Control)
+  L41 | Plantilla vistas/docente/pestanas/asistencia#renderAsistencia-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/asistencia.js:70 (Usa plantilla)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/docente/pestanas/asistencia.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/docente/pestanas/asistencia.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/asistencia#fragmento-1 --><tr><td class="mono">{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td>
-   <td>{{sgcc_3}}</td>
-   <td><select data-asistencia="{{sgcc_4}}" aria-label="Asistencia de {{sgcc_5}}">
-     <option value="">— Pendiente —</option>{{sgcc_6}}</select></td></tr><!-- SGCC:fin vistas/docente/pestanas/asistencia#fragmento-1 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/asistencia#fragmento-1 --><tr><td class="mono">{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td>
+   <td>{{sgae_3}}</td>
+   <td><select data-asistencia="{{sgae_4}}" aria-label="Asistencia de {{sgae_5}}">
+     <option value="">— Pendiente —</option>{{sgae_6}}</select></td></tr><!-- SGAE:fin vistas/docente/pestanas/asistencia#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/asistencia#fragmento-2 --><span class="pill">{{sgcc_0}}% ({{sgcc_1}} sesiones del grupo; {{sgcc_2}} capturadas)</span><!-- SGCC:fin vistas/docente/pestanas/asistencia#fragmento-2 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/asistencia#fragmento-2 --><span class="pill">{{sgae_0}}% ({{sgae_1}} sesiones del grupo; {{sgae_2}} capturadas)</span><!-- SGAE:fin vistas/docente/pestanas/asistencia#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/asistencia#renderAsistencia-1 -->{{sgcc_0}}
+<!-- SGAE:plantilla vistas/docente/pestanas/asistencia#renderAsistencia-1 -->{{sgae_0}}
  <div class="teacher-banner"><h1>Registro de asistencia</h1><p>La lista impresa sirve para el pase de lista. Captura a todos los estudiantes en cada fecha de clase; dejar un estudiante pendiente impide guardar para no distorsionar el porcentaje.</p></div>
- <div class="capture-tools"><div><label for="fecha-asistencia">Fecha de clase</label><input type="date" id="fecha-asistencia" value="{{sgcc_1}}" max="{{sgcc_2}}"></div>
+ <div class="capture-tools"><div><label for="fecha-asistencia">Fecha de clase</label><input type="date" id="fecha-asistencia" value="{{sgae_1}}" max="{{sgae_2}}"></div>
  <button class="btn" id="btn-imprimir-asistencia">Imprimir lista</button><button class="btn" id="btn-exportar-asistencia">Descargar CSV compatible con Excel</button><button class="btn btn-primary" id="guardar-asistencia">Guardar asistencia</button></div>
  <div class="panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Carrera</th><th>Asistencia acumulada</th><th>Estado de la fecha</th></tr></thead>
- <tbody>{{sgcc_3}}</tbody></table></div></div>
- <p class="tiny-note">Los valores se guardan en <code>dbo.asistencia</code>. No se inventan porcentajes: Secretaría determina el porcentaje por sesiones registradas.</p><!-- SGCC:fin vistas/docente/pestanas/asistencia#renderAsistencia-1 -->
+ <tbody>{{sgae_3}}</tbody></table></div></div>
+ <p class="tiny-note">Los valores se guardan en <code>dbo.asistencia</code>. No se inventan porcentajes: Secretaría determina el porcentaje por sesiones registradas.</p><!-- SGAE:fin vistas/docente/pestanas/asistencia#renderAsistencia-1 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/asistencia#renderAsistencia-2 --><tr><td colspan="5">No hay estudiantes inscritos en el grupo.</td></tr><!-- SGCC:fin vistas/docente/pestanas/asistencia#renderAsistencia-2 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/asistencia#renderAsistencia-2 --><tr><td colspan="5">No hay estudiantes inscritos en el grupo.</td></tr><!-- SGAE:fin vistas/docente/pestanas/asistencia#renderAsistencia-2 -->
+
+<!-- BLOQUE html-local-1 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/docente/js/pestanas/asistencia.js.
+     {{sgae_0}}: e
+     {{sgae_1}}: reg?.estado_asistencia===e?'selected':''
+     {{sgae_2}}: e
+-->
+<!-- SGAE:plantilla vistas/docente/pestanas/asistencia#html-local-1 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin vistas/docente/pestanas/asistencia#html-local-1 -->

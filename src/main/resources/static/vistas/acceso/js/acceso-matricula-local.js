@@ -1,10 +1,30 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: acceso matricula local. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/acceso-matricula-local.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: iniciar, mostrarCuenta, consultarEstado.
- * Segmentos API: /api/acceso-matricula/estado, /api/acceso-matricula/entrar.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/acceso/js/acceso-matricula-local.js
+ * PARA QUÉ SIRVE: Acciones de acceso: acceso matricula local. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L35–105 | Función iniciar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: document.getElementById, (habilitado?abrir:document.getElementById('login-user')).focus, fetch, r.json, mostrarCuenta, abrir.addEventListener, consultarEstado, document.getElementById('login-user').focus, entrada.focus, volver.addEventListener, form.addEventListener, e.preventDefault | controles/rutas: acceso-matricula-local, acceso-con-cuenta, abrir-matricula-local, volver-acceso-cuenta, acceso-matricula-estado-aviso, form-matricula-local, matricula-local-aviso, matricula-local-entrar, matricula-local, login-user, /api/acceso-matricula/estado, click | Buscar también: src/main/resources/static/vistas/acceso/index.html:683 (Botón); src/main/resources/static/vistas/acceso/index.html:683 (HTML); src/main/resources/static/vistas/acceso/index.html:699 (HTML)
+ * L36 | Control acceso-matricula-local | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:699 (Control); src/main/resources/static/vistas/acceso/index.html:699 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:449 (Control)
+ * L37 | Control acceso-con-cuenta | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:710 (Control); src/main/resources/static/vistas/acceso/index.html:710 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:460 (Control)
+ * L38 | Control abrir-matricula-local | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:683 (HTML); src/main/resources/static/vistas/acceso/index.html:683 (Botón); src/main/resources/static/vistas/acceso/page-guest-catalog.html:433 (Botón)
+ * L39 | Control volver-acceso-cuenta | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:700 (HTML); src/main/resources/static/vistas/acceso/index.html:700 (Botón); src/main/resources/static/vistas/acceso/page-guest-catalog.html:450 (Botón)
+ * L40 | Control acceso-matricula-estado-aviso | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:712 (HTML); src/main/resources/static/vistas/acceso/index.html:712 (Control); src/main/resources/static/vistas/acceso/page-guest-catalog.html:462 (Control)
+ * L41 | Control form-matricula-local | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:703 (Control); src/main/resources/static/vistas/acceso/index.html:703 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:453 (Control)
+ * L42 | Control matricula-local-aviso | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:706 (Control); src/main/resources/static/vistas/acceso/index.html:706 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:456 (Control)
+ * L43 | Control matricula-local-entrar | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:707 (Botón); src/main/resources/static/vistas/acceso/index.html:707 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:457 (Botón)
+ * L44 | Control matricula-local | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:705 (HTML); src/main/resources/static/vistas/acceso/index.html:705 (Campo); src/main/resources/static/vistas/acceso/page-guest-catalog.html:455 (HTML)
+ * L50–54 | Función mostrarCuenta | Prepara o actualiza lo que se muestra en pantalla. | Entradas: enfocar | llamadas: (habilitado?abrir:document.getElementById('login-user')).focus, document.getElementById | controles/rutas: login-user | Buscar también: src/main/resources/static/vistas/acceso/index.html:720 (HTML); src/main/resources/static/vistas/acceso/index.html:720 (Campo); src/main/resources/static/vistas/acceso/js/activacion.js:85 (Uso en JS)
+ * L53 | Control login-user | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:720 (HTML); src/main/resources/static/vistas/acceso/index.html:720 (Campo); src/main/resources/static/vistas/acceso/js/activacion.js:85 (Uso en JS)
+ * L57–71 | Función consultarEstado | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: | llamadas: fetch, r.json, mostrarCuenta | controles/rutas: /api/acceso-matricula/estado
+ * L61 | Ruta /api/acceso-matricula/estado | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/autenticacion/AccesoMatriculaLocalController.java:102 (Ruta Java Get)
+ * L77 | Control login-user | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:720 (HTML); src/main/resources/static/vistas/acceso/index.html:720 (Campo); src/main/resources/static/vistas/acceso/js/activacion.js:85 (Uso en JS)
+ * L80 | Control login-password | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:728 (HTML); src/main/resources/static/vistas/acceso/index.html:728 (Campo); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:287 (Control)
+ * L93 | Ruta /api/acceso-matricula/entrar | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/autenticacion/AccesoMatriculaLocalController.java:141 (Ruta Java Post)
+ * L103 | Control screen-login | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:681 (Control); src/main/resources/static/vistas/acceso/index.html:681 (HTML); src/main/resources/static/vistas/acceso/js/autoregistro.js:38 (Uso en JS)
  */
 
 // V20.30.13 UI1: navegación entre acceso con cuenta y nuevo ingreso.
@@ -83,5 +103,5 @@
         window.setInterval(()=>{if(!document.hidden&&!document.getElementById('screen-login').classList.contains('hidden'))return consultarEstado();},30000);
         await consultarEstado();
     }
-    SGCCVistaHTML.alListo(iniciar);
+    SGAEVistaHTML.alListo(iniciar);
 })();

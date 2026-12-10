@@ -1,9 +1,21 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Secretaría: Secretaría fila estudiante. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: secFilaEstudiante, secPintarLeyendaPadron, secFilterStudents, secStudentDialog, fill, secSaveStudent, secRenderSinInscripcion, secRenderActividades, secRenderExportar.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de secretaria: 04 sec fila estudiante. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/04-sec-fila-estudiante.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   secFilaEstudiante, secPintarLeyendaPadron, secFilterStudents, secStudentDialog, fill, secSaveStudent
+ *   secRenderSinInscripcion, secRenderActividades, secRenderExportar, secCSVCell, secDownloadCsv, secExportPaginas
+ *   secExport
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   sec-student-results, .icon-leyenda, sec-student-search, student-form
+ *   student-dialog-title, student-dialog, student-save
  */
 
 
@@ -12,18 +24,11 @@
 'use strict';
 
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Secretaría > ESTUDIANTES > Padrón completo [padron] | secFilaEstudiante
- * Secretaría > ESTUDIANTES > Sin inscripción [sin-inscripcion] | secFilaEstudiante
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Auxiliar de Secretaría fila estudiante: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, boton.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, boton.
 // Entradas: s.
 function secFilaEstudiante(s){
-    return SGCCVistaHTML.render("vistas/secretaria/secciones/04-sec-fila-estudiante#secFilaEstudiante-1", [`${secEscape(s.nc)}`, `${secEscape(s.name)}`, `${secEscape(s.career||'—')}`, `${secGenero(s.gender)}`, `${secTurno(s.turno)}`, `${secEscape(s.periodo||'—')}`, `${secStatus(s.estado)}`, `${SGCCIconos.boton('editar','Editar',`data-action="edit-student" data-id="${secEscape(s.idSql)}"`)}`]);
+    return SGAEVistaHTML.render("vistas/secretaria/secciones/04-sec-fila-estudiante#secFilaEstudiante-1", [`${secEscape(s.nc)}`, `${secEscape(s.name)}`, `${secEscape(s.career||'—')}`, `${secGenero(s.gender)}`, `${secTurno(s.turno)}`, `${secEscape(s.periodo||'—')}`, `${secStatus(s.estado)}`, `${SGAEIconos.boton('editar','Editar',`data-action="edit-student" data-id="${secEscape(s.idSql)}"`)}`]);
 }
 
 // GUÍA: Auxiliar de Secretaría pintar leyenda padron: revisar la transformación de entradas y el resultado utilizado por el módulo.
@@ -35,12 +40,6 @@ function secPintarLeyendaPadron(arr){
     box.insertAdjacentHTML('beforeend',secLeyendas({turnos:arr.map(s=>s.turno),generos:arr.map(s=>s.gender)}));
 }
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Secretaría > ESTUDIANTES > Padrón completo [padron] | secFilterStudents
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Auxiliar de Secretaría filtrar students: revisar la transformación de entradas y el resultado utilizado por el módulo.
 // Actualiza el marcado del navegador. Busca elementos: sec-student-search, sec-student-results.
 function secFilterStudents(){
@@ -51,21 +50,14 @@ function secFilterStudents(){
     secPintarLeyendaPadron(arr);
 }
 
-/* SGCC V20.24 | PUNTO EXACTO PARA EDITAR: MODAL DE ESTUDIANTE: aquí están etiquetas, inputs y botones del padrón; guardado en secSaveStudent. */
+/* SGAE V20.24 | PUNTO EXACTO PARA EDITAR: MODAL DE ESTUDIANTE: aquí están etiquetas, inputs y botones del padrón; guardado en secSaveStudent. */
 // M03: una sola consulta vigente del formulario y un solo guardado activo.
 let secStudentDialogToken=0,secStudentSaving=false;
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Secretaría > ESTUDIANTES > Padrón completo [padron] | secStudentDialog
- * Secretaría > ESTUDIANTES > Sin inscripción [sin-inscripcion] | secStudentDialog
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Auxiliar de Secretaría estudiante dialog: revisar la transformación de entradas y el resultado utilizado por el módulo.
 // Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
 // Entradas: id=null.
 async function secStudentDialog(id=null){
- if(globalThis.SGCCPaginas?.abrir('secretaria','padron',id==null?'registrar':'editar',id==null?{}:{id:String(id)}))return;
+ if(globalThis.SGAEPaginas?.abrir('secretaria','padron',id==null?'registrar':'editar',id==null?{}:{id:String(id)}))return;
     if(secStudentSaving)return;
     const version=secVersion,token=++secStudentDialogToken;
     const alumno=id==null?null:secStudents.find(s=>Number(s.idSql)===Number(id));
@@ -81,7 +73,7 @@ async function secStudentDialog(id=null){
     // Entradas: key, rows, defaultText, code, name.
     const      
 fill=(key,rows,defaultText,code,name)=>{const sel=document.getElementById(key);
-        sel.innerHTML=`<option value="">${secEscape(defaultText)}</option>`+rows.map(r=>`<option value="${secEscape(r[code])}">${secEscape(r[name])}</option>`).join('');};
+        sel.innerHTML=SGAEVistaHTML.render("vistas/secretaria/secciones/04-sec-fila-estudiante#html-local-1", [`${secEscape(defaultText)}`])+rows.map(r=>SGAEVistaHTML.render("vistas/secretaria/secciones/04-sec-fila-estudiante#html-local-2", [`${secEscape(r[code])}`, `${secEscape(r[name])}`])).join('');};
     fill('sec-carrera',carreras,'Seleccione una carrera','codigo','nombre');
     fill('sec-genero',generos,'Seleccione','codigo','nombre');
     fill('sec-turno',opciones.turnos,'Sin turno','id','nombre');
@@ -89,7 +81,7 @@ fill=(key,rows,defaultText,code,name)=>{const sel=document.getElementById(key);
     if(alumno){const map={nc:alumno.nc,name:alumno.givenName||alumno.name,paterno:alumno.paterno,materno:alumno.materno,
         career:alumno.career,gender:alumno.gender,turnoId:alumno.turnoId,periodoId:alumno.periodoId};
         for(const [field,value] of Object.entries(map)){const control=form.elements.namedItem(field);if(control)control.value=value??'';}}
-    const dialogo=document.getElementById('student-dialog');if(!dialogo.open&&!globalThis.SGCCPaginas?.dialogo('secretaria',dialogo))dialogo.showModal();
+    const dialogo=document.getElementById('student-dialog');if(!dialogo.open&&!globalThis.SGAEPaginas?.dialogo('secretaria',dialogo))dialogo.showModal();
 }
 
 // GUÍA: Auxiliar de Secretaría guardar estudiante: revisar la transformación de entradas y el resultado utilizado por el módulo.
@@ -106,11 +98,11 @@ async function secSaveStudent(e){
     const save=document.getElementById('student-save');save.disabled=true;secStudentSaving=true;
     try{await secApi(id==null?'/estudiantes':`/estudiantes/${id}`,
         {method:id==null?'POST':'PUT',body:JSON.stringify(data)});
-        if(token===secStudentDialogToken&&version===secVersion){if(window.SGCCPaginas?.sub('secretaria')?.action==='estudiante'){alert('Datos guardados correctamente en SQL Server.');window.SGCCPaginas.volver('secretaria');return;}document.getElementById('student-dialog').close();secChange('padron');secNotice('Datos guardados correctamente en SQL Server.');}
+        if(token===secStudentDialogToken&&version===secVersion){if(window.SGAEPaginas?.sub('secretaria')?.action==='estudiante'){alert('Datos guardados correctamente en SQL Server.');window.SGAEPaginas.volver('secretaria');return;}document.getElementById('student-dialog').close();secChange('padron');secNotice('Datos guardados correctamente en SQL Server.');}
     }catch(err){if(token===secStudentDialogToken&&version===secVersion){secNotice(err.message,true);alert(err.message);}}finally{save.disabled=false;secStudentSaving=false;}
 }
 
-/* SGCC V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: secRenderSinInscripcion()
+/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: secRenderSinInscripcion()
  * ARCHIVO REAL: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js
  * MENÚ: secretaria -> «Sin inscripción» (clave sin-inscripcion). tablas y filtros de estudiantes sin grupo.
  * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
@@ -119,22 +111,16 @@ async function secSaveStudent(e){
  * NO CAMBIAR para renombrar: IDs DOM, claves del menú, nombres JSON/SQL ni rutas /api/.
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Secretaría > ESTUDIANTES > Sin inscripción [sin-inscripcion] | secRenderSinInscripcion
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Prepara la presentación de sin inscripcion. Los cambios visuales deben respetar identificadores y datos recibidos.
 // Es async: puede esperar operaciones mediante await.
 // Entradas: version.
 async function secRenderSinInscripcion(version){
     const data=await secApi('/secretaria/sin-inscripcion');if(version!==secVersion)return;
     secBody(secPage('Sin inscripción',`${data.length} estudiantes sin una inscripción vigente en el periodo actual.`)+
-        secTable(['Matrícula','Estudiante','Carrera','Estatus','Cuenta'],data.map(a=>`<tr><td>${secEscape(a.nc)}</td><td>${secEscape(a.nombre)}</td><td>${secEscape(a.carrera)}</td><td>${secStatus(a.estado)}</td><td>${secEscape(a.estadoCuenta)}</td></tr>`).join('')),version);
+        secTable(['Matrícula','Estudiante','Carrera','Estatus','Cuenta'],data.map(a=>SGAEVistaHTML.render("vistas/secretaria/secciones/04-sec-fila-estudiante#html-local-3", [`${secEscape(a.nc)}`, `${secEscape(a.nombre)}`, `${secEscape(a.carrera)}`, `${secStatus(a.estado)}`, `${secEscape(a.estadoCuenta)}`])).join('')),version);
 }
 
-/* SGCC V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: secRenderActividades()
+/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: secRenderActividades()
  * ARCHIVO REAL: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js
  * MENÚ: secretaria -> «Actividades» (clave actividades). listado de actividades.
  * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
@@ -143,22 +129,16 @@ async function secRenderSinInscripcion(version){
  * NO CAMBIAR para renombrar: IDs DOM, claves del menú, nombres JSON/SQL ni rutas /api/.
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Secretaría > OFERTA Y REPORTES > Actividades [actividades] | secRenderActividades
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Prepara la presentación de actividades. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Es async: puede esperar operaciones mediante await. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Es async: puede esperar operaciones mediante await. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 // Entradas: version.
 async function secRenderActividades(version){
     const data=await secApi('/actividades');if(version!==secVersion)return;
-    secBody(secPage('Actividades','Oferta académica disponible en SGCC.')+
-        secTable(['Actividad','Grupo','Docente','Horario','Turno','Ocupación','Estatus'],data.map(a=>SGCCVistaHTML.render("vistas/secretaria/secciones/04-sec-fila-estudiante#fragmento-1", [`${secEscape(a.name)}`, `${secEscape(a.group)}`, `${secEscape(a.teacher)}`, `${secEscape(a.schedule)}`, `${secEscape(a.turno)}`, `${secEscape(a.taken??0)}`, `${secEscape(a.capacity??0)}`, `${secStatus(a.status)}`])).join('')),version);
+    secBody(secPage('Actividades','Oferta académica disponible en SGAE.')+
+        secTable(['Actividad','Grupo','Docente','Horario','Turno','Ocupación','Estatus'],data.map(a=>SGAEVistaHTML.render("vistas/secretaria/secciones/04-sec-fila-estudiante#fragmento-1", [`${secEscape(a.name)}`, `${secEscape(a.group)}`, `${secEscape(a.teacher)}`, `${secEscape(a.schedule)}`, `${secEscape(a.turno)}`, `${secEscape(a.taken??0)}`, `${secEscape(a.capacity??0)}`, `${secStatus(a.status)}`])).join('')),version);
 }
 
-/* SGCC V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: secRenderExportar()
+/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: secRenderExportar()
  * ARCHIVO REAL: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js
  * MENÚ: secretaria -> «Exportar reportes» (clave exportar). exportación CSV en secDownloadCsv/secExport.
  * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
@@ -167,18 +147,12 @@ async function secRenderActividades(version){
  * NO CAMBIAR para renombrar: IDs DOM, claves del menú, nombres JSON/SQL ni rutas /api/.
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Secretaría > OFERTA Y REPORTES > Exportar reportes [exportar] | secRenderExportar
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Prepara la presentación de exportar. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: version.
 function secRenderExportar(version){
-    secBody(secPage('Exportar reportes','Descarga datos reales de la base SGCC_DB en CSV compatible con Excel.')+
-        SGCCVistaHTML.render("vistas/secretaria/secciones/04-sec-fila-estudiante#secRenderExportar-1", []),version);
+    secBody(secPage('Exportar reportes','Descarga datos reales de la base institucional en CSV compatible con Excel.')+
+        SGAEVistaHTML.render("vistas/secretaria/secciones/04-sec-fila-estudiante#secRenderExportar-1", []),version);
 }
 // Formato CSV UTF-8 con BOM, delimitador coma y protección contra fórmulas de Excel.
 
@@ -212,12 +186,6 @@ async function secExportPaginas(ruta,version){
         cursor=p.siguiente;
     }
 }
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Secretaría > OFERTA Y REPORTES > Exportar reportes [exportar] | secExport
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Auxiliar de Secretaría exportar: revisar la transformación de entradas y el resultado utilizado por el módulo.
 // Es async: puede esperar operaciones mediante await.
 // Entradas: kind.
@@ -226,23 +194,23 @@ async function secExport(kind){
     try{
         if(kind==='list'){
             if(!secListaDisponible()) throw Error('Espera a que se cargue la lista del grupo.');
-            secDownloadCsv('lista_grupo_sgcc.csv',['Matrícula','Estudiante','Carrera','Semestre','Turno','Estatus'],
+            secDownloadCsv('lista_grupo_sgae.csv',['Matrícula','Estudiante','Carrera','Semestre','Turno','Estatus'],
                 secGroupStudents.map(a=>[a.matricula,a.nombre,a.carrera,a.semestre,a.turno,a.estado]));
         }else if(kind==='history'){
             const r=await secExportPaginas('/secretaria/historial-completo',version);if(r===null)return;
-            secDownloadCsv('historial_sgcc.csv',['Matrícula','Estudiante','Actividad','Categoría','Grupo','Periodo','Estatus','Calificación','Revisión de calificación','Validado','Folio'],
+            secDownloadCsv('historial_sgae.csv',['Matrícula','Estudiante','Actividad','Categoría','Grupo','Periodo','Estatus','Calificación','Revisión de calificación','Validado','Folio'],
                 r.map(x=>[x.matricula,x.alumno,x.actividad,x.categoria,x.grupo,x.periodo,x.estatus,x.calificacion,Number(x.revision_calificacion)===1?'Calificaciones duplicadas: conciliar':'',x.validado,x.folio]));
         }else if(kind==='certs'){
             const r=await secExportPaginas('/secretaria/constancias',version);if(r===null)return;
-            secDownloadCsv('constancias_sgcc.csv',['Matrícula','Estudiante','Actividad','Periodo','Calificación documental','Calificación inscripción','Revisión','Folio','Fecha','Conciliada en libro (no sumar dos veces)'],
+            secDownloadCsv('constancias_sgae.csv',['Matrícula','Estudiante','Actividad','Periodo','Calificación documental','Calificación inscripción','Revisión','Folio','Fecha','Conciliada en libro (no sumar dos veces)'],
                 r.filter(x=>String(x.folio??'').trim()&&x.estadoConstancia==='Generada').map(x=>[x.matricula,x.alumno,x.actividad,x.periodo,x.calificacion,x.calificacionVinculada,Number(x.requiereConciliacion)===1?'Requiere conciliación':'',x.folio,secDate(x.fechaGeneracion),Number(x.conciliadaEnLibro)===1?'Sí':'No']));
         }else if(kind==='creditos'){
             const r=await secExportPaginas('/secretaria/constancias/libro-creditos',version);if(r===null)return;
-            secDownloadCsv('libro_creditos_sgcc.csv',['Matrícula','Estudiante','Número de crédito','Folio','ID constancia histórica conciliada','Fecha validación UTC','Evidencias','Periodo 1','Actividad 1','Nota 1','Periodo 2','Actividad 2','Nota 2','Revisión'],r.map(x=>[x.matricula,x.alumno,x.numero,x.folio,x.idHistorica,x.fecha,x.evidencias,x.periodo1,x.actividad1,x.nota1,x.periodo2,x.actividad2,x.nota2,Number(x.evidencias)!==2||x.nota1==null||x.nota2==null?'Requiere conciliación':'']));
+            secDownloadCsv('libro_creditos_sgae.csv',['Matrícula','Estudiante','Número de crédito','Folio','ID constancia histórica conciliada','Fecha validación UTC','Evidencias','Periodo 1','Actividad 1','Nota 1','Periodo 2','Actividad 2','Nota 2','Revisión'],r.map(x=>[x.matricula,x.alumno,x.numero,x.folio,x.idHistorica,x.fecha,x.evidencias,x.periodo1,x.actividad1,x.nota1,x.periodo2,x.actividad2,x.nota2,Number(x.evidencias)!==2||x.nota1==null||x.nota2==null?'Requiere conciliación':'']));
         }else if(kind==='gender'){
             const r=await secApi('/secretaria/reportes/genero');if(version!==secVersion)return;
             // V20.28: el reporte no debe invisibilizar opciones distintas de M/F.
-            secDownloadCsv('actividades_genero_sgcc.csv',
+            secDownloadCsv('actividades_genero_sgae.csv',
                 ['Actividad','Mujeres','Hombres','No binarios','Otros','Sin dato','Total'],
                 r.map(x=>[x.actividad,x.mujeres,x.hombres,x.no_binarios,x.otros,x.sin_dato,x.total]));
         }

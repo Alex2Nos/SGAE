@@ -1,10 +1,19 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Jefatura: abrir prestamo formulario. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/jefatura/js/inventario/04-open-prestamo-form.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: openPrestamoForm, limitar, savePrestamoForm, enviarVentana, abrirDevolucion, actualizar, guardarDevolucion, abrirSolicitudDevolucion, guardarSolicitudDevolucion.
- * Segmentos API: /api/jefe/inventario/prestatarios, /api/jefe/inventario/prestamos, /api/jefe/inventario/prestamos/${id}/devolver, /api/jefe/inventario/devoluciones-solicitadas/${id}/confirmar, /api/jefe/inventario/devoluciones-solicitadas/${id}/rechazar.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de jefatura: 04 open prestamo form. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/04-open-prestamo-form.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   openPrestamoForm, limitar, savePrestamoForm, enviarVentana, abrirDevolucion, actualizar
+ *   guardarDevolucion, abrirSolicitudDevolucion, guardarSolicitudDevolucion, abrirSolicitud, guardarSolicitud
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   [data-dev-rapido]
  */
 
 
@@ -13,24 +22,18 @@
 'use strict';
 
 
-/* SGCC V20.24 | PUNTO EXACTO PARA EDITAR: MODAL PRÉSTAMO: aquí están los textos, inputs, botones y envío; backend InventarioPrestamosController.java. */
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > INVENTARIO > Inventario / Artículos [inventario] | openPrestamoForm
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
+/* SGAE V20.24 | PUNTO EXACTO PARA EDITAR: MODAL PRÉSTAMO: aquí están los textos, inputs, botones y envío; backend InventarioPrestamosController.java. */
 // GUÍA: Control de acceso a la interfaz o flujo: abrir prestamo formulario. Conservar el contexto y los identificadores utilizados.
-// Es async: puede esperar operaciones mediante await. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Es async: puede esperar operaciones mediante await. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 // Entradas: articulos.
 async function openPrestamoForm(articulos){
- if(window.SGCCPaginas?.abrir('jefatura','inventario','prestar',{}))return;
+ if(window.SGAEPaginas?.abrir('jefatura','inventario','prestar',{}))return;
  const personal=await api('/api/jefe/inventario/prestatarios').catch(e=>{notify(e.message,true);return null;});
  if(personal===null)return;
  if(!personal.length){notify('No hay personal activo disponible. Registra o activa un empleado en Docentes y empleados.',true);return;}
  const activos=articulos.filter(a=>Number(a.existencia)>0&&(a.articulo_activo==null||a.articulo_activo===true||a.articulo_activo===1||a.articulo_activo==='true'));
  if(!activos.length){notify('No hay artículos activos con existencias disponibles para prestar.',true);return;}
- abrirVentana('prestamos-especiales','Registrar préstamo de artículo',SGCCVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#openPrestamoForm-1", [`${activos.map(a=>SGCCVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#fragmento-1", [`${Number(a.id)}`, `${Number(a.existencia)}`, `${escapeH(a.nombre_articulo)}`, `${escapeH(a.tipo_otro||a.tipo_tablero||a.tipo_articulo||'Otro')}`, `${Number(a.existencia)}`])).join('')}`, `${personal.map(x=>`<option value="${Number(x.id_empleado)}">${escapeH(x.nombre)} · ${escapeH(x.numero_empleado||'Sin número')}</option>`).join('')}`, `${fechaLocalHoy()}`, `${fechaLimiteDosAnios()}`]),'Registrar préstamo');
+ abrirVentana('prestamos-especiales','Registrar préstamo de artículo',SGAEVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#openPrestamoForm-1", [`${activos.map(a=>SGAEVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#fragmento-1", [`${Number(a.id)}`, `${Number(a.existencia)}`, `${escapeH(a.nombre_articulo)}`, `${escapeH(a.tipo_otro||a.tipo_tablero||a.tipo_articulo||'Otro')}`, `${Number(a.existencia)}`])).join('')}`, `${personal.map(x=>SGAEVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#html-local-1", [`${Number(x.id_empleado)}`, `${escapeH(x.nombre)}`, `${escapeH(x.numero_empleado||'Sin número')}`])).join('')}`, `${fechaLocalHoy()}`, `${fechaLimiteDosAnios()}`]),'Registrar préstamo');
  const art=el('loan-article'),qty=el('loan-qty'),hint=el('loan-qty-hint');
  // GUÍA: Auxiliar de limitar: revisar la transformación de entradas y el resultado utilizado por el módulo.
  const   
@@ -67,28 +70,22 @@ async function enviarVentana(url,data,exito){
  state.busy=true;el('submit-editor').disabled=true;
  try{
   const r=await api(url,{method:'POST',body:JSON.stringify(data)});
-  closeForm();if(window.SGCCPaginas?.sub('jefatura')?.kind==='editor'){alert(r?.mensaje||exito);window.SGCCPaginas.volver('jefatura');return;}await renderInventario();notify(r?.mensaje||exito);
+  closeForm();if(window.SGAEPaginas?.sub('jefatura')?.kind==='editor'){alert(r?.mensaje||exito);window.SGAEPaginas.volver('jefatura');return;}await renderInventario();notify(r?.mensaje||exito);
  }catch(error){errorVentana(error.message);}
  finally{state.busy=false;el('submit-editor').disabled=false;}
 }
 /** Devolución: puede regresar una parte, todo, o cerrar lo que falta como faltante. */
 
-/* SGCC V20.24 | PUNTO EXACTO PARA EDITAR: MODAL DEVOLUCIÓN de inventario: título, campos y botones aquí. No cambiar cantidades/reglas solo por estética. */
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > INVENTARIO > Inventario / Artículos [inventario] | abrirDevolucion
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
+/* SGAE V20.24 | PUNTO EXACTO PARA EDITAR: MODAL DEVOLUCIÓN de inventario: título, campos y botones aquí. No cambiar cantidades/reglas solo por estética. */
 // GUÍA: Control de acceso a la interfaz o flujo: abrir devolucion. Conservar el contexto y los identificadores utilizados.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Conecta eventos del navegador con acciones.
 // Entradas: id.
 function abrirDevolucion(id){
- if(window.SGCCPaginas?.abrir('jefatura','inventario','devolver',{id:String(id)}))return;
+ if(window.SGAEPaginas?.abrir('jefatura','inventario','devolver',{id:String(id)}))return;
  const p=(state.invPrestamos||[]).find(x=>Number(x.id)===id);if(!p)return;
  const pend=Number(p.pendiente??p.cantidad)||0;
  state.invDevolucion={id,pendiente:pend};
- abrirVentana('devolucion',`Devolución · ${p.nombre_articulo}`,SGCCVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#abrirDevolucion-1", [`${escapeH(p.prestatario)}`, `${escapeH(p.cantidad)}`, `${pend}`, `${pend}`, `${pend}`, `${pend}`, `${pend}`, `${pend}`]),'Guardar devolución');
+ abrirVentana('devolucion',`Devolución · ${p.nombre_articulo}`,SGAEVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#abrirDevolucion-1", [`${escapeH(p.prestatario)}`, `${escapeH(p.cantidad)}`, `${pend}`, `${pend}`, `${pend}`, `${pend}`, `${pend}`, `${pend}`]),'Guardar devolución');
  const c=el('dev-cantidad'),f=el('dev-faltante'),res=el('dev-resumen');
  // GUÍA: Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación.
  const   
@@ -117,24 +114,18 @@ async function guardarDevolucion(){
  await enviarVentana(`/api/jefe/inventario/prestamos/${id}/devolver`,{cantidad,faltante,observaciones:el('dev-notas').value},'Devolución guardada.');
 }
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > INVENTARIO > Inventario / Artículos [inventario] | abrirSolicitudDevolucion
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Control de acceso a la interfaz o flujo: abrir solicitud devolucion. Conservar el contexto y los identificadores utilizados.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: id, accion.
 function abrirSolicitudDevolucion(id,accion){
- if(window.SGCCPaginas?.abrir('jefatura','inventario',(accion==='confirmar'?'confirmar-devolucion':'rechazar-devolucion'),{id:String(id)}))return;
+ if(window.SGAEPaginas?.abrir('jefatura','inventario',(accion==='confirmar'?'confirmar-devolucion':'rechazar-devolucion'),{id:String(id)}))return;
  const s=(state.invDevolucionesSolicitadas||[]).find(x=>Number(x.id)===id);if(!s)return;
  state.invSolicitudDevolucion={id,accion};
  if(accion==='confirmar'){
   const max=Math.min(Number(s.cantidad)||0,Number(s.pendiente_real)||0);
-  abrirVentana('solicitud-devolucion',`Confirmar entrega · ${s.nombre_articulo}`,SGCCVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitudDevolucion-1", [`${escapeH(s.docente)}`, `${escapeH(s.cantidad)}`, `${escapeH(s.pendiente_real)}`, `${Math.max(1,max)}`, `${max}`, `${max<1?'disabled':''}`]), 'Confirmar recepción');
+  abrirVentana('solicitud-devolucion',`Confirmar entrega · ${s.nombre_articulo}`,SGAEVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitudDevolucion-1", [`${escapeH(s.docente)}`, `${escapeH(s.cantidad)}`, `${escapeH(s.pendiente_real)}`, `${Math.max(1,max)}`, `${max}`, `${max<1?'disabled':''}`]), 'Confirmar recepción');
  }else{
-  abrirVentana('solicitud-devolucion',`Rechazar entrega · ${s.nombre_articulo}`,SGCCVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitudDevolucion-2", [`${escapeH(s.docente)}`, `${escapeH(s.cantidad)}`]), 'Rechazar solicitud');
+  abrirVentana('solicitud-devolucion',`Rechazar entrega · ${s.nombre_articulo}`,SGAEVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitudDevolucion-2", [`${escapeH(s.docente)}`, `${escapeH(s.cantidad)}`]), 'Rechazar solicitud');
  }
 }
 
@@ -152,24 +143,18 @@ async function guardarSolicitudDevolucion(){
  }
 }
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > INVENTARIO > Inventario / Artículos [inventario] | abrirSolicitud
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Control de acceso a la interfaz o flujo: abrir solicitud. Conservar el contexto y los identificadores utilizados.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: id, accion.
 function abrirSolicitud(id,accion){
- if(window.SGCCPaginas?.abrir('jefatura','inventario',(accion==='autorizar'?'autorizar-solicitud':'rechazar-solicitud'),{id:String(id)}))return;
+ if(window.SGAEPaginas?.abrir('jefatura','inventario',(accion==='autorizar'?'autorizar-solicitud':'rechazar-solicitud'),{id:String(id)}))return;
  const s=(state.invSolicitudes||[]).find(x=>Number(x.id)===id);if(!s)return;
  state.invSolicitud={id,accion};
  const disp=Number(s.existencia)||0,max=Math.min(Number(s.cantidad),disp);
  if(accion==='autorizar'){
-  abrirVentana('solicitud',`Autorizar préstamo · ${s.nombre_articulo}`,SGCCVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitud-1", [`${escapeH(s.docente)}`, `${escapeH(s.cantidad)}`, `${disp}`, `${escapeH(s.motivo||'')}`, `${max<1?SGCCVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitud-2", []):''}`, `${Math.max(max,1)}`, `${max}`, `${max<1?'disabled':''}`, `${max}`]),'Autorizar y registrar préstamo');
+  abrirVentana('solicitud',`Autorizar préstamo · ${s.nombre_articulo}`,SGAEVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitud-1", [`${escapeH(s.docente)}`, `${escapeH(s.cantidad)}`, `${disp}`, `${escapeH(s.motivo||'')}`, `${max<1?SGAEVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitud-2", []):''}`, `${Math.max(max,1)}`, `${max}`, `${max<1?'disabled':''}`, `${max}`]),'Autorizar y registrar préstamo');
  }else{
-  abrirVentana('solicitud',`Rechazar solicitud · ${s.nombre_articulo}`,SGCCVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitud-3", [`${escapeH(s.docente)}`, `${escapeH(s.cantidad)}`]),'Rechazar solicitud');
+  abrirVentana('solicitud',`Rechazar solicitud · ${s.nombre_articulo}`,SGAEVistaHTML.render("vistas/jefatura/inventario/04-open-prestamo-form#abrirSolicitud-3", [`${escapeH(s.docente)}`, `${escapeH(s.cantidad)}`]),'Rechazar solicitud');
  }
 }
 

@@ -1,57 +1,146 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: mapa lugar. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: compartido/mapa-lugar#insignia-1, compartido/mapa-lugar#html-1, compartido/mapa-lugar#html-2, compartido/mapa-lugar#html-3, compartido/mapa-lugar#html-4.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Muestra mapa lugar.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L39 | Plantilla compartido/mapa-lugar#insignia-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:101 (Usa plantilla)
+  L41 | Plantilla compartido/mapa-lugar#html-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:109 (Usa plantilla)
+  L43 | Plantilla compartido/mapa-lugar#html-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:111 (Usa plantilla)
+  L45 | Plantilla compartido/mapa-lugar#html-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:121 (Usa plantilla)
+  L47 | Texto Consultar ubicación en mapas | Elemento a
+  L50 | Plantilla compartido/mapa-lugar#html-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:129 (Usa plantilla)
+  L52 | Plantilla compartido/mapa-lugar#html-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:134 (Usa plantilla)
+  L54 | Plantilla compartido/mapa-lugar#html-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:136 (Usa plantilla)
+  L56 | Plantilla compartido/mapa-lugar#html-7 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:137 (Usa plantilla)
+  L67 | Plantilla compartido/mapa-lugar#html-8 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:137 (Usa plantilla)
+  L69 | Botón Cerrar × | Elemento button; clases: btn btn-line btn-small; tipo: button
+  L69 | Plantilla compartido/mapa-lugar#abrir-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:164 (Usa plantilla)
+  L69 | Texto ¿Dónde está? | Elemento h2
+  L71 | Plantilla compartido/mapa-lugar#selectorMapaHTML-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:190 (Usa plantilla)
+  L73 | Botón { {sgae_7} } | Elemento button; clases: ud-selector-pin; tipo: button
+  L73 | Plantilla compartido/mapa-lugar#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:191 (Usa plantilla)
+  L75 | Botón { {sgae_3} } { {sgae_4} } | Elemento button; clases: ud-selector-item; tipo: button
+  L75 | Plantilla compartido/mapa-lugar#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:192 (Usa plantilla)
+  L77 | Botón Otro punto (sin ubicar) | Elemento button; clases: ud-selector-extra; tipo: button
+  L77 | Plantilla compartido/mapa-lugar#selectorMapaHTML-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:193 (Usa plantilla)
+  L79 | Botón Quitar selección | Elemento button; clases: ud-selector-extra; tipo: button
+  L79 | Plantilla compartido/mapa-lugar#selectorMapaHTML-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:195 (Usa plantilla)
+  L81 | Plantilla compartido/mapa-lugar#pintar-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:208 (Usa plantilla)
+  L83 | Plantilla compartido/mapa-lugar#pintar-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:227 (Usa plantilla)
 -->
-<!-- SGCC UI13.35 | Plantillas de compartido/mapa-lugar.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de compartido/mapa-lugar.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#insignia-1 --><span class="mapa-insignia sin" title="Sin ubicar en el mapa: edítalo y elige su punto">—</span><!-- SGCC:fin compartido/mapa-lugar#insignia-1 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#insignia-1 --><span class="mapa-insignia sin" title="Sin ubicar en el mapa: edítalo y elige su punto">—</span><!-- SGAE:fin compartido/mapa-lugar#insignia-1 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#html-1 --><p class="hint">El mapa no está disponible en esta vista.</p><!-- SGCC:fin compartido/mapa-lugar#html-1 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-1 --><p class="hint">El mapa no está disponible en esta vista.</p><!-- SGAE:fin compartido/mapa-lugar#html-1 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#html-2 --><p class="hint mapa-vacio">Elige un lugar para ver dónde está.</p><!-- SGCC:fin compartido/mapa-lugar#html-2 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-2 --><p class="hint mapa-vacio">Elige un lugar para ver dónde está.</p><!-- SGAE:fin compartido/mapa-lugar#html-2 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#html-3 --><section class="sgcc-mapa sede-exterior"><p><strong>Sede externa:</strong> {{sgcc_0}}</p>
-        <p>{{sgcc_1}}</p>{{sgcc_2}}
-        <p><a href="{{sgcc_3}}" target="_blank" rel="noopener noreferrer">Consultar ubicación en mapas</a></p>
-        <p class="hint">Se abre una búsqueda o ubicación externa; SGCC no calcula ni garantiza una ruta desde el campus.</p></section><!-- SGCC:fin compartido/mapa-lugar#html-3 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-3 --><section class="sgae-mapa sede-exterior"><p><strong>Sede externa:</strong> {{sgae_0}}</p>
+        <p>{{sgae_1}}</p>{{sgae_2}}
+        <p><a href="{{sgae_3}}" target="_blank" rel="noopener noreferrer">Consultar ubicación en mapas</a></p>
+        <p class="hint">Se abre una búsqueda o ubicación externa; SGAE no calcula ni garantiza una ruta desde el campus.</p></section><!-- SGAE:fin compartido/mapa-lugar#html-3 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#html-4 --><span class="sgcc-pin" style="left:{{sgcc_0}}%;top:{{sgcc_1}}%" title="{{sgcc_2}}"><span>{{sgcc_3}}</span></span><!-- SGCC:fin compartido/mapa-lugar#html-4 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-4 --><span class="sgae-pin" style="left:{{sgae_0}}%;top:{{sgae_1}}%" title="{{sgae_2}}"><span>{{sgae_3}}</span></span><!-- SGAE:fin compartido/mapa-lugar#html-4 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#html-5 --><section class="sgcc-mapa"><p><strong>{{sgcc_0}} · {{sgcc_1}}</strong></p><p class="hint">Ubicación pendiente de confirmar. No hay una ruta disponible para este lugar; consulta al Departamento de Actividades Extraescolares antes de desplazarte.</p><div class="ud-map-shell">{{sgcc_2}}<div class="ud-map-viewport" tabindex="0" aria-label="Plano de referencia"><div class="sgcc-mapa-lienzo"><img src="{{sgcc_3}}" alt="Plano general de la Unidad Deportiva, sin destino marcado"></div></div></div></section><!-- SGCC:fin compartido/mapa-lugar#html-5 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-5 --><section class="sgae-mapa"><p><strong>{{sgae_0}} · {{sgae_1}}</strong></p><p class="hint">Ubicación pendiente de confirmar. No hay una ruta disponible para este lugar; consulta al Departamento de Actividades Extraescolares antes de desplazarte.</p><div class="ud-map-shell">{{sgae_2}}<div class="ud-map-viewport" tabindex="0" aria-label="Plano de referencia"><div class="sgae-mapa-lienzo"><img src="{{sgae_3}}" alt="Plano general de la Unidad Deportiva, sin destino marcado"></div></div></div></section><!-- SGAE:fin compartido/mapa-lugar#html-5 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#html-6 --><p class="hint mapa-vacio"><span class="mapa-insignia sin">—</span> <strong>{{sgcc_0}}</strong> no tiene punto en el mapa. Edítalo en <em>Lugares</em> y elige su ubicación.</p><!-- SGCC:fin compartido/mapa-lugar#html-6 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-6 --><p class="hint mapa-vacio"><span class="mapa-insignia sin">—</span> <strong>{{sgae_0}}</strong> no tiene punto en el mapa. Edítalo en <em>Lugares</em> y elige su ubicación.</p><!-- SGAE:fin compartido/mapa-lugar#html-6 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#html-7 --><div class="sgcc-mapa">
-      {{sgcc_0}}
-      <div class="sgcc-mapa-lienzo">
-        <img src="{{sgcc_1}}" alt="Mapa: {{sgcc_2}}" onerror="this.closest('.sgcc-mapa-lienzo').classList.add('sin-imagen');this.remove();">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{{sgcc_3}}</svg>
-        <span class="sgcc-entrada" style="left:{{sgcc_4}}%;top:{{sgcc_5}}%">{{sgcc_6}}</span>{{sgcc_7}}
+<!-- SGAE:plantilla compartido/mapa-lugar#html-7 --><div class="sgae-mapa">
+      {{sgae_0}}
+      <div class="sgae-mapa-lienzo">
+        <img src="{{sgae_1}}" alt="Mapa: {{sgae_2}}" onerror="this.closest('.sgae-mapa-lienzo').classList.add('sin-imagen');this.remove();">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{{sgae_3}}</svg>
+        <span class="sgae-entrada" style="left:{{sgae_4}}%;top:{{sgae_5}}%">{{sgae_6}}</span>{{sgae_7}}
       </div>
-      {{sgcc_8}}
-      <p class="sgcc-mapa-pie">{{sgcc_9}}</p>
-    </div><!-- SGCC:fin compartido/mapa-lugar#html-7 -->
+      {{sgae_8}}
+      <p class="sgae-mapa-pie">{{sgae_9}}</p>
+    </div><!-- SGAE:fin compartido/mapa-lugar#html-7 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#html-8 --><div class="ud-map-shell">{{sgcc_0}}<div class="ud-map-viewport" tabindex="0" aria-label="Plano desplazable de la Unidad Deportiva"><!-- SGCC:fin compartido/mapa-lugar#html-8 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-8 --><div class="ud-map-shell">{{sgae_0}}<div class="ud-map-viewport" tabindex="0" aria-label="Plano desplazable de la Unidad Deportiva"><!-- SGAE:fin compartido/mapa-lugar#html-8 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#abrir-1 --><div class="sdl-head"><h2>¿Dónde está?</h2><button type="button" class="btn btn-line btn-small" data-cerrar>Cerrar ×</button></div>{{sgcc_0}}<!-- SGCC:fin compartido/mapa-lugar#abrir-1 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#abrir-1 --><div class="sdl-head"><h2>¿Dónde está?</h2><button type="button" class="btn btn-line btn-small" data-cerrar>Cerrar ×</button></div>{{sgae_0}}<!-- SGAE:fin compartido/mapa-lugar#abrir-1 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#selectorMapaHTML-1 --><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="sgcc-ruta-borde" points="{{sgcc_0}}" vector-effect="non-scaling-stroke"/><polyline class="sgcc-ruta" points="{{sgcc_1}}" vector-effect="non-scaling-stroke"/></svg><span class="sgcc-entrada" style="left:{{sgcc_2}}%;top:{{sgcc_3}}%">{{sgcc_4}}</span><!-- SGCC:fin compartido/mapa-lugar#selectorMapaHTML-1 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#selectorMapaHTML-1 --><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline class="sgae-ruta-borde" points="{{sgae_0}}" vector-effect="non-scaling-stroke"/><polyline class="sgae-ruta" points="{{sgae_1}}" vector-effect="non-scaling-stroke"/></svg><span class="sgae-entrada" style="left:{{sgae_2}}%;top:{{sgae_3}}%">{{sgae_4}}</span><!-- SGAE:fin compartido/mapa-lugar#selectorMapaHTML-1 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#fragmento-1 --><button type="button" class="ud-selector-pin" data-ud-point="{{sgcc_0}}:{{sgcc_1}}" aria-pressed="{{sgcc_2}}" aria-label="{{sgcc_3}}" title="{{sgcc_4}}" style="left:{{sgcc_5}}%;top:{{sgcc_6}}%">{{sgcc_7}}</button><!-- SGCC:fin compartido/mapa-lugar#fragmento-1 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#fragmento-1 --><button type="button" class="ud-selector-pin" data-ud-point="{{sgae_0}}:{{sgae_1}}" aria-pressed="{{sgae_2}}" aria-label="{{sgae_3}}" title="{{sgae_4}}" style="left:{{sgae_5}}%;top:{{sgae_6}}%">{{sgae_7}}</button><!-- SGAE:fin compartido/mapa-lugar#fragmento-1 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#fragmento-2 --><button type="button" class="ud-selector-item" data-ud-point="{{sgcc_0}}:{{sgcc_1}}" aria-pressed="{{sgcc_2}}"><strong>{{sgcc_3}}</strong> {{sgcc_4}}</button><!-- SGCC:fin compartido/mapa-lugar#fragmento-2 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#fragmento-2 --><button type="button" class="ud-selector-item" data-ud-point="{{sgae_0}}:{{sgae_1}}" aria-pressed="{{sgae_2}}"><strong>{{sgae_3}}</strong> {{sgae_4}}</button><!-- SGAE:fin compartido/mapa-lugar#fragmento-2 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#selectorMapaHTML-2 --><button type="button" class="ud-selector-extra" data-ud-point="unidad:*" aria-pressed="{{sgcc_0}}">Otro punto (sin ubicar)</button><!-- SGCC:fin compartido/mapa-lugar#selectorMapaHTML-2 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#selectorMapaHTML-2 --><button type="button" class="ud-selector-extra" data-ud-point="unidad:*" aria-pressed="{{sgae_0}}">Otro punto (sin ubicar)</button><!-- SGAE:fin compartido/mapa-lugar#selectorMapaHTML-2 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#selectorMapaHTML-3 --><section class="ud-selector {{sgcc_0}}"><p><strong>Selecciona un punto {{sgcc_1}}</strong></p><div class="ud-selector-grid"><div class="ud-map-shell">{{sgcc_2}}<div class="ud-map-viewport" tabindex="0" aria-label="Plano de selección"><div class="sgcc-mapa-lienzo"><img src="{{sgcc_3}}" alt="Plano {{sgcc_4}}">{{sgcc_5}}{{sgcc_6}}</div></div></div><div class="ud-selector-list" aria-label="Directorio de instalaciones">{{sgcc_7}}</div></div><div class="ud-selector-actions">{{sgcc_8}}<button type="button" class="ud-selector-extra" data-ud-point="" aria-pressed="{{sgcc_9}}">Quitar selección</button></div><p class="hint" aria-live="polite">{{sgcc_10}}El punto elegido se vincula al lugar al guardar. {{sgcc_11}}</p></section><!-- SGCC:fin compartido/mapa-lugar#selectorMapaHTML-3 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#selectorMapaHTML-3 --><section class="ud-selector {{sgae_0}}"><p><strong>Selecciona un punto {{sgae_1}}</strong></p><div class="ud-selector-grid"><div class="ud-map-shell">{{sgae_2}}<div class="ud-map-viewport" tabindex="0" aria-label="Plano de selección"><div class="sgae-mapa-lienzo"><img src="{{sgae_3}}" alt="Plano {{sgae_4}}">{{sgae_5}}{{sgae_6}}</div></div></div><div class="ud-selector-list" aria-label="Directorio de instalaciones">{{sgae_7}}</div></div><div class="ud-selector-actions">{{sgae_8}}<button type="button" class="ud-selector-extra" data-ud-point="" aria-pressed="{{sgae_9}}">Quitar selección</button></div><p class="hint" aria-live="polite">{{sgae_10}}El punto elegido se vincula al lugar al guardar. {{sgae_11}}</p></section><!-- SGAE:fin compartido/mapa-lugar#selectorMapaHTML-3 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#pintar-1 --><p class="hint">Sede externa: se usará la dirección o enlace externo.</p><!-- SGCC:fin compartido/mapa-lugar#pintar-1 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#pintar-1 --><p class="hint">Sede externa: se usará la dirección o enlace externo.</p><!-- SGAE:fin compartido/mapa-lugar#pintar-1 -->
 
-<!-- SGCC:plantilla compartido/mapa-lugar#pintar-2 --><p class="hint">Selecciona Campus ITCH o Unidad Deportiva para ver su mapa.</p><!-- SGCC:fin compartido/mapa-lugar#pintar-2 -->
+<!-- SGAE:plantilla compartido/mapa-lugar#pintar-2 --><p class="hint">Selecciona Campus ITCH o Unidad Deportiva para ver su mapa.</p><!-- SGAE:fin compartido/mapa-lugar#pintar-2 -->
+
+<!-- BLOQUE html-local-1 | Elementos: span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/mapa-lugar.js.
+     {{sgae_0}}: p.edificio.pending ? 'sin' : ''
+     {{sgae_1}}: esc(p.edificio.name)
+     {{sgae_2}}: p.edificio.pending ? ' · Ubicación pendiente' : ''
+     {{sgae_3}}: esc(p.edificio.directoryCode?.slice(-2) || p.letra)
+-->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-local-1 --><span class="mapa-insignia {{sgae_0}}" title="{{sgae_1}}{{sgae_2}}">{{sgae_3}}</span><!-- SGAE:fin compartido/mapa-lugar#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: p.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/mapa-lugar.js.
+     {{sgae_0}}: esc(l.direccion_externa)
+-->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-local-2 --><p>{{sgae_0}}</p><!-- SGAE:fin compartido/mapa-lugar#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: polyline.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/mapa-lugar.js.
+     {{sgae_0}}: puntos
+     {{sgae_1}}: puntos
+-->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-local-3 --><polyline class="sgae-ruta-borde" points="{{sgae_0}}" vector-effect="non-scaling-stroke"/><polyline class="sgae-ruta" points="{{sgae_1}}" vector-effect="non-scaling-stroke"/><!-- SGAE:fin compartido/mapa-lugar#html-local-3 -->
+
+<!-- BLOQUE html-local-4 | Elementos: strong.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/mapa-lugar.js.
+     {{sgae_0}}: esc(nombre)
+     {{sgae_1}}: esc(p.edificio.name)
+     {{sgae_2}}: mapa.beta ? ' <span class="hint">(mapa ilustrativo)</span>' : ''
+     {{sgae_3}}: mapa.routeNote ? `<br><span class="hint">${esc(mapa.routeNote)}</span>` : ''
+-->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-local-4 --><strong>Ruta a:</strong> {{sgae_0}} · {{sgae_1}}{{sgae_2}}{{sgae_3}}<!-- SGAE:fin compartido/mapa-lugar#html-local-4 -->
+
+<!-- BLOQUE html-local-5 | Elementos: br, span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/mapa-lugar.js.
+     {{sgae_0}}: esc(mapa.routeNote)
+-->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-local-5 --><br><span class="hint">{{sgae_0}}</span><!-- SGAE:fin compartido/mapa-lugar#html-local-5 -->
+
+<!-- BLOQUE html-local-6 | Elementos: strong, em.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/mapa-lugar.js.
+     {{sgae_0}}: esc(nombre)
+-->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-local-6 --><strong>{{sgae_0}}:</strong> sin punto en el mapa. Edítalo en <em>Lugares</em> y elige su ubicación.<!-- SGAE:fin compartido/mapa-lugar#html-local-6 -->
+
+<!-- BLOQUE html-local-7 | Elementos: strong.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/mapa-lugar.js.
+     {{sgae_0}}: esc(rotulo(seleccionado,destino)+" · "+nombre(destino))
+-->
+<!-- SGAE:plantilla compartido/mapa-lugar#html-local-7 --><strong>Destino elegido: {{sgae_0}}</strong> · <!-- SGAE:fin compartido/mapa-lugar#html-local-7 -->

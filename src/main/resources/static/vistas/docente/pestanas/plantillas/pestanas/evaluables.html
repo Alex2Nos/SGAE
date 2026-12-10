@@ -1,28 +1,57 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Docente: evaluables. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/docente/pestanas/evaluables#fragmento-1, vistas/docente/pestanas/evaluables#renderEvaluables-1, vistas/docente/pestanas/evaluables#renderEvaluables-2, vistas/docente/pestanas/evaluables#dibujarCalificacion-1, vistas/docente/pestanas/evaluables#fragmento-2.
-  Identificadores de ejemplo: form-tarea, nombre-tarea, criterio-tarea, panel-calificar, cerrar-calificaciones.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal docente. Muestra evaluables.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L34 | Plantilla vistas/docente/pestanas/evaluables#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:70 (Usa plantilla)
+  L36 | Plantilla vistas/docente/pestanas/evaluables#renderEvaluables-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:71 (Usa plantilla)
+  L37 | Texto Evaluación continua | Elemento h1
+  L38 | Control form-tarea | Elemento form; clases: panel panel-padded | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:72 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:72 (Control)
+  L38 | Texto Nueva actividad evaluable | Elemento h3; clases: small-heading
+  L39 | Botón Registrar actividad | Elemento button; clases: btn btn-primary; tipo: submit
+  L39 | Campo criterio-tarea | Elemento select; obligatorio | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:81 (Control); src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:81 (Uso en JS)
+  L39 | Campo nombre-tarea | Elemento input; obligatorio | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:81 (Control); src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:81 (Uso en JS)
+  L39 | Texto Criterio * | Elemento label
+  L39 | Texto Nombre * | Elemento label
+  L41 | Control panel-calificar | Elemento div | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:97 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:97 (Control); src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:101 (Uso en JS)
+  L41 | Texto Actividades registradas | Elemento h2
+  L43 | Plantilla vistas/docente/pestanas/evaluables#renderEvaluables-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:71 (Usa plantilla)
+  L45 | Botón cerrar-calificaciones | Cerrar | Elemento button; clases: btn | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:101 (Control); src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:101 (Uso en JS)
+  L45 | Plantilla vistas/docente/pestanas/evaluables#dibujarCalificacion-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:97 (Usa plantilla)
+  L45 | Texto Calificar: { {sgae_0} } | Elemento h2
+  L46 | Botón guardar-notas-tarea | Guardar calificaciones | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:102 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:102 (Control)
+  L48 | Campo Pendiente | Elemento input; clases: grade-input; tipo: number | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/calificaciones.js:89 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:104 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:166 (Uso en JS)
+  L48 | Plantilla vistas/docente/pestanas/evaluables#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:99 (Usa plantilla)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/docente/pestanas/evaluables.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/docente/pestanas/evaluables.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/evaluables#fragmento-1 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td class="action-cell"><div class="icon-row">{{sgcc_3}}{{sgcc_4}}</div></td></tr><!-- SGCC:fin vistas/docente/pestanas/evaluables#fragmento-1 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/evaluables#fragmento-1 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td class="action-cell"><div class="icon-row">{{sgae_3}}{{sgae_4}}</div></td></tr><!-- SGAE:fin vistas/docente/pestanas/evaluables#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/evaluables#renderEvaluables-1 -->{{sgcc_0}}
+<!-- SGAE:plantilla vistas/docente/pestanas/evaluables#renderEvaluables-1 -->{{sgae_0}}
  <div class="teacher-banner"><h1>Evaluación continua</h1><p>Las actividades se vinculan a un criterio de tu rúbrica. Las calificaciones pendientes no se convierten automáticamente en cero.</p></div>
  <form id="form-tarea" class="panel panel-padded"><h3 class="small-heading">Nueva actividad evaluable</h3><div class="form-row">
- <div><label for="nombre-tarea">Nombre *</label><input id="nombre-tarea" maxlength="150" required></div><div><label for="criterio-tarea">Criterio *</label><select id="criterio-tarea" required>{{sgcc_1}}</select></div><div><button class="btn btn-primary" type="submit" {{sgcc_2}}>Registrar actividad</button></div>
+ <div><label for="nombre-tarea">Nombre *</label><input id="nombre-tarea" maxlength="150" required></div><div><label for="criterio-tarea">Criterio *</label><select id="criterio-tarea" required>{{sgae_1}}</select></div><div><button class="btn btn-primary" type="submit" {{sgae_2}}>Registrar actividad</button></div>
  </div></form>
- <div class="panel"><div class="panel-head"><h2>Actividades registradas</h2><span class="muted">{{sgcc_3}} actividades</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Actividad</th><th>Criterio</th><th>Fecha</th><th>Acciones</th></tr></thead><tbody>{{sgcc_4}}</tbody></table></div></div><div id="panel-calificar"></div><!-- SGCC:fin vistas/docente/pestanas/evaluables#renderEvaluables-1 -->
+ <div class="panel"><div class="panel-head"><h2>Actividades registradas</h2><span class="muted">{{sgae_3}} actividades</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Actividad</th><th>Criterio</th><th>Fecha</th><th>Acciones</th></tr></thead><tbody>{{sgae_4}}</tbody></table></div></div><div id="panel-calificar"></div><!-- SGAE:fin vistas/docente/pestanas/evaluables#renderEvaluables-1 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/evaluables#renderEvaluables-2 --><tr><td colspan="4">No hay actividades evaluables registradas.</td></tr><!-- SGCC:fin vistas/docente/pestanas/evaluables#renderEvaluables-2 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/evaluables#renderEvaluables-2 --><tr><td colspan="4">No hay actividades evaluables registradas.</td></tr><!-- SGAE:fin vistas/docente/pestanas/evaluables#renderEvaluables-2 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/evaluables#dibujarCalificacion-1 --><div class="panel"><div class="panel-head"><h2>Calificar: {{sgcc_0}}</h2><button class="btn" id="cerrar-calificaciones">Cerrar</button></div>
- <div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Nota (0–100)</th></tr></thead><tbody>{{sgcc_1}}</tbody></table></div><div class="flow-end"><button class="btn btn-primary" id="guardar-notas-tarea">Guardar calificaciones</button></div></div><!-- SGCC:fin vistas/docente/pestanas/evaluables#dibujarCalificacion-1 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/evaluables#dibujarCalificacion-1 --><div class="panel"><div class="panel-head"><h2>Calificar: {{sgae_0}}</h2><button class="btn" id="cerrar-calificaciones">Cerrar</button></div>
+ <div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Nota (0–100)</th></tr></thead><tbody>{{sgae_1}}</tbody></table></div><div class="flow-end"><button class="btn btn-primary" id="guardar-notas-tarea">Guardar calificaciones</button></div></div><!-- SGAE:fin vistas/docente/pestanas/evaluables#dibujarCalificacion-1 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/evaluables#fragmento-2 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td><input class="grade-input" type="number" min="0" max="100" step="1" value="{{sgcc_2}}" {{sgcc_3}} data-nota-original="{{sgcc_4}}" data-tarea-alumno="{{sgcc_5}}" placeholder="Pendiente"></td></tr><!-- SGCC:fin vistas/docente/pestanas/evaluables#fragmento-2 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/evaluables#fragmento-2 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td><input class="grade-input" type="number" min="0" max="100" step="1" value="{{sgae_2}}" {{sgae_3}} data-nota-original="{{sgae_4}}" data-tarea-alumno="{{sgae_5}}" placeholder="Pendiente"></td></tr><!-- SGAE:fin vistas/docente/pestanas/evaluables#fragmento-2 -->
+
+<!-- BLOQUE html-local-1 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/docente/js/pestanas/evaluables.js.
+     {{sgae_0}}: Number(r.id_rubrica)
+     {{sgae_1}}: esc(r.nombre_criterio)
+-->
+<!-- SGAE:plantilla vistas/docente/pestanas/evaluables#html-local-1 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/docente/pestanas/evaluables#html-local-1 -->

@@ -1,118 +1,203 @@
 /*
- * GUÍA SGCC UI13.39 | Hoja de estilos de Componentes compartidos: responsivo. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
- * Ubicación: src/main/resources/static/compartido/css/responsivo.css
- * Ejemplos de selectores reales: body.sgcc-portal, .sgcc-portal #app:not(.sidebar-hidden), .sgcc-portal #app > .main > .page-content, .sgcc-portal .topbar, .sgcc-portal .topbar > div.
- * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
- * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/compartido/css/responsivo.css
+ * PARA QUÉ SIRVE: Apariencia de recursos compartidos: responsivo. Los selectores de abajo indican qué elementos se modifican.
+ * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L98 | Selector body.sgae-portal | Dentro de @media screen | overflow-wrap = anywhere | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L99 | Selector .sgae-portal #app:not(.sidebar-hidden) | Dentro de @media screen | grid-template-columns = clamp(220px,18vw,260px) minmax(0,1fr) | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js:76 (Uso en JS)
+ * L100 | Selector .sgae-portal #app > .main > .page-content | Dentro de @media screen | max-width = none; padding-inline = clamp(12px,2.1vw,32px); padding-top = clamp(16px,2vw,30px) | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/compartido/js/trazabilidad-codigo.js:147 (Control); src/main/resources/static/compartido/js/trazabilidad-codigo.js:147 (Uso en JS)
+ * L101 | Selector .sgae-portal :is(.topbar,.page-head,.panel-head,.editor-head,.form-actions,.head-actions,.filters,.student-filterbar,.teacher-selector,.sec-toolbar,.sec-tools,.programa-grupo,.programa-categorias,.context-bar) | Dentro de @media screen | min-width = 0; max-width = 100%; gap = clamp(8px,1vw,14px); flex-wrap = wrap | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:72 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:83 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:105 (HTML)
+ * L102 | Selector .sgae-portal .topbar | Dentro de @media screen | height = auto; min-height = 66px; padding = 12px clamp(12px,2.1vw,32px); flex-wrap = nowrap | Buscar también: src/main/resources/static/vistas/acceso/index.html:858 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:608 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:608 (HTML)
+ * L103 | Selector .sgae-portal .topbar > div | Dentro de @media screen | flex = 1 | Buscar también: src/main/resources/static/vistas/acceso/index.html:858 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:608 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:608 (HTML)
+ * L104 | Selector .sgae-portal #toggle-menu | Dentro de @media screen | flex = 0 0 auto; white-space = nowrap | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion.html:126 (Botón)
+ * L105 | Selector .sgae-portal :is(.panel,.field,.metric,.gcard,.activity-card,.sec-panel,.editor,.sgae-tabla-host,.programa-actividad,.programa-grupos) | Dentro de @media screen | min-width = 0; max-width = 100% | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:70 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:72 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:83 (HTML)
+ * L106 | Selector .sgae-portal :is(.form-grid,.cards,.gcard-grid,.activity-grid,.sgae-altas-grid,.sgae-datos-grid,.sgae-externos-filtros,.programa-controles,.sec-grid,.sec-kpis,.reporte-filtros,.form-row) > * | Dentro de @media screen | min-width = 0 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:44 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:51 (HTML); src/main/resources/static/vistas/acceso/index.html:785 (HTML)
+ * L107 | Selector .sgae-portal .cards | Dentro de @media screen | grid-template-columns = repeat(auto-fit,minmax(min(100%,170px),1fr)) | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L108 | Selector .sgae-portal :is(.gcard-grid,.activity-grid) | Dentro de @media screen | grid-template-columns = repeat(auto-fill,minmax(min(100%,300px),1fr)) | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L109 | Selector .sgae-portal :is(.sgae-altas-grid,.sgae-datos-grid,.sgae-externos-filtros,.programa-controles) | Dentro de @media screen | grid-template-columns = repeat(auto-fit,minmax(min(100%,220px),1fr)) | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:74 (HTML); src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML)
+ * L110 | Selector .sgae-portal :is(.form-row) | Dentro de @media screen | grid-template-columns = repeat(auto-fit,minmax(min(100%,140px),1fr)) | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L111 | Selector .sgae-portal :is(input:not([type=checkbox]):not([type=radio]),select,textarea) | Dentro de @media screen | min-width = 0; max-width = 100% | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L112 | Selector .sgae-portal :is(.table-scroll,.sgae-tabla-host,.sec-table-wrap,.table-wrapper,.ui6-tabla-host) | Dentro de @media screen | max-width = 100%; overflow-x = auto | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
+ * L117 | Selector .sgae-portal #page-body :is(.table-scroll,.sgae-tabla-host,.sec-table-wrap,.table-wrapper,.ui6-tabla-host,.ui6-tabla-contenedor) | Dentro de @media screen | position = relative; height = auto; max-height = none; overflow-x = auto; overflow-y = hidden | Buscar también: src/main/resources/static/compartido/js/anexos.js:52 (Control); src/main/resources/static/compartido/js/anexos.js:52 (Uso en JS); src/main/resources/static/compartido/js/correo-seguridad.js:142 (Uso en JS)
+ * L120 | Selector .sgae-portal :is(.table-scroll,.sgae-tabla-host,.sec-table-wrap,.table-wrapper,.icon-btn) | Dentro de @media screen | position = relative | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
+ * L121 | Selector .sgae-portal .data-table .icon-btn | Dentro de @media screen | flex = 0 0 auto | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
+ * L122 | Selector .sgae-portal .data-table:not(.sgae-tabla-apilada) > tbody > tr > :is(td,th) | Dentro de @media screen | padding-block = 9px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
+ * L125 | Selector .sgae-portal .tabla-cuentas:not(.sgae-tabla-apilada) :is(th,td):last-child | Dentro de @media screen | width = 132px; min-width = 132px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L126 | Selector .sgae-portal .tabla-cuentas:not(.sgae-tabla-apilada) .icon-row | Dentro de @media screen | flex-wrap = nowrap | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L127 | Selector .sgae-portal .data-table:not(.sgae-tabla-apilada) .icon-row | Dentro de @media screen | width = max-content; max-width = 100% | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
+ * L128 | Selector .sgae-portal .sgae-tabla-apilada .icon-row | Dentro de @media screen | width = 100%; flex-wrap = wrap | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L129 | Selector .sgae-portal .data-table .icon-btn .sr-only | Dentro de @media screen | inset = 0 auto auto 0 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
+ * L131 | Selector .sgae-portal #page-body .data-table > thead > tr > th | Dentro de @media screen | position = static | Buscar también: src/main/resources/static/compartido/js/anexos.js:52 (Control); src/main/resources/static/compartido/js/anexos.js:52 (Uso en JS); src/main/resources/static/compartido/js/correo-seguridad.js:142 (Uso en JS)
+ * L133 | Selector .sgae-portal .data-table .icon-btn | Dentro de @media (pointer:coarse) | min-width = 40px; min-height = 40px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
+ * L134 | Selector .sgae-portal .tabla-cuentas:not(.sgae-tabla-apilada) :is(th,td):last-child | Dentro de @media (pointer:coarse) | width = 160px; min-width = 160px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L136 | Selector .sgae-portal .sec-panel table.sgae-tabla-apilada | Dentro de @media screen | min-width = 0 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L137 | Selector .sgae-portal :is(.icon-row,.actividad-acciones,.grupos-acciones,.ui6-acciones) | Dentro de @media screen | min-width = 0; flex-wrap = wrap | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L138 | Selector .sgae-portal :is(.btn,button:not(.ud-selector-pin)) | Dentro de @media screen | overflow-wrap = anywhere | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:78 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:80 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML)
+ * L139 | Selector .sgae-portal :is(.editor,.modal-mask) | Dentro de @media screen | min-width = 0 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion.html:142 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML)
+ * L140 | Selector .sgae-portal .modal-mask | Dentro de @media screen | padding = clamp(8px,2vw,20px) | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion.html:142 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML)
+ * L141 | Selector .sgae-portal .modal-mask .editor | Dentro de @media screen | max-width = 100%; max-height = calc(100vh - 2 * clamp(8px,2vw,20px)); max-height = calc(100dvh - 2 * clamp(8px,2vw,20px)) | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion.html:142 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML)
+ * L142 | Selector .sgae-portal :is(.editor-head,.form-grid,.form-actions) | Dentro de @media screen | padding-inline = clamp(12px,2vw,24px) | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:44 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:51 (HTML); src/main/resources/static/vistas/acceso/index.html:785 (HTML)
+ * L143 | Selector .sgae-portal :is(.editor-head,.form-actions) | Dentro de @media screen | background = #fff | Buscar también: src/main/resources/static/vistas/acceso/index.html:812 (HTML); src/main/resources/static/vistas/acceso/index.html:836 (HTML); src/main/resources/static/vistas/acceso/index.html:846 (HTML)
+ * L144 | Selector .sgae-portal .editor-head | Dentro de @media screen | position = sticky; top = 0; z-index = 4 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion.html:143 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML)
+ * L145 | Selector .sgae-portal img | Dentro de @media screen | max-width = 100%; height = auto | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L147 | Selector .sgae-portal :is(.certificate-sheet,.sec-certificate) | Dentro de @media screen | max-width = 100%; padding-inline = clamp(12px,4vw,48px); overflow-wrap = anywhere | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html:103 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/20-view-certificate.html:19 (HTML); src/main/resources/static/vistas/administracion/activacion.html:112 (HTML)
+ * L149 | Selector .sgae-portal #app:not(.sidebar-hidden) | Dentro de @media (max-width:900px) | grid-template-columns = minmax(0,1fr) | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js:76 (Uso en JS)
+ * L150 | Selector .sgae-portal #app > .sidebar | Dentro de @media (max-width:900px) | width = min(280px,85vw) | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS)
+ * L151 | Selector .sgae-portal #app.sidebar-hidden > .sidebar | Dentro de @media (max-width:900px) | display = flex | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS)
+ * L152 | Selector .sgae-portal #app > .sidebar:not(.show) | Dentro de @media (max-width:900px) | visibility = hidden | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS)
+ * L153 | Selector .sgae-portal #app > .sidebar.show | Dentro de @media (max-width:900px) | visibility = visible | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS)
+ * L154 | Selector .sgae-portal .nav-link | Dentro de @media (max-width:900px) | min-height = 44px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L155 | Selector .sgae-portal :is(.btn,.menu-btn) | Dentro de @media (max-width:900px) | min-height = 40px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:78 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:80 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML)
+ * L156 | Selector .sgae-portal :is(.form-grid,.form-row,.sec-grid,.reporte-filtros) | Dentro de @media (max-width:900px) | grid-template-columns = minmax(0,1fr) | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:44 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:51 (HTML); src/main/resources/static/vistas/acceso/index.html:785 (HTML)
+ * L159 | Selector .sgae-portal .page-head h1 | Dentro de @media (max-width:600px) | font-size = clamp(20px,5vw,26px) | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:33 (HTML); src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML)
+ * L160 | Selector .sgae-portal :is(.panel-head,.panel-desc,.programa-ui5,.detail) | Dentro de @media (max-width:600px) | padding-inline = 12px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:72 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:83 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:105 (HTML)
+ * L161 | Selector .sgae-portal :is(.filters,.student-filterbar,.sec-tools,.grupos-lista-filtros,.actividades-filtros,.tool-row) | Dentro de @media (max-width:600px) | width = 100% | Buscar también: src/main/resources/static/vistas/acceso/index.html:918 (HTML); src/main/resources/static/vistas/acceso/index.html:1272 (HTML); src/main/resources/static/vistas/acceso/index.html:1447 (HTML)
+ * L162 | Selector .sgae-portal :is(.filters,.student-filterbar,.sec-tools,.grupos-lista-filtros,.actividades-filtros,.tool-row) :is(input:not([type=checkbox]):not([type=radio]),select) | Dentro de @media (max-width:600px) | flex = 1 1 100%; width = 100%; max-width = none | Buscar también: src/main/resources/static/vistas/acceso/index.html:918 (HTML); src/main/resources/static/vistas/acceso/index.html:1272 (HTML); src/main/resources/static/vistas/acceso/index.html:1447 (HTML)
+ * L163 | Selector .sgae-portal :is(.kv,.programa-tipos,.ud-selector-grid) | Dentro de @media (max-width:600px) | grid-template-columns = minmax(0,1fr) | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML); src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML)
+ * L164 | Selector .sgae-portal .kv | Dentro de @media (max-width:600px) | padding = 12px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L165 | Selector .sgae-portal .programa-grupo | Dentro de @media (max-width:600px) | align-items = flex-start | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L166 | Selector .sgae-portal .form-actions > .btn | Dentro de @media (max-width:600px) | flex = 1 1 120px; min-height = 44px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:78 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:80 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML)
+ * L167 | Selector .sgae-portal :is(.field,.form-grid,.teacher-selector) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) | Dentro de @media (max-width:600px) | font-size = 16px; min-height = 40px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:44 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:45 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:47 (HTML)
+ * L168 | Selector .sgae-portal .editor-head h2 | Dentro de @media (max-width:600px) | font-size = 16px; flex = 1 1 120px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion.html:143 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML)
+ * L169 | Selector .sgae-portal .sgae-datos-form label | Dentro de @media (max-width:600px) | min-width = 0 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L172 | Selector .sgae-portal :is(.cards,.sec-kpis,.sgae-map-type-buttons,.ud-selector-list) | Dentro de @media (max-width:380px) | grid-template-columns = minmax(0,1fr) | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
+ * L173 | Selector .sgae-portal .topbar span | Dentro de @media (max-width:380px) | font-size = 10px | Buscar también: src/main/resources/static/vistas/acceso/index.html:858 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:608 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:608 (HTML)
+ * L176 | Selector .sgae-portal #app > .sidebar | Dentro de @media (max-height:500px) | overflow-y = auto | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS)
+ * L177 | Selector .sgae-portal #app > .sidebar > .navigation | Dentro de @media (max-height:500px) | flex = 1 0 100px | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS)
+ * L178 | Selector .sgae-portal .brand | Dentro de @media (max-height:500px) | padding-block = 10px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion.html:116 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML)
+ * L181 | Selector body.sgae-acceso :is(.auth-screen,.auth-card,.auth-brand,.auth-brand > div,.content,.app-layout,.card,.field,.form-grid > *,.modal-body) | Dentro de @media screen | min-width = 0 | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:681 (HTML); src/main/resources/static/vistas/acceso/index.html:687 (HTML)
+ * L182 | Selector body.sgae-acceso .auth-screen | Dentro de @media screen | min-height = 100vh; min-height = 100dvh; padding = clamp(12px,3vw,32px) clamp(10px,3vw,16px) | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:681 (HTML); src/main/resources/static/vistas/acceso/index.html:767 (HTML)
+ * L183 | Selector body.sgae-acceso :is(.auth-card,.modal-body,.content) | Dentro de @media screen | max-inline-size = 100%; overflow-wrap = anywhere | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:687 (HTML); src/main/resources/static/vistas/acceso/index.html:768 (HTML)
+ * L184 | Selector body.sgae-acceso .auth-card | Dentro de @media screen | max-width = 420px | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:687 (HTML); src/main/resources/static/vistas/acceso/index.html:768 (HTML)
+ * L185 | Selector body.sgae-acceso .auth-card-wide | Dentro de @media screen | max-width = 720px | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:768 (HTML); src/main/resources/static/vistas/acceso/index.html:824 (HTML)
+ * L186 | Selector body.sgae-acceso .modal-body | Dentro de @media screen | max-width = 560px; max-height = calc(100dvh - 32px) | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:2021 (HTML); src/main/resources/static/vistas/acceso/index.html:2057 (HTML)
+ * L187 | Selector body.sgae-acceso .modal-body.modal-lg | Dentro de @media screen | max-width = 900px | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:2021 (HTML); src/main/resources/static/vistas/acceso/index.html:2057 (HTML)
+ * L188 | Selector body.sgae-acceso :is(input:not([type=checkbox]):not([type=radio]),select,textarea) | Dentro de @media screen | min-width = 0; max-width = 100% | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:425 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:425 (HTML)
+ * L189 | Selector body.sgae-acceso :is(.cards-grid,.kpi-grid) > * | Dentro de @media screen | min-width = 0 | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:915 (HTML); src/main/resources/static/vistas/acceso/index.html:958 (HTML)
+ * L190 | Selector body.sgae-acceso .table-wrapper | Dentro de @media screen | max-width = 100% | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:930 (HTML); src/main/resources/static/vistas/acceso/index.html:982 (HTML)
+ * L191 | Selector body.sgae-acceso img | Dentro de @media screen | max-width = 100%; height = auto | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:425 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:425 (HTML)
+ * L193 | Selector body.sgae-acceso .auth-card | Dentro de @media (max-width:640px) | padding = clamp(12px,4vw,20px) | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:687 (HTML); src/main/resources/static/vistas/acceso/index.html:768 (HTML)
+ * L194 | Selector body.sgae-acceso .auth-brand | Dentro de @media (max-width:640px) | margin-bottom = 16px | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:688 (HTML); src/main/resources/static/vistas/acceso/index.html:769 (HTML)
+ * L195 | Selector body.sgae-acceso .modal-body | Dentro de @media (max-width:640px) | max-height = 92vh; max-height = 92dvh | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:2021 (HTML); src/main/resources/static/vistas/acceso/index.html:2057 (HTML)
+ * L196 | Selector body.sgae-acceso :is(.form-grid,.inline-form,.info-list.compact) | Dentro de @media (max-width:640px) | grid-template-columns = minmax(0,1fr) | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:44 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:51 (HTML); src/main/resources/static/vistas/acceso/index.html:675 (HTML)
+ * L197 | Selector body.sgae-acceso .input-with-action > input | Dentro de @media (max-width:640px) | min-width = 0 | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:726 (HTML); src/main/resources/static/vistas/acceso/index.html:799 (HTML)
+ * L198 | Selector body.sgae-acceso :is(.auth-card,.modal-body) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) | Dentro de @media (max-width:640px) | font-size = 16px | Buscar también: src/main/resources/static/vistas/acceso/index.html:675 (HTML); src/main/resources/static/vistas/acceso/index.html:687 (HTML); src/main/resources/static/vistas/acceso/index.html:768 (HTML)
+ * L200 | Selector body.sgae-cuenta-simple | Dentro de @media screen | box-sizing = border-box; width = 100%; max-width = 650px; margin = clamp(12px,5vh,48px) auto; padding = clamp(10px,3vw,25px); overflow-wrap = anywhere | Buscar también: src/main/resources/static/vistas/activacion-excepcional/index.html:39 (HTML); src/main/resources/static/vistas/recuperacion/index.html:51 (HTML); src/main/resources/static/vistas/verificacion-correo/index.html:44 (HTML)
+ * L201 | Selector body.sgae-cuenta-simple main | Dentro de @media screen | box-sizing = border-box; width = 100%; margin = 0 auto; padding = clamp(16px,4vw,30px) | Buscar también: src/main/resources/static/vistas/activacion-excepcional/index.html:39 (HTML); src/main/resources/static/vistas/recuperacion/index.html:51 (HTML); src/main/resources/static/vistas/verificacion-correo/index.html:44 (HTML)
+ * L202 | Selector body.sgae-cuenta-simple :is(input,button) | Dentro de @media screen | box-sizing = border-box; max-width = 100%; min-height = 44px | Buscar también: src/main/resources/static/vistas/activacion-excepcional/index.html:39 (HTML); src/main/resources/static/vistas/recuperacion/index.html:51 (HTML); src/main/resources/static/vistas/verificacion-correo/index.html:44 (HTML)
  */
-/* SGCC UI13.27 — reglas fluidas de pantalla, cargadas después de estilos locales.
+/* SGAE UI13.27 — reglas fluidas de pantalla, cargadas después de estilos locales.
  * No alterar reglas de impresión ni ocultar datos/acciones de tablas.
  * El scroll vertical del portal pertenece a .main (UI13.26).
  */
 @media screen {
-  body.sgcc-portal { overflow-wrap:anywhere; }
-  .sgcc-portal #app:not(.sidebar-hidden) { grid-template-columns:clamp(220px,18vw,260px) minmax(0,1fr); }
-  .sgcc-portal #app > .main > .page-content { max-width:none; padding-inline:clamp(12px,2.1vw,32px); padding-top:clamp(16px,2vw,30px); }
-  .sgcc-portal :is(.topbar,.page-head,.panel-head,.editor-head,.form-actions,.head-actions,.filters,.student-filterbar,.teacher-selector,.sec-toolbar,.sec-tools,.programa-grupo,.programa-categorias,.context-bar) { min-width:0; max-width:100%; gap:clamp(8px,1vw,14px); flex-wrap:wrap; }
-  .sgcc-portal .topbar { height:auto; min-height:66px; padding:12px clamp(12px,2.1vw,32px); flex-wrap:nowrap; }
-  .sgcc-portal .topbar > div { flex:1; }
-  .sgcc-portal #toggle-menu { flex:0 0 auto; white-space:nowrap; }
-  .sgcc-portal :is(.panel,.field,.metric,.gcard,.activity-card,.sec-panel,.editor,.sgcc-tabla-host,.programa-actividad,.programa-grupos) { min-width:0; max-width:100%; }
-  .sgcc-portal :is(.form-grid,.cards,.gcard-grid,.activity-grid,.sgcc-altas-grid,.sgcc-datos-grid,.sgcc-externos-filtros,.programa-controles,.sec-grid,.sec-kpis,.reporte-filtros,.form-row) > * { min-width:0; }
-  .sgcc-portal .cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); }
-  .sgcc-portal :is(.gcard-grid,.activity-grid) { grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); }
-  .sgcc-portal :is(.sgcc-altas-grid,.sgcc-datos-grid,.sgcc-externos-filtros,.programa-controles) { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
-  .sgcc-portal :is(.form-row) { grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); }
-  .sgcc-portal :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { min-width:0; max-width:100%; }
-  .sgcc-portal :is(.table-scroll,.sgcc-tabla-host,.sec-table-wrap,.table-wrapper,.ui6-tabla-host) { max-width:100%; overflow-x:auto; }
+  body.sgae-portal { overflow-wrap:anywhere; }
+  .sgae-portal #app:not(.sidebar-hidden) { grid-template-columns:clamp(220px,18vw,260px) minmax(0,1fr); }
+  .sgae-portal #app > .main > .page-content { max-width:none; padding-inline:clamp(12px,2.1vw,32px); padding-top:clamp(16px,2vw,30px); }
+  .sgae-portal :is(.topbar,.page-head,.panel-head,.editor-head,.form-actions,.head-actions,.filters,.student-filterbar,.teacher-selector,.sec-toolbar,.sec-tools,.programa-grupo,.programa-categorias,.context-bar) { min-width:0; max-width:100%; gap:clamp(8px,1vw,14px); flex-wrap:wrap; }
+  .sgae-portal .topbar { height:auto; min-height:66px; padding:12px clamp(12px,2.1vw,32px); flex-wrap:nowrap; }
+  .sgae-portal .topbar > div { flex:1; }
+  .sgae-portal #toggle-menu { flex:0 0 auto; white-space:nowrap; }
+  .sgae-portal :is(.panel,.field,.metric,.gcard,.activity-card,.sec-panel,.editor,.sgae-tabla-host,.programa-actividad,.programa-grupos) { min-width:0; max-width:100%; }
+  .sgae-portal :is(.form-grid,.cards,.gcard-grid,.activity-grid,.sgae-altas-grid,.sgae-datos-grid,.sgae-externos-filtros,.programa-controles,.sec-grid,.sec-kpis,.reporte-filtros,.form-row) > * { min-width:0; }
+  .sgae-portal .cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); }
+  .sgae-portal :is(.gcard-grid,.activity-grid) { grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); }
+  .sgae-portal :is(.sgae-altas-grid,.sgae-datos-grid,.sgae-externos-filtros,.programa-controles) { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+  .sgae-portal :is(.form-row) { grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); }
+  .sgae-portal :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { min-width:0; max-width:100%; }
+  .sgae-portal :is(.table-scroll,.sgae-tabla-host,.sec-table-wrap,.table-wrapper,.ui6-tabla-host) { max-width:100%; overflow-x:auto; }
   /* UI13.28: los listados del cuerpo crecen con sus filas. El único scroll
      vertical de la página es .main. Los diálogos y selectores mantienen sus límites.
      position:relative impide que elementos sr-only de filas ocultas por el scroll
      local generen overflow en .main (reproducido con drawUsers). */
-  .sgcc-portal #page-body :is(.table-scroll,.sgcc-tabla-host,.sec-table-wrap,.table-wrapper,.ui6-tabla-host,.ui6-tabla-contenedor) {
+  .sgae-portal #page-body :is(.table-scroll,.sgae-tabla-host,.sec-table-wrap,.table-wrapper,.ui6-tabla-host,.ui6-tabla-contenedor) {
     position:relative; height:auto; max-height:none; overflow-x:auto; overflow-y:hidden;
   }
-  .sgcc-portal :is(.table-scroll,.sgcc-tabla-host,.sec-table-wrap,.table-wrapper,.icon-btn) { position:relative; }
-  .sgcc-portal .data-table .icon-btn { flex:0 0 auto; }
-  .sgcc-portal .data-table:not(.sgcc-tabla-apilada) > tbody > tr > :is(td,th) { padding-block:9px; }
+  .sgae-portal :is(.table-scroll,.sgae-tabla-host,.sec-table-wrap,.table-wrapper,.icon-btn) { position:relative; }
+  .sgae-portal .data-table .icon-btn { flex:0 0 auto; }
+  .sgae-portal .data-table:not(.sgae-tabla-apilada) > tbody > tr > :is(td,th) { padding-block:9px; }
   /* Tres acciones de cuenta en una fila; no dejar que width:1% comprima
      la columna. En tarjetas, el mismo grupo de botones puede saltar de línea. */
-  .sgcc-portal .tabla-cuentas:not(.sgcc-tabla-apilada) :is(th,td):last-child { width:132px; min-width:132px; }
-  .sgcc-portal .tabla-cuentas:not(.sgcc-tabla-apilada) .icon-row { flex-wrap:nowrap; }
-  .sgcc-portal .data-table:not(.sgcc-tabla-apilada) .icon-row { width:max-content; max-width:100%; }
-  .sgcc-portal .sgcc-tabla-apilada .icon-row { width:100%; flex-wrap:wrap; }
-  .sgcc-portal .data-table .icon-btn .sr-only { inset:0 auto auto 0; }
+  .sgae-portal .tabla-cuentas:not(.sgae-tabla-apilada) :is(th,td):last-child { width:132px; min-width:132px; }
+  .sgae-portal .tabla-cuentas:not(.sgae-tabla-apilada) .icon-row { flex-wrap:nowrap; }
+  .sgae-portal .data-table:not(.sgae-tabla-apilada) .icon-row { width:max-content; max-width:100%; }
+  .sgae-portal .sgae-tabla-apilada .icon-row { width:100%; flex-wrap:wrap; }
+  .sgae-portal .data-table .icon-btn .sr-only { inset:0 auto auto 0; }
   /* Encabezados no pegados a una caja de scroll que ya no tiene scroll vertical. */
-  .sgcc-portal #page-body .data-table > thead > tr > th { position:static; }
+  .sgae-portal #page-body .data-table > thead > tr > th { position:static; }
   @media (pointer:coarse) {
-    .sgcc-portal .data-table .icon-btn { min-width:40px; min-height:40px; }
-    .sgcc-portal .tabla-cuentas:not(.sgcc-tabla-apilada) :is(th,td):last-child { width:160px; min-width:160px; }
+    .sgae-portal .data-table .icon-btn { min-width:40px; min-height:40px; }
+    .sgae-portal .tabla-cuentas:not(.sgae-tabla-apilada) :is(th,td):last-child { width:160px; min-width:160px; }
   }
-  .sgcc-portal .sec-panel table.sgcc-tabla-apilada { min-width:0; }
-  .sgcc-portal :is(.icon-row,.actividad-acciones,.grupos-acciones,.ui6-acciones) { min-width:0; flex-wrap:wrap; }
-  .sgcc-portal :is(.btn,button:not(.ud-selector-pin)) { overflow-wrap:anywhere; }
-  .sgcc-portal :is(.editor,.modal-mask) { min-width:0; }
-  .sgcc-portal .modal-mask { padding:clamp(8px,2vw,20px); }
-  .sgcc-portal .modal-mask .editor { max-width:100%; max-height:calc(100vh - 2 * clamp(8px,2vw,20px)); max-height:calc(100dvh - 2 * clamp(8px,2vw,20px)); }
-  .sgcc-portal :is(.editor-head,.form-grid,.form-actions) { padding-inline:clamp(12px,2vw,24px); }
-  .sgcc-portal :is(.editor-head,.form-actions) { background:#fff; }
-  .sgcc-portal .editor-head { position:sticky; top:0; z-index:4; }
-  .sgcc-portal img { max-width:100%; height:auto; }
+  .sgae-portal .sec-panel table.sgae-tabla-apilada { min-width:0; }
+  .sgae-portal :is(.icon-row,.actividad-acciones,.grupos-acciones,.ui6-acciones) { min-width:0; flex-wrap:wrap; }
+  .sgae-portal :is(.btn,button:not(.ud-selector-pin)) { overflow-wrap:anywhere; }
+  .sgae-portal :is(.editor,.modal-mask) { min-width:0; }
+  .sgae-portal .modal-mask { padding:clamp(8px,2vw,20px); }
+  .sgae-portal .modal-mask .editor { max-width:100%; max-height:calc(100vh - 2 * clamp(8px,2vw,20px)); max-height:calc(100dvh - 2 * clamp(8px,2vw,20px)); }
+  .sgae-portal :is(.editor-head,.form-grid,.form-actions) { padding-inline:clamp(12px,2vw,24px); }
+  .sgae-portal :is(.editor-head,.form-actions) { background:#fff; }
+  .sgae-portal .editor-head { position:sticky; top:0; z-index:4; }
+  .sgae-portal img { max-width:100%; height:auto; }
   /* Las hojas tienen su tamaño original al imprimir. En pantalla no se salen del contenedor. */
-  .sgcc-portal :is(.certificate-sheet,.sec-certificate) { max-width:100%; padding-inline:clamp(12px,4vw,48px); overflow-wrap:anywhere; }
+  .sgae-portal :is(.certificate-sheet,.sec-certificate) { max-width:100%; padding-inline:clamp(12px,4vw,48px); overflow-wrap:anywhere; }
   @media (max-width:900px) {
-    .sgcc-portal #app:not(.sidebar-hidden) { grid-template-columns:minmax(0,1fr); }
-    .sgcc-portal #app > .sidebar { width:min(280px,85vw); }
-    .sgcc-portal #app.sidebar-hidden > .sidebar { display:flex; }
-    .sgcc-portal #app > .sidebar:not(.show) { visibility:hidden; }
-    .sgcc-portal #app > .sidebar.show { visibility:visible; }
-    .sgcc-portal .nav-link { min-height:44px; }
-    .sgcc-portal :is(.btn,.menu-btn) { min-height:40px; }
-    .sgcc-portal :is(.form-grid,.form-row,.sec-grid,.reporte-filtros) { grid-template-columns:minmax(0,1fr); }
+    .sgae-portal #app:not(.sidebar-hidden) { grid-template-columns:minmax(0,1fr); }
+    .sgae-portal #app > .sidebar { width:min(280px,85vw); }
+    .sgae-portal #app.sidebar-hidden > .sidebar { display:flex; }
+    .sgae-portal #app > .sidebar:not(.show) { visibility:hidden; }
+    .sgae-portal #app > .sidebar.show { visibility:visible; }
+    .sgae-portal .nav-link { min-height:44px; }
+    .sgae-portal :is(.btn,.menu-btn) { min-height:40px; }
+    .sgae-portal :is(.form-grid,.form-row,.sec-grid,.reporte-filtros) { grid-template-columns:minmax(0,1fr); }
   }
   @media (max-width:600px) {
-    .sgcc-portal .page-head h1 { font-size:clamp(20px,5vw,26px); }
-    .sgcc-portal :is(.panel-head,.panel-desc,.programa-ui5,.detail) { padding-inline:12px; }
-    .sgcc-portal :is(.filters,.student-filterbar,.sec-tools,.grupos-lista-filtros,.actividades-filtros,.tool-row) { width:100%; }
-    .sgcc-portal :is(.filters,.student-filterbar,.sec-tools,.grupos-lista-filtros,.actividades-filtros,.tool-row) :is(input:not([type=checkbox]):not([type=radio]),select) { flex:1 1 100%; width:100%; max-width:none; }
-    .sgcc-portal :is(.kv,.programa-tipos,.ud-selector-grid) { grid-template-columns:minmax(0,1fr); }
-    .sgcc-portal .kv { padding:12px; }
-    .sgcc-portal .programa-grupo { align-items:flex-start; }
-    .sgcc-portal .form-actions > .btn { flex:1 1 120px; min-height:44px; }
-    .sgcc-portal :is(.field,.form-grid,.teacher-selector) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; min-height:40px; }
-    .sgcc-portal .editor-head h2 { font-size:16px; flex:1 1 120px; }
-    .sgcc-portal .sgcc-datos-form label { min-width:0; }
+    .sgae-portal .page-head h1 { font-size:clamp(20px,5vw,26px); }
+    .sgae-portal :is(.panel-head,.panel-desc,.programa-ui5,.detail) { padding-inline:12px; }
+    .sgae-portal :is(.filters,.student-filterbar,.sec-tools,.grupos-lista-filtros,.actividades-filtros,.tool-row) { width:100%; }
+    .sgae-portal :is(.filters,.student-filterbar,.sec-tools,.grupos-lista-filtros,.actividades-filtros,.tool-row) :is(input:not([type=checkbox]):not([type=radio]),select) { flex:1 1 100%; width:100%; max-width:none; }
+    .sgae-portal :is(.kv,.programa-tipos,.ud-selector-grid) { grid-template-columns:minmax(0,1fr); }
+    .sgae-portal .kv { padding:12px; }
+    .sgae-portal .programa-grupo { align-items:flex-start; }
+    .sgae-portal .form-actions > .btn { flex:1 1 120px; min-height:44px; }
+    .sgae-portal :is(.field,.form-grid,.teacher-selector) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; min-height:40px; }
+    .sgae-portal .editor-head h2 { font-size:16px; flex:1 1 120px; }
+    .sgae-portal .sgae-datos-form label { min-width:0; }
   }
   @media (max-width:380px) {
-    .sgcc-portal :is(.cards,.sec-kpis,.sgcc-map-type-buttons,.ud-selector-list) { grid-template-columns:minmax(0,1fr); }
-    .sgcc-portal .topbar span { font-size:10px; }
+    .sgae-portal :is(.cards,.sec-kpis,.sgae-map-type-buttons,.ud-selector-list) { grid-template-columns:minmax(0,1fr); }
+    .sgae-portal .topbar span { font-size:10px; }
   }
   @media (max-height:500px) {
-    .sgcc-portal #app > .sidebar { overflow-y:auto; }
-    .sgcc-portal #app > .sidebar > .navigation { flex:1 0 100px; }
-    .sgcc-portal .brand { padding-block:10px; }
+    .sgae-portal #app > .sidebar { overflow-y:auto; }
+    .sgae-portal #app > .sidebar > .navigation { flex:1 0 100px; }
+    .sgae-portal .brand { padding-block:10px; }
   }
   /* Acceso público, matrícula, registro y recuperación. Scroll natural del documento. */
-  body.sgcc-acceso :is(.auth-screen,.auth-card,.auth-brand,.auth-brand > div,.content,.app-layout,.card,.field,.form-grid > *,.modal-body) { min-width:0; }
-  body.sgcc-acceso .auth-screen { min-height:100vh; min-height:100dvh; padding:clamp(12px,3vw,32px) clamp(10px,3vw,16px); }
-  body.sgcc-acceso :is(.auth-card,.modal-body,.content) { max-inline-size:100%; overflow-wrap:anywhere; }
-  body.sgcc-acceso .auth-card { max-width:420px; }
-  body.sgcc-acceso .auth-card-wide { max-width:720px; }
-  body.sgcc-acceso .modal-body { max-width:560px; max-height:calc(100dvh - 32px); }
-  body.sgcc-acceso .modal-body.modal-lg { max-width:900px; }
-  body.sgcc-acceso :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { min-width:0; max-width:100%; }
-  body.sgcc-acceso :is(.cards-grid,.kpi-grid) > * { min-width:0; }
-  body.sgcc-acceso .table-wrapper { max-width:100%; }
-  body.sgcc-acceso img { max-width:100%; height:auto; }
+  body.sgae-acceso :is(.auth-screen,.auth-card,.auth-brand,.auth-brand > div,.content,.app-layout,.card,.field,.form-grid > *,.modal-body) { min-width:0; }
+  body.sgae-acceso .auth-screen { min-height:100vh; min-height:100dvh; padding:clamp(12px,3vw,32px) clamp(10px,3vw,16px); }
+  body.sgae-acceso :is(.auth-card,.modal-body,.content) { max-inline-size:100%; overflow-wrap:anywhere; }
+  body.sgae-acceso .auth-card { max-width:420px; }
+  body.sgae-acceso .auth-card-wide { max-width:720px; }
+  body.sgae-acceso .modal-body { max-width:560px; max-height:calc(100dvh - 32px); }
+  body.sgae-acceso .modal-body.modal-lg { max-width:900px; }
+  body.sgae-acceso :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { min-width:0; max-width:100%; }
+  body.sgae-acceso :is(.cards-grid,.kpi-grid) > * { min-width:0; }
+  body.sgae-acceso .table-wrapper { max-width:100%; }
+  body.sgae-acceso img { max-width:100%; height:auto; }
   @media(max-width:640px) {
-    body.sgcc-acceso .auth-card { padding:clamp(12px,4vw,20px); }
-    body.sgcc-acceso .auth-brand { margin-bottom:16px; }
-    body.sgcc-acceso .modal-body { max-height:92vh; max-height:92dvh; }
-    body.sgcc-acceso :is(.form-grid,.inline-form,.info-list.compact) { grid-template-columns:minmax(0,1fr); }
-    body.sgcc-acceso .input-with-action > input { min-width:0; }
-    body.sgcc-acceso :is(.auth-card,.modal-body) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; }
+    body.sgae-acceso .auth-card { padding:clamp(12px,4vw,20px); }
+    body.sgae-acceso .auth-brand { margin-bottom:16px; }
+    body.sgae-acceso .modal-body { max-height:92vh; max-height:92dvh; }
+    body.sgae-acceso :is(.form-grid,.inline-form,.info-list.compact) { grid-template-columns:minmax(0,1fr); }
+    body.sgae-acceso .input-with-action > input { min-width:0; }
+    body.sgae-acceso :is(.auth-card,.modal-body) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { font-size:16px; }
   }
-  body.sgcc-cuenta-simple { box-sizing:border-box; width:100%; max-width:650px; margin:clamp(12px,5vh,48px) auto; padding:clamp(10px,3vw,25px); overflow-wrap:anywhere; }
-  body.sgcc-cuenta-simple main { box-sizing:border-box; width:100%; margin:0 auto; padding:clamp(16px,4vw,30px); }
-  body.sgcc-cuenta-simple :is(input,button) { box-sizing:border-box; max-width:100%; min-height:44px; }
+  body.sgae-cuenta-simple { box-sizing:border-box; width:100%; max-width:650px; margin:clamp(12px,5vh,48px) auto; padding:clamp(10px,3vw,25px); overflow-wrap:anywhere; }
+  body.sgae-cuenta-simple main { box-sizing:border-box; width:100%; margin:0 auto; padding:clamp(16px,4vw,30px); }
+  body.sgae-cuenta-simple :is(input,button) { box-sizing:border-box; max-width:100%; min-height:44px; }
 }

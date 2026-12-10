@@ -1,14 +1,44 @@
 <!--
-  GUÍA SGCC UI13.39 | Fragmento HTML de Jefatura: ajuste. Contiene marcado que se inserta en la interfaz; no es una ruta de navegación independiente.
-  Archivo: src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/ajuste.html
-  Puedes editar textos y clases visuales; conserva las claves {{...}}, ids y atributos data-* que utiliza JavaScript.
-  Identificadores de ejemplo: prog-form, prog-modo, prog-fecha, prog-hasta-campo, prog-hasta.
-  Espacios de plantilla: actividad, grupo, horario, tipo, fecha, hora_maxima, opciones_lugar.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/ajuste.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra ajuste.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L42 | Control prog-form | Elemento form
+  L42 | Texto { {actividad} } · Grupo { {grupo} } | Elemento h2
+  L43 | Campo prog-fecha | Elemento input; campo: fecha; tipo: date; obligatorio
+  L43 | Campo prog-modo | Elemento select; campo: modo | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:351 (Uso en JS); src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:351 (Control)
+  L43 | Texto Fecha de la sesión original / reposición | Elemento label
+  L43 | Texto Tipo de ajuste | Elemento label
+  L44 | Campo prog-destino | Elemento input; campo: destino; tipo: date
+  L44 | Campo prog-hasta | Elemento input; campo: hasta; tipo: date
+  L44 | Control prog-destino-campo | Elemento div; clases: field | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:354 (Uso en JS)
+  L44 | Control prog-hasta-campo | Elemento div; clases: field | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:354 (Uso en JS)
+  L44 | Texto Nueva fecha (opcional) | Elemento label
+  L44 | Texto Última fecha del intervalo | Elemento label
+  L45 | Campo fin | Elemento input; campo: fin; tipo: time; obligatorio
+  L45 | Campo inicio | Elemento input; campo: inicio; tipo: time; obligatorio | Buscar también: src/main/resources/static/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js:51 (Uso en JS); src/main/resources/static/vistas/jefatura/js/jefe.js:102 (Uso en JS); src/main/resources/static/vistas/jefatura/js/jefe.js:164 (Uso en JS)
+  L45 | Campo lugar | Elemento select; campo: lugar | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:329 (Uso en JS)
+  L45 | Control prog-explica | Elemento p; clases: hint | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:355 (Control); src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:355 (Uso en JS)
+  L45 | Control prog-horas | Elemento div; clases: programa-controles | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:354 (Uso en JS)
+  L45 | Texto Hora final | Elemento label
+  L45 | Texto Hora inicial | Elemento label
+  L45 | Texto Lugar | Elemento label
+  L46 | Botón Guardar y notificar | Elemento button; clases: btn btn-primary; tipo: submit
+  L46 | Botón prog-cerrar | Cerrar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:357 (Control); src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:357 (Uso en JS)
+  L46 | Botón prog-habitual | Editar habitual | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:357 (Control); src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:357 (Uso en JS)
+  L46 | Campo motivo | Ej. evento institucional | Elemento textarea; campo: motivo; obligatorio
+  L46 | Control prog-error | Elemento p; clases: hint | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:361 (Control); src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:361 (Uso en JS)
+  L46 | Control prog-historial | Elemento div | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:360 (Control); src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:360 (Uso en JS); tests/v20313-ui1317-edicion.test.cjs:42 (Uso en JS)
+  L46 | Texto Historial de ajustes | Elemento h3
+  L46 | Texto Motivo del ajuste | Elemento label
 -->
 
 
-<!-- SGCC UI13.17 | jefatura / horarios-lugares / ajuste. Edita textos y estructura; conserva IDs, data-* y espacios {{...}}. -->
+<!-- SGAE UI13.17 | jefatura / horarios-lugares / ajuste. Edita textos y estructura; conserva IDs, data-* y espacios {{...}}. -->
 <form id="prog-form"><h2>{{actividad}} · Grupo {{grupo}}</h2><p class="hint">Horario habitual: {{horario}} · {{tipo}}</p>
  <div class="programa-controles"><div class="field"><label for="prog-modo">Tipo de ajuste</label><select id="prog-modo" name="modo"><option value="SESION">Modificar una sesión</option><option value="RANGO">Modificar varias semanas</option><option value="PERMANENTE">Modificar hasta el fin del periodo</option><option value="SUSPENDER">Suspender sesión</option><option value="REPOSICION">Programar reposición</option><option value="RESTAURAR">Restablecer horario habitual</option></select></div><div class="field"><label for="prog-fecha">Fecha de la sesión original / reposición</label><input id="prog-fecha" type="date" name="fecha" min="{{fecha}}" required></div>
  <div class="field" id="prog-hasta-campo" hidden><label for="prog-hasta">Última fecha del intervalo</label><input id="prog-hasta" type="date" name="hasta" min="{{fecha}}"></div><div class="field" id="prog-destino-campo"><label for="prog-destino">Nueva fecha (opcional)</label><input id="prog-destino" type="date" name="destino" min="{{fecha}}"></div></div>

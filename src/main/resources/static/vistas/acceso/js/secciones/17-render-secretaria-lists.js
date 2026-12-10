@@ -1,10 +1,22 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: mostrar secretaria lists. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/17-render-secretaria-lists.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: buildPrintHeader, printAttendanceList, downloadGroupList, renderSecretariaLists, apply, check, openMovementForm, handleMovementSubmit, renderInventoryMovements.
- * Segmentos API: /api/secretaria/grupos, /api/secretaria/listas/${idGrupo}.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 17 render secretaria lists. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/17-render-secretaria-lists.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   buildPrintHeader, printAttendanceList, downloadGroupList, renderSecretariaLists, apply, check
+ *   openMovementForm, handleMovementSubmit, renderInventoryMovements, getCurrentPeriodEnrollments, countByGender, sumRows
+ *   buildCategoryTable
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   sec-list-group, sec-list-tbody, sec-list-info, movement-form
+ *   movement-title, movement-stock, movement-type, movement-qty
+ *   movement-note, inventory-moves-tbody
  */
 
 
@@ -16,10 +28,10 @@
 /** Encabezado institucional de los documentos impresos. */
 
 // GUÍA: Auxiliar de construir imprimir header: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: title.
 function buildPrintHeader(title) {
-    return SGCCVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#buildPrintHeader-1", [`${escapeHTML(MAP_CONFIG.institution)}`, `${escapeHTML(title)}`]);
+    return SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#buildPrintHeader-1", [`${escapeHTML(MAP_CONFIG.institution)}`, `${escapeHTML(title)}`]);
 }
 
 /**
@@ -29,7 +41,7 @@ function buildPrintHeader(title) {
  */
 
 // GUÍA: Auxiliar de imprimir asistencia lista: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: activityId.
 function printAttendanceList(activityId) {
     if (!requirePermission('listas.descargar')) return;
@@ -42,9 +54,9 @@ function printAttendanceList(activityId) {
     const cols = SYSTEM_CONFIG.printListColumns;
     const dateCells = Array.from({ length: cols }, () => '<td class="date-col"></td>').join('');
     const blankRows = Array.from({ length: 5 }, (_, i) =>
-        `<tr><td>${roster.length + i + 1}</td><td></td><td></td>${dateCells}</tr>`).join('');
+        SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#html-local-1", [`${roster.length + i + 1}`, `${dateCells}`])).join('');
 
-    printDocument(SGCCVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#printAttendanceList-1", [`${buildPrintHeader('Lista de asistencia')}`, `${escapeHTML(act.name)}`, `${escapeHTML(act.group)}`, `${escapeHTML(act.schedule)}`, `${formatPeriod(act.period)}`, `${escapeHTML(act.teacher)}`, `${escapeHTML(act.location)}`, `${Array.from({ length: cols }, () => '<th class="date-col">Fecha<br>____</th>').join('')}`, `${roster.map((enr, i) => `<tr><td>${i + 1}</td><td>${enr.nc}</td><td>${escapeHTML(findStudent(enr.nc)?.name || '')}</td>${dateCells}</tr>`).join('')}`, `${blankRows}`, `${roster.length}`]));
+    printDocument(SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#printAttendanceList-1", [`${buildPrintHeader('Lista de asistencia')}`, `${escapeHTML(act.name)}`, `${escapeHTML(act.group)}`, `${escapeHTML(act.schedule)}`, `${formatPeriod(act.period)}`, `${escapeHTML(act.teacher)}`, `${escapeHTML(act.location)}`, `${Array.from({ length: cols }, () => '<th class="date-col">Fecha<br>____</th>').join('')}`, `${roster.map((enr, i) => SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#html-local-2", [`${i + 1}`, `${enr.nc}`, `${escapeHTML(findStudent(enr.nc)?.name || '')}`, `${dateCells}`])).join('')}`, `${blankRows}`, `${roster.length}`]));
 }
 
 /** Descarga la lista de un grupo en Excel (UC-12). */
@@ -82,26 +94,26 @@ async function renderSecretariaLists() {
     try {
         const grupos = await peticionSQL('/api/secretaria/grupos');
         if (!grupos.length) {
-            tbody.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-1", []);
+            tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-1", []);
             return;
         }
         const valorAnterior = select.value;
         select.innerHTML = grupos.map(g => {
             const estado = g.estado_grupo === 'Activo' ? '' : ` [${g.estado_grupo}]`;
-            return `<option value="${g.id_grupo}">${escapeHTML(g.nombre_actividad)} · ${escapeHTML(g.nombre_grupo)} · ${escapeHTML(g.periodo)}${estado}</option>`;
+            return SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#html-local-3", [`${g.id_grupo}`, `${escapeHTML(g.nombre_actividad)}`, `${escapeHTML(g.nombre_grupo)}`, `${escapeHTML(g.periodo)}`, `${estado}`]);
         }).join('');
         // Restaurar selección previa si sigue disponible
         if (valorAnterior && [...select.options].some(o => o.value === valorAnterior))
             select.value = valorAnterior;
     } catch (e) {
-        tbody.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-2", [`${escapeHTML(e.message)}`]);
+        tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-2", [`${escapeHTML(e.message)}`]);
         return;
     }
 
     // 2. Consultar los estudiantes del grupo seleccionado
     const idGrupo = select.value;
     if (!idGrupo) return;
-    tbody.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-3", []);
+    tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-3", []);
 
     try {
         const alumnos = await peticionSQL(`/api/secretaria/listas/${idGrupo}`);
@@ -119,17 +131,17 @@ async function renderSecretariaLists() {
         tbody.innerHTML = alumnos.length ? alumnos.map((al, i) => {
             const cls = estadoClass[al.estado] || 'badge-secondary';
             const admision = al.estado_admision && al.estado_admision !== 'Sin validar'
-                ? `<small class="muted" style="display:block;margin-top:2px;">${escapeHTML(al.estado_admision)}</small>` : '';
+                ? SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#html-local-4", [`${escapeHTML(al.estado_admision)}`]) : '';
             const extra = [
                 al.turno && al.turno !== '—' ? escapeHTML(al.turno) : null,
                 al.semestre ? `Sem. ${al.semestre}` : null
             ].filter(Boolean).join(' · ');
-            return SGCCVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#fragmento-1", [`${i + 1}`, `${escapeHTML(al.matricula)}`, `${escapeHTML(al.nombre)}`, `${escapeHTML(al.carrera || '—')}`, `${extra ? `<small class="muted" style="display:block;">${extra}</small>` : ''}`, `${cls}`, `${escapeHTML(al.estado)}`, `${admision}`]);
+            return SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#fragmento-1", [`${i + 1}`, `${escapeHTML(al.matricula)}`, `${escapeHTML(al.nombre)}`, `${escapeHTML(al.carrera || '—')}`, `${extra ? SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#html-local-5", [`${extra}`]) : ''}`, `${cls}`, `${escapeHTML(al.estado)}`, `${admision}`]);
         }).join('')
-            : SGCCVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-4", []);
+            : SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-4", []);
 
     } catch (error) {
-        tbody.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-5", [`${escapeHTML(error.message)}`]);
+        tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#renderSecretariaLists-5", [`${escapeHTML(error.message)}`]);
     }
 }
 
@@ -169,7 +181,7 @@ function openMovementForm(itemId) {
     document.getElementById('movement-stock').textContent =
         `Existencia: ${item.qty} · En préstamo: ${item.loan} · Disponible: ${item.qty - item.loan}`;
     document.getElementById('movement-type').innerHTML = Object.entries(MOVEMENT_TYPES)
-        .map(([key, t]) => `<option value="${key}">${t.label}</option>`).join('');
+        .map(([key, t]) => SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#html-local-6", [`${key}`, `${t.label}`])).join('');
     openModal('modal-movement');
 }
 
@@ -209,15 +221,15 @@ function handleMovementSubmit(event) {
 /** Tabla de los movimientos más recientes. */
 
 // GUÍA: Prepara la presentación de inventario movements. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderInventoryMovements() {
     const tbody = document.getElementById('inventory-moves-tbody');
     const rows = inventoryMovements.slice(0, 12);
     tbody.innerHTML = rows.length ? rows.map(m => {
         const item = inventoryState.find(i => i.id === m.itemId);
         const sign = ['entrada', 'devolucion'].includes(m.type) ? '+' : '−';
-        return SGCCVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#fragmento-2", [`${formatDate(m.date)}`, `${escapeHTML(item?.name || m.itemId)}`, `${MOVEMENT_TYPES[m.type].label}`, `${sign}`, `${m.qty}`, `${escapeHTML(m.note || '—')}`, `${escapeHTML(m.by || '—')}`]);
-    }).join('') : SGCCVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#renderInventoryMovements-1", []);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#fragmento-2", [`${formatDate(m.date)}`, `${escapeHTML(item?.name || m.itemId)}`, `${MOVEMENT_TYPES[m.type].label}`, `${sign}`, `${m.qty}`, `${escapeHTML(m.note || '—')}`, `${escapeHTML(m.by || '—')}`]);
+    }).join('') : SGAEVistaHTML.render("vistas/acceso/secciones/17-render-secretaria-lists#renderInventoryMovements-1", []);
 }
 
 /* ---------- 23.9 Reportes en tablas (Excel y PDF) ----------

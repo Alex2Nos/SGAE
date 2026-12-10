@@ -1,76 +1,124 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: mostrar docente rúbrica. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/09-render-teacher-rubric.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/acceso/secciones/09-render-teacher-rubric#fragmento-1, vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherRubric-1, vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-1, vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-2, vistas/acceso/secciones/09-render-teacher-rubric#fragmento-2.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/09-render-teacher-rubric.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal acceso. Muestra 09 render teacher rubric.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L31 | Plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js:53 (Usa plantilla)
+  L34–35 | Campo Nombre del criterio | Elemento input; clases: form-control; acción: oninput updateRubricDraft({ {sgae_1} }, 'name', this.value); tipo: text
+  L36–38 | Campo Descripción (opcional) | Elemento input; clases: form-control; acción: oninput updateRubricDraft({ {sgae_3} }, 'description', this.value); tipo: text
+  L53–54 | Botón Quitar | Elemento button; clases: btn btn-danger btn-sm; acción: onclick removeRubricCriterion({ {sgae_11} })
+  L58 | Plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherRubric-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js:55 (Usa plantilla)
+  L60 | Plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js:218 (Usa plantilla)
+  L62 | Plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js:222 (Usa plantilla)
+  L64 | Plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js:234 (Usa plantilla)
+  L69 | Plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js:240 (Usa plantilla)
+  L75 | Botón Calificar | Elemento button; clases: btn btn-primary btn-sm; acción: onclick openTaskGrading({ {sgae_5} }) | Buscar también: src/main/resources/static/compartido/js/iconos.js:107 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:70 (Uso en JS)
+  L76 | Botón Eliminar | Elemento button; clases: btn btn-danger btn-sm; acción: onclick deleteTask({ {sgae_6} }) | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html:22 (Botón); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html:89 (Botón); src/main/resources/static/compartido/js/iconos.js:104 (Uso en JS)
+  L80 | Plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js:258 (Usa plantilla)
+  L82 | Plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js:265 (Usa plantilla)
+  L89 | Botón Calificar | Elemento button; clases: btn btn-primary btn-sm; acción: onclick openTaskGrading('{ {sgae_5} }') | Buscar también: src/main/resources/static/compartido/js/iconos.js:107 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/evaluables.js:70 (Uso en JS)
+  L90 | Botón Eliminar | Elemento button; clases: btn btn-danger btn-sm; acción: onclick deleteTask('{ {sgae_6} }') | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html:22 (Botón); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html:89 (Botón); src/main/resources/static/compartido/js/iconos.js:104 (Uso en JS)
+  L94 | Plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js:266 (Usa plantilla)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/09-render-teacher-rubric.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/acceso/secciones/09-render-teacher-rubric.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-1 -->
         <tr>
             <td>
-                <input type="text" class="form-control" value="{{sgcc_0}}" placeholder="Nombre del criterio"
-                    oninput="updateRubricDraft({{sgcc_1}}, 'name', this.value)">
+                <input type="text" class="form-control" value="{{sgae_0}}" placeholder="Nombre del criterio"
+                    oninput="updateRubricDraft({{sgae_1}}, 'name', this.value)">
                 <input type="text" class="form-control" style="margin-top:4px;font-size:0.82rem;color:var(--slate-500);"
-                    value="{{sgcc_2}}" placeholder="Descripción (opcional)"
-                    oninput="updateRubricDraft({{sgcc_3}}, 'description', this.value)">
+                    value="{{sgae_2}}" placeholder="Descripción (opcional)"
+                    oninput="updateRubricDraft({{sgae_3}}, 'description', this.value)">
             </td>
             <td>
-                <select class="form-control" onchange="updateRubricDraft({{sgcc_4}}, 'type', this.value)" {{sgcc_5}}>
-                    <option value="actividades" {{sgcc_6}}>Promedio de actividades</option>
-                    <option value="asistencia" {{sgcc_7}}>% de asistencia</option>
+                <select class="form-control" onchange="updateRubricDraft({{sgae_4}}, 'type', this.value)" {{sgae_5}}>
+                    <option value="actividades" {{sgae_6}}>Promedio de actividades</option>
+                    <option value="asistencia" {{sgae_7}}>% de asistencia</option>
                 </select>
-                {{sgcc_8}}
+                {{sgae_8}}
             </td>
             <td style="text-align: center;">
                 <input type="number" min="1" max="100" class="form-control"
                     style="width: 90px; text-align: center; margin: 0 auto;"
-                    value="{{sgcc_9}}" oninput="updateRubricDraft({{sgcc_10}}, 'weight', this.value)" step="1">
+                    value="{{sgae_9}}" oninput="updateRubricDraft({{sgae_10}}, 'weight', this.value)" step="1">
             </td>
             <td>
-                <button onclick="removeRubricCriterion({{sgcc_11}})" class="btn btn-danger btn-sm"
-                    {{sgcc_12}}>Quitar</button>
+                <button onclick="removeRubricCriterion({{sgae_11}})" class="btn btn-danger btn-sm"
+                    {{sgae_12}}>Quitar</button>
             </td>
-        </tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#fragmento-1 -->
+        </tr><!-- SGAE:fin vistas/acceso/secciones/09-render-teacher-rubric#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherRubric-1 --><tr><td colspan="4" class="empty-state">La rúbrica no tiene criterios. Agrega al menos uno.</td></tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherRubric-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherRubric-1 --><tr><td colspan="4" class="empty-state">La rúbrica no tiene criterios. Agrega al menos uno.</td></tr><!-- SGAE:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherRubric-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-1 --><option value="">Primero agrega un criterio de actividades en tu rúbrica</option><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-1 --><option value="">Primero agrega un criterio de actividades en tu rúbrica</option><!-- SGAE:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-2 --><tr><td colspan="5" class="empty-state">Aún no hay actividades evaluables en este grupo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-2 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-2 --><tr><td colspan="5" class="empty-state">Aún no hay actividades evaluables en este grupo.</td></tr><!-- SGAE:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-2 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-2 --><tr style="background:var(--slate-50);border-top:2px solid var(--slate-200);">
+<!-- SGAE:plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-2 --><tr style="background:var(--slate-50);border-top:2px solid var(--slate-200);">
                     <td colspan="5" style="padding:6px 12px;font-weight:600;color:var(--slate-600);font-size:0.82rem;letter-spacing:.03em;">
-                        {{sgcc_0}}
-                    </td></tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#fragmento-2 -->
+                        {{sgae_0}}
+                    </td></tr><!-- SGAE:fin vistas/acceso/secciones/09-render-teacher-rubric#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-3 --><tr>
-                        <td><strong>{{sgcc_0}}</strong></td>
-                        <td style="color:var(--slate-500);font-size:0.85rem;">{{sgcc_1}}</td>
-                        <td style="text-align:center;">{{sgcc_2}} / {{sgcc_3}}</td>
-                        <td style="text-align:center;">{{sgcc_4}}</td>
+<!-- SGAE:plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-3 --><tr>
+                        <td><strong>{{sgae_0}}</strong></td>
+                        <td style="color:var(--slate-500);font-size:0.85rem;">{{sgae_1}}</td>
+                        <td style="text-align:center;">{{sgae_2}} / {{sgae_3}}</td>
+                        <td style="text-align:center;">{{sgae_4}}</td>
                         <td>
-                            <button onclick="openTaskGrading({{sgcc_5}})" class="btn btn-primary btn-sm">Calificar</button>
-                            <button onclick="deleteTask({{sgcc_6}})" class="btn btn-danger btn-sm">Eliminar</button>
+                            <button onclick="openTaskGrading({{sgae_5}})" class="btn btn-primary btn-sm">Calificar</button>
+                            <button onclick="deleteTask({{sgae_6}})" class="btn btn-danger btn-sm">Eliminar</button>
                         </td>
-                    </tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#fragmento-3 -->
+                    </tr><!-- SGAE:fin vistas/acceso/secciones/09-render-teacher-rubric#fragmento-3 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-3 --><option value="">Primero agrega un criterio de tipo "Promedio de actividades" en tu rúbrica</option><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-3 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-3 --><option value="">Primero agrega un criterio de tipo "Promedio de actividades" en tu rúbrica</option><!-- SGAE:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-3 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-4 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/09-render-teacher-rubric#fragmento-4 -->
             <tr>
-                <td><strong>{{sgcc_0}}</strong></td>
-                <td>{{sgcc_1}}</td>
-                <td style="text-align: center;">{{sgcc_2}} / {{sgcc_3}}</td>
-                <td style="text-align: center;">{{sgcc_4}}</td>
+                <td><strong>{{sgae_0}}</strong></td>
+                <td>{{sgae_1}}</td>
+                <td style="text-align: center;">{{sgae_2}} / {{sgae_3}}</td>
+                <td style="text-align: center;">{{sgae_4}}</td>
                 <td>
-                    <button onclick="openTaskGrading('{{sgcc_5}}')" class="btn btn-primary btn-sm">Calificar</button>
-                    <button onclick="deleteTask('{{sgcc_6}}')" class="btn btn-danger btn-sm">Eliminar</button>
+                    <button onclick="openTaskGrading('{{sgae_5}}')" class="btn btn-primary btn-sm">Calificar</button>
+                    <button onclick="deleteTask('{{sgae_6}}')" class="btn btn-danger btn-sm">Eliminar</button>
                 </td>
-            </tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#fragmento-4 -->
+            </tr><!-- SGAE:fin vistas/acceso/secciones/09-render-teacher-rubric#fragmento-4 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-4 --><tr><td colspan="5" class="empty-state">Aún no hay actividades evaluables en este grupo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-4 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-4 --><tr><td colspan="5" class="empty-state">Aún no hay actividades evaluables en este grupo.</td></tr><!-- SGAE:fin vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-4 -->
+
+<!-- BLOQUE html-local-1 | Elementos: small.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/09-render-teacher-rubric.js.
+     {{sgae_0}}: linkedTasks.length
+     {{sgae_1}}: linkedTasks.length > 1 ? 'es' : ''
+     {{sgae_2}}: linkedTasks.length > 1 ? 's' : ''
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/09-render-teacher-rubric#html-local-1 --><small class="muted" style="display:block;margin-top:2px;">{{sgae_0}} actividad{{sgae_1}} vinculada{{sgae_2}}</small><!-- SGAE:fin vistas/acceso/secciones/09-render-teacher-rubric#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/09-render-teacher-rubric.js.
+     {{sgae_0}}: c.id_rubrica
+     {{sgae_1}}: escapeHTML(c.nombre_criterio)
+     {{sgae_2}}: c.ponderacion
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/09-render-teacher-rubric#html-local-2 --><option value="{{sgae_0}}">{{sgae_1}} · {{sgae_2}}%</option><!-- SGAE:fin vistas/acceso/secciones/09-render-teacher-rubric#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/09-render-teacher-rubric.js.
+     {{sgae_0}}: c.id
+     {{sgae_1}}: escapeHTML(c.name)
+     {{sgae_2}}: c.weight
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/09-render-teacher-rubric#html-local-3 --><option value="{{sgae_0}}">{{sgae_1}} · {{sgae_2}}%</option><!-- SGAE:fin vistas/acceso/secciones/09-render-teacher-rubric#html-local-3 -->

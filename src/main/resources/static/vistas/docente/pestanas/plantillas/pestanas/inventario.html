@@ -1,77 +1,177 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Docente: inventario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/docente/pestanas/inventario#fragmento-1, vistas/docente/pestanas/inventario#renderInventario-1, vistas/docente/pestanas/inventario#renderInventario-2, vistas/docente/pestanas/inventario#cargarSolicitudes-1, vistas/docente/pestanas/inventario#fragmento-2.
-  Identificadores de ejemplo: inv-solicitar, inv-mis-solicitudes, inv-mis-devoluciones, inv-form, inv-articulo.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal docente. Muestra inventario.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L62 | Plantilla vistas/docente/pestanas/inventario#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:89 (Usa plantilla)
+  L64 | Plantilla vistas/docente/pestanas/inventario#renderInventario-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:90 (Usa plantilla)
+  L65 | Botón inv-solicitar | + Solicitar préstamo | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:91 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:91 (Control)
+  L65 | Texto Solicitudes de préstamo | Elemento h2
+  L66 | Control inv-mis-solicitudes | Elemento div; clases: table-scroll | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:101 (Control); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:101 (Uso en JS)
+  L67 | Control inv-mis-devoluciones | Elemento div; clases: table-scroll | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:163 (Control); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:163 (Uso en JS)
+  L67 | Texto Mis devoluciones | Elemento h2
+  L68 | Texto Material del grupo | Elemento h2
+  L71 | Plantilla vistas/docente/pestanas/inventario#renderInventario-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:90 (Usa plantilla)
+  L73 | Plantilla vistas/docente/pestanas/inventario#cargarSolicitudes-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:104 (Usa plantilla)
+  L76 | Plantilla vistas/docente/pestanas/inventario#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:104 (Usa plantilla)
+  L83 | Botón Solicitar devolución | Elemento button; clases: btn btn-line btn-small; tipo: button
+  L83 | Plantilla vistas/docente/pestanas/inventario#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:104 (Usa plantilla)
+  L85 | Plantilla vistas/docente/pestanas/inventario#cargarSolicitudes-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:105 (Usa plantilla)
+  L87 | Plantilla vistas/docente/pestanas/inventario#cargarSolicitudes-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:113 (Usa plantilla)
+  L89 | Control inv-form | Elemento form | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:142 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:142 (Control)
+  L89 | Plantilla vistas/docente/pestanas/inventario#abrirSolicitud-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:126 (Usa plantilla)
+  L90 | Botón Cerrar × | Elemento button; clases: btn btn-line btn-small; tipo: button
+  L90 | Texto Solicitar préstamo | Elemento h2
+  L91 | Texto Artículo * | Elemento label
+  L92 | Campo inv-articulo | Elemento select; obligatorio | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:128 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:128 (Control)
+  L93 | Texto Cantidad * | Elemento label
+  L94 | Campo inv-cantidad | Elemento input; tipo: number; obligatorio | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:128 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:128 (Control)
+  L95 | Control inv-max | Elemento p; clases: hint | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:128 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:128 (Control)
+  L96 | Texto ¿Hasta cuándo lo necesitas? | Elemento label
+  L97 | Campo inv-fecha | Elemento input; tipo: date | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:151 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:151 (Control)
+  L98 | Texto ¿Para qué lo necesitas? * | Elemento label
+  L99 | Campo inv-motivo | Ej. Ensayo del grupo A1 para el festival | Elemento textarea; obligatorio | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:144 (Control); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:144 (Uso en JS)
+  L100 | Control inv-error | Elemento div; clases: notice error hidden | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:128 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:128 (Control)
+  L101 | Botón Cancelar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/iconos.js:108 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:182 (Uso en JS); src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:56 (Botón)
+  L101 | Botón inv-enviar | Enviar solicitud | Elemento button; clases: btn btn-primary; tipo: submit | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:149 (Control); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:149 (Uso en JS)
+  L104 | Plantilla vistas/docente/pestanas/inventario#cargarDevoluciones-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:166 (Usa plantilla)
+  L107 | Plantilla vistas/docente/pestanas/inventario#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:166 (Usa plantilla)
+  L112 | Botón Cancelar | Elemento button; clases: btn btn-line btn-small; tipo: button | Buscar también: src/main/resources/static/compartido/js/iconos.js:108 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:182 (Uso en JS); src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:56 (Botón)
+  L112 | Plantilla vistas/docente/pestanas/inventario#fragmento-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:166 (Usa plantilla)
+  L114 | Plantilla vistas/docente/pestanas/inventario#cargarDevoluciones-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:167 (Usa plantilla)
+  L116 | Control dev-docente-form | Elemento form
+  L116 | Plantilla vistas/docente/pestanas/inventario#abrirDevolucionDocente-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:186 (Usa plantilla)
+  L117 | Botón Cerrar × | Elemento button; clases: btn btn-line btn-small; tipo: button
+  L117 | Texto Solicitar devolución | Elemento h2
+  L119 | Texto Cantidad que entregarás * | Elemento label
+  L120 | Campo dev-docente-cantidad | Elemento input; tipo: number; obligatorio | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:196 (Control); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:196 (Uso en JS)
+  L122 | Campo dev-docente-notas | Elemento textarea | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:199 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:199 (Control)
+  L122 | Texto Observaciones | Elemento label
+  L123 | Control dev-docente-error | Elemento div; clases: notice error hidden | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:192 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:192 (Control)
+  L124 | Botón Cancelar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/iconos.js:108 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:182 (Uso en JS); src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:56 (Botón)
+  L124 | Botón dev-docente-enviar | Enviar solicitud | Elemento button; clases: btn btn-primary; tipo: submit | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:198 (Control); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:198 (Uso en JS)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/docente/pestanas/inventario.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/docente/pestanas/inventario.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#fragmento-1 --><tr><td><strong>{{sgcc_0}}</strong>{{sgcc_1}}</td><td class="num">{{sgcc_2}} <span class="sub-inline">{{sgcc_3}}</span></td><td class="num">{{sgcc_4}}</td></tr><!-- SGCC:fin vistas/docente/pestanas/inventario#fragmento-1 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#fragmento-1 --><tr><td><strong>{{sgae_0}}</strong>{{sgae_1}}</td><td class="num">{{sgae_2}} <span class="sub-inline">{{sgae_3}}</span></td><td class="num">{{sgae_4}}</td></tr><!-- SGAE:fin vistas/docente/pestanas/inventario#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#renderInventario-1 -->{{sgcc_0}}
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#renderInventario-1 -->{{sgae_0}}
  <div class="panel"><div class="panel-head"><h2>Solicitudes de préstamo</h2><div class="tool-row"><button class="btn btn-primary" type="button" id="inv-solicitar">+ Solicitar préstamo</button></div></div>
   <div class="table-scroll" id="inv-mis-solicitudes"><div class="loading">Cargando solicitudes…</div></div></div>
  <div class="panel"><div class="panel-head"><h2>Mis devoluciones</h2></div><p class="hint">Indica cuántas unidades entregarás. Solo Jefatura puede confirmar la recepción y reintegrar existencias.</p><div class="table-scroll" id="inv-mis-devoluciones"><div class="loading">Cargando devoluciones…</div></div></div>
  <div class="panel"><div class="panel-head"><h2>Material del grupo</h2></div>
-  <div class="table-scroll"><table class="data-table tabla-compacta"><thead><tr><th>Artículo</th><th class="num">Disponibles</th><th class="num">Requerido</th></tr></thead><tbody>{{sgcc_1}}</tbody></table></div></div><!-- SGCC:fin vistas/docente/pestanas/inventario#renderInventario-1 -->
+  <div class="table-scroll"><table class="data-table tabla-compacta"><thead><tr><th>Artículo</th><th class="num">Disponibles</th><th class="num">Requerido</th></tr></thead><tbody>{{sgae_1}}</tbody></table></div></div><!-- SGAE:fin vistas/docente/pestanas/inventario#renderInventario-1 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#renderInventario-2 --><tr><td colspan="3">No hay artículos asociados con esta disciplina.</td></tr><!-- SGCC:fin vistas/docente/pestanas/inventario#renderInventario-2 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#renderInventario-2 --><tr><td colspan="3">No hay artículos asociados con esta disciplina.</td></tr><!-- SGAE:fin vistas/docente/pestanas/inventario#renderInventario-2 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#cargarSolicitudes-1 --><table class="data-table tabla-compacta"><thead><tr><th>Artículo</th><th class="num">Pedí</th><th>Estatus</th><th>Préstamo</th><th></th></tr></thead><tbody>
-   {{sgcc_0}}</tbody></table><!-- SGCC:fin vistas/docente/pestanas/inventario#cargarSolicitudes-1 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#cargarSolicitudes-1 --><table class="data-table tabla-compacta"><thead><tr><th>Artículo</th><th class="num">Pedí</th><th>Estatus</th><th>Préstamo</th><th></th></tr></thead><tbody>
+   {{sgae_0}}</tbody></table><!-- SGAE:fin vistas/docente/pestanas/inventario#cargarSolicitudes-1 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#fragmento-2 --><tr><td><strong>{{sgcc_0}}</strong><div class="sub">{{sgcc_1}}{{sgcc_2}}</div></td>
-    <td class="num">{{sgcc_3}}</td>
-    <td><span class="pill {{sgcc_4}}">{{sgcc_5}}</span>{{sgcc_6}}</td>
-    <td>{{sgcc_7}}</td>
-    <td>{{sgcc_8}}
-    {{sgcc_9}}</td></tr><!-- SGCC:fin vistas/docente/pestanas/inventario#fragmento-2 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#fragmento-2 --><tr><td><strong>{{sgae_0}}</strong><div class="sub">{{sgae_1}}{{sgae_2}}</div></td>
+    <td class="num">{{sgae_3}}</td>
+    <td><span class="pill {{sgae_4}}">{{sgae_5}}</span>{{sgae_6}}</td>
+    <td>{{sgae_7}}</td>
+    <td>{{sgae_8}}
+    {{sgae_9}}</td></tr><!-- SGAE:fin vistas/docente/pestanas/inventario#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#fragmento-3 --><button type="button" class="btn btn-line btn-small" data-devolver-docente="{{sgcc_0}}" data-max="{{sgcc_1}}" data-articulo="{{sgcc_2}}">Solicitar devolución</button><!-- SGCC:fin vistas/docente/pestanas/inventario#fragmento-3 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#fragmento-3 --><button type="button" class="btn btn-line btn-small" data-devolver-docente="{{sgae_0}}" data-max="{{sgae_1}}" data-articulo="{{sgae_2}}">Solicitar devolución</button><!-- SGAE:fin vistas/docente/pestanas/inventario#fragmento-3 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#cargarSolicitudes-2 --><div class="empty">Aún no has solicitado material. Usa «+ Solicitar préstamo».</div><!-- SGCC:fin vistas/docente/pestanas/inventario#cargarSolicitudes-2 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#cargarSolicitudes-2 --><div class="empty">Aún no has solicitado material. Usa «+ Solicitar préstamo».</div><!-- SGAE:fin vistas/docente/pestanas/inventario#cargarSolicitudes-2 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#cargarSolicitudes-3 --><div class="empty">No se pudieron cargar tus solicitudes: {{sgcc_0}}</div><!-- SGCC:fin vistas/docente/pestanas/inventario#cargarSolicitudes-3 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#cargarSolicitudes-3 --><div class="empty">No se pudieron cargar tus solicitudes: {{sgae_0}}</div><!-- SGAE:fin vistas/docente/pestanas/inventario#cargarSolicitudes-3 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#abrirSolicitud-1 --><form method="dialog" id="inv-form" novalidate>
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#abrirSolicitud-1 --><form method="dialog" id="inv-form" novalidate>
   <div class="inv-dialogo-head"><h2>Solicitar préstamo</h2><button type="button" class="btn btn-line btn-small" data-cerrar>Cerrar ×</button></div>
   <label for="inv-articulo">Artículo *</label>
-  <select id="inv-articulo" required><option value="">— Elegir —</option>{{sgcc_0}}</select>
+  <select id="inv-articulo" required><option value="">— Elegir —</option>{{sgae_0}}</select>
   <label for="inv-cantidad">Cantidad *</label>
   <input id="inv-cantidad" type="number" min="1" step="1" value="1" disabled required>
   <p class="hint" id="inv-max">Elige primero el artículo.</p>
   <label for="inv-fecha">¿Hasta cuándo lo necesitas?</label>
-  <input id="inv-fecha" type="date" min="{{sgcc_1}}">
+  <input id="inv-fecha" type="date" min="{{sgae_1}}">
   <label for="inv-motivo">¿Para qué lo necesitas? *</label>
   <textarea id="inv-motivo" rows="3" maxlength="400" required placeholder="Ej. Ensayo del grupo A1 para el festival"></textarea>
   <div id="inv-error" class="notice error hidden" role="alert"></div>
   <div class="inv-dialogo-acciones"><button type="button" class="btn btn-line" data-cerrar>Cancelar</button><button type="submit" class="btn btn-primary" id="inv-enviar">Enviar solicitud</button></div>
- </form><!-- SGCC:fin vistas/docente/pestanas/inventario#abrirSolicitud-1 -->
+ </form><!-- SGAE:fin vistas/docente/pestanas/inventario#abrirSolicitud-1 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#cargarDevoluciones-1 --><table class="data-table tabla-compacta"><thead><tr><th>Articulo</th><th>Solicité devolver</th><th>Estatus</th><th>Respuesta</th><th>Acción</th></tr></thead><tbody>
-   {{sgcc_0}}</tbody></table><!-- SGCC:fin vistas/docente/pestanas/inventario#cargarDevoluciones-1 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#cargarDevoluciones-1 --><table class="data-table tabla-compacta"><thead><tr><th>Articulo</th><th>Solicité devolver</th><th>Estatus</th><th>Respuesta</th><th>Acción</th></tr></thead><tbody>
+   {{sgae_0}}</tbody></table><!-- SGAE:fin vistas/docente/pestanas/inventario#cargarDevoluciones-1 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#fragmento-4 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td>
-    <td><span class="pill {{sgcc_2}}">{{sgcc_3}}</span></td>
-    <td>{{sgcc_4}}{{sgcc_5}}</td>
-    <td>{{sgcc_6}}</td></tr><!-- SGCC:fin vistas/docente/pestanas/inventario#fragmento-4 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#fragmento-4 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td>
+    <td><span class="pill {{sgae_2}}">{{sgae_3}}</span></td>
+    <td>{{sgae_4}}{{sgae_5}}</td>
+    <td>{{sgae_6}}</td></tr><!-- SGAE:fin vistas/docente/pestanas/inventario#fragmento-4 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#fragmento-5 --><button type="button" class="btn btn-line btn-small" data-cancelar-devolucion="{{sgcc_0}}">Cancelar</button><!-- SGCC:fin vistas/docente/pestanas/inventario#fragmento-5 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#fragmento-5 --><button type="button" class="btn btn-line btn-small" data-cancelar-devolucion="{{sgae_0}}">Cancelar</button><!-- SGAE:fin vistas/docente/pestanas/inventario#fragmento-5 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#cargarDevoluciones-2 --><div class="empty">Sin solicitudes de devolución todavía.</div><!-- SGCC:fin vistas/docente/pestanas/inventario#cargarDevoluciones-2 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#cargarDevoluciones-2 --><div class="empty">Sin solicitudes de devolución todavía.</div><!-- SGAE:fin vistas/docente/pestanas/inventario#cargarDevoluciones-2 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/inventario#abrirDevolucionDocente-1 --><form method="dialog" id="dev-docente-form" novalidate>
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#abrirDevolucionDocente-1 --><form method="dialog" id="dev-docente-form" novalidate>
   <div class="inv-dialogo-head"><h2>Solicitar devolución</h2><button type="button" class="btn btn-line btn-small" data-cerrar>Cerrar ×</button></div>
-  <p class="hint">{{sgcc_0}} · quedan {{sgcc_1}} por entregar. Jefatura deberá revisar y confirmar la entrega.</p>
+  <p class="hint">{{sgae_0}} · quedan {{sgae_1}} por entregar. Jefatura deberá revisar y confirmar la entrega.</p>
   <label for="dev-docente-cantidad">Cantidad que entregarás *</label>
-  <input id="dev-docente-cantidad" type="number" min="1" max="{{sgcc_2}}" step="1" value="{{sgcc_3}}" required>
-  <p class="hint">Para devolver una, escribe 1. Para devolver todas, conserva {{sgcc_4}}.</p>
+  <input id="dev-docente-cantidad" type="number" min="1" max="{{sgae_2}}" step="1" value="{{sgae_3}}" required>
+  <p class="hint">Para devolver una, escribe 1. Para devolver todas, conserva {{sgae_4}}.</p>
   <label for="dev-docente-notas">Observaciones</label><textarea id="dev-docente-notas" rows="2" maxlength="400"></textarea>
   <div id="dev-docente-error" class="notice error hidden" role="alert"></div>
   <div class="inv-dialogo-acciones"><button type="button" class="btn btn-line" data-cerrar>Cancelar</button><button type="submit" class="btn btn-primary" id="dev-docente-enviar">Enviar solicitud</button></div>
- </form><!-- SGCC:fin vistas/docente/pestanas/inventario#abrirDevolucionDocente-1 -->
+ </form><!-- SGAE:fin vistas/docente/pestanas/inventario#abrirDevolucionDocente-1 -->
+
+<!-- BLOQUE html-local-1 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/docente/js/pestanas/inventario.js.
+     {{sgae_0}}: esc(a.descripcion)
+-->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#html-local-1 --><div class="sub">{{sgae_0}}</div><!-- SGAE:fin vistas/docente/pestanas/inventario#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/docente/js/pestanas/inventario.js.
+     {{sgae_0}}: esc(s.respuesta)
+-->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#html-local-2 --><div class="sub">{{sgae_0}}</div><!-- SGAE:fin vistas/docente/pestanas/inventario#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/docente/js/pestanas/inventario.js.
+     {{sgae_0}}: esc(s.pendiente)
+-->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#html-local-3 --><div class="sub">{{sgae_0}} por devolver</div><!-- SGAE:fin vistas/docente/pestanas/inventario#html-local-3 -->
+
+<!-- BLOQUE html-local-4 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/docente/js/pestanas/inventario.js.
+     {{sgae_0}}: Number(a.id)
+     {{sgae_1}}: Number(a.existencia)
+     {{sgae_2}}: esc(a.nombre_articulo)
+     {{sgae_3}}: esc(a.tipo)
+     {{sgae_4}}: Number(a.existencia)
+-->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#html-local-4 --><option value="{{sgae_0}}" data-max="{{sgae_1}}">{{sgae_2}} · {{sgae_3}} · {{sgae_4}} disponible(s)</option><!-- SGAE:fin vistas/docente/pestanas/inventario#html-local-4 -->
+
+<!-- BLOQUE html-local-5 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/docente/js/pestanas/inventario.js.
+     {{sgae_0}}: esc(x.cantidad_confirmada)
+-->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#html-local-5 --><div class="sub">{{sgae_0}} recibida(s)</div><!-- SGAE:fin vistas/docente/pestanas/inventario#html-local-5 -->
+
+<!-- BLOQUE html-local-6 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/docente/js/pestanas/inventario.js.
+     {{sgae_0}}: esc(e.message)
+-->
+<!-- SGAE:plantilla vistas/docente/pestanas/inventario#html-local-6 --><div class="empty">{{sgae_0}}</div><!-- SGAE:fin vistas/docente/pestanas/inventario#html-local-6 -->

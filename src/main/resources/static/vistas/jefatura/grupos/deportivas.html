@@ -1,25 +1,138 @@
+<!--
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/jefatura/grupos/deportivas.html
+  PARA QUÉ SIRVE: Página de entrada del navegador. Portal jefatura. SGAE · Deportiva; Subapartado grupos/deportivas. Muestra deportivas.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L177 | Control viewport | Elemento meta; campo: viewport | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:174 (Control); src/main/resources/static/vistas/jefatura/actividades/academicas.html:177 (Control); src/main/resources/static/vistas/jefatura/actividades/civicas.html:177 (Control)
+  L178 | Recurso src/main/resources/static/compartido/css/panel.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/panel.css:262 (Archivo cargado)
+  L178 | Texto SGAE · Deportiva | Elemento title
+  L179 | Recurso src/main/resources/static/vistas/jefatura/css/vistas.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/css/vistas.css:81 (Archivo cargado)
+  L180 | Recurso src/main/resources/static/vistas/jefatura/css/horarios-lugares.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/css/horarios-lugares.css:71 (Archivo cargado)
+  L183 | Recurso src/main/resources/static/compartido/css/tablas-adaptables.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/tablas-adaptables.css:33 (Archivo cargado)
+  L184 | Recurso src/main/resources/static/vistas/jefatura/css/personalizacion.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/css/personalizacion.css:12 (Archivo cargado)
+  L185 | Recurso src/main/resources/static/compartido/js/tablas-adaptables.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/tablas-adaptables.js:14 (Archivo cargado)
+  L186 | Recurso src/main/resources/static/compartido/css/responsivo.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/responsivo.css:93 (Archivo cargado)
+  L187 | Recurso src/main/resources/static/compartido/css/formularios-simples.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/formularios-simples.css:43 (Archivo cargado)
+  L188 | Recurso src/main/resources/static/compartido/js/formularios-simples.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/formularios-simples.js:42 (Archivo cargado)
+  L189 | Recurso src/main/resources/static/compartido/css/subpaginas.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/subpaginas.css:18 (Archivo cargado)
+  L192 | Control app | Elemento div; clases: layout | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:189 (Control); src/main/resources/static/vistas/jefatura/actividades.html:189 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:192 (HTML)
+  L196 | Control dept-nav | Menú de Jefatura | Elemento nav; clases: navigation | Buscar también: src/main/resources/static/vistas/jefatura/js/navegacion/menu.js:434 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:193 (Control); src/main/resources/static/vistas/jefatura/actividades.html:193 (HTML)
+  L196 | Control identity | Elemento small | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:206 (Uso en JS); src/main/resources/static/vistas/jefatura/js/jefe.js:209 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:193 (Control)
+  L197 | Botón btn-exit | Cerrar sesión | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:193 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:194 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:194 (Botón)
+  L200 | Botón toggle-menu | ☰ Menú | Elemento button; clases: btn btn-line menu-btn; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:197 (Botón); src/main/resources/static/vistas/jefatura/actividades.html:197 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:200 (Botón)
+  L200 | Control server-label | Elemento span | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:197 (Control); src/main/resources/static/vistas/jefatura/actividades.html:197 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:200 (Control)
+  L202 | Control section-description | Elemento p | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:243 (Uso en JS); src/main/resources/static/vistas/jefatura/js/jefe.js:245 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:199 (HTML)
+  L202 | Control section-subtitle | Elemento div; clases: eyebrow | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:242 (Uso en JS); src/main/resources/static/vistas/jefatura/js/jefe.js:245 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:199 (HTML)
+  L202 | Control section-title | Deportiva | Elemento h1 | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:242 (Uso en JS); src/main/resources/static/vistas/jefatura/js/jefe.js:245 (Uso en JS); src/main/resources/static/vistas/jefatura/js/jefe.js:248 (Uso en JS)
+  L203 | Control head-actions | Elemento div; clases: head-actions | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:226 (Uso en JS); src/main/resources/static/vistas/jefatura/js/jefe.js:243 (Uso en JS); src/main/resources/static/vistas/jefatura/js/jefe.js:245 (Uso en JS)
+  L205 | Control notice | Elemento div; clases: notice hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:121 (Uso en JS); src/main/resources/static/vistas/jefatura/js/jefe.js:168 (Uso en JS); src/main/resources/static/vistas/jefatura/js/jefe.js:171 (Uso en JS)
+  L209 | Control page-body | Elemento div | Buscar también: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:131 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:192 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:274 (Uso en JS)
+  L209 | Recurso src/main/resources/static/vistas/jefatura/grupos.html | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/grupos.html:120 (Archivo cargado)
+  L209 | Recurso src/main/resources/static/vistas/jefatura/grupos.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/grupos.html:120 (Archivo cargado)
+  L209 | Texto ← Volver al apartado | Elemento a; clases: btn btn-line
+  L214 | Control edit-overlay | Elemento div; clases: modal-mask hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:83 (Uso en JS); src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:29 (Uso en JS); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:102 (Uso en JS)
+  L214 | Control editor-title | Registro | Elemento h2 | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:81 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:86 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:92 (Uso en JS)
+  L215 | Botón close-editor | Cerrar × | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:194 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:212 (Botón); src/main/resources/static/vistas/jefatura/actividades.html:212 (HTML)
+  L216 | Control edit-form | Elemento form | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:194 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:213 (Control); src/main/resources/static/vistas/jefatura/actividades.html:213 (HTML)
+  L217 | Control edit-fields | Elemento div; clases: form-grid | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:82 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:93 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:245 (Uso en JS)
+  L218 | Control form-message | Elemento div; clases: error hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:83 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:313 (Uso en JS); src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:27 (Uso en JS)
+  L219 | Botón cancel-editor | Cancelar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:194 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:216 (Botón); src/main/resources/static/vistas/jefatura/actividades.html:216 (HTML)
+  L220 | Botón submit-editor | Guardar | Elemento button; clases: btn btn-primary; tipo: submit | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:37 (Uso en JS); src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:41 (Uso en JS); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:102 (Uso en JS)
+  L224 | Control reporte-config-modal | Elemento dialog; clases: reporte-modal | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:88 (Control); src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:88 (Uso en JS); src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:137 (Uso en JS)
+  L226 | Control reporte-config-form | Elemento form | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:177 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:223 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:223 (Control)
+  L226 | Control reporte-config-title | ¿Qué tipo de reporte quieres generar? | Elemento h2 | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:223 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:223 (Control); src/main/resources/static/vistas/jefatura/actividades/academicas.html:226 (Control)
+  L229 | Control reporte-campos | Elemento div | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:90 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:226 (Control); src/main/resources/static/vistas/jefatura/actividades.html:226 (HTML)
+  L231 | Botón reporte-config-cancelar | Cancelar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:176 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:228 (Botón); src/main/resources/static/vistas/jefatura/actividades.html:228 (HTML)
+  L232 | Botón Generar reporte | Elemento button; clases: btn btn-primary; tipo: submit
+  L234 | Botón reporte-config-cerrar | × | Elemento button; clases: reporte-cerrar; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:175 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:231 (Botón); src/main/resources/static/vistas/jefatura/actividades.html:231 (HTML)
+  L238 | Control constancias-overlay | Elemento div; clases: modal-mask hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js:41 (Uso en JS); src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:82 (Uso en JS); src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:147 (Uso en JS)
+  L239 | Control constancias-title | Constancias | Elemento h2 | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:83 (Uso en JS); src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:148 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:236 (Control)
+  L240 | Botón close-constancias | Cerrar × | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:196 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:237 (Botón); src/main/resources/static/vistas/jefatura/actividades.html:237 (HTML)
+  L242 | Control constancias-content | Elemento div | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:82 (Uso en JS); src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:147 (Uso en JS); src/main/resources/static/vistas/jefatura/actividades.html:239 (HTML)
+  L243 | Recurso src/main/resources/static/compartido/js/creditos-gestion.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:21 (Archivo cargado)
+  L244 | Recurso src/main/resources/static/compartido/js/correo-seguridad.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:28 (Archivo cargado)
+  L245 | Recurso src/main/resources/static/compartido/js/iconos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/iconos.js:23 (Archivo cargado)
+  L246 | Recurso src/main/resources/static/compartido/js/impresion-listas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:31 (Archivo cargado)
+  L247 | Recurso src/main/resources/static/compartido/js/config.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/config.js:23 (Archivo cargado)
+  L248 | Recurso src/main/resources/static/compartido/js/mapa-lugar.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:36 (Archivo cargado)
+  L249 | Recurso src/main/resources/static/compartido/js/excel.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/excel.js:19 (Archivo cargado)
+  L250 | Recurso src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js:34 (Archivo cargado)
+  L251 | Recurso src/main/resources/static/compartido/js/altas-cuentas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:91 (Archivo cargado)
+  L252 | Recurso src/main/resources/static/compartido/js/anexos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/anexos.js:16 (Archivo cargado)
+  L253 | Recurso src/main/resources/static/compartido/js/navegacion.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/navegacion.js:17 (Archivo cargado)
+  L254 | Recurso src/main/resources/static/vistas/jefatura/js/navegacion/menu.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/navegacion/menu.js:15 (Archivo cargado)
+  L256 | Recurso src/main/resources/static/compartido/js/plantillas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/plantillas.js:15 (Archivo cargado)
+  L257 | Recurso src/main/resources/static/vistas/jefatura/js/jefe.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:38 (Archivo cargado)
+  L259 | Recurso src/main/resources/static/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js:26 (Archivo cargado)
+  L261 | Recurso src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:32 (Archivo cargado)
+  L263 | Recurso src/main/resources/static/vistas/jefatura/js/inventario/04-open-prestamo-form.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/04-open-prestamo-form.js:30 (Archivo cargado)
+  L265 | Recurso src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:38 (Archivo cargado)
+  L267 | Recurso src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:21 (Archivo cargado)
+  L269 | Recurso src/main/resources/static/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js:30 (Archivo cargado)
+  L272 | Recurso src/main/resources/static/compartido/js/prefijos-telefonicos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/prefijos-telefonicos.js:24 (Archivo cargado)
+  L273 | Recurso src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:23 (Archivo cargado)
+  L275 | Recurso src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:59 (Archivo cargado)
+  L277 | Recurso src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:29 (Archivo cargado)
+  L279 | Recurso src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:30 (Archivo cargado)
+  L281 | Recurso src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:35 (Archivo cargado)
+  L283 | Recurso src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:14 (Archivo cargado)
+  L284 | Recurso src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:20 (Archivo cargado)
+  L285 | Recurso src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js:22 (Archivo cargado)
+  L287 | Recurso src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:17 (Archivo cargado)
+  L288 | Recurso src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:25 (Archivo cargado)
+  L289 | Recurso src/main/resources/static/compartido/js/validacion-campos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/validacion-campos.js:33 (Archivo cargado)
+  L289 | Recurso src/main/resources/static/vistas/jefatura/js/constancias/constancias-historicas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/constancias-historicas.js:15 (Archivo cargado)
+  L290 | Recurso src/main/resources/static/vistas/jefatura/js/inicializacion.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/jefatura/js/inicializacion.js:11 (Archivo cargado)
+  L292 | Recurso src/main/resources/static/compartido/js/trazabilidad-codigo.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/trazabilidad-codigo.js:29 (Archivo cargado)
+  L293 | Control sgae-html-archivos | Elemento script; tipo: application/json | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:290 (Control); src/main/resources/static/vistas/jefatura/actividades.html:290 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:293 (Control)
+  L295 | Recurso src/main/resources/static/compartido/pestanas/plantillas/formularios-simples.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/formularios-simples.html:14 (Archivo cargado)
+  L296 | Recurso src/main/resources/static/compartido/pestanas/plantillas/creditos-gestion.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/creditos-gestion.html:41 (Archivo cargado)
+  L297 | Recurso src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:32 (Archivo cargado)
+  L298 | Recurso src/main/resources/static/compartido/pestanas/plantillas/iconos.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:16 (Archivo cargado)
+  L299 | Recurso src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:38 (Archivo cargado)
+  L300 | Recurso src/main/resources/static/compartido/pestanas/plantillas/config.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/config.html:14 (Archivo cargado)
+  L301 | Recurso src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:35 (Archivo cargado)
+  L302 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html:20 (Archivo cargado)
+  L303 | Recurso src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:66 (Archivo cargado)
+  L304 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/jefe.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/jefe.html:18 (Archivo cargado)
+  L305 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/inicio-y-navegacion/02-render-home.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inicio-y-navegacion/02-render-home.html:31 (Archivo cargado)
+  L306 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html:39 (Archivo cargado)
+  L307 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/04-open-prestamo-form.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/04-open-prestamo-form.html:52 (Archivo cargado)
+  L308 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/05-render-resource.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/05-render-resource.html:46 (Archivo cargado)
+  L309 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:49 (Archivo cargado)
+  L310 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/07-cerrar-constancias.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/07-cerrar-constancias.html:20 (Archivo cargado)
+  L311 | Recurso src/main/resources/static/compartido/pestanas/plantillas/prefijos-telefonicos.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/prefijos-telefonicos.html:14 (Archivo cargado)
+  L312 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:60 (Archivo cargado)
+  L313 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html:20 (Archivo cargado)
+  L314 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html:35 (Archivo cargado)
+  L315 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html:44 (Archivo cargado)
+  L316 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/12-render-maestros-modales.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/12-render-maestros-modales.html:49 (Archivo cargado)
+  L317 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/13-guardar-acceso-docente.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/13-guardar-acceso-docente.html:18 (Archivo cargado)
+  L318 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html:19 (Archivo cargado)
+  L319 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/lugares/lugares-externos.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/lugares/lugares-externos.html:31 (Archivo cargado)
+  L320 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:36 (Archivo cargado)
+  L321 | Recurso src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/constancias-historicas.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/constancias-historicas.html:14 (Archivo cargado)
+  L324 | Recurso src/main/resources/static/compartido/js/paginas-rutas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/paginas-rutas.js:11 (Archivo cargado)
+  L325 | Recurso src/main/resources/static/compartido/js/subpaginas-rutas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/subpaginas-rutas.js:11 (Archivo cargado)
+  L326 | Recurso src/main/resources/static/compartido/js/paginas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/paginas.js:31 (Archivo cargado)
+  L327 | Recurso src/main/resources/static/compartido/js/vistas-html.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/vistas-html.js:18 (Archivo cargado)
+-->
 
 
 
 
 
 <!doctype html>
-<!--
-  GUÍA SGCC UI13.39 | Documento independiente de Jefatura: SGCC · Deportiva. La subruta grupos/deportivas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
-  Archivo: src/main/resources/static/vistas/jefatura/grupos/deportivas.html
-  head contiene metadatos y estilos; body contiene la interfaz. id conecta un elemento con JS; class conecta con CSS; name identifica un dato del formulario.
-  No escribas registros de alumnos, cupos o actividades directamente en el HTML. Los datos llegan desde Java/SQL.
-  Documento generado: los cambios comunes deben hacerse en index.html o el generador correspondiente. Regenerar después de modificar el marco; no editar todas las copias manualmente.
-  Identificadores de ejemplo: app, dept-nav, identity, btn-exit, toggle-menu.
-  Recursos de ejemplo: /compartido/css/panel.css, /vistas/jefatura/css/vistas.css, /vistas/jefatura/css/horarios-lugares.css, /compartido/css/tablas-adaptables.css.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
--->
 
 
 <!-- EJEMPLO REAL: «Archivo de reportes» en la barra lateral:
   menú: jefatura/js/navegacion/menu.js, GRUPOS, id=reportes
   navegación: jefatura/js/jefe.js, navigate("reportes")
-  título y columnas: src/main/java/sgcc/modulos/jefatura/JefeDepartamentoCatalogo.java,
+  título y columnas: src/main/java/sgae/modulos/jefatura/JefeDepartamentoCatalogo.java,
                     spec("reportes", ...)
   filtro/columnas: jefatura/js/catalogos-comunes/05-render-resource.js, renderResource/columns
   HTML <th>/<td>: jefatura/js/catalogos-comunes/07-cerrar-constancias.js, tableHTML
@@ -29,15 +142,15 @@
   NO cambiar el HTML estático para editar ese título/columnas: se reemplazan por JS.
 -->
 <!--
-  SGCC | Vista jefatura (rutas y dependencias verificadas por el inventario).
+  SGAE | Vista jefatura (rutas y dependencias verificadas por el inventario).
   HTML físico: src/main/resources/static/vistas/jefatura/index.html.
   Controllers Java (verificar permisos en backend):
-    src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java
-    src/main/java/sgcc/modulos/autenticacion/AltaMasivaController.java
-    src/main/java/sgcc/modulos/matriculas/NoControlController.java
-    src/main/java/sgcc/modulos/inventario/InventarioPrestamosController.java
-    src/main/java/sgcc/modulos/constancias/ConstanciaHistoricaController.java
-    src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java
+    src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java
+    src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java
+    src/main/java/sgae/modulos/matriculas/NoControlController.java
+    src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java
+    src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java
+    src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java
   Scripts cargados:
     /compartido/js/correo-seguridad.js
     /compartido/js/iconos.js
@@ -62,122 +175,122 @@
 
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SGCC · Deportiva</title><link rel="stylesheet" href="/compartido/css/panel.css?v=ui13.38">
+<title>SGAE · Deportiva</title><link rel="stylesheet" href="/compartido/css/panel.css?v=ui13.38">
 <link rel="stylesheet" href="/vistas/jefatura/css/vistas.css?v=ui13.38">
-<link rel="stylesheet" href="/vistas/jefatura/css/horarios-lugares.css?v=ui13.38"><!-- SGCC V20.22 | ID DE LOS CONTROLES DEL HTML «jefatura»: app, dept-nav, identity, btn-exit, toggle-menu, server-label, section-subtitle, section-title, section-description, head-actions, notice, page-body, edit-overlay, editor-title, close-editor, edit-form, edit-fields, form-message, cancel-editor, submit-editor, reporte-config-modal, reporte-config-form, reporte-config-title, reporte-campos, reporte-config-cancelar, reporte-config-cerrar, constancias-overlay, constancias-title, close-constancias, constancias-content.
+<link rel="stylesheet" href="/vistas/jefatura/css/horarios-lugares.css?v=ui13.38"><!-- SGAE V20.22 | ID DE LOS CONTROLES DEL HTML «jefatura»: app, dept-nav, identity, btn-exit, toggle-menu, server-label, section-subtitle, section-title, section-description, head-actions, notice, page-body, edit-overlay, editor-title, close-editor, edit-form, edit-fields, form-message, cancel-editor, submit-editor, reporte-config-modal, reporte-config-form, reporte-config-title, reporte-campos, reporte-config-cancelar, reporte-config-cerrar, constancias-overlay, constancias-title, close-constancias, constancias-content.
      Si renombras uno, buscar ese literal en los .js y en los .css de esta vista.
      La navegación se define en /vistas/jefatura/js/navegacion/menu.js y la forma visual en /compartido/css/panel.css. -->
 <link rel="stylesheet" href="/compartido/css/tablas-adaptables.css?v=20.30.13-ui7">
 <link rel="stylesheet" href="/vistas/jefatura/css/personalizacion.css?v=ui13.38">
-<script type="application/sgcc-script" data-src="/compartido/js/tablas-adaptables.js?v=20.30.13-ui7" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/tablas-adaptables.js?v=20.30.13-ui7" data-defer></script>
 <link rel="stylesheet" href="/compartido/css/responsivo.css?v=ui13.38">
 <link rel="stylesheet" href="/compartido/css/formularios-simples.css?v=ui13.38">
-<script type="application/sgcc-script" data-src="/compartido/js/formularios-simples.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/formularios-simples.js?v=ui13.38" data-defer></script>
 <link rel="stylesheet" href="/compartido/css/subpaginas.css?v=ui13.38"></head>
-<body class="sgcc-jefatura sgcc-portal" data-sgcc-portal="jefatura" data-sgcc-pagina="grupos" data-sgcc-subpagina="grupos/deportivas" data-sgcc-clase="filtro">
-<!-- SGCC | Control #app: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js, vistas/jefatura/js/docentes/12-render-maestros-modales.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<body class="sgae-jefatura sgae-portal" data-sgae-portal="jefatura" data-sgae-pagina="grupos" data-sgae-subpagina="grupos/deportivas" data-sgae-clase="filtro">
+<!-- SGAE | Control #app: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js, vistas/jefatura/js/docentes/12-render-maestros-modales.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <div id="app" class="layout">
- <aside class="sidebar"><div class="brand"><div class="brand-emblem">SGCC</div><div><strong>Créditos Complementarios</strong><small>Portal de Departamento</small></div></div>
+ <aside class="sidebar"><div class="brand"><div class="brand-emblem">SGAE</div><div><strong>Actividades Extraescolares</strong><small>Portal de Departamento</small></div></div>
  <!-- Opciones configuradas en /vistas/jefatura/js/navegacion/menu.js; comportamiento compartido en /compartido/js/navegacion.js. -->
-  <!-- SGCC | Control #dept-nav: nav de jefatura; JS asociado: vistas/jefatura/js/navegacion/menu.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<nav id="dept-nav" class="navigation" aria-label="Menú de Jefatura"></nav><div class="sidebar-bottom"><small id="identity">Verificando sesión…</small><!-- SGCC | Control #btn-exit: button de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+  <!-- SGAE | Control #dept-nav: nav de jefatura; JS asociado: vistas/jefatura/js/navegacion/menu.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<nav id="dept-nav" class="navigation" aria-label="Menú de Jefatura"></nav><div class="sidebar-bottom"><small id="identity">Verificando sesión…</small><!-- SGAE | Control #btn-exit: button de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <button id="btn-exit" class="btn btn-line" type="button">Cerrar sesión</button></div></aside>
  <main class="main">
-  <header class="topbar"><!-- SGCC | Control #toggle-menu: button de jefatura; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<button class="btn btn-line menu-btn" id="toggle-menu" type="button">☰ Menú</button><div><strong>Jefe de Departamento</strong><span id="server-label">SGCC · Créditos Complementarios</span></div></header>
-  <div class="page-content"><div class="page-head"><div><!-- SGCC | Control #section-subtitle: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<div id="section-subtitle" class="eyebrow">Departamento de Actividades Extraescolares</div><h1 id="section-title">Deportiva</h1><p id="section-description">Sistema de Créditos Complementarios</p></div><!-- SGCC | Control #head-actions: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+  <header class="topbar"><!-- SGAE | Control #toggle-menu: button de jefatura; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-line menu-btn" id="toggle-menu" type="button">☰ Menú</button><div><strong>Jefe de Departamento</strong><span id="server-label">SGAE · Actividades Extraescolares</span></div></header>
+  <div class="page-content"><div class="page-head"><div><!-- SGAE | Control #section-subtitle: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="section-subtitle" class="eyebrow">Departamento de Actividades Extraescolares</div><h1 id="section-title">Deportiva</h1><p id="section-description">Sistema de Gestión de Actividades Extraescolares</p></div><!-- SGAE | Control #head-actions: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <div class="head-actions" id="head-actions"></div></div>
-  <!-- SGCC | Control #notice: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js, vistas/jefatura/js/inventario/03-render-inventario.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<div id="notice" role="alert" class="notice hidden"></div><!-- SGCC | Control #page-body: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js, vistas/jefatura/js/inicio-y-navegacion/02-render-home.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<!-- SGCC V20.22 | AQUÍ se dibujan las subpantallas. Para editar su HTML BUSCAR el renderizador
+  <!-- SGAE | Control #notice: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js, vistas/jefatura/js/inventario/03-render-inventario.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="notice" role="alert" class="notice hidden"></div><!-- SGAE | Control #page-body: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js, vistas/jefatura/js/inicio-y-navegacion/02-render-home.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- SGAE V20.22 | AQUÍ se dibujan las subpantallas. Para editar su HTML BUSCAR el renderizador
        señalado arriba por cada opción; este div NO contiene las tablas definitivas. -->
-<!-- SGCC V20.24 | ¡EDITAR LAS PESTAÑAS EN SUS JS! El HTML interior de #page-body se reemplaza al navegar; consulta el mapa al inicio de este archivo. -->
-<nav class="sgcc-subruta-nav" aria-label="Apartado actual"><a class="btn btn-line" href="/vistas/jefatura/grupos.html">← Volver al apartado</a><span>Deportiva</span></nav><div id="page-body"><div class="loading" role="status">Cargando Grupos y cupos…</div></div>
-  <footer class="real-footer">SGCC · Sistema de Créditos Complementarios · Departamento de Actividades Extraescolares</footer></div>
+<!-- SGAE V20.24 | ¡EDITAR LAS PESTAÑAS EN SUS JS! El HTML interior de #page-body se reemplaza al navegar; consulta el mapa al inicio de este archivo. -->
+<nav class="sgae-subruta-nav" aria-label="Apartado actual"><a class="btn btn-line" href="/vistas/jefatura/grupos.html">← Volver al apartado</a><span>Deportiva</span></nav><div id="page-body"><div class="loading" role="status">Cargando Grupos y cupos…</div></div>
+  <footer class="real-footer">SGAE · Sistema de Gestión de Actividades Extraescolares · Departamento de Actividades Extraescolares</footer></div>
  </main>
 </div>
-<!-- SGCC | Control #edit-overlay: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js, vistas/jefatura/js/inventario/03-render-inventario.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<div class="modal-mask hidden" id="edit-overlay"><section class="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title"><div class="editor-head"><h2 id="editor-title">Registro</h2><!-- SGCC | Control #close-editor: button de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<button class="btn btn-line" id="close-editor" type="button">Cerrar ×</button></div><!-- SGCC | Control #edit-form: form de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<form id="edit-form"><!-- SGCC | Control #edit-fields: div de jefatura; JS asociado: vistas/jefatura/js/inventario/03-render-inventario.js, vistas/jefatura/js/docentes/13-guardar-acceso-docente.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<div id="edit-fields" class="form-grid"></div><!-- SGCC | Control #form-message: div de jefatura; JS asociado: vistas/jefatura/js/inventario/03-render-inventario.js, vistas/jefatura/js/docentes/13-guardar-acceso-docente.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<div id="form-message" class="error hidden"></div><div class="form-actions"><!-- SGCC | Control #cancel-editor: button de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<button class="btn btn-line" id="cancel-editor" type="button">Cancelar</button><!-- SGCC | Control #submit-editor: button de jefatura; JS asociado: vistas/jefatura/js/inventario/03-render-inventario.js, vistas/jefatura/js/docentes/13-guardar-acceso-docente.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- SGAE | Control #edit-overlay: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js, vistas/jefatura/js/inventario/03-render-inventario.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div class="modal-mask hidden" id="edit-overlay"><section class="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title"><div class="editor-head"><h2 id="editor-title">Registro</h2><!-- SGAE | Control #close-editor: button de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-line" id="close-editor" type="button">Cerrar ×</button></div><!-- SGAE | Control #edit-form: form de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<form id="edit-form"><!-- SGAE | Control #edit-fields: div de jefatura; JS asociado: vistas/jefatura/js/inventario/03-render-inventario.js, vistas/jefatura/js/docentes/13-guardar-acceso-docente.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="edit-fields" class="form-grid"></div><!-- SGAE | Control #form-message: div de jefatura; JS asociado: vistas/jefatura/js/inventario/03-render-inventario.js, vistas/jefatura/js/docentes/13-guardar-acceso-docente.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<div id="form-message" class="error hidden"></div><div class="form-actions"><!-- SGAE | Control #cancel-editor: button de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<button class="btn btn-line" id="cancel-editor" type="button">Cancelar</button><!-- SGAE | Control #submit-editor: button de jefatura; JS asociado: vistas/jefatura/js/inventario/03-render-inventario.js, vistas/jefatura/js/docentes/13-guardar-acceso-docente.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <button class="btn btn-primary" type="submit" id="submit-editor">Guardar</button></div></form></section></div>
 
 <!-- Selector de reporte con criterios combinables. -->
-<!-- SGCC | Control #reporte-config-modal: dialog de jefatura; JS asociado: vistas/jefatura/js/reportes/reportes-personalizados.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- SGAE | Control #reporte-config-modal: dialog de jefatura; JS asociado: vistas/jefatura/js/reportes/reportes-personalizados.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <dialog id="reporte-config-modal" class="reporte-modal" aria-labelledby="reporte-config-title">
- <!-- SGCC | Control #reporte-config-form: form de jefatura; JS asociado: vistas/jefatura/js/reportes/reportes-personalizados.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+ <!-- SGAE | Control #reporte-config-form: form de jefatura; JS asociado: vistas/jefatura/js/reportes/reportes-personalizados.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <form id="reporte-config-form"><h2 id="reporte-config-title">¿Qué tipo de reporte quieres generar?</h2>
  <p>Combina criterios y aplica los filtros que necesites.</p>
- <!-- SGCC | Control #reporte-campos: div de jefatura; JS asociado: vistas/jefatura/js/reportes/reportes-personalizados.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+ <!-- SGAE | Control #reporte-campos: div de jefatura; JS asociado: vistas/jefatura/js/reportes/reportes-personalizados.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <div id="reporte-campos"></div>
- <div class="form-actions"><!-- SGCC | Control #reporte-config-cancelar: button de jefatura; JS asociado: vistas/jefatura/js/reportes/reportes-personalizados.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+ <div class="form-actions"><!-- SGAE | Control #reporte-config-cancelar: button de jefatura; JS asociado: vistas/jefatura/js/reportes/reportes-personalizados.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <button type="button" class="btn btn-line" id="reporte-config-cancelar">Cancelar</button>
  <button type="submit" class="btn btn-primary">Generar reporte</button></div></form>
- <!-- SGCC | Control #reporte-config-cerrar: button de jefatura; JS asociado: vistas/jefatura/js/reportes/reportes-personalizados.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+ <!-- SGAE | Control #reporte-config-cerrar: button de jefatura; JS asociado: vistas/jefatura/js/reportes/reportes-personalizados.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <button class="reporte-cerrar" type="button" id="reporte-config-cerrar" aria-label="Cerrar">×</button>
 </dialog>
 <!-- Ventana para consulta de constancias por grupo o estudiante. -->
-<!-- SGCC | Control #constancias-overlay: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js, vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- SGAE | Control #constancias-overlay: div de jefatura; JS asociado: vistas/jefatura/js/jefe.js, vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <div class="modal-mask hidden" id="constancias-overlay"><section class="editor" role="dialog" aria-modal="true" aria-labelledby="constancias-title">
- <div class="editor-head"><h2 id="constancias-title">Constancias</h2><!-- SGCC | Control #close-constancias: button de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+ <div class="editor-head"><h2 id="constancias-title">Constancias</h2><!-- SGAE | Control #close-constancias: button de jefatura; JS asociado: vistas/jefatura/js/jefe.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <button class="btn btn-line" id="close-constancias" type="button">Cerrar ×</button></div>
- <!-- SGCC | Control #constancias-content: div de jefatura; JS asociado: vistas/jefatura/js/constancias/06-render-constancias.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+ <!-- SGAE | Control #constancias-content: div de jefatura; JS asociado: vistas/jefatura/js/constancias/06-render-constancias.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <div id="constancias-content" style="padding:18px"></div></section></div>
-<script type="application/sgcc-script" data-src="/compartido/js/creditos-gestion.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/compartido/js/correo-seguridad.js?v=ui13.38"></script>
-<script type="application/sgcc-script" data-src="/compartido/js/iconos.js?v=ui13.38"></script>
-<script type="application/sgcc-script" data-src="/compartido/js/impresion-listas.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/compartido/js/config.js?v=ui13.38"></script>
-<script type="application/sgcc-script" data-src="/compartido/js/mapa-lugar.js?v=ui13.38"></script>
-<script type="application/sgcc-script" data-src="/compartido/js/excel.js"></script>
-<script type="application/sgcc-script" data-src="/vistas/jefatura/js/grupos/grupos-horarios.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/compartido/js/altas-cuentas.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/compartido/js/anexos.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/compartido/js/navegacion.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/vistas/jefatura/js/navegacion/menu.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/creditos-gestion.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/correo-seguridad.js?v=ui13.38"></script>
+<script type="application/sgae-script" data-src="/compartido/js/iconos.js?v=ui13.38"></script>
+<script type="application/sgae-script" data-src="/compartido/js/impresion-listas.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/config.js?v=ui13.38"></script>
+<script type="application/sgae-script" data-src="/compartido/js/mapa-lugar.js?v=ui13.38"></script>
+<script type="application/sgae-script" data-src="/compartido/js/excel.js"></script>
+<script type="application/sgae-script" data-src="/vistas/jefatura/js/grupos/grupos-horarios.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/altas-cuentas.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/anexos.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/navegacion.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/vistas/jefatura/js/navegacion/menu.js?v=ui13.38" data-defer></script>
 <!-- Bloque 1/13 (jefe.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script" data-defer data-src="/compartido/js/plantillas.js?v=ui13.38"></script>
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/jefe.js?v=ui13.38"></script>
+<script type="application/sgae-script" data-defer data-src="/compartido/js/plantillas.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/jefe.js?v=ui13.38"></script>
 <!-- Bloque 2/13 (inicio-y-navegacion/02-render-home.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js?v=ui13.38"></script>
 <!-- Bloque 3/13 (inventario/03-render-inventario.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/inventario/03-render-inventario.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/inventario/03-render-inventario.js?v=ui13.38"></script>
 <!-- Bloque 4/13 (inventario/04-open-prestamo-form.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/inventario/04-open-prestamo-form.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/inventario/04-open-prestamo-form.js?v=ui13.38"></script>
 <!-- Bloque 5/13 (catalogos-comunes/05-render-resource.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/catalogos-comunes/05-render-resource.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/catalogos-comunes/05-render-resource.js?v=ui13.38"></script>
 <!-- Bloque 6/13 (constancias/06-render-constancias.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/constancias/06-render-constancias.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/constancias/06-render-constancias.js?v=ui13.38"></script>
 <!-- Bloque 7/13 (catalogos-comunes/07-cerrar-constancias.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js?v=ui13.38"></script>
 <!-- Bloque 8/13 (catalogos-comunes/08-open-form.js): función y dependencias documentadas dentro del propio JS. -->
-<!-- SGCC V20.28.2: prefijos internacionales de estudiantes, independiente de nacionalidad. -->
-<script type="application/sgcc-script" data-defer data-src="/compartido/js/prefijos-telefonicos.js?v=ui13.38"></script>
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/catalogos-comunes/08-open-form.js?v=ui13.38"></script>
+<!-- SGAE V20.28.2: prefijos internacionales de estudiantes, independiente de nacionalidad. -->
+<script type="application/sgae-script" data-defer data-src="/compartido/js/prefijos-telefonicos.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/catalogos-comunes/08-open-form.js?v=ui13.38"></script>
 <!-- Bloque 9/13 (horarios-lugares/09-render-horarios-ylugares.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js?v=ui13.38"></script>
 <!-- Bloque 10/13 (formularios-comunes/10-render-inscripcion-form.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js?v=ui13.38"></script>
 <!-- Bloque 11/13 (exportacion-y-cuenta/11-render-export.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js?v=ui13.38"></script>
 <!-- Bloque 12/13 (docentes/12-render-maestros-modales.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/docentes/12-render-maestros-modales.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/docentes/12-render-maestros-modales.js?v=ui13.38"></script>
 <!-- Bloque 13/13 (docentes/13-guardar-acceso-docente.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js?v=ui13.38"></script>
-<script type="application/sgcc-script" data-src="/vistas/jefatura/js/actividades/actividades-lista.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/vistas/jefatura/js/grupos/grupos-lista.js?v=ui13.38" data-defer></script>
-<!-- SGCC V20.26: buscador TecNM y sedes externas. NO eliminar 05-render-resource.js. -->
-<script type="application/sgcc-script" data-src="/vistas/jefatura/js/lugares/lugares-externos.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/vistas/jefatura/js/reportes/reportes-personalizados.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/vistas/jefatura/js/constancias/constancias-historicas.js?v=ui13.38" data-defer></script><script type="application/sgcc-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script><!-- Inicializar después de todos los controladores y JS de pestañas. -->
-<script type="application/sgcc-script" data-src="/vistas/jefatura/js/inicializacion.js?v=ui13.38" data-defer></script>
-<!-- Localizador V20.19: solo añade atributos data-sgcc-* para DevTools. No toca SQL ni sesión. -->
-<script type="application/sgcc-script" data-src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" data-defer></script>
-<script type="application/json" id="sgcc-html-archivos">
+<script type="application/sgae-script"  data-defer data-src="/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js?v=ui13.38"></script>
+<script type="application/sgae-script" data-src="/vistas/jefatura/js/actividades/actividades-lista.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/vistas/jefatura/js/grupos/grupos-lista.js?v=ui13.38" data-defer></script>
+<!-- SGAE V20.26: buscador TecNM y sedes externas. NO eliminar 05-render-resource.js. -->
+<script type="application/sgae-script" data-src="/vistas/jefatura/js/lugares/lugares-externos.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/vistas/jefatura/js/reportes/reportes-personalizados.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/vistas/jefatura/js/constancias/constancias-historicas.js?v=ui13.38" data-defer></script><script type="application/sgae-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script><!-- Inicializar después de todos los controladores y JS de pestañas. -->
+<script type="application/sgae-script" data-src="/vistas/jefatura/js/inicializacion.js?v=ui13.38" data-defer></script>
+<!-- Localizador V20.19: solo añade atributos data-sgae-* para DevTools. No toca SQL ni sesión. -->
+<script type="application/sgae-script" data-src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" data-defer></script>
+<script type="application/json" id="sgae-html-archivos">
 [
   "/compartido/pestanas/plantillas/formularios-simples.html",
   "/compartido/pestanas/plantillas/creditos-gestion.html",
