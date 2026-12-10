@@ -1,33 +1,92 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Secretaría: Secretaría generate. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/03-sec-generate.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/secretaria/secciones/03-sec-generate#secRenderListas-1, vistas/secretaria/secciones/03-sec-generate#fragmento-1, vistas/secretaria/secciones/03-sec-generate#fragmento-2, vistas/secretaria/secciones/03-sec-generate#secPrintList-1, vistas/secretaria/secciones/03-sec-generate#fragmento-3.
-  Identificadores de ejemplo: sec-group-select, sec-print-sections, sec-list-results, sec-student-search, sec-student-results.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/03-sec-generate.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal secretaria. Muestra 03 sec generate.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L35 | Campo sec-group-select | Elemento select | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:100 (Control); src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:100 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:108 (Control)
+  L35 | Plantilla vistas/secretaria/secciones/03-sec-generate#secRenderListas-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:93 (Usa plantilla)
+  L35 | Texto Grupo | Elemento label
+  L36 | Botón export-list | Exportar CSV | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:112 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:61 (Uso en JS)
+  L36 | Botón print-list | Imprimir lista | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:112 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:55 (Uso en JS); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/17-render-secretaria-lists.html:35 (HTML)
+  L36 | Botón sec-print-sections | Imprimir por secciones | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:94 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:94 (Control)
+  L36 | Control sec-list-results | Elemento div | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:101 (Control); src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:101 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:118 (Control)
+  L38 | Plantilla vistas/secretaria/secciones/03-sec-generate#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:132 (Usa plantilla)
+  L40 | Plantilla vistas/secretaria/secciones/03-sec-generate#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:149 (Usa plantilla)
+  L42 | Plantilla vistas/secretaria/secciones/03-sec-generate#secPrintList-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:150 (Usa plantilla)
+  L42 | Texto Lista de asistencia | Elemento h2
+  L44 | Plantilla vistas/secretaria/secciones/03-sec-generate#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:186 (Usa plantilla)
+  L48 | Plantilla vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:189 (Usa plantilla)
+  L50 | Botón secNotice(e.message,true))">Anterior | Elemento button; clases: btn btn-line
+  L50 | Botón secNotice(e.message,true))">Siguiente | Elemento button; clases: btn btn-line
+  L50 | Plantilla vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:191 (Usa plantilla)
+  L52 | Campo sec-student-search | Buscar matrícula, nombre o carrera | Elemento input; tipo: search | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:59 (Control); src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:59 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:86 (Uso en JS)
+  L52 | Plantilla vistas/secretaria/secciones/03-sec-generate#secRenderPadron-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:266 (Usa plantilla)
+  L53 | Botón new-student | + Registrar estudiante | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:59 (Uso en JS)
+  L54 | Control sec-student-results | Elemento div | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:51 (Control); src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:51 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:62 (Uso en JS)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/secretaria/secciones/03-sec-generate.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/secretaria/secciones/03-sec-generate.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#secRenderListas-1 --><div class="sec-toolbar"><div class="sec-tools"><label for="sec-group-select">Grupo</label><select id="sec-group-select"><option value="">Selecciona un grupo</option>{{sgcc_0}}</select></div>
-        <div class="sec-tools"><button class="btn btn-line" data-action="export-list" disabled>Exportar CSV</button><button class="btn btn-primary" data-action="print-list" disabled>Imprimir lista</button><button class="btn btn-line" type="button" id="sec-print-sections">Imprimir por secciones</button></div></div><div id="sec-list-results"></div><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#secRenderListas-1 -->
+<!-- SGAE:plantilla vistas/secretaria/secciones/03-sec-generate#secRenderListas-1 --><div class="sec-toolbar"><div class="sec-tools"><label for="sec-group-select">Grupo</label><select id="sec-group-select"><option value="">Selecciona un grupo</option>{{sgae_0}}</select></div>
+        <div class="sec-tools"><button class="btn btn-line" data-action="export-list" disabled>Exportar CSV</button><button class="btn btn-primary" data-action="print-list" disabled>Imprimir lista</button><button class="btn btn-line" type="button" id="sec-print-sections">Imprimir por secciones</button></div></div><div id="sec-list-results"></div><!-- SGAE:fin vistas/secretaria/secciones/03-sec-generate#secRenderListas-1 -->
 
-<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#fragmento-1 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td>{{sgcc_6}}</td></tr><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#fragmento-1 -->
+<!-- SGAE:plantilla vistas/secretaria/secciones/03-sec-generate#fragmento-1 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td><td>{{sgae_4}}</td><td>{{sgae_5}}</td><td>{{sgae_6}}</td></tr><!-- SGAE:fin vistas/secretaria/secciones/03-sec-generate#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#fragmento-2 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td></td></tr><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#fragmento-2 -->
+<!-- SGAE:plantilla vistas/secretaria/secciones/03-sec-generate#fragmento-2 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td><td>{{sgae_4}}</td><td></td></tr><!-- SGAE:fin vistas/secretaria/secciones/03-sec-generate#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#secPrintList-1 --><div class="sec-print"><h2>Lista de asistencia</h2><p>{{sgcc_0}}</p><table><thead><tr><th>#</th><th>Matrícula</th><th>Estudiante</th><th>Carrera</th><th>Estatus</th><th>Firma/Asistencia</th></tr></thead><tbody>{{sgcc_1}}</tbody></table></div><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#secPrintList-1 -->
+<!-- SGAE:plantilla vistas/secretaria/secciones/03-sec-generate#secPrintList-1 --><div class="sec-print"><h2>Lista de asistencia</h2><p>{{sgae_0}}</p><table><thead><tr><th>#</th><th>Matrícula</th><th>Estudiante</th><th>Carrera</th><th>Estatus</th><th>Firma/Asistencia</th></tr></thead><tbody>{{sgae_1}}</tbody></table></div><!-- SGAE:fin vistas/secretaria/secciones/03-sec-generate#secPrintList-1 -->
 
-<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#fragmento-3 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td>
-         <td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td>{{sgcc_6}}<br>{{sgcc_7}}</td>
-         <td>{{sgcc_8}}</td></tr><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#fragmento-3 -->
+<!-- SGAE:plantilla vistas/secretaria/secciones/03-sec-generate#fragmento-3 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td>
+         <td>{{sgae_4}}</td><td>{{sgae_5}}</td><td>{{sgae_6}}<br>{{sgae_7}}</td>
+         <td>{{sgae_8}}</td></tr><!-- SGAE:fin vistas/secretaria/secciones/03-sec-generate#fragmento-3 -->
 
-<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-1 --><p class="sec-note">«Validar datos» (portapapeles) confirma la inscripción sin asignar créditos. «Validar y acreditar» (escudo) se habilita cuando hay evidencia académica completa. Las asistencias y calificaciones las captura el personal autorizado.</p><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-1 -->
+<!-- SGAE:plantilla vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-1 --><p class="sec-note">«Validar datos» (portapapeles) confirma la inscripción sin asignar créditos. «Validar y acreditar» (escudo) se habilita cuando hay evidencia académica completa. Las asistencias y calificaciones las captura el personal autorizado.</p><!-- SGAE:fin vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-1 -->
 
-<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-2 --><div class="sec-toolbar"><button class="btn btn-line" {{sgcc_0}} onclick="secRenderValidaciones(secVersion,{{sgcc_1}}).catch(e=>secNotice(e.message,true))">Anterior</button><span>Página {{sgcc_2}}</span><button class="btn btn-line" {{sgcc_3}} onclick="secRenderValidaciones(secVersion,{{sgcc_4}}).catch(e=>secNotice(e.message,true))">Siguiente</button></div><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-2 -->
+<!-- SGAE:plantilla vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-2 --><div class="sec-toolbar"><button class="btn btn-line" {{sgae_0}} onclick="secRenderValidaciones(secVersion,{{sgae_1}}).catch(e=>secNotice(e.message,true))">Anterior</button><span>Página {{sgae_2}}</span><button class="btn btn-line" {{sgae_3}} onclick="secRenderValidaciones(secVersion,{{sgae_4}}).catch(e=>secNotice(e.message,true))">Siguiente</button></div><!-- SGAE:fin vistas/secretaria/secciones/03-sec-generate#secRenderValidaciones-2 -->
 
-<!-- SGCC:plantilla vistas/secretaria/secciones/03-sec-generate#secRenderPadron-1 --><div class="sec-toolbar"><div class="sec-tools"><input type="search" id="sec-student-search" placeholder="Buscar matrícula, nombre o carrera" aria-label="Buscar estudiante"></div>
+<!-- SGAE:plantilla vistas/secretaria/secciones/03-sec-generate#secRenderPadron-1 --><div class="sec-toolbar"><div class="sec-tools"><input type="search" id="sec-student-search" placeholder="Buscar matrícula, nombre o carrera" aria-label="Buscar estudiante"></div>
       <button class="btn btn-primary" data-action="new-student">+ Registrar estudiante</button></div>
-      <div id="sec-student-results">{{sgcc_0}}</div><!-- SGCC:fin vistas/secretaria/secciones/03-sec-generate#secRenderPadron-1 -->
+      <div id="sec-student-results">{{sgae_0}}</div><!-- SGAE:fin vistas/secretaria/secciones/03-sec-generate#secRenderPadron-1 -->
+
+<!-- BLOQUE html-local-1 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/secretaria/js/secciones/03-sec-generate.js.
+     {{sgae_0}}: secEscape(g.id_grupo)
+     {{sgae_1}}: secEscape(g.nombre_actividad)
+     {{sgae_2}}: secEscape(g.nombre_grupo)
+     {{sgae_3}}: secEscape(g.periodo)
+-->
+<!-- SGAE:plantilla vistas/secretaria/secciones/03-sec-generate#html-local-1 --><option value="{{sgae_0}}">{{sgae_1}} · {{sgae_2}} · {{sgae_3}}</option><!-- SGAE:fin vistas/secretaria/secciones/03-sec-generate#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: p.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/secretaria/js/secciones/03-sec-generate.js.
+     {{sgae_0}}: secEscape(a.fecha)
+     {{sgae_1}}: secEscape(a.tipo==='SUSPENDIDA'?'Suspendida':a.inicio+'–'+a.fin)
+     {{sgae_2}}: secEscape(a.nombre_lugar||'')
+     {{sgae_3}}: secEscape(a.motivo||'')
+-->
+<!-- SGAE:plantilla vistas/secretaria/secciones/03-sec-generate#html-local-2 --><p>{{sgae_0}} · {{sgae_1}} · {{sgae_2}} · {{sgae_3}}</p><!-- SGAE:fin vistas/secretaria/secciones/03-sec-generate#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: details, summary.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/secretaria/js/secciones/03-sec-generate.js.
+     {{sgae_0}}: ajustes
+-->
+<!-- SGAE:plantilla vistas/secretaria/secciones/03-sec-generate#html-local-3 --><details style="margin:12px 0;padding:12px;background:#fff5e4"><summary>Programación modificada del grupo</summary>{{sgae_0}}</details><!-- SGAE:fin vistas/secretaria/secciones/03-sec-generate#html-local-3 -->
+
+<!-- BLOQUE html-local-4 | Elementos: span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/secretaria/js/secciones/03-sec-generate.js.
+     {{sgae_0}}: secEscape((Array.isArray(v.motivos)?v.motivos:pendientes).join('; ')||'Requiere verificar los requisitos en el servidor')
+-->
+<!-- SGAE:plantilla vistas/secretaria/secciones/03-sec-generate#html-local-4 --><span class="sec-error">{{sgae_0}}</span><!-- SGAE:fin vistas/secretaria/secciones/03-sec-generate#html-local-4 -->

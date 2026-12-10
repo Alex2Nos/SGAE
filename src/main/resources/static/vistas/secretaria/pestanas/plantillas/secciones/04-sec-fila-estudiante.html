@@ -1,24 +1,63 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Secretaría: Secretaría fila estudiante. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/04-sec-fila-estudiante.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/secretaria/secciones/04-sec-fila-estudiante#secFilaEstudiante-1, vistas/secretaria/secciones/04-sec-fila-estudiante#fragmento-1, vistas/secretaria/secciones/04-sec-fila-estudiante#secRenderExportar-1.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/04-sec-fila-estudiante.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal secretaria. Muestra 04 sec fila estudiante.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L23 | Plantilla vistas/secretaria/secciones/04-sec-fila-estudiante#secFilaEstudiante-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:44 (Usa plantilla)
+  L27 | Plantilla vistas/secretaria/secciones/04-sec-fila-estudiante#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:151 (Usa plantilla)
+  L29 | Plantilla vistas/secretaria/secciones/04-sec-fila-estudiante#secRenderExportar-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:168 (Usa plantilla)
+  L29 | Texto Exportación administrativa | Elemento h2
+  L31 | Botón export-history | Historial de actividades | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:62 (Uso en JS)
+  L32 | Botón export-certs | Constancias históricas emitidas | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:63 (Uso en JS)
+  L33 | Botón export-creditos | Libro de créditos (folios únicos) | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:65 (Uso en JS)
+  L34 | Botón export-gender | Reporte por género | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:64 (Uso en JS)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/secretaria/secciones/04-sec-fila-estudiante.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/secretaria/secciones/04-sec-fila-estudiante.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/secretaria/secciones/04-sec-fila-estudiante#secFilaEstudiante-1 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td>
-        <td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td>{{sgcc_6}}</td>
-        <td>{{sgcc_7}}</td></tr><!-- SGCC:fin vistas/secretaria/secciones/04-sec-fila-estudiante#secFilaEstudiante-1 -->
+<!-- SGAE:plantilla vistas/secretaria/secciones/04-sec-fila-estudiante#secFilaEstudiante-1 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td>
+        <td>{{sgae_3}}</td><td>{{sgae_4}}</td><td>{{sgae_5}}</td><td>{{sgae_6}}</td>
+        <td>{{sgae_7}}</td></tr><!-- SGAE:fin vistas/secretaria/secciones/04-sec-fila-estudiante#secFilaEstudiante-1 -->
 
-<!-- SGCC:plantilla vistas/secretaria/secciones/04-sec-fila-estudiante#fragmento-1 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}</td><td>{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}} / {{sgcc_6}}</td><td>{{sgcc_7}}</td></tr><!-- SGCC:fin vistas/secretaria/secciones/04-sec-fila-estudiante#fragmento-1 -->
+<!-- SGAE:plantilla vistas/secretaria/secciones/04-sec-fila-estudiante#fragmento-1 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td><td>{{sgae_4}}</td><td>{{sgae_5}} / {{sgae_6}}</td><td>{{sgae_7}}</td></tr><!-- SGAE:fin vistas/secretaria/secciones/04-sec-fila-estudiante#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/secretaria/secciones/04-sec-fila-estudiante#secRenderExportar-1 --><div class="sec-panel" style="padding:20px"><h2>Exportación administrativa</h2>
+<!-- SGAE:plantilla vistas/secretaria/secciones/04-sec-fila-estudiante#secRenderExportar-1 --><div class="sec-panel" style="padding:20px"><h2>Exportación administrativa</h2>
         <p class="sec-note">Se incluyen solo los registros a los que Secretaría tiene acceso. No se exportan contraseñas ni información de autenticación.</p>
         <div class="sec-tools"><button class="btn btn-primary" data-action="export-history">Historial de actividades</button>
         <button class="btn btn-line" data-action="export-certs">Constancias históricas emitidas</button>
         <button class="btn btn-line" data-action="export-creditos">Libro de créditos (folios únicos)</button>
-        <button class="btn btn-line" data-action="export-gender">Reporte por género</button></div></div><!-- SGCC:fin vistas/secretaria/secciones/04-sec-fila-estudiante#secRenderExportar-1 -->
+        <button class="btn btn-line" data-action="export-gender">Reporte por género</button></div></div><!-- SGAE:fin vistas/secretaria/secciones/04-sec-fila-estudiante#secRenderExportar-1 -->
+
+<!-- BLOQUE html-local-1 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/secretaria/js/secciones/04-sec-fila-estudiante.js.
+     {{sgae_0}}: secEscape(defaultText)
+-->
+<!-- SGAE:plantilla vistas/secretaria/secciones/04-sec-fila-estudiante#html-local-1 --><option value="">{{sgae_0}}</option><!-- SGAE:fin vistas/secretaria/secciones/04-sec-fila-estudiante#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/secretaria/js/secciones/04-sec-fila-estudiante.js.
+     {{sgae_0}}: secEscape(r[code])
+     {{sgae_1}}: secEscape(r[name])
+-->
+<!-- SGAE:plantilla vistas/secretaria/secciones/04-sec-fila-estudiante#html-local-2 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/secretaria/secciones/04-sec-fila-estudiante#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: tr, td.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/secretaria/js/secciones/04-sec-fila-estudiante.js.
+     {{sgae_0}}: secEscape(a.nc)
+     {{sgae_1}}: secEscape(a.nombre)
+     {{sgae_2}}: secEscape(a.carrera)
+     {{sgae_3}}: secStatus(a.estado)
+     {{sgae_4}}: secEscape(a.estadoCuenta)
+-->
+<!-- SGAE:plantilla vistas/secretaria/secciones/04-sec-fila-estudiante#html-local-3 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td><td>{{sgae_4}}</td></tr><!-- SGAE:fin vistas/secretaria/secciones/04-sec-fila-estudiante#html-local-3 -->

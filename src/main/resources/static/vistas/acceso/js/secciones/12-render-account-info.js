@@ -1,9 +1,27 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: mostrar cuenta info. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/12-render-account-info.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: renderAccountInfo, getPermissionLabels, fillAccountEditForm, handleAccountEdit, resetCancelForm, countActiveAdmins, handleAccountCancel, renderAdminUsersTable, openUserForm.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 12 render account info. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/12-render-account-info.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   renderAccountInfo, getPermissionLabels, fillAccountEditForm, handleAccountEdit, resetCancelForm, countActiveAdmins
+ *   handleAccountCancel, renderAdminUsersTable, openUserForm, toggleUserRoleFields
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   account-info-list, account-permissions-list, account-edit-form, acc-name
+ *   acc-email, acc-username, acc-career-field, acc-career
+ *   acc-current-password, acc-new-password, acc-new-password2, account-cancel-form
+ *   account-cancel-consequences, cancel-password, cancel-confirm, cancel-reason
+ *   admin-users-tbody, users-role-filter, admin-user-kpis, users-search
+ *   users-status-filter, user-form, user-form-title, user-role
+ *   user-password-hint, user-name, user-email, user-username
+ *   user-nc, user-teacher, user-career, user-gender
+ *   user-student-fields, user-teacher-field
  */
 
 
@@ -35,7 +53,7 @@ function renderAccountInfo() {
         ['Usuario', escapeHTML(u.username)],
         ['Tipo de usuario', ROLE_LABELS[u.role]],
         ['Correo', escapeHTML(u.email)],
-        ['Estado', `<span class="badge ${u.status === 'Activo' ? 'badge-success' : 'badge-danger'}">${u.status}</span>`],
+        ['Estado', SGAEVistaHTML.render("vistas/acceso/secciones/12-render-account-info#html-local-1", [`${u.status === 'Activo' ? 'badge-success' : 'badge-danger'}`, `${u.status}`])],
         ['Cuenta creada', formatDate(u.createdAt)],
         ['Último acceso', formatDateTime(u.lastLogin)]
     ];
@@ -56,8 +74,8 @@ function renderAccountInfo() {
         rows.push(['Grupos asignados', groups.length ? groups.map(g => `${escapeHTML(g.name)} · ${escapeHTML(g.group)}`).join('<br>') : 'Ninguno']);
     }
 
-    list.innerHTML = rows.map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`).join('');
-    permissions.innerHTML = getPermissionLabels(u.role).map(label => `<li>${label}</li>`).join('');
+    list.innerHTML = rows.map(([label, value]) => SGAEVistaHTML.render("vistas/acceso/secciones/12-render-account-info#html-local-2", [`${label}`, `${value}`])).join('');
+    permissions.innerHTML = getPermissionLabels(u.role).map(label => SGAEVistaHTML.render("vistas/acceso/secciones/12-render-account-info#html-local-3", [`${label}`])).join('');
 }
 
 /** @returns {string[]} Nombres legibles de los permisos de un rol. */
@@ -163,7 +181,7 @@ function resetCancelForm() {
     if (currentUser?.role === 'administrador') {
         consequences.push('Si eres el único administrador activo no podrás cancelar tu cuenta.');
     }
-    document.getElementById('account-cancel-consequences').innerHTML = consequences.map(c => `<li>${c}</li>`).join('');
+    document.getElementById('account-cancel-consequences').innerHTML = consequences.map(c => SGAEVistaHTML.render("vistas/acceso/secciones/12-render-account-info#html-local-4", [`${c}`])).join('');
 }
 
 /** @returns {number} Administradores con cuenta activa. */
@@ -228,14 +246,14 @@ let editingUserId = null;
 /** Tabla de usuarios con búsqueda y filtros. */
 
 // GUÍA: Prepara la presentación de admin usuarios tabla. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderAdminUsersTable() {
     const tbody = document.getElementById('admin-users-tbody');
     const roleFilter = document.getElementById('users-role-filter');
 
     if (!roleFilter.options.length) {
         roleFilter.innerHTML = '<option value="all">Todos los roles</option>' +
-            ROLE_ORDER.map(r => `<option value="${r}">${ROLE_LABELS[r]}</option>`).join('');
+            ROLE_ORDER.map(r => SGAEVistaHTML.render("vistas/acceso/secciones/12-render-account-info#html-local-5", [`${r}`, `${ROLE_LABELS[r]}`])).join('');
     }
 
     // Indicadores
@@ -245,7 +263,7 @@ function renderAdminUsersTable() {
         ['Activos', active],
         ['Cancelados', usersState.length - active],
         ['Estudiantes', usersState.filter(u => u.role === 'alumno').length]
-    ].map(([title, value]) => SGCCVistaHTML.render("vistas/acceso/secciones/12-render-account-info#fragmento-1", [`${title}`, `${value}`])).join('');
+    ].map(([title, value]) => SGAEVistaHTML.render("vistas/acceso/secciones/12-render-account-info#fragmento-1", [`${title}`, `${value}`])).join('');
 
     const query = document.getElementById('users-search').value.trim().toLowerCase();
     const role = roleFilter.value;
@@ -260,10 +278,10 @@ function renderAdminUsersTable() {
     tbody.innerHTML = rows.length ? rows.map(u => {
         const isSelf = currentUser && currentUser.id === u.id;
         const statusAction = u.status === 'Activo'
-            ? SGCCVistaHTML.render("vistas/acceso/secciones/12-render-account-info#fragmento-2", [`${u.id}`, `${isSelf ? 'disabled title="Usa Mi cuenta para cancelar tu propia cuenta"' : ''}`])
-            : SGCCVistaHTML.render("vistas/acceso/secciones/12-render-account-info#fragmento-3", [`${u.id}`]);
-        return SGCCVistaHTML.render("vistas/acceso/secciones/12-render-account-info#fragmento-4", [`${escapeHTML(u.name)}`, `${isSelf ? ' <span class="badge badge-info">Tú</span>' : ''}`, `${escapeHTML(u.username)}`, `${ROLE_LABELS[u.role]}`, `${escapeHTML(u.email)}`, `${u.status === 'Activo' ? 'badge-success' : 'badge-danger'}`, `${u.status}`, `${u.id}`, `${u.id}`, `${statusAction}`]);
-    }).join('') : SGCCVistaHTML.render("vistas/acceso/secciones/12-render-account-info#renderAdminUsersTable-1", []);
+            ? SGAEVistaHTML.render("vistas/acceso/secciones/12-render-account-info#fragmento-2", [`${u.id}`, `${isSelf ? 'disabled title="Usa Mi cuenta para cancelar tu propia cuenta"' : ''}`])
+            : SGAEVistaHTML.render("vistas/acceso/secciones/12-render-account-info#fragmento-3", [`${u.id}`]);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/12-render-account-info#fragmento-4", [`${escapeHTML(u.name)}`, `${isSelf ? ' <span class="badge badge-info">Tú</span>' : ''}`, `${escapeHTML(u.username)}`, `${ROLE_LABELS[u.role]}`, `${escapeHTML(u.email)}`, `${u.status === 'Activo' ? 'badge-success' : 'badge-danger'}`, `${u.status}`, `${u.id}`, `${u.id}`, `${statusAction}`]);
+    }).join('') : SGAEVistaHTML.render("vistas/acceso/secciones/12-render-account-info#renderAdminUsersTable-1", []);
 }
 
 /**
@@ -284,7 +302,7 @@ function openUserForm(userId) {
     document.getElementById('user-form-title').textContent = user ? 'Modificar usuario' : 'Nuevo usuario';
     if (user && !canManageAccount(user)) return;
     document.getElementById('user-role').innerHTML = ROLE_ORDER.filter(r => currentRole === 'administrador' || r !== 'administrador')
-        .map(r => `<option value="${r}">${ROLE_LABELS[r]}</option>`).join('');
+        .map(r => SGAEVistaHTML.render("vistas/acceso/secciones/12-render-account-info#html-local-6", [`${r}`, `${ROLE_LABELS[r]}`])).join('');
     document.getElementById('user-password-hint').textContent = user
         ? 'Déjala vacía para conservar la contraseña actual.'
         : 'Mínimo 8 caracteres, mayúscula, minúscula y número.';

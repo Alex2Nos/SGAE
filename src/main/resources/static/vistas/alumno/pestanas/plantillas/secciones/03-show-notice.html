@@ -1,23 +1,30 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Estudiante: mostrar aviso. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/03-show-notice.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/alumno/secciones/03-show-notice#renderAvisos-1, vistas/alumno/secciones/03-show-notice#fragmento-1, vistas/alumno/secciones/03-show-notice#fragmento-2.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/03-show-notice.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal alumno. Muestra 03 show notice.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L20 | Plantilla vistas/alumno/secciones/03-show-notice#renderAvisos-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/03-show-notice.js:67 (Usa plantilla)
+  L20 | Texto Avisos de actividades y eventos | Elemento h1
+  L24 | Plantilla vistas/alumno/secciones/03-show-notice#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/03-show-notice.js:67 (Usa plantilla)
+  L30 | Botón Marcar como leído | Elemento button; clases: btn btn-small; acción: onclick marcarAviso({ {sgae_0} })
+  L30 | Plantilla vistas/alumno/secciones/03-show-notice#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/03-show-notice.js:67 (Usa plantilla)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/alumno/secciones/03-show-notice.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/alumno/secciones/03-show-notice.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/alumno/secciones/03-show-notice#renderAvisos-1 --><div class="page-head"><div><div class="eyebrow">Mi expediente</div><h1>Avisos de actividades y eventos</h1>
- <p>{{sgcc_0}} aviso(s) sin leer. Las bajas no borran tus inscripciones históricas.</p></div></div>
- {{sgcc_1}}<!-- SGCC:fin vistas/alumno/secciones/03-show-notice#renderAvisos-1 -->
+<!-- SGAE:plantilla vistas/alumno/secciones/03-show-notice#renderAvisos-1 --><div class="page-head"><div><div class="eyebrow">Mi expediente</div><h1>Avisos de actividades y eventos</h1>
+ <p>{{sgae_0}} aviso(s) sin leer. Las bajas no borran tus inscripciones históricas.</p></div></div>
+ {{sgae_1}}<!-- SGAE:fin vistas/alumno/secciones/03-show-notice#renderAvisos-1 -->
 
-<!-- SGCC:plantilla vistas/alumno/secciones/03-show-notice#fragmento-1 --><div class="activity-card" style="margin:12px 0;max-width:900px">
- <strong>{{sgcc_0}}</strong>
- <p>{{sgcc_1}}</p><small>{{sgcc_2}}</small>
- {{sgcc_3}}
- </div><!-- SGCC:fin vistas/alumno/secciones/03-show-notice#fragmento-1 -->
+<!-- SGAE:plantilla vistas/alumno/secciones/03-show-notice#fragmento-1 --><div class="activity-card" style="margin:12px 0;max-width:900px">
+ <strong>{{sgae_0}}</strong>
+ <p>{{sgae_1}}</p><small>{{sgae_2}}</small>
+ {{sgae_3}}
+ </div><!-- SGAE:fin vistas/alumno/secciones/03-show-notice#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/alumno/secciones/03-show-notice#fragmento-2 --><button class="btn btn-small" onclick="marcarAviso({{sgcc_0}})">Marcar como leído</button><!-- SGCC:fin vistas/alumno/secciones/03-show-notice#fragmento-2 -->
+<!-- SGAE:plantilla vistas/alumno/secciones/03-show-notice#fragmento-2 --><button class="btn btn-small" onclick="marcarAviso({{sgae_0}})">Marcar como leído</button><!-- SGAE:fin vistas/alumno/secciones/03-show-notice#fragmento-2 -->

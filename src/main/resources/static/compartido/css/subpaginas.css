@@ -1,15 +1,25 @@
 /*
- * GUÍA SGCC UI13.39 | Hoja de estilos de Componentes compartidos: subpaginas. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
- * Ubicación: src/main/resources/static/compartido/css/subpaginas.css
- * Ejemplos de selectores reales: .sgcc-editor-pagina.modal-mask:not(.hidden), .sgcc-editor-pagina .editor, body[data-sgcc-clase="editor"] #page-body[hidden], body[data-sgcc-clase="editor"]:has(.sgcc-editor-pagina:not(.hidden)) #head-actions, .sgcc-subruta-nav.
- * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
- * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/compartido/css/subpaginas.css
+ * PARA QUÉ SIRVE: Apariencia de recursos compartidos: subpaginas. Los selectores de abajo indican qué elementos se modifican.
+ * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L19 | Selector .sgae-editor-pagina.modal-mask:not(.hidden) | position = static; inset = auto; display = block; background = none; padding = 0; overflow = visible; z-index = auto | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:55 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:41 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html:76 (HTML)
+ * L20 | Selector .sgae-editor-pagina .editor | width = 100%; max-width = none; max-height = none; overflow = visible; box-shadow = none; margin = 0 auto | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:142 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:145 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:145 (HTML)
+ * L21 | Selector body[data-sgae-clase="editor"] #page-body[hidden] | display = none | Buscar también: src/main/resources/static/compartido/js/anexos.js:52 (Control); src/main/resources/static/compartido/js/anexos.js:52 (Uso en JS); src/main/resources/static/compartido/js/correo-seguridad.js:142 (Uso en JS)
+ * L22 | Selector body[data-sgae-clase="editor"]:has(.sgae-editor-pagina:not(.hidden)) #head-actions | display = none | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:55 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:41 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html:76 (HTML)
+ * L23 | Selector .sgae-subruta-nav | display = flex; align-items = center; flex-wrap = wrap; gap = 12px; margin = 0 0 14px; color = #52657c; font-weight = 600 | Buscar también: src/main/resources/static/vistas/administracion/activacion/padron.html:139 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:139 (HTML); src/main/resources/static/vistas/administracion/activacion/ventana.html:139 (HTML)
+ * L24 | Selector .sgae-dialogo-pagina[open] | position = relative; inset = auto; display = block; width = 100%; max-width = none; max-height = none; overflow = visible; margin = 0 auto; box-shadow = none
+ * L25 | Selector body[data-sgae-subpagina] #page-body[hidden] | display = none | Buscar también: src/main/resources/static/compartido/js/anexos.js:52 (Control); src/main/resources/static/compartido/js/anexos.js:52 (Uso en JS); src/main/resources/static/compartido/js/correo-seguridad.js:142 (Uso en JS)
  */
 /* UI13.37 — el editor de una ruta propia ocupa el contenido, no un overlay. */
-.sgcc-editor-pagina.modal-mask:not(.hidden){position:static!important;inset:auto!important;display:block!important;background:none!important;padding:0!important;overflow:visible!important;z-index:auto!important;}
-.sgcc-editor-pagina .editor{width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;margin:0 auto!important;}
-body[data-sgcc-clase="editor"] #page-body[hidden]{display:none!important;}
-body[data-sgcc-clase="editor"]:has(.sgcc-editor-pagina:not(.hidden)) #head-actions{display:none!important;}
-.sgcc-subruta-nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 14px;color:#52657c;font-weight:600;}
-.sgcc-dialogo-pagina[open]{position:relative!important;inset:auto!important;display:block!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0 auto!important;box-shadow:none!important;}
-body[data-sgcc-subpagina] #page-body[hidden]{display:none!important;}
+.sgae-editor-pagina.modal-mask:not(.hidden){position:static!important;inset:auto!important;display:block!important;background:none!important;padding:0!important;overflow:visible!important;z-index:auto!important;}
+.sgae-editor-pagina .editor{width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;margin:0 auto!important;}
+body[data-sgae-clase="editor"] #page-body[hidden]{display:none!important;}
+body[data-sgae-clase="editor"]:has(.sgae-editor-pagina:not(.hidden)) #head-actions{display:none!important;}
+.sgae-subruta-nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 14px;color:#52657c;font-weight:600;}
+.sgae-dialogo-pagina[open]{position:relative!important;inset:auto!important;display:block!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;margin:0 auto!important;box-shadow:none!important;}
+body[data-sgae-subpagina] #page-body[hidden]{display:none!important;}

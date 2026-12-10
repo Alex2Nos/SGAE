@@ -1,29 +1,40 @@
 /*
- * GUÍA SGCC UI13.39 | Construye archivos XLSX desde el navegador: XML de hojas y estilos, referencias de columna, CRC32 y contenedor ZIP. No es un repositorio de datos.
- * Ubicación: src/main/resources/static/compartido/js/excel.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: xmlEscape, xlsxColumn, buildXlsxStyles, buildXlsxSheet, ref, crc32, buildZip, createXLSX.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/compartido/js/excel.js
+ * PARA QUÉ SIRVE: Acciones de recursos compartidos: excel. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L92–96 | Función xmlEscape | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: value | llamadas: String(value ?? '') .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') .replace(/"/g, '&quot;').replace, String(value ?? '') .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') .replace, String(value ?? '') .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace, String(value ?? '') .replace(/&/g, '&amp;').replace, String(value ?? '') .replace, String | controles/rutas:
+ * L102–108 | Función xlsxColumn | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: index | llamadas: Math.floor, String.fromCharCode | controles/rutas:
+ * L113–148 | Función buildXlsxStyles | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: | controles/rutas:
+ * L157–193 | Función buildXlsxSheet | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: sheet | llamadas: Math.max, sheet.rows.map, sheet.rows.map((row, r) => { const kind = (sheet.styles || [])[r]; const ref = c => `${xlsxColumn(c)}${r + 1}`; // Título, subtítulo y sección ocupan todo el ancho de la tabla if (['title', 'subtitle', 'section'].includes(kind) && columnCount > 1) { merges.push(`${ref(0)}:${ref(columnCount - 1)}`); } const cells = []; for (let c = 0; c < (kind === 'section' ? columnCount : row.length); c++) { const value = row[c]; let style = XLSX_STYLE[kind] ?? XLSX_STYLE.normal; if (!kind && typeof value === 'number') style = XLSX_STYLE.number; if (value === undefined || value === null || value === '') { cells.push(`<c r="${ref(c)}" s="${style}"/>`); } else if (typeof value === 'number' && isFinite(value)) { cells.push(`<c r="${ref(c)}" s="${style}"><v>${value}</v></c>`); } else { cells.push(`<c r="${ref(c)}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(value)}</t></is></c>`); } } const height = kind === 'title' ? ' ht="22" customHeight="1"' : ''; return `<row r="${r + 1}"${height}>${cells.join('')}</row>`; }).join, xlsxColumn, ['title', 'subtitle', 'section'].includes, merges.push, ref, cells.push, isFinite, xmlEscape, cells.join, (sheet.widths || []).map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join | controles/rutas:
+ * L163 | Función ref | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: c | llamadas: xlsxColumn | controles/rutas:
+ * L211–215 | Función crc32 | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: bytes | llamadas: | controles/rutas:
+ * L225–276 | Función buildZip | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: files | llamadas: files.forEach, encoder.encode, crc32, local.setUint32, local.setUint16, chunks.push, entry.setUint32, entry.setUint16, central.push, central.reduce, end.setUint32, end.setUint16 | controles/rutas:
+ * L286–315 | Función createXLSX | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: sheets | llamadas: sheets.map, (s.name || `Hoja${i + 1}`).replace(/[\\/?*[\]:]/g, ' ').slice, (s.name || `Hoja${i + 1}`).replace, sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join, names.map((n, i) => `<sheet name="${xmlEscape(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join, names.map, xmlEscape, sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join, buildXlsxStyles, buildXlsxSheet, buildZip | controles/rutas:
  */
 
 
 
 
-/* SGCC V20.16 | REFERENCIAS ESPECÍFICAS DE excel.js
+/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE excel.js
  * Archivo: src/main/resources/static/compartido/js/excel.js
  * HTML: src/main/resources/static/vistas/acceso/index.html
  * HTML: src/main/resources/static/vistas/jefatura/index.html
- * Controller: src/main/java/sgcc/modulos/actividades/ActividadController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AltaMasivaController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AuthController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AutorregistroController.java
- * Controller: src/main/java/sgcc/modulos/catalogos/CatalogoController.java
- * Controller: src/main/java/sgcc/modulos/constancias/ConstanciaHistoricaController.java
- * Controller: src/main/java/sgcc/modulos/inventario/InventarioPrestamosController.java
- * Controller: src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java
- * Controller: src/main/java/sgcc/modulos/matriculas/NoControlController.java
- * Controller: src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
- * Controller: src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/actividades/ActividadController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AuthController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AutorregistroController.java
+ * Controller: src/main/java/sgae/modulos/catalogos/CatalogoController.java
+ * Controller: src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java
+ * Controller: src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java
+ * Controller: src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/matriculas/NoControlController.java
+ * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
+ * Controller: src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java
  * CSS: /compartido/css/panel.css
  * CSS: /vistas/acceso/css/style.css
  * CSS: /vistas/jefatura/css/vistas.css
@@ -31,11 +42,11 @@
  */
 
 /**
- * SGCC - excel.js | Vista compartido.
- * Depende de: DOM + fetch/API SGCC.
- * Backend: endpoints SGCC bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
+ * SGAE - excel.js | Vista compartido.
+ * Depende de: DOM + fetch/API SGAE.
+ * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
  */
-/* SGCC V8 | excel.js
+/* SGAE V8 | excel.js
  * Vista(s): jefe.html, index.html
  * Relacionado con: Funciones de exportación en frontend
  * Recorrido y líneas de inicio-fin: comentarios junto al código relacionado

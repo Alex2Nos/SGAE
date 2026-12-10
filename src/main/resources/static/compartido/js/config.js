@@ -1,43 +1,46 @@
 /*
- * GUÍA SGCC UI13.39 | Configuración y utilidades compartidas de periodo y geografía del campus; incluye identificación de puntos del mapa y controles de zoom de Unidad Deportiva.
- * Ubicación: src/main/resources/static/compartido/js/config.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: formatPeriod, getMapPointOptions, mapPointOptionsHTML, esc, stripLocationTag, mapPointValueFor, composeLocation, resolvePlaceForMap, normal.
- * Segmentos API: /api/catalogos/carreras, /api/catalogos/generos.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de recursos compartidos: config. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/compartido/pestanas/plantillas/config.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   formatPeriod, getMapPointOptions, mapPointOptionsHTML, esc, stripLocationTag, mapPointValueFor
+ *   composeLocation, resolvePlaceForMap, normal, zoomUnidadDeportiva, controlesZoomUnidad
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   .ud-map-viewport
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > OFERTA > Lugares internos [lugares] | config.js
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 
 
 
-/* SGCC V20.16 | REFERENCIAS ESPECÍFICAS DE config.js
+/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE config.js
  * Archivo: src/main/resources/static/compartido/js/config.js
  * HTML: src/main/resources/static/vistas/acceso/index.html
  * HTML: src/main/resources/static/vistas/alumno/index.html
  * HTML: src/main/resources/static/vistas/jefatura/index.html
  * HTML: src/main/resources/static/vistas/secretaria/index.html
- * Controller: src/main/java/sgcc/modulos/actividades/ActividadController.java
- * Controller: src/main/java/sgcc/modulos/alumnos/EstudianteController.java
- * Controller: src/main/java/sgcc/modulos/alumnos/PortalAlumnoController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AltaMasivaController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AuthController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AutorregistroController.java
- * Controller: src/main/java/sgcc/modulos/catalogos/CatalogoController.java
- * Controller: src/main/java/sgcc/modulos/constancias/ConstanciaHistoricaController.java
- * Controller: src/main/java/sgcc/modulos/inscripciones/InscripcionController.java
- * Controller: src/main/java/sgcc/modulos/inventario/InventarioPrestamosController.java
- * Controller: src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java
- * Controller: src/main/java/sgcc/modulos/matriculas/NoControlController.java
- * Controller: src/main/java/sgcc/modulos/notificaciones/NotificacionController.java
- * Controller: src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
- * Controller: src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java
- * Controller: src/main/java/sgcc/modulos/secretaria/SecretariaController.java
+ * Controller: src/main/java/sgae/modulos/actividades/ActividadController.java
+ * Controller: src/main/java/sgae/modulos/alumnos/EstudianteController.java
+ * Controller: src/main/java/sgae/modulos/alumnos/PortalAlumnoController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AuthController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AutorregistroController.java
+ * Controller: src/main/java/sgae/modulos/catalogos/CatalogoController.java
+ * Controller: src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java
+ * Controller: src/main/java/sgae/modulos/inscripciones/InscripcionController.java
+ * Controller: src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java
+ * Controller: src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/matriculas/NoControlController.java
+ * Controller: src/main/java/sgae/modulos/notificaciones/NotificacionController.java
+ * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
+ * Controller: src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/secretaria/SecretariaController.java
  * CSS: /compartido/css/panel.css
  * CSS: /vistas/acceso/css/style.css
  * CSS: /vistas/alumno/css/estilos-locales.css
@@ -49,11 +52,11 @@
  */
 
 /**
- * SGCC - config.js | Vista compartido.
- * Depende de: DOM + fetch/API SGCC.
- * Backend: endpoints SGCC bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
+ * SGAE - config.js | Vista compartido.
+ * Depende de: DOM + fetch/API SGAE.
+ * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
  */
-/* SGCC V8 | config.js
+/* SGAE V8 | config.js
  * Vista(s): index.html, jefe.html, secretaria.html, maestro.html, alumno.html, admin.html
  * Relacionado con: Datos de configuración de UI
  * Recorrido y líneas de inicio-fin: comentarios junto al código relacionado
@@ -136,7 +139,7 @@ const ACTIVITY_CATEGORIES = [
  */
 const GROUP_TYPES = { EXTRAESCOLAR: 'Extraescolar', SELECTIVO: 'Selectivo' };
 
-/** SGCC V20.28: mapa de etiquetas para DATOS DEMO heredados.
+/** SGAE V20.28: mapa de etiquetas para DATOS DEMO heredados.
  * Los formularios reales consultan dbo.genero_catalogo; nunca condicionar su funcionamiento
  * a que sólo existan M/F. La ausencia de respuesta se almacena como NULL.
  */
@@ -381,7 +384,7 @@ function mapPointOptionsHTML(selected, mapKey) {
     const      
 esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     return '<option value="">— Sin ubicar en el mapa —</option>' + Object.entries(groups).map(([g, list]) =>
-        `<optgroup label="${esc(g)}">` + list.map(o => `<option value="${esc(o.value)}" ${o.value === selected ? 'selected' : ''}>${esc(o.label)}</option>`).join('') + '</optgroup>'
+        SGAEVistaHTML.render("compartido/config#html-local-1", [`${esc(g)}`]) + list.map(o => SGAEVistaHTML.render("compartido/config#html-local-2", [`${esc(o.value)}`, `${o.value === selected ? 'selected' : ''}`, `${esc(o.label)}`])).join('') + '</optgroup>'
     ).join('');
 }
 
@@ -486,7 +489,7 @@ function zoomUnidadDeportiva(select) {
     if (zoom === 100) viewport.scrollTo(0,0);
 }
 // GUÍA: Auxiliar de controles zoom unidad: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 function controlesZoomUnidad() {
-    return SGCCVistaHTML.render("compartido/config#controlesZoomUnidad-1", []);
+    return SGAEVistaHTML.render("compartido/config#controlesZoomUnidad-1", []);
 }

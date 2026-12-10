@@ -1,9 +1,20 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: mostrar contact links. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/15-render-contact-links.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: renderContactLinks, renderPermissionsMatrix, isEnrollmentWindowOpen, isGradeCaptureOpen, requireCaptureOpen, renderCalendarForm, savePeriodCalendar, v, parseSchedule.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 15 render contact links. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/15-render-contact-links.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   renderContactLinks, renderPermissionsMatrix, isEnrollmentWindowOpen, isGradeCaptureOpen, requireCaptureOpen, renderCalendarForm
+ *   savePeriodCalendar, v, parseSchedule, schedulesOverlap, getStudentActiveEnrollments, getEnrollmentBlock
+ *   getActiveEnrollment, buildScheduleChip
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   cal-enroll-start, cal-enroll-end, cal-grades-start, cal-grades-end
  */
 
 
@@ -32,21 +43,21 @@ const CONTACT_ICONS = {
  */
 
 // GUÍA: Prepara la presentación de contact links. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 // Entradas: containerId.
 function renderContactLinks(containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
 
     const links = CONTACT_LINKS.map(link => {
-        const icon = SGCCVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#fragmento-1", [`${CONTACT_ICONS[link.key]}`]);
-        const body = `${icon}<span><strong>${link.label}</strong><small>${escapeHTML(link.text)}</small></span>`;
+        const icon = SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#fragmento-1", [`${CONTACT_ICONS[link.key]}`]);
+        const body = SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#html-local-1", [`${icon}`, `${link.label}`, `${escapeHTML(link.text)}`]);
         return link.url
-            ? `<a class="contact-link" href="${escapeHTML(link.url)}" ${link.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${body}</a>`
-            : SGCCVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#fragmento-2", [`${body}`]);
+            ? SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#html-local-2", [`${escapeHTML(link.url)}`, `${link.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}`, `${body}`])
+            : SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#fragmento-2", [`${body}`]);
     }).join('');
 
-    container.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#renderContactLinks-1", [`${links}`]);
+    container.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#renderContactLinks-1", [`${links}`]);
 }
 
 /* ==========================================================================
@@ -71,25 +82,25 @@ const ROLE_SHORT_LABELS = {
  */
 
 // GUÍA: Prepara la presentación de permisos matrix. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 // Entradas: containerId, highlightRole.
 function renderPermissionsMatrix(containerId, highlightRole) {
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    const cards = ROLE_ORDER.map(role => SGCCVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#fragmento-3", [`${role === highlightRole ? 'is-current' : ''}`, `${ROLE_LABELS[role]}`, `${role === highlightRole ? ' · Tu rol' : ''}`, `${ROLE_DESCRIPTIONS[role]}`, `${ROLE_PERMISSIONS[role].length}`])).join('');
+    const cards = ROLE_ORDER.map(role => SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#fragmento-3", [`${role === highlightRole ? 'is-current' : ''}`, `${ROLE_LABELS[role]}`, `${role === highlightRole ? ' · Tu rol' : ''}`, `${ROLE_DESCRIPTIONS[role]}`, `${ROLE_PERMISSIONS[role].length}`])).join('');
 
-    const head = `<tr><th>Función</th>${ROLE_ORDER.map(role =>
-        `<th class="role-col ${role === highlightRole ? 'is-current' : ''}">${ROLE_SHORT_LABELS[role]}</th>`).join('')}</tr>`;
+    const head = SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#html-local-3", [`${ROLE_ORDER.map(role =>
+        SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#html-local-4", [`${role === highlightRole ? 'is-current' : ''}`, `${ROLE_SHORT_LABELS[role]}`])).join('')}`]);
 
-    const body = PERMISSION_CATALOG.map(group => SGCCVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#fragmento-4", [`${ROLE_ORDER.length + 1}`, `${group.module}`, `${group.items.map(item => SGCCVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#fragmento-5", [`${item.label}`, `${ROLE_ORDER.map(role => {
+    const body = PERMISSION_CATALOG.map(group => SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#fragmento-4", [`${ROLE_ORDER.length + 1}`, `${group.module}`, `${group.items.map(item => SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#fragmento-5", [`${item.label}`, `${ROLE_ORDER.map(role => {
                     const allowed = ROLE_PERMISSIONS[role].includes(item.key);
-                    return `<td class="role-col ${role === highlightRole ? 'is-current' : ''}">${allowed
+                    return SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#html-local-5", [`${role === highlightRole ? 'is-current' : ''}`, `${allowed
                         ? '<span class="mark-yes" aria-label="Permitido">✓</span>'
-                        : '<span class="mark-no" aria-label="No permitido">—</span>'}</td>`;
+                        : '<span class="mark-no" aria-label="No permitido">—</span>'}`]);
                 }).join('')}`])).join('')}`])).join('');
 
-    container.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#renderPermissionsMatrix-1", [`${cards}`, `${head}`, `${body}`]);
+    container.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#renderPermissionsMatrix-1", [`${cards}`, `${head}`, `${body}`]);
 }
 
 /* ==========================================================================
@@ -292,12 +303,12 @@ function getActiveEnrollment(nc, activityId) {
 /** Día y horario resaltados (requisitos 9-11: lo más visible es cuándo). */
 
 // GUÍA: Auxiliar de construir schedule chip: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: schedule, large.
 function buildScheduleChip(schedule, large) {
     const s = parseSchedule(schedule);
-    if (!s) return `<span class="group-time">${escapeHTML(schedule)}</span>`;
-    return SGCCVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#buildScheduleChip-1", [`${large ? 'is-large' : ''}`, `${escapeHTML(s.day)}`, `${s.time}`]);
+    if (!s) return SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#html-local-6", [`${escapeHTML(schedule)}`]);
+    return SGAEVistaHTML.render("vistas/acceso/secciones/15-render-contact-links#buildScheduleChip-1", [`${large ? 'is-large' : ''}`, `${escapeHTML(s.day)}`, `${s.time}`]);
 }
 
 /* ---------- 23.3 Confirmación e inscripción completada ---------- */

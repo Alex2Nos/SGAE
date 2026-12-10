@@ -1,79 +1,214 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: mostrar inventario. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/jefatura/inventario/03-render-inventario#fragmento-1, vistas/jefatura/inventario/03-render-inventario#paginador-1, vistas/jefatura/inventario/03-render-inventario#renderInventario-1, vistas/jefatura/inventario/03-render-inventario#fragmento-2, vistas/jefatura/inventario/03-render-inventario#renderInventario-2.
-  Identificadores de ejemplo: inv-solicitudes, search-rows, row-counter, inv-devoluciones-solicitadas.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra 03 render inventario.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L43 | Plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:91 (Usa plantilla)
+  L44 | Texto { {sgae_1} } { {sgae_2} } | Elemento h2
+  L47 | Botón Anterior | Elemento button; clases: btn line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/05-render-resource.html:62 (Botón)
+  L47 | Botón Siguiente | Elemento button; clases: btn line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/05-render-resource.html:63 (Botón)
+  L47 | Plantilla vistas/jefatura/inventario/03-render-inventario#paginador-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:106 (Usa plantilla)
+  L49 | Plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:107 (Usa plantilla)
+  L52 | Plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:107 (Usa plantilla)
+  L59 | Plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:108 (Usa plantilla)
+  L61 | Plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:110 (Usa plantilla)
+  L64 | Plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:110 (Usa plantilla)
+  L69 | Plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:111 (Usa plantilla)
+  L71 | Plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:112 (Usa plantilla)
+  L74 | Plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:115 (Usa plantilla)
+  L81 | Plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:116 (Usa plantilla)
+  L83 | Plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-7 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:121 (Usa plantilla)
+  L87 | Control inv-solicitudes | Elemento div; clases: panel
+  L87 | Texto Solicitudes de préstamo de docentes { {sgae_3} } | Elemento h2
+  L89 | Texto Inventario por sección | Elemento h2
+  L90 | Campo search-rows | Buscar artículo… | Elemento input; tipo: search | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:194 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:196 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:216 (Uso en JS)
+  L90 | Control row-counter | Elemento span; clases: search-counter | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:246 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:298 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js:221 (Uso en JS)
+  L91 | Control inv-devoluciones-solicitadas | Elemento div; clases: panel
+  L91 | Texto Devoluciones solicitadas por docentes { {sgae_7} } | Elemento h2
+  L96 | Texto Préstamos | Elemento h2
+  L97 | Texto Últimos movimientos (entradas, salidas y devoluciones) | Elemento h2
+  L101 | Plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-8 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:121 (Usa plantilla)
+  L103 | Plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-9 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:121 (Usa plantilla)
+  L105 | Plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-10 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:121 (Usa plantilla)
+  L107 | Plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-11 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:121 (Usa plantilla)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/inventario/03-render-inventario.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/inventario/03-render-inventario.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-1 --><section class="panel inventario-seccion" data-inv-tipo="{{sgcc_0}}">
-    <div class="panel-head"><h2>{{sgcc_1}} <span class="tag">{{sgcc_2}}</span></h2></div>
-    <div class="table-scroll inventario-results">{{sgcc_3}}</div></section><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#fragmento-1 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-1 --><section class="panel inventario-seccion" data-inv-tipo="{{sgae_0}}">
+    <div class="panel-head"><h2>{{sgae_1}} <span class="tag">{{sgae_2}}</span></h2></div>
+    <div class="table-scroll inventario-results">{{sgae_3}}</div></section><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#paginador-1 --><div class="tool-row"><button type="button" class="btn line" data-inv-pagina="{{sgcc_0}}" data-pagina="{{sgcc_1}}" {{sgcc_2}}>Anterior</button><span>Página {{sgcc_3}} de {{sgcc_4}}</span><button type="button" class="btn line" data-inv-pagina="{{sgcc_5}}" data-pagina="{{sgcc_6}}" {{sgcc_7}}>Siguiente</button></div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#paginador-1 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#paginador-1 --><div class="tool-row"><button type="button" class="btn line" data-inv-pagina="{{sgae_0}}" data-pagina="{{sgae_1}}" {{sgae_2}}>Anterior</button><span>Página {{sgae_3}} de {{sgae_4}}</span><button type="button" class="btn line" data-inv-pagina="{{sgae_5}}" data-pagina="{{sgae_6}}" {{sgae_7}}>Siguiente</button></div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#paginador-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-1 --><table class="data-table tabla-compacta"><thead><tr><th>Docente</th><th>Artículo</th><th class="num">Pide</th><th>Para</th><th>Estatus</th><th>Acciones</th></tr></thead><tbody>
-   {{sgcc_0}}</tbody></table>{{sgcc_1}}<!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-1 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-1 --><table class="data-table tabla-compacta"><thead><tr><th>Docente</th><th>Artículo</th><th class="num">Pide</th><th>Para</th><th>Estatus</th><th>Acciones</th></tr></thead><tbody>
+   {{sgae_0}}</tbody></table>{{sgae_1}}<!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-2 --><tr><td><strong>{{sgcc_0}}</strong><div class="sub">{{sgcc_1}}</div></td>
-     <td>{{sgcc_2}}<div class="sub">{{sgcc_3}}</div></td>
-     <td class="num">{{sgcc_4}} <span class="sub-inline">de {{sgcc_5}} disp.</span></td>
-     <td>{{sgcc_6}}</td>
-     <td><span class="chip {{sgcc_7}}">{{sgcc_8}}</span>{{sgcc_9}}</td>
-     <td class="action-cell">{{sgcc_10}}</td></tr><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#fragmento-2 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-2 --><tr><td><strong>{{sgae_0}}</strong><div class="sub">{{sgae_1}}</div></td>
+     <td>{{sgae_2}}<div class="sub">{{sgae_3}}</div></td>
+     <td class="num">{{sgae_4}} <span class="sub-inline">de {{sgae_5}} disp.</span></td>
+     <td>{{sgae_6}}</td>
+     <td><span class="chip {{sgae_7}}">{{sgae_8}}</span>{{sgae_9}}</td>
+     <td class="action-cell">{{sgae_10}}</td></tr><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-2 --><div class="empty">Los docentes todavía no han enviado solicitudes.</div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-2 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-2 --><div class="empty">Los docentes todavía no han enviado solicitudes.</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-2 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-3 --><table class="data-table tabla-compacta"><thead><tr><th>Docente</th><th>Artículo</th><th>Solicita devolver</th><th>Saldo actual</th><th>Estatus</th><th>Acciones</th></tr></thead><tbody>
-   {{sgcc_0}}</tbody></table>{{sgcc_1}}<!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-3 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-3 --><table class="data-table tabla-compacta"><thead><tr><th>Docente</th><th>Artículo</th><th>Solicita devolver</th><th>Saldo actual</th><th>Estatus</th><th>Acciones</th></tr></thead><tbody>
+   {{sgae_0}}</tbody></table>{{sgae_1}}<!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-3 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-3 --><tr><td>{{sgcc_0}}</td><td>{{sgcc_1}}{{sgcc_2}}</td>
-   <td class="num">{{sgcc_3}}</td><td class="num">{{sgcc_4}}</td>
-   <td><span class="chip {{sgcc_5}}">{{sgcc_6}}</span>{{sgcc_7}}</td>
-   <td>{{sgcc_8}}</td></tr><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#fragmento-3 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-3 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}{{sgae_2}}</td>
+   <td class="num">{{sgae_3}}</td><td class="num">{{sgae_4}}</td>
+   <td><span class="chip {{sgae_5}}">{{sgae_6}}</span>{{sgae_7}}</td>
+   <td>{{sgae_8}}</td></tr><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#fragmento-3 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-4 --><div class="empty">No hay solicitudes de devolución registradas.</div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-4 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-4 --><div class="empty">No hay solicitudes de devolución registradas.</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-4 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-5 --><table class="data-table tabla-compacta"><thead><tr><th>Artículo</th><th>Prestado a</th><th class="num">Por devolver</th><th>Devolución prevista</th><th>Estatus</th><th>Acción</th></tr></thead><tbody>
-    {{sgcc_0}}</tbody></table>{{sgcc_1}}<!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-5 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-5 --><table class="data-table tabla-compacta"><thead><tr><th>Artículo</th><th>Prestado a</th><th class="num">Por devolver</th><th>Devolución prevista</th><th>Estatus</th><th>Acción</th></tr></thead><tbody>
+    {{sgae_0}}</tbody></table>{{sgae_1}}<!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-5 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-4 --><tr><td><strong>{{sgcc_0}}</strong><div class="sub">{{sgcc_1}}</div></td>
-      <td>{{sgcc_2}}<div class="sub">Desde {{sgcc_3}} · {{sgcc_4}} día(s)</div></td>
-      <td class="num"><strong>{{sgcc_5}}</strong> <span class="sub-inline">de {{sgcc_6}}</span>{{sgcc_7}}</td>
-      <td>{{sgcc_8}}{{sgcc_9}}</td>
-      <td><span class="chip {{sgcc_10}}">{{sgcc_11}}</span></td>
-      <td class="action-cell">{{sgcc_12}}</td></tr><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#fragmento-4 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#fragmento-4 --><tr><td><strong>{{sgae_0}}</strong><div class="sub">{{sgae_1}}</div></td>
+      <td>{{sgae_2}}<div class="sub">Desde {{sgae_3}} · {{sgae_4}} día(s)</div></td>
+      <td class="num"><strong>{{sgae_5}}</strong> <span class="sub-inline">de {{sgae_6}}</span>{{sgae_7}}</td>
+      <td>{{sgae_8}}{{sgae_9}}</td>
+      <td><span class="chip {{sgae_10}}">{{sgae_11}}</span></td>
+      <td class="action-cell">{{sgae_12}}</td></tr><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#fragmento-4 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-6 --><div class="empty">Todavía no hay préstamos registrados.</div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-6 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-6 --><div class="empty">Todavía no hay préstamos registrados.</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-6 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-7 -->
- {{sgcc_0}}
- {{sgcc_1}}
- {{sgcc_2}}
- <div class="panel" id="inv-solicitudes"><div class="panel-head"><h2>Solicitudes de préstamo de docentes {{sgcc_3}}</h2></div>
-  <div class="table-scroll">{{sgcc_4}}</div>{{sgcc_5}}</div>
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-7 -->
+ {{sgae_0}}
+ {{sgae_1}}
+ {{sgae_2}}
+ <div class="panel" id="inv-solicitudes"><div class="panel-head"><h2>Solicitudes de préstamo de docentes {{sgae_3}}</h2></div>
+  <div class="table-scroll">{{sgae_4}}</div>{{sgae_5}}</div>
  <div class="panel"><div class="panel-head"><h2>Inventario por sección</h2>
- <div class="tool-row"><input type="search" id="search-rows" placeholder="Buscar artículo…"><span id="row-counter" class="search-counter">{{sgcc_6}} artículo(s)</span></div></div></div>
- <div class="panel" id="inv-devoluciones-solicitadas"><div class="panel-head"><h2>Devoluciones solicitadas por docentes {{sgcc_7}}</h2></div>
+ <div class="tool-row"><input type="search" id="search-rows" placeholder="Buscar artículo…"><span id="row-counter" class="search-counter">{{sgae_6}} artículo(s)</span></div></div></div>
+ <div class="panel" id="inv-devoluciones-solicitadas"><div class="panel-head"><h2>Devoluciones solicitadas por docentes {{sgae_7}}</h2></div>
   <p class="hint">Confirma únicamente las unidades recibidas físicamente. Una solicitud pendiente no incrementa existencias.</p>
-  {{sgcc_8}}
-  <div class="table-scroll">{{sgcc_9}}</div>{{sgcc_10}}</div>
- {{sgcc_11}}
- <div class="panel"><div class="panel-head"><h2>Préstamos</h2></div><div class="table-scroll">{{sgcc_12}}</div></div>
+  {{sgae_8}}
+  <div class="table-scroll">{{sgae_9}}</div>{{sgae_10}}</div>
+ {{sgae_11}}
+ <div class="panel"><div class="panel-head"><h2>Préstamos</h2></div><div class="table-scroll">{{sgae_12}}</div></div>
  <div class="panel"><div class="panel-head"><h2>Últimos movimientos (entradas, salidas y devoluciones)</h2></div>
-  <div class="table-scroll">{{sgcc_13}}</div>
- </div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-7 -->
+  <div class="table-scroll">{{sgae_13}}</div>
+ </div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-7 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-8 --><div class="notice">{{sgcc_0}} Mientras tanto el inventario funciona como antes: préstamos y devoluciones completas.</div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-8 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-8 --><div class="notice">{{sgae_0}} Mientras tanto el inventario funciona como antes: préstamos y devoluciones completas.</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-8 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-9 --><div class="notice error">No se pudo consultar vestuario, préstamos o solicitudes: {{sgcc_0}}</div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-9 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-9 --><div class="notice error">No se pudo consultar vestuario, préstamos o solicitudes: {{sgae_0}}</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-9 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-10 --><div class="notice error">No se pudieron consultar los movimientos: {{sgcc_0}}. Actualiza la pestaña para reintentar.</div><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-10 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-10 --><div class="notice error">No se pudieron consultar los movimientos: {{sgae_0}}. Actualiza la pestaña para reintentar.</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-10 -->
 
-<!-- SGCC:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-11 --><table class="data-table"><thead><tr>{{sgcc_0}}</tr></thead><tbody>
-   {{sgcc_1}}</tbody></table><!-- SGCC:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-11 -->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#renderInventario-11 --><table class="data-table"><thead><tr>{{sgae_0}}</tr></thead><tbody>
+   {{sgae_1}}</tbody></table><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#renderInventario-11 -->
+
+<!-- BLOQUE html-local-1 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: esc(x.respuesta)
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-1 --><div class="sub">{{sgae_0}}</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: SGAEIconos.boton('autorizar','Autorizar',`data-sol-autorizar="${Number(x.id)}"`,'activar')
+     {{sgae_1}}: SGAEIconos.boton('rechazar','Rechazar',`data-sol-rechazar="${Number(x.id)}"`,'peligro')
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-2 --><div class="icon-row">{{sgae_0}}{{sgae_1}}</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: esc(x.observaciones)
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-3 --><div class="sub">{{sgae_0}}</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-3 -->
+
+<!-- BLOQUE html-local-4 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: esc(x.respuesta)
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-4 --><div class="sub">{{sgae_0}}</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-4 -->
+
+<!-- BLOQUE html-local-5 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: SGAEIconos.boton('devolver','Confirmar recepción',`data-conf-devolucion="${Number(x.id)}"`,'activar')
+     {{sgae_1}}: SGAEIconos.boton('rechazar','Rechazar entrega',`data-rech-devolucion="${Number(x.id)}"`,'peligro')
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-5 --><div class="icon-row">{{sgae_0}}{{sgae_1}}</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-5 -->
+
+<!-- BLOQUE html-local-6 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: esc(detalle)
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-6 --><div class="sub">{{sgae_0}}</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-6 -->
+
+<!-- BLOQUE html-local-7 | Elementos: span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: esc(x.dias_retraso)
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-7 --> <span class="chip chip-alerta">{{sgae_0}} día(s) tarde</span><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-7 -->
+
+<!-- BLOQUE html-local-8 | Elementos: span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: pendientes.length
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-8 --><span class="tag">{{sgae_0}} pendiente(s)</span><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-8 -->
+
+<!-- BLOQUE html-local-9 | Elementos: span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: pendientesDevolucion.length
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-9 --><span class="tag">{{sgae_0}} pendiente(s)</span><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-9 -->
+
+<!-- BLOQUE html-local-10 | Elementos: div.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: esc(devolucionesResult.error.message||'No se pudo consultar la migración V20.10.')
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-10 --><div class="notice">{{sgae_0}}</div><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-10 -->
+
+<!-- BLOQUE html-local-11 | Elementos: th.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: esc(c.replace(/_/g,' '))
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-11 --><th>{{sgae_0}}</th><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-11 -->
+
+<!-- BLOQUE html-local-12 | Elementos: tr.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: movCols.map(c=>`<td>${displayValue(r[c],{name:c,type:esCampoFecha(c)?'datetime':c==='cantidad'?'int':'text'})}</td>`).join('')
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-12 --><tr>{{sgae_0}}</tr><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-12 -->
+
+<!-- BLOQUE html-local-13 | Elementos: td.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/inventario/03-render-inventario.js.
+     {{sgae_0}}: displayValue(r[c],{name:c,type:esCampoFecha(c)?'datetime':c==='cantidad'?'int':'text'})
+-->
+<!-- SGAE:plantilla vistas/jefatura/inventario/03-render-inventario#html-local-13 --><td>{{sgae_0}}</td><!-- SGAE:fin vistas/jefatura/inventario/03-render-inventario#html-local-13 -->

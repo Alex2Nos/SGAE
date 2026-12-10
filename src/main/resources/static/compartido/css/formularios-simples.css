@@ -1,26 +1,61 @@
 /*
- * GUÍA SGCC UI13.39 | Hoja de estilos de Componentes compartidos: formularios simples. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
- * Ubicación: src/main/resources/static/compartido/css/formularios-simples.css
- * Ejemplos de selectores reales: .sgcc-switch, .sgcc-switch input[type=checkbox], .sgcc-switch-track, .sgcc-switch-track:after, .sgcc-switch input:checked+.sgcc-switch-track.
- * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
- * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/compartido/css/formularios-simples.css
+ * PARA QUÉ SIRVE: Apariencia de recursos compartidos: formularios simples. Los selectores de abajo indican qué elementos se modifican.
+ * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L44 | Selector .sgae-switch | display = inline-flex; align-items = center; gap = 9px; cursor = pointer; position = relative; min-height = 38px; max-width = max-content | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:90 (HTML)
+ * L45 | Selector .sgae-switch input[type=checkbox] | position = absolute; opacity = 0; width = 42px; height = 24px; margin = 0; cursor = pointer; z-index = 1 | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:90 (HTML)
+ * L46 | Selector .sgae-switch-track | display = inline-block; width = 42px; height = 24px; border-radius = 16px; background = #8792a3; position = relative; flex = none; pointer-events = none | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:90 (HTML)
+ * L47 | Selector .sgae-switch-track:after | content = ""; width = 18px; height = 18px; position = absolute; top = 3px; left = 3px; background = #fff; border-radius = 50%; transition = transform .15s | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:90 (HTML)
+ * L48 | Selector .sgae-switch input:checked+.sgae-switch-track | background = #1c3b6e | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:90 (HTML)
+ * L49 | Selector .sgae-switch input:checked+.sgae-switch-track:after | transform = translateX(18px) | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:90 (HTML)
+ * L50 | Selector .sgae-switch input:focus-visible+.sgae-switch-track | outline = 2px solid #1d4ed8; outline-offset = 3px | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:90 (HTML)
+ * L51 | Selector .sgae-switch input:checked~.sgae-switch-state:before | content = "Sí" | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:90 (HTML)
+ * L51 | Selector .sgae-switch-state:before | content = "No"; font-size = .85rem | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:90 (HTML)
+ * L52 | Selector .sgae-form-heading | grid-column = 1/-1; color = #1c3b6e; font-size = .84rem; text-transform = uppercase; margin = 9px 0 0; padding-top = 9px; border-top = 1px solid #e4e7ec; letter-spacing = .025em
+ * L53 | Selector .sgae-optional | grid-column = 1/-1; border = 1px solid #dce2ea; border-radius = 8px; padding = 12px; min-width = 0
+ * L54 | Selector .sgae-optional summary | cursor = pointer; font-weight = 600; color = #243b53; overflow-wrap = anywhere
+ * L55 | Selector .sgae-optional-grid | display = grid; grid-template-columns = repeat(2,minmax(0,1fr)); gap = 14px; margin-top = 12px
+ * L56 | Selector .sgae-profile-summary | display = grid; grid-template-columns = minmax(0,1fr) minmax(0,2fr); gap = 10px 16px; overflow-wrap = anywhere | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:34 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html:52 (HTML)
+ * L56 | Selector .sgae-profile-summary dd | margin = 0 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:34 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html:52 (HTML)
+ * L56 | Selector .sgae-profile-summary dt | font-weight = 600 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:34 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html:52 (HTML)
+ * L57 | Selector .sgae-account-action | padding = 12px 18px
+ * L57 | Selector .sgae-account-dialog | box-sizing = border-box; width = min(620px,calc(100% - 24px)); max-height = calc(100dvh - 24px); overflow = auto; padding = 0; border = 1px solid #dce2ea; border-radius = 12px; background = #fff; color = #1d2939; box-shadow = 0 12px 40px #0f172a33; margin = auto
+ * L57 | Selector .sgae-account-dialog #cancel-own-account | padding = 16px | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:125 (Uso en JS); src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:128 (Uso en JS); src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html:61 (Control)
+ * L57 | Selector .sgae-account-dialog .editor-head | position = sticky; top = 0; background = #fff; z-index = 1; padding = 14px; display = flex; justify-content = space-between; align-items = center; gap = 10px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:143 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:146 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:146 (HTML)
+ * L57 | Selector .sgae-account-dialog .editor-head h2 | font-size = 1.05rem; margin = 0 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:143 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:146 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:146 (HTML)
+ * L57 | Selector .sgae-account-dialog::backdrop | background = #0f172a66
+ * L57 | Selector .sgae-dialog-notice | grid-column = 1/-1; color = #a61b1b; background = #fff1f1; padding = 10px; margin = 8px 12px; border-radius = 6px; overflow-wrap = anywhere
+ * L57 | Selector .sgae-dialog-notice[hidden] | display = none
+ * L57 | Selector .sgae-show-password | display = flex; gap = 8px; align-items = center; grid-column = 1/-1; padding = 5px 0
+ * L57 | Selector .sgae-show-password input | width = auto; accent-color = #1c3b6e
+ * L58 | Selector .sgae-account-dialog | Dentro de @media (max-width:600px) | width = calc(100% - 16px); max-height = calc(100dvh - 16px)
+ * L58 | Selector .sgae-optional-grid,.sgae-profile-summary | Dentro de @media (max-width:600px) | grid-template-columns = 1fr | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:34 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html:52 (HTML)
+ * L58 | Selector .sgae-profile-summary dd | Dentro de @media (max-width:600px) | margin-bottom = 6px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:34 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html:52 (HTML)
+ * L58 | Selector .sgae-switch | Dentro de @media (max-width:600px) | min-height = 44px | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:90 (HTML)
+ * L59 | Selector .sgae-switch-track:after | Dentro de @media (prefers-reduced-motion:reduce) | transition = none | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:90 (HTML)
+ * L61 | Selector #edit-idioma_comunicacion[hidden] | display = none | Buscar también: src/main/resources/static/compartido/js/formularios-simples.js:102 (Uso en JS); src/main/resources/static/compartido/js/formularios-simples.js:102 (Control); src/main/resources/static/compartido/js/formularios-simples.js:103 (Uso en JS)
  */
 /* UI13.29 — no altera las dimensiones de tablas ni scroll del portal. */
-.sgcc-switch{display:inline-flex;align-items:center;gap:9px;cursor:pointer;position:relative;min-height:38px;max-width:max-content}
-.sgcc-switch input[type=checkbox]{position:absolute;opacity:0;width:42px;height:24px;margin:0;cursor:pointer;z-index:1}
-.sgcc-switch-track{display:inline-block;width:42px;height:24px;border-radius:16px;background:#8792a3;position:relative;flex:none;pointer-events:none}
-.sgcc-switch-track:after{content:'';width:18px;height:18px;position:absolute;top:3px;left:3px;background:#fff;border-radius:50%;transition:transform .15s}
-.sgcc-switch input:checked+.sgcc-switch-track{background:#1c3b6e}
-.sgcc-switch input:checked+.sgcc-switch-track:after{transform:translateX(18px)}
-.sgcc-switch input:focus-visible+.sgcc-switch-track{outline:2px solid #1d4ed8;outline-offset:3px}
-.sgcc-switch-state:before{content:'No';font-size:.85rem}.sgcc-switch input:checked~.sgcc-switch-state:before{content:'Sí'}
-.sgcc-form-heading{grid-column:1/-1;color:#1c3b6e;font-size:.84rem;text-transform:uppercase;margin:9px 0 0;padding-top:9px;border-top:1px solid #e4e7ec;letter-spacing:.025em}
-.sgcc-optional{grid-column:1/-1;border:1px solid #dce2ea;border-radius:8px;padding:12px;min-width:0}
-.sgcc-optional summary{cursor:pointer;font-weight:600;color:#243b53;overflow-wrap:anywhere}
-.sgcc-optional-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
-.sgcc-profile-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 16px;overflow-wrap:anywhere}.sgcc-profile-summary dt{font-weight:600}.sgcc-profile-summary dd{margin:0}
-.sgcc-account-action{padding:12px 18px}.sgcc-account-dialog{box-sizing:border-box;width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:0;border:1px solid #dce2ea;border-radius:12px;background:#fff;color:#1d2939;box-shadow:0 12px 40px #0f172a33;margin:auto}.sgcc-account-dialog::backdrop{background:#0f172a66}.sgcc-account-dialog .editor-head{position:sticky;top:0;background:#fff;z-index:1;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.sgcc-account-dialog .editor-head h2{font-size:1.05rem;margin:0}.sgcc-account-dialog #cancel-own-account{padding:16px}.sgcc-show-password{display:flex;gap:8px;align-items:center;grid-column:1/-1;padding:5px 0}.sgcc-show-password input{width:auto!important;accent-color:#1c3b6e}.sgcc-dialog-notice{grid-column:1/-1;color:#a61b1b;background:#fff1f1;padding:10px;margin:8px 12px;border-radius:6px;overflow-wrap:anywhere}.sgcc-dialog-notice[hidden]{display:none}
-@media(max-width:600px){.sgcc-optional-grid,.sgcc-profile-summary{grid-template-columns:1fr}.sgcc-profile-summary dd{margin-bottom:6px}.sgcc-account-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}.sgcc-switch{min-height:44px}}
-@media(prefers-reduced-motion:reduce){.sgcc-switch-track:after{transition:none}}
+.sgae-switch{display:inline-flex;align-items:center;gap:9px;cursor:pointer;position:relative;min-height:38px;max-width:max-content}
+.sgae-switch input[type=checkbox]{position:absolute;opacity:0;width:42px;height:24px;margin:0;cursor:pointer;z-index:1}
+.sgae-switch-track{display:inline-block;width:42px;height:24px;border-radius:16px;background:#8792a3;position:relative;flex:none;pointer-events:none}
+.sgae-switch-track:after{content:'';width:18px;height:18px;position:absolute;top:3px;left:3px;background:#fff;border-radius:50%;transition:transform .15s}
+.sgae-switch input:checked+.sgae-switch-track{background:#1c3b6e}
+.sgae-switch input:checked+.sgae-switch-track:after{transform:translateX(18px)}
+.sgae-switch input:focus-visible+.sgae-switch-track{outline:2px solid #1d4ed8;outline-offset:3px}
+.sgae-switch-state:before{content:'No';font-size:.85rem}.sgae-switch input:checked~.sgae-switch-state:before{content:'Sí'}
+.sgae-form-heading{grid-column:1/-1;color:#1c3b6e;font-size:.84rem;text-transform:uppercase;margin:9px 0 0;padding-top:9px;border-top:1px solid #e4e7ec;letter-spacing:.025em}
+.sgae-optional{grid-column:1/-1;border:1px solid #dce2ea;border-radius:8px;padding:12px;min-width:0}
+.sgae-optional summary{cursor:pointer;font-weight:600;color:#243b53;overflow-wrap:anywhere}
+.sgae-optional-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.sgae-profile-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 16px;overflow-wrap:anywhere}.sgae-profile-summary dt{font-weight:600}.sgae-profile-summary dd{margin:0}
+.sgae-account-action{padding:12px 18px}.sgae-account-dialog{box-sizing:border-box;width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:0;border:1px solid #dce2ea;border-radius:12px;background:#fff;color:#1d2939;box-shadow:0 12px 40px #0f172a33;margin:auto}.sgae-account-dialog::backdrop{background:#0f172a66}.sgae-account-dialog .editor-head{position:sticky;top:0;background:#fff;z-index:1;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.sgae-account-dialog .editor-head h2{font-size:1.05rem;margin:0}.sgae-account-dialog #cancel-own-account{padding:16px}.sgae-show-password{display:flex;gap:8px;align-items:center;grid-column:1/-1;padding:5px 0}.sgae-show-password input{width:auto!important;accent-color:#1c3b6e}.sgae-dialog-notice{grid-column:1/-1;color:#a61b1b;background:#fff1f1;padding:10px;margin:8px 12px;border-radius:6px;overflow-wrap:anywhere}.sgae-dialog-notice[hidden]{display:none}
+@media(max-width:600px){.sgae-optional-grid,.sgae-profile-summary{grid-template-columns:1fr}.sgae-profile-summary dd{margin-bottom:6px}.sgae-account-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}.sgae-switch{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.sgae-switch-track:after{transition:none}}
 
 #edit-idioma_comunicacion[hidden]{display:none!important}

@@ -1,10 +1,20 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: mostrar docente rúbrica. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/09-render-teacher-rubric.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: renderTeacherRubric, updateRubricTotal, updateRubricDraft, getTasksForCriterion, addRubricCriterion, removeRubricCriterion, saveRubric, renderTeacherTasks, handleCreateTask.
- * Segmentos API: /api/maestro/grupos/${currentTeacherGroupId}/rubrica, /api/maestro/grupos/${currentTeacherGroupId}/evaluables, /api/maestro/evaluables/${taskId}.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 09 render teacher rubric. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/09-render-teacher-rubric.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   renderTeacherRubric, updateRubricTotal, updateRubricDraft, getTasksForCriterion, addRubricCriterion, removeRubricCriterion
+ *   saveRubric, renderTeacherTasks, handleCreateTask, deleteTask
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   teacher-rubric-tbody, teacher-rubric-bar, teacher-rubric-status, teacher-rubric-total
+ *   task-criterion, teacher-tasks-tbody, task-name
  */
 
 
@@ -16,7 +26,7 @@
 /** Dibuja la rúbrica editable y el indicador del total. */
 
 // GUÍA: Prepara la presentación de docente rúbrica. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderTeacherRubric() {
     const tbody = document.getElementById('teacher-rubric-tbody');
 
@@ -24,11 +34,11 @@ function renderTeacherRubric() {
         const linkedTasks = getTasksForCriterion(c.id);
         const canChangeType = linkedTasks.length === 0;
         const typeNote = !canChangeType
-            ? `<small class="muted" style="display:block;margin-top:2px;">${linkedTasks.length} actividad${linkedTasks.length > 1 ? 'es' : ''} vinculada${linkedTasks.length > 1 ? 's' : ''}</small>`
+            ? SGAEVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#html-local-1", [`${linkedTasks.length}`, `${linkedTasks.length > 1 ? 'es' : ''}`, `${linkedTasks.length > 1 ? 's' : ''}`])
             : '';
-        return SGCCVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#fragmento-1", [`${escapeHTML(c.name)}`, `${idx}`, `${escapeHTML(c.description || '')}`, `${idx}`, `${idx}`, `${!canChangeType ? 'disabled title="Elimina las actividades vinculadas antes de cambiar el tipo"' : ''}`, `${c.type === 'actividades' ? 'selected' : ''}`, `${c.type === 'asistencia' ? 'selected' : ''}`, `${typeNote}`, `${c.weight}`, `${idx}`, `${idx}`, `${!canChangeType ? 'disabled title="Elimina primero las actividades vinculadas"' : ''}`]);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#fragmento-1", [`${escapeHTML(c.name)}`, `${idx}`, `${escapeHTML(c.description || '')}`, `${idx}`, `${idx}`, `${!canChangeType ? 'disabled title="Elimina las actividades vinculadas antes de cambiar el tipo"' : ''}`, `${c.type === 'actividades' ? 'selected' : ''}`, `${c.type === 'asistencia' ? 'selected' : ''}`, `${typeNote}`, `${c.weight}`, `${idx}`, `${idx}`, `${!canChangeType ? 'disabled title="Elimina primero las actividades vinculadas"' : ''}`]);
     }).join('')
-        : SGCCVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherRubric-1", []);
+        : SGAEVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherRubric-1", []);
 
     updateRubricTotal();
 }
@@ -176,7 +186,7 @@ async function saveRubric() {
 /** Lista de actividades evaluables y el selector de criterios. */
 
 // GUÍA: Prepara la presentación de docente tasks. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderTeacherTasks() {
     const groupId = currentTeacherGroupId;
     const criterionSelect = document.getElementById('task-criterion');
@@ -190,12 +200,12 @@ function renderTeacherTasks() {
 
         const activityCriteria = rubric.filter(c => (c.tipo_criterio || 'actividades') === 'actividades');
         criterionSelect.innerHTML = activityCriteria.length
-            ? activityCriteria.map(c => `<option value="${c.id_rubrica}">${escapeHTML(c.nombre_criterio)} · ${c.ponderacion}%</option>`).join('')
-            : SGCCVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-1", []);
+            ? activityCriteria.map(c => SGAEVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#html-local-2", [`${c.id_rubrica}`, `${escapeHTML(c.nombre_criterio)}`, `${c.ponderacion}`])).join('')
+            : SGAEVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-1", []);
 
         const tbody = document.getElementById('teacher-tasks-tbody');
         if (!evaluables.length) {
-            tbody.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-2", []);
+            tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-2", []);
         } else {
             // Group evaluables by criterion
             const byCriterion = {};
@@ -207,13 +217,13 @@ function renderTeacherTasks() {
             let rows = '';
             Object.entries(byCriterion).forEach(([key, evList]) => {
                 const criterion = key === '__none__' ? null : rubric.find(c => String(c.id_rubrica) === String(key));
-                rows += SGCCVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#fragmento-2", [`${criterion ? `${escapeHTML(criterion.nombre_criterio)} · ${criterion.ponderacion}% · ${criterion.tipo_criterio === 'asistencia' ? 'Asistencia' : 'Promedio de actividades'}` : '(sin criterio asignado)'}`]);
+                rows += SGAEVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#fragmento-2", [`${criterion ? `${escapeHTML(criterion.nombre_criterio)} · ${criterion.ponderacion}% · ${criterion.tipo_criterio === 'asistencia' ? 'Asistencia' : 'Promedio de actividades'}` : '(sin criterio asignado)'}`]);
                 evList.forEach(ev => {
                     const gradesForEv = taskGradeMap[ev.id_evaluable] || {};
                     const gradedCount = Object.keys(gradesForEv).length;
                     const values = Object.values(gradesForEv).filter(v => v !== null && v !== undefined);
                     const avg = values.length ? Math.round(values.reduce((s, v) => s + Number(v), 0) / values.length * 10) / 10 : null;
-                    rows += SGCCVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#fragmento-3", [`${escapeHTML(ev.nombre_evaluable)}`, `${criterion ? escapeHTML(criterion.nombre_criterio) : '—'}`, `${gradedCount}`, `${roster.length}`, `${avg === null ? '<span style="color:var(--slate-400)">—</span>' : avg}`, `${ev.id_evaluable}`, `${ev.id_evaluable}`]);
+                    rows += SGAEVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#fragmento-3", [`${escapeHTML(ev.nombre_evaluable)}`, `${criterion ? escapeHTML(criterion.nombre_criterio) : '—'}`, `${gradedCount}`, `${roster.length}`, `${avg === null ? '<span style="color:var(--slate-400)">—</span>' : avg}`, `${ev.id_evaluable}`, `${ev.id_evaluable}`]);
                 });
             });
             tbody.innerHTML = rows;
@@ -230,16 +240,16 @@ function renderTeacherTasks() {
 
     const activityCriteria = rubric.filter(c => c.type === 'actividades');
     criterionSelect.innerHTML = activityCriteria.length
-        ? activityCriteria.map(c => `<option value="${c.id}">${escapeHTML(c.name)} · ${c.weight}%</option>`).join('')
-        : SGCCVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-3", []);
+        ? activityCriteria.map(c => SGAEVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#html-local-3", [`${c.id}`, `${escapeHTML(c.name)}`, `${c.weight}`])).join('')
+        : SGAEVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-3", []);
 
     const tbody = document.getElementById('teacher-tasks-tbody');
     tbody.innerHTML = tasks.length ? tasks.map(task => {
         const criterion = rubric.find(c => c.id === task.criterionId);
         const graded = roster.filter(enr => typeof task.grades[enr.id] === 'number');
         const avg = graded.length ? Math.round(graded.reduce((s, enr) => s + task.grades[enr.id], 0) / graded.length * 10) / 10 : null;
-        return SGCCVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#fragmento-4", [`${escapeHTML(task.name)}`, `${criterion ? `${escapeHTML(criterion.name)} · ${criterion.weight}%` : '—'}`, `${graded.length}`, `${roster.length}`, `${avg === null ? '—' : avg}`, `${task.id}`, `${task.id}`]);
-    }).join('') : SGCCVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-4", []);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#fragmento-4", [`${escapeHTML(task.name)}`, `${criterion ? `${escapeHTML(criterion.name)} · ${criterion.weight}%` : '—'}`, `${graded.length}`, `${roster.length}`, `${avg === null ? '—' : avg}`, `${task.id}`, `${task.id}`]);
+    }).join('') : SGAEVistaHTML.render("vistas/acceso/secciones/09-render-teacher-rubric#renderTeacherTasks-4", []);
 
     renderTaskGradingPanel();
 }

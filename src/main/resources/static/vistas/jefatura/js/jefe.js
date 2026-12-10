@@ -1,57 +1,67 @@
 /*
- * GUÍA SGCC UI13.39 | Coordina el portal de Jefatura: sesión, metadatos del catálogo, solicitudes al servidor, navegación, avisos y arranque de subpáginas. Los módulos especializados se encargan de dibujar tablas y formularios.
- * Ubicación: src/main/resources/static/vistas/jefatura/js/jefe.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: el, escapeH, notify, clearNotice, api, startup, logout, setHeading, button.
- * Segmentos API: /api/jefe/meta, /api/auth/me, /api/jefe/yo, /api/jefe/diagnostico, /api/auth/logout.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de jefatura: jefe. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/jefe.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   el, escapeH, notify, clearNotice, api, startup
+ *   logout, setHeading, button, findMeta, navigate, navigateUna
+ *   renderDiagnostic, metrics, iniciarSubpaginaJefatura
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   #app > .main, .sidebar, [data-programa-grupo], [data-asignar-grupo]
  */
 
 
 
 
 'use strict';
-/* SGCC V20.17 | Referencia de mantenimiento
+/* SGAE V20.17 | Referencia de mantenimiento
  * JavaScript: src/main/resources/static/vistas/jefatura/js/jefe.js
  * Vista(s): jefatura
  * HTML: src/main/resources/static/vistas/jefatura/index.html
  * CSS: /compartido/css/panel.css y /vistas/<rol>/css/ cuando aplica
  * Controllers: AltaMasivaController.java, ConstanciaHistoricaController.java, InventarioPrestamosController.java, JefeDepartamentoController.java, NoControlController.java, OfertaGestionController.java (y catálogo backend)
  */
-/* SGCC V20.16 | REFERENCIAS ESPECÍFICAS DE jefe.js
+/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE jefe.js
  * Archivo: src/main/resources/static/vistas/jefatura/js/jefe.js
  * HTML: src/main/resources/static/vistas/jefatura/index.html
- * Controller: src/main/java/sgcc/modulos/autenticacion/AltaMasivaController.java
- * Controller: src/main/java/sgcc/modulos/constancias/ConstanciaHistoricaController.java
- * Controller: src/main/java/sgcc/modulos/inventario/InventarioPrestamosController.java
- * Controller: src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java
- * Controller: src/main/java/sgcc/modulos/matriculas/NoControlController.java
- * Controller: src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java
+ * Controller: src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java
+ * Controller: src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java
+ * Controller: src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/matriculas/NoControlController.java
+ * Controller: src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java
  * CSS: /compartido/css/panel.css
  * CSS: /vistas/jefatura/css/vistas.css
  * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
  */
 /*
- * SGCC V20.17 | Archivo: jefe.js
+ * SGAE V20.17 | Archivo: jefe.js
  * Ruta física: src/main/resources/static/vistas/jefatura/js/jefe.js
  * Vistas consumidoras: jefatura.
- * Entrada HTML: vistas/<rol>/index.html; API Java: src/main/java/sgcc/modulos/*.
+ * Entrada HTML: vistas/<rol>/index.html; API Java: src/main/java/sgae/modulos/*.
  * Trazabilidad de controllers, pestañas y CSS: comentarios junto al código relacionado y comentarios junto al código relacionado
  * No sustituir autorizaciones de servidor por controles de interfaz.
  */
 /**
- * SGCC - jefe.js | Vista jefatura.
- * Depende de: DOM + fetch/API SGCC.
- * Backend: endpoints SGCC bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
+ * SGAE - jefe.js | Vista jefatura.
+ * Depende de: DOM + fetch/API SGAE.
+ * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
  */
-/* SGCC | jefe.js
+/* SGAE | jefe.js
  * Vista(s): jefe.html
  * Relacionado con: JefeDepartamentoController / JefeDepartamentoService / JefeDepartamentoRepository
  * Recorrido y líneas de inicio-fin: comentarios junto al código relacionado
  */
 /* Jefe de Departamento · Portal del Departamento de Actividades Extraescolares */
 'use strict';
-/* SGCC V20.19 | LOCALIZADOR REAL DEL CÓDIGO DE JEFATURA
+/* SGAE V20.19 | LOCALIZADOR REAL DEL CÓDIGO DE JEFATURA
  * IMPORTANTE: los elementos visibles no están necesariamente escritos en index.html.
  * Al pulsar una opción del menú, navigate(id) invoca el renderizador señalado aquí.
  * Menú/etiquetas: /vistas/jefatura/js/navegacion/menu.js (GRUPOS).
@@ -59,68 +69,68 @@
  * Columnas visibles y exclusiones: /vistas/jefatura/js/catalogos-comunes/05-render-resource.js
  *                             (HIDDEN_COLUMNS, ETIQUETAS, columns).
  * Nombres de campos, formularios y títulos recibidos de /api/jefe/meta:
- *       src/main/java/sgcc/modulos/jefatura/JefeDepartamentoCatalogo.java (spec(...)).
+ *       src/main/java/sgae/modulos/jefatura/JefeDepartamentoCatalogo.java (spec(...)).
  * Servidor: JefeDepartamentoController -> JefeDepartamentoService -> Repository -> base configurada (SGCC_BD por defecto).
  * CSS general: /compartido/css/panel.css; CSS específico: /vistas/jefatura/css/vistas.css.
- * DevTools/Inspeccionar: busca atributos data-sgcc-archivo, data-sgcc-funcion y
- * data-sgcc-campo del elemento: son pistas de archivo, NO son reglas de permisos.
+ * DevTools/Inspeccionar: busca atributos data-sgae-archivo, data-sgae-funcion y
+ * data-sgae-campo del elemento: son pistas de archivo, NO son reglas de permisos.
  * Cambios seguros: cambiar etiqueta NO exige cambiar id; cambiar id o columna sí exige
  * coordinar menú, router, metadatos Java, SQL y pruebas. No editar #page-body estático:
  * se reemplaza cada vez que navegas.
  */
 const FUENTES_JEFATURA=Object.freeze({
   // Menú «inicio»: vista generada por renderHome; no buscar su tabla en index.html.
-  "inicio":Object.freeze({js:"/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js",funcion:"renderHome",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "inicio":Object.freeze({js:"/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js",funcion:"renderHome",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «reportes-vivo»: vista generada por renderReports; no buscar su tabla en index.html.
-  "reportes-vivo":Object.freeze({js:"/vistas/jefatura/js/reportes/reportes-personalizados.js",funcion:"renderReports",java:"src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "reportes-vivo":Object.freeze({js:"/vistas/jefatura/js/reportes/reportes-personalizados.js",funcion:"renderReports",java:"src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «reportes»: vista generada por renderResource("reportes"); no buscar su tabla en index.html.
-  "reportes":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"reportes\")",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "reportes":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"reportes\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «actividades»: vista generada por renderActividades; no buscar su tabla en index.html.
-  "actividades":Object.freeze({js:"/vistas/jefatura/js/actividades/actividades-lista.js",funcion:"renderActividades",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/actividades.css"}),
+  "actividades":Object.freeze({js:"/vistas/jefatura/js/actividades/actividades-lista.js",funcion:"renderActividades",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/actividades.css"}),
   // Menú «grupos»: vista generada por renderGrupos; no buscar su tabla en index.html.
-  "grupos":Object.freeze({js:"/vistas/jefatura/js/grupos/grupos-lista.js",funcion:"renderGrupos",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/grupos.css"}),
+  "grupos":Object.freeze({js:"/vistas/jefatura/js/grupos/grupos-lista.js",funcion:"renderGrupos",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/grupos.css"}),
   // Menú «periodos»: vista generada por renderResource("periodos"); no buscar su tabla en index.html.
-  "periodos":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"periodos\")",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "periodos":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"periodos\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «horarios-lugares»: vista generada por renderHorariosYLugares; no buscar su tabla en index.html.
-  "horarios-lugares":Object.freeze({js:"/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js",funcion:"renderHorariosYLugares",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "horarios-lugares":Object.freeze({js:"/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js",funcion:"renderHorariosYLugares",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «turnos»: vista generada por renderResource("turnos"); no buscar su tabla en index.html.
-  "turnos":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"turnos\")",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "turnos":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"turnos\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «categorias»: vista generada por renderResource("categorias"); no buscar su tabla en index.html.
-  "categorias":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"categorias\")",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "categorias":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"categorias\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «lugares»: vista generada por renderResource("lugares"); no buscar su tabla en index.html.
-  "lugares":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"lugares\")",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // SGCC V20.26: Lugares externos se genera con directorio TecNM y CRUD común.
-  "planteles":Object.freeze({js:"/vistas/jefatura/js/lugares/lugares-externos.js",funcion:"renderLugaresExternos",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "lugares":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"lugares\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  // SGAE V20.26: Lugares externos se genera con directorio TecNM y CRUD común.
+  "planteles":Object.freeze({js:"/vistas/jefatura/js/lugares/lugares-externos.js",funcion:"renderLugaresExternos",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «eventos»: vista generada por renderResource("eventos"); no buscar su tabla en index.html.
-  "eventos":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"eventos\")",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "eventos":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"eventos\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «inventario»: vista generada por renderInventario; no buscar su tabla en index.html.
-  "inventario":Object.freeze({js:"/vistas/jefatura/js/inventario/03-render-inventario.js",funcion:"renderInventario",java:"src/main/java/sgcc/modulos/inventario/InventarioPrestamosController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "inventario":Object.freeze({js:"/vistas/jefatura/js/inventario/03-render-inventario.js",funcion:"renderInventario",java:"src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «alumnos»: vista generada por renderResource("alumnos"); no buscar su tabla en index.html.
-  "alumnos":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"alumnos\")",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «altas-masivas»: vista generada por SGCCAltas.importar; no buscar su tabla en index.html.
-  "altas-masivas":Object.freeze({js:"/compartido/js/altas-cuentas.js",funcion:"SGCCAltas.importar",java:"src/main/java/sgcc/modulos/autenticacion/AltaMasivaController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «ventana-cuentas»: vista generada por SGCCAltas.ventana; no buscar su tabla en index.html.
-  "ventana-cuentas":Object.freeze({js:"/compartido/js/altas-cuentas.js",funcion:"SGCCAltas.ventana",java:"src/main/java/sgcc/modulos/autenticacion/AltaMasivaController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "alumnos":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"alumnos\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  // Menú «altas-masivas»: vista generada por SGAEAltas.importar; no buscar su tabla en index.html.
+  "altas-masivas":Object.freeze({js:"/compartido/js/altas-cuentas.js",funcion:"SGAEAltas.importar",java:"src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  // Menú «ventana-cuentas»: vista generada por SGAEAltas.ventana; no buscar su tabla en index.html.
+  "ventana-cuentas":Object.freeze({js:"/compartido/js/altas-cuentas.js",funcion:"SGAEAltas.ventana",java:"src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «listas»: vista generada por renderView("listas"); no buscar su tabla en index.html.
-  "listas":Object.freeze({js:"/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js",funcion:"renderView(\"listas\")",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "listas":Object.freeze({js:"/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js",funcion:"renderView(\"listas\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «porgrupo»: vista generada por renderView("porgrupo"); no buscar su tabla en index.html.
-  "porgrupo":Object.freeze({js:"/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js",funcion:"renderView(\"porgrupo\")",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "porgrupo":Object.freeze({js:"/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js",funcion:"renderView(\"porgrupo\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «inscripciones»: vista generada por renderInscripcionesDelPeriodo; no buscar su tabla en index.html.
-  "inscripciones":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderInscripcionesDelPeriodo",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "inscripciones":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderInscripcionesDelPeriodo",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «constancias»: vista generada por renderConstancias; no buscar su tabla en index.html.
-  "constancias":Object.freeze({js:"/vistas/jefatura/js/constancias/06-render-constancias.js",funcion:"renderConstancias",java:"src/main/java/sgcc/modulos/constancias/ConstanciaHistoricaController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "constancias":Object.freeze({js:"/vistas/jefatura/js/constancias/06-render-constancias.js",funcion:"renderConstancias",java:"src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «historicas»: vista generada por renderHistoricasPendientes; no buscar su tabla en index.html.
-  "historicas":Object.freeze({js:"/vistas/jefatura/js/constancias/constancias-historicas.js",funcion:"renderHistoricasPendientes",java:"src/main/java/sgcc/modulos/constancias/ConstanciaHistoricaController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "historicas":Object.freeze({js:"/vistas/jefatura/js/constancias/constancias-historicas.js",funcion:"renderHistoricasPendientes",java:"src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «maestros»: vista generada por renderMaestros; no buscar su tabla en index.html.
-  "maestros":Object.freeze({js:"/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js",funcion:"renderMaestros",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "maestros":Object.freeze({js:"/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js",funcion:"renderMaestros",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «micuenta»: vista generada por renderAccount; no buscar su tabla en index.html.
-  "micuenta":Object.freeze({js:"/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js",funcion:"renderAccount",java:"src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "micuenta":Object.freeze({js:"/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js",funcion:"renderAccount",java:"src/main/java/sgae/modulos/recuperacion/RecuperacionController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «diagnostico»: vista generada por renderDiagnostic; no buscar su tabla en index.html.
-  "diagnostico":Object.freeze({js:"/vistas/jefatura/js/jefe.js",funcion:"renderDiagnostic",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "diagnostico":Object.freeze({js:"/vistas/jefatura/js/jefe.js",funcion:"renderDiagnostic",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
   // Menú «exportar»: vista generada por renderExport; no buscar su tabla en index.html.
-  "exportar":Object.freeze({js:"/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js",funcion:"renderExport",java:"src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
+  "exportar":Object.freeze({js:"/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js",funcion:"renderExport",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
 });
-window.SGCCFuentesJefatura=FUENTES_JEFATURA;
+window.SGAEFuentesJefatura=FUENTES_JEFATURA;
 
 const VIEWS = {
  listas:{title:'Listas de estudiantes',subtitle:'Consulta de inscripciones y grupo',description:'Listado por estudiante y por grupo con cupos; descarga e impresión.'},
@@ -172,8 +182,8 @@ async function startup(){
   if(sesion.role!=='departamento'){location.replace('/');return;}
   state.inventarioHabilitado=sesion.inventarioHabilitado===true;
   // UI13.21 | Montar una sola vez, después de consultar la configuración del servidor.
-  window.SGCCJefaturaMenu.iniciar(navigate,state.inventarioHabilitado);
-  const pagina=window.SGCCPaginas?.inicio('jefatura',sesion.requiereCambioContrasena?'micuenta':null);if(window.SGCCPaginas&&!pagina)return;
+  window.SGAEJefaturaMenu.iniciar(navigate,state.inventarioHabilitado);
+  const pagina=window.SGAEPaginas?.inicio('jefatura',sesion.requiereCambioContrasena?'micuenta':null);if(window.SGAEPaginas&&!pagina)return;
   if(sesion.requiereCambioContrasena){const me=await api('/api/jefe/yo');state.logged=me;el('identity').textContent=`${me.usuario} · ${me.rol}`;await navigate('micuenta');return;}
   const [meta,me]=await Promise.all([api('/api/jefe/meta'),api('/api/jefe/yo')]);
   state.meta=meta;state.metaByKey=Object.fromEntries(meta.map(x=>[x.key,x]));state.logged=me;
@@ -192,9 +202,9 @@ async function startup(){
   const abrir=new URLSearchParams(location.search).get('nuevo');
   if(abrir==='1'&&['lugares','periodos'].includes(pagina)){await openForm(pagina);}
  }catch(e){
-  el('page-body').innerHTML=SGCCVistaHTML.render("vistas/jefatura/jefe#startup-1", []);
+  el('page-body').innerHTML=SGAEVistaHTML.render("vistas/jefatura/jefe#startup-1", []);
   notify(e.message+'. Debes iniciar sesión como jefe.depto.',true);
-  el('head-actions').innerHTML=SGCCVistaHTML.render("vistas/jefatura/jefe#startup-2", []);
+  el('head-actions').innerHTML=SGAEVistaHTML.render("vistas/jefatura/jefe#startup-2", []);
  }
 }
 
@@ -214,15 +224,15 @@ function setHeading(title,subtitle,description){
  el('section-description').textContent=description;el('head-actions').replaceChildren();
  const fuente=FUENTES_JEFATURA[state.page]||{};
  for (const id of ['section-title','section-subtitle','section-description','head-actions']){
-   window.SGCCCodigo?.marcar(el(id),{archivo:fuente.js||'/vistas/jefatura/js/jefe.js',funcion:fuente.funcion||'setHeading',java:fuente.java||'',css:'/compartido/css/panel.css'});
+   window.SGAECodigo?.marcar(el(id),{archivo:fuente.js||'/vistas/jefatura/js/jefe.js',funcion:fuente.funcion||'setHeading',java:fuente.java||'',css:'/compartido/css/panel.css'});
  }
- if(state.page!=='reportes')el('section-title').removeAttribute('data-sgcc-editar');
+ if(state.page!=='reportes')el('section-title').removeAttribute('data-sgae-editar');
  if(state.page==='reportes'){
    /* Título «Reportes archivados» definido en el catálogo Java; no en HTML. */
-   el('section-title').setAttribute('data-sgcc-editar','JefeDepartamentoCatalogo.java : spec("reportes") / title');
+   el('section-title').setAttribute('data-sgae-editar','JefeDepartamentoCatalogo.java : spec("reportes") / title');
  }
 }
-/* SGCC V20.19 | LOS BOTONES EN LA BARRA SUPERIOR SON DINÁMICOS.
+/* SGAE V20.19 | LOS BOTONES EN LA BARRA SUPERIOR SON DINÁMICOS.
  * «+ Nuevo registro» / «Exportar CSV» / «Actualizar» se deciden al llamar
  * button('Texto', ...) desde /vistas/jefatura/js/catalogos-comunes/05-render-resource.js
  * (renderResource) o desde el renderizador indicado en FUENTES_JEFATURA.
@@ -236,7 +246,7 @@ function button(text,method='primary',fn){
  const b=document.createElement('button');b.type='button';b.className=`btn btn-${method}`;
  b.textContent=text;b.addEventListener('click',fn);
  const fuente=FUENTES_JEFATURA[state.page]||{};
- window.SGCCCodigo?.marcar(b,{archivo:fuente.js||'/vistas/jefatura/js/jefe.js',
+ window.SGAECodigo?.marcar(b,{archivo:fuente.js||'/vistas/jefatura/js/jefe.js',
    funcion:fuente.funcion||'button',css:'/compartido/css/panel.css',editar:'Texto declarado en llamada a button(...) del renderizador de esta pestaña'});
  el('head-actions').appendChild(b);return b;
 }
@@ -246,19 +256,19 @@ function button(text,method='primary',fn){
 function findMeta(key){return state.metaByKey[key]||null;}
 
 // V20.30: un único render de navegación a la vez; la última petición sustituye las intermedias.
-let sgccNavPendiente=null, sgccNavActiva=null;
+let sgaeNavPendiente=null, sgaeNavActiva=null;
 // GUÍA: Control de acceso a la interfaz o flujo: navigate. Conservar el contexto y los identificadores utilizados.
 // Entradas: key.
 function navigate(key) {
  if(key==='reportes')key='reportes-vivo';
- if(window.SGCCPaginas?.cambio('jefatura',key))return Promise.resolve();
- sgccNavPendiente=key;
- if(!sgccNavActiva){
-  sgccNavActiva=Promise.resolve().then(async()=>{
-   while(sgccNavPendiente!==null){const destino=sgccNavPendiente;sgccNavPendiente=null;await navigateUna(destino);}
-  }).finally(()=>{sgccNavActiva=null;});
+ if(window.SGAEPaginas?.cambio('jefatura',key))return Promise.resolve();
+ sgaeNavPendiente=key;
+ if(!sgaeNavActiva){
+  sgaeNavActiva=Promise.resolve().then(async()=>{
+   while(sgaeNavPendiente!==null){const destino=sgaeNavPendiente;sgaeNavPendiente=null;await navigateUna(destino);}
+  }).finally(()=>{sgaeNavActiva=null;});
  }
- return sgccNavActiva;
+ return sgaeNavActiva;
 }
 /* UI13.20 | CAMBIO DE PESTAÑA. state.page es la clave del menú; el contenido central #page-body se limpia y se vuelve a dibujar. Los if de abajo indican el renderizador de cada apartado; las opciones de catálogo terminan en renderResource(key). Cambiar sólo los textos de pantalla en el renderizador correspondiente. */
 // GUÍA: Control de acceso a la interfaz o flujo: navigate una. Conservar el contexto y los identificadores utilizados.
@@ -276,27 +286,27 @@ async function navigateUna(key) {
   * La marca en #page-body es actualizada también por el observador compartido después
   * de que innerHTML se reemplace por cada renderizador. */
  const fuente=FUENTES_JEFATURA[key]||{};
- el('page-body').setAttribute('data-sgcc-pestana',key);
- window.SGCCCodigo?.marcar(el('page-body'),{archivo:fuente.js||'/vistas/jefatura/js/jefe.js',funcion:fuente.funcion||'navigate',java:fuente.java||'',css:fuente.css||'/compartido/css/panel.css'});
- window.SGCCJefaturaMenu.seleccionar(key);
+ el('page-body').setAttribute('data-sgae-pestana',key);
+ window.SGAECodigo?.marcar(el('page-body'),{archivo:fuente.js||'/vistas/jefatura/js/jefe.js',funcion:fuente.funcion||'navigate',java:fuente.java||'',css:fuente.css||'/compartido/css/panel.css'});
+ window.SGAEJefaturaMenu.seleccionar(key);
  el('page-body').innerHTML='<div class="loading">Cargando información…</div>';
  el('head-actions').replaceChildren();
  try{
   if(key==='inicio'){await renderHome();return;}
-  if(key==='altas-masivas'){await SGCCAltas.importar('page-body',notify,(eyebrow,title,desc)=>setHeading(title,eyebrow,desc));return;}
-  if(key==='ventana-cuentas'){await SGCCAltas.ventana('page-body',notify,(eyebrow,title,desc)=>setHeading(title,eyebrow,desc));return;}
+  if(key==='altas-masivas'){await SGAEAltas.importar('page-body',notify,(eyebrow,title,desc)=>setHeading(title,eyebrow,desc));return;}
+  if(key==='ventana-cuentas'){await SGAEAltas.ventana('page-body',notify,(eyebrow,title,desc)=>setHeading(title,eyebrow,desc));return;}
   if(key==='diagnostico'){await renderDiagnostic();return;}
   if(key==='reportes-vivo'){await renderReports();return;}
   if(key==='exportar'){await renderExport();return;}
   if(key==='inventario'||key==='movimientos'){
-   if(!state.inventarioHabilitado){setHeading('Inventario no disponible','Módulo temporalmente deshabilitado','Reservado para una etapa posterior.');el('page-body').innerHTML=SGCCVistaHTML.render("vistas/jefatura/jefe#navigateUna-1", []);return;}
+   if(!state.inventarioHabilitado){setHeading('Inventario no disponible','Módulo temporalmente deshabilitado','Reservado para una etapa posterior.');el('page-body').innerHTML=SGAEVistaHTML.render("vistas/jefatura/jefe#navigateUna-1", []);return;}
    if(key==='inventario'){await renderInventario();return;}
   }
   if(key==='grupos'){await renderGrupos();return;}
   if(key==='horarios-lugares'){await renderHorariosYLugares();return;}
   if(key==='planteles'){await renderLugaresExternos();return;}
   if(key==='actividades'){await renderActividades();return;}
-  if(key==='creditos'){setHeading('Continuidad y créditos','Trayectoria académica','Consulta y configura la regla de acreditación.');await SGCCCreditosGestion.render(el('page-body'),true,async(path,opts={})=>{const r=await fetch('/api'+path,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...opts});const d=await r.json();if(!r.ok)throw Error(d.mensaje||'Error de consulta');return d;},()=>state.page==='creditos');return;}
+  if(key==='creditos'){setHeading('Continuidad y créditos','Trayectoria académica','Consulta y configura la regla de acreditación.');await SGAECreditosGestion.render(el('page-body'),true,async(path,opts={})=>{const r=await fetch('/api'+path,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...opts});const d=await r.json();if(!r.ok)throw Error(d.mensaje||'Error de consulta');return d;},()=>state.page==='creditos');return;}
   if(key==='constancias'){await renderConstancias();return;}
   if(key==='historicas'){await renderHistoricasPendientes();return;}
   if(key==='inscripciones'){await renderInscripcionesDelPeriodo();return;}
@@ -307,13 +317,13 @@ async function navigateUna(key) {
   const m=findMeta(key);if(!m)throw Error('El módulo no está definido en el sistema.');
   await renderResource(key);
  }catch(e){
-  if(sgccNavPendiente!==null)return;
-  setHeading('No se pudo cargar','Error al cargar el apartado',window.SGCCJefaturaMenu.etiqueta(key));
-  el('page-body').innerHTML=SGCCVistaHTML.render("vistas/jefatura/jefe#navigateUna-2", []);
+  if(sgaeNavPendiente!==null)return;
+  setHeading('No se pudo cargar','Error al cargar el apartado',window.SGAEJefaturaMenu.etiqueta(key));
+  el('page-body').innerHTML=SGAEVistaHTML.render("vistas/jefatura/jefe#navigateUna-2", []);
   notify(e.message,true);
  }
 }
-/* SGCC V20.22 | LOCALIZADOR DE FUNCIÓN renderDiagnostic()
+/* SGAE V20.22 | LOCALIZADOR DE FUNCIÓN renderDiagnostic()
  * EDITAR AQUÍ: vistas/jefatura/js/jefe.js :: renderDiagnostic.
  * DETALLES del cuerpo: genera HTML/controles visibles (NO buscar su contenido en index.html); API observada en este bloque: /api/jefe/diagnostico; IDs/selectores consultados: page-body.
  * SI LA CAMBIAS: mantener nombres de IDs, firmas y controles; comprobar vista consumidora.
@@ -324,26 +334,20 @@ async function renderDiagnostic(){
  setHeading('Diagnóstico del sistema','Solo lectura','Comprueba cada tabla y consulta sin modificar los registros. Un módulo con error no bloquea los demás.');
  const d=await api('/api/jefe/diagnostico');state.diag=d;
  const failures=(d.comprobaciones||[]).filter(x=>x.estado!=='OK');
- const checks=(d.comprobaciones||[]).map(x=>`<tr><td>${escapeH(x.modulo)}</td><td>${x.estado==='OK'?'✔ OK':'⚠ '+escapeH(x.estado)}</td><td>${escapeH(x.detalle||'—')}</td></tr>`).join('');
- el('page-body').innerHTML=SGCCVistaHTML.render("vistas/jefatura/jefe#renderDiagnostic-1", [`${d.compatible?'Sistema compatible':'Incidencias detectadas'}`, `${escapeH(d.base||'desconocida')}`, `${failures.length}`, `${(d.faltantes||[]).length}`, `${(d.faltantes||[]).length?`<h3>Estructuras faltantes</h3><ul>${d.faltantes.map(x=>`<li><code>${escapeH(x)}</code></li>`).join('')}</ul>`:'<p>No se detectaron estructuras faltantes.</p>'}`, `${checks}`]);
+ const checks=(d.comprobaciones||[]).map(x=>SGAEVistaHTML.render("vistas/jefatura/jefe#html-local-1", [`${escapeH(x.modulo)}`, `${x.estado==='OK'?'✔ OK':'⚠ '+escapeH(x.estado)}`, `${escapeH(x.detalle||'—')}`])).join('');
+ el('page-body').innerHTML=SGAEVistaHTML.render("vistas/jefatura/jefe#renderDiagnostic-1", [`${d.compatible?'Sistema compatible':'Incidencias detectadas'}`, `${escapeH(d.base||'desconocida')}`, `${failures.length}`, `${(d.faltantes||[]).length}`, `${(d.faltantes||[]).length?SGAEVistaHTML.render("vistas/jefatura/jefe#html-local-2", [`${d.faltantes.map(x=>SGAEVistaHTML.render("vistas/jefatura/jefe#html-local-3", [`${escapeH(x)}`])).join('')}`]):'<p>No se detectaron estructuras faltantes.</p>'}`, `${checks}`]);
  button('Volver a comprobar','primary',()=>navigate('diagnostico'));
  button('Ir al inicio','line',()=>navigate('inicio'));
 }
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > SUPERVISIÓN > Inicio [inicio] | metrics
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Auxiliar de metrics: revisar la transformación de entradas y el resultado utilizado por el módulo.
 // Entradas: items.
-function metrics(items){return '<div class="cards">'+items.map(([label,value])=>`<div class="metric"><span>${escapeH(label)}</span><strong>${escapeH(value)}</strong></div>`).join('')+'</div>';}
+function metrics(items){return '<div class="cards">'+items.map(([label,value])=>SGAEVistaHTML.render("vistas/jefatura/jefe#html-local-4", [`${escapeH(label)}`, `${escapeH(value)}`])).join('')+'</div>';}
 /* UI13.37: ejecutar la pantalla solicitada solo después de autenticar y cargar el módulo. */
 // GUÍA: Auxiliar de iniciar subpagina jefatura: revisar la transformación de entradas y el resultado utilizado por el módulo.
 // Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/datos/grupos.
 async function iniciarSubpaginaJefatura(){
- const nav=window.SGCCPaginas,p=nav?.sub('jefatura');if(!p||p.kind==='filtro')return;
+ const nav=window.SGAEPaginas,p=nav?.sub('jefatura');if(!p||p.kind==='filtro')return;
  const q=nav.parametros(),id=nav.id();
  if(['inventario','movimientos'].includes(p.parent)&&!state.inventarioHabilitado)return;
  if(p.action==='form'){
@@ -364,5 +368,5 @@ async function iniciarSubpaginaJefatura(){
  else if(p.action==='solicitud-devolucion'&&id)abrirSolicitudDevolucion(id,p.id==='confirmar-devolucion'?'confirmar':'rechazar');
  else if(p.action==='asignar-grupo'&&id){const b=[...document.querySelectorAll('[data-asignar-grupo]')].find(b=>Number(b.dataset.asignarGrupo)===id);if(b)b.click();else notify('Docente no disponible para asignación.',true);}
  if(p.kind==='editor'&&!el('edit-overlay').classList.contains('hidden'))nav.editor('jefatura');
- if(['consulta-constancias','constancias-grupo'].includes(p.action)&&!el('constancias-overlay').classList.contains('hidden')){const body=el('page-body'),overlay=el('constancias-overlay');body.hidden=true;body.after(overlay);overlay.classList.add('sgcc-editor-pagina');}
+ if(['consulta-constancias','constancias-grupo'].includes(p.action)&&!el('constancias-overlay').classList.contains('hidden')){const body=el('page-body'),overlay=el('constancias-overlay');body.hidden=true;body.after(overlay);overlay.classList.add('sgae-editor-pagina');}
 }

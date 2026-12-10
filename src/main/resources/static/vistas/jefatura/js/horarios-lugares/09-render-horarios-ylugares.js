@@ -1,13 +1,28 @@
 /*
- * GUÍA SGCC UI13.39 | Presenta horarios y lugares de grupos, filtros y administración de programación; también contiene auxiliares de formularios para sedes y otros campos. Conservar la relación con el grupo y las peticiones de programación.
- * Ubicación: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: limitarConstanciasElegibles, configurarCamposVestuario, actualizar, configurarMunicipiosINEGI, pintarLocalidades, cargarLocalidades, cargar, configurarLugarInternoExterno, mostrar.
- * Segmentos API: /api/jefe/geografia/localidades, /api/jefe/geografia/municipios, /api/jefe/datos/grupos, /api/jefe/datos/actividades, /api/jefe/datos/lugares.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de jefatura: 09 render horarios ylugares. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   limitarConstanciasElegibles, configurarCamposVestuario, actualizar, configurarMunicipiosINEGI, pintarLocalidades, cargarLocalidades
+ *   cargar, configurarLugarInternoExterno, mostrar, renderHorariosYLugares, nombre, categoria
+ *   tipoDe, docente, periodoDe, lugarDe, nombreLugar, prioridad
+ *   normalizar, pintar, fila, cambiar, abrirProgramacion, configurar
+ *   historial, studentCardHTMLFor
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   [data-programa-grupo], [data-programa-mapa], programacion-ui5-dialog, #prog-modo
+ *   form, #, input,select, #prog-explica
+ *   #prog-cerrar, #prog-habitual, #prog-historial, #prog-error
+ *   [type=submit]
  */
 
-/* SGCC V20.30.6 | Hallazgos: H02 | Ver docs/42_CORRECCIONES_V20_30_6.md antes de editar. */
+/* SGAE V20.30.6 | Hallazgos: H02 | Ver docs/42_CORRECCIONES_V20_30_6.md antes de editar. */
 
 
 
@@ -27,12 +42,6 @@ async function limitarConstanciasElegibles(preset={}){
 }
 /** Vestuario: baile, región, género del conjunto y piezas; ajedrez: tipo de tablero. */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > INVENTARIO > Inventario / Artículos [inventario] | configurarCamposVestuario
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Auxiliar de configurar campos vestuario: revisar la transformación de entradas y el resultado utilizado por el módulo.
 // Conecta eventos del navegador con acciones. Busca elementos: .field.
 function configurarCamposVestuario(){
@@ -69,24 +78,18 @@ actualizar=()=>{
 }
 /** Consulta opcional al INEGI: si no hay Internet, permite seguir capturando. */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > OFERTA > Lugares externos [planteles] | configurarMunicipiosINEGI
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Auxiliar de configurar municipios inegi: revisar la transformación de entradas y el resultado utilizado por el módulo.
 // Conecta eventos del navegador con acciones. Segmentos o rutas API: /api/jefe/geografia/localidades, /api/jefe/geografia/municipios.
 function configurarMunicipiosINEGI(){
  const estado=el('edit-entidad_federativa'),municipio=el('edit-municipio');if(!estado||!municipio)return;
- const lista=document.createElement('datalist');lista.id='sgcc-inegi-municipios';
+ const lista=document.createElement('datalist');lista.id='sgae-inegi-municipios';
  municipio.setAttribute('list',lista.id);municipio.closest('.field')?.appendChild(lista);
- // SGCC V20.26: el directorio INEGI devuelve municipio (nombre + cve_mun);
+ // SGAE V20.26: el directorio INEGI devuelve municipio (nombre + cve_mun);
  // al escoger uno se ofrece el catálogo de localidades de ese municipio.
  const localidad=el('edit-localidad');
- const listaLocalidades=document.createElement('datalist');listaLocalidades.id='sgcc-inegi-localidades';
+ const listaLocalidades=document.createElement('datalist');listaLocalidades.id='sgae-inegi-localidades';
  if(localidad){localidad.setAttribute('list',listaLocalidades.id);localidad.closest('.field')?.appendChild(listaLocalidades);}
- // SGCC V20.26: guardar TODAS las localidades devueltas por INEGI en memoria
+ // SGAE V20.26: guardar TODAS las localidades devueltas por INEGI en memoria
  // y mostrar como máximo 150 sugerencias coincidentes para no congelar la página.
  // Esto NO restringe la captura: se permite escribir cualquier ciudad/localidad.
  let codigosMunicipio=new Map(),localidadesDisponibles=[],revisionLocalidades=0;
@@ -149,20 +152,14 @@ cargar=async()=>{
 }
 /** V20.9: separación de sedes, sin dibujar rutas internas para ubicaciones externas. */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > OFERTA > Lugares internos [lugares] | configurarLugarInternoExterno
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Auxiliar de configurar lugar interno externo: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function configurarLugarInternoExterno(){
  const ambito=el('edit-ambito_espacio');if(!ambito)return;
  const plantel=el('edit-id_plantel_destino');
  const externos=['id_plantel_destino','entidad_federativa','municipio','localidad','institucion','direccion_externa','enlace_mapa'];
  // GUÍA: Prepara la presentación de mostrar. Los cambios visuales deben respetar identificadores y datos recibidos.
- // Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+ // Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
  const   
 mostrar=()=>{
   const externo=ambito.value==='Externo';
@@ -175,12 +172,12 @@ mostrar=()=>{
   const mapa=el('edit-map-point');
   const tipoMapa=el('edit-map-type');
   if(tipoMapa)tipoMapa.disabled=externo;
-  el('edit-map-buttons')?.sgccActualizarSede?.();
+  el('edit-map-buttons')?.sgaeActualizarSede?.();
   if(mapa){mapa.disabled=externo||!!(tipoMapa&&!tipoMapa.value);mapa.closest('.field')?.classList.toggle('hidden',externo);}
-  const preview=el('mapa-lugar-form');if(preview&&externo)preview.innerHTML=SGCCVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#mostrar-1", []);
+  const preview=el('mapa-lugar-form');if(preview&&externo)preview.innerHTML=SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#mostrar-1", []);
   // UI13.9: conservar el selector interactivo al abrir o cambiar el ámbito del lugar.
-  else if(preview?.sgccActualizarSelector)preview.sgccActualizarSelector();
-  else if(preview&&window.SGCCMapa)preview.innerHTML=SGCCMapa.html(el('edit-nombre_lugar')?.value||'');
+  else if(preview?.sgaeActualizarSelector)preview.sgaeActualizarSelector();
+  else if(preview&&window.SGAEMapa)preview.innerHTML=SGAEMapa.html(el('edit-nombre_lugar')?.value||'');
  };
  plantel?.addEventListener('change',()=>{
   const d=(state.refCache.planteles||[]).find(p=>String(p.id)===plantel.value);
@@ -196,7 +193,7 @@ mostrar=()=>{
 }
 /** Apartado independiente: se editan exclusivamente horario y lugar de cada actividad. */
 
-/* SGCC V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderHorariosYLugares()
+/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderHorariosYLugares()
  * ARCHIVO REAL: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js
  * MENÚ: jefatura -> «Horarios y lugares» (clave horarios-lugares). ubicaciones/horarios; selector de lugares en misma sección y grupos-horarios.js.
  * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
@@ -207,12 +204,6 @@ mostrar=()=>{
 
 // UI5: un solo panel de programación, organizado por tipo, categoría, actividad y grupo.
 /* UI13.17 | Edita filtros y cabecera en pestanas/horarios-lugares/listado.html; ajuste en ajuste.html; estilos en css/horarios-lugares.css. La tabla de resultados aún se genera en pintar(). */
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > OFERTA > Horarios y lugares [horarios-lugares] | renderHorariosYLugares
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 /* UI13.20 | JEFATURA > OFERTA > HORARIOS Y LUGARES. Filtros y cuerpo en pestanas/horarios-lugares/listado.html; las secciones y filas se generan en pintar(). Estilos en css/horarios-lugares.css. El horario habitual se administra en grupos; esta pantalla permite ajustes de programación. */
 // GUÍA: Carga y presenta los grupos y su programación, con filtros de periodo, tipo y categoría; enlaza el lugar y la administración de horarios.
 // Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
@@ -252,16 +243,16 @@ async function renderHorariosYLugares(){
  // Entradas: v.
  const normalizar=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es');
  const host=el('page-body');
- const [categoriaHTML,filaHTML]=await Promise.all(['categoria','fila'].map(n=>SGCCPlantillas.cargar('grupos/'+n)));
- const html=await SGCCPlantillas.renderPortal('jefatura','horarios-lugares/listado',{opciones_periodo:'<option value="">Todos los periodos</option>'+periodos.map(p=>`<option value="${Number(p.id)}">${escapeH(p.nombre_periodo)}</option>`).join('')});
+ const [categoriaHTML,filaHTML]=await Promise.all(['categoria','fila'].map(n=>SGAEPlantillas.cargar('grupos/'+n)));
+ const html=await SGAEPlantillas.renderPortal('jefatura','horarios-lugares/listado',{opciones_periodo:'<option value="">Todos los periodos</option>'+periodos.map(p=>SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-1", [`${Number(p.id)}`, `${escapeH(p.nombre_periodo)}`])).join('')});
  if(state.page!=='horarios-lugares')return;
  host.innerHTML=html;
  el('prog-periodo').value=String(periodos.find(p=>p.periodo_actual===true||p.periodo_actual===1)?.id||periodos[0]?.id||'');
- el('prog-cats').insertAdjacentHTML('beforeend',categoriasOrdenadas.map(c=>`<option value="${escapeH(c)}">${escapeH(c)}</option>`).join(''));
- el('prog-tipos').insertAdjacentHTML('beforeend',tipos.slice(2).map(t=>`<option value="${escapeH(t)}">${escapeH(t)}</option>`).join(''));
+ el('prog-cats').insertAdjacentHTML('beforeend',categoriasOrdenadas.map(c=>SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-2", [`${escapeH(c)}`, `${escapeH(c)}`])).join(''));
+ el('prog-tipos').insertAdjacentHTML('beforeend',tipos.slice(2).map(t=>SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-3", [`${escapeH(t)}`, `${escapeH(t)}`])).join(''));
  let visibles=[];
  // GUÍA: Prepara la presentación de pintar. Los cambios visuales deben respetar identificadores y datos recibidos.
- // Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+ // Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
  function pintar(){
   const periodo=el('prog-periodo').value,tipo=el('prog-tipos').value,cat=el('prog-cats').value,q=normalizar(el('prog-buscar').value).trim();
   const base=grupos.filter(g=>!periodo||String(g.id_periodo)===periodo);
@@ -270,14 +261,14 @@ async function renderHorariosYLugares(){
   // UI13.33: reutilizar la fila real de Grupos y cupos. Solo cambia el detalle:
   // lugar en vez de ocupación, y las acciones propias de programación.
   // GUÍA: Auxiliar de fila: revisar la transformación de entradas y el resultado utilizado por el módulo.
-  // Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: rellenar, render, insignia, estatus.
+  // Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: rellenar, render, insignia, estatus.
   // Entradas: g.
-  const fila=g=>SGCCPlantillas.rellenar(filaHTML,{
+  const fila=g=>SGAEPlantillas.rellenar(filaHTML,{
    buscar:escapeH(normalizar([nombre(g),g.nombre_grupo,docente(g),nombreLugar(g)].join(' '))),id:Number(g.id),
    nombre:escapeH(g.nombre_grupo),actividad:escapeH(nombre(g)),tipo:escapeH(tipoDe(g)),periodo:escapeH(periodoDe(g)),
-   docente:escapeH(docente(g)),horario:String(g.horario_texto||'Sin horario habitual').split(';').map(h=>`<span class="ui6-dato">${escapeH(h.trim())}</span>`).join(''),
-   detalle:lugarDe(g)&&window.SGCCMapa?SGCCVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fila-1", [`${Number(g.id)}`, `${SGCCMapa.insignia(lugarDe(g))}`, `${escapeH(nombreLugar(g))}`]):escapeH(nombreLugar(g)),
-   estado:SGCCIconos.estatus(g.estado_grupo||'Sin estatus'),
+   docente:escapeH(docente(g)),horario:String(g.horario_texto||'Sin horario habitual').split(';').map(h=>SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-4", [`${escapeH(h.trim())}`])).join(''),
+   detalle:lugarDe(g)&&window.SGAEMapa?SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fila-1", [`${Number(g.id)}`, `${SGAEMapa.insignia(lugarDe(g))}`, `${escapeH(nombreLugar(g))}`]):escapeH(nombreLugar(g)),
+   estado:SGAEIconos.estatus(g.estado_grupo||'Sin estatus'),
    acciones:'<button type="button" class="btn btn-line" data-programa-grupo="'+Number(g.id)+'" title="Administrar programación e historial">Administrar</button>'
   });
   const secciones=tipos.filter(t=>!tipo||t===tipo).map(t=>{
@@ -285,39 +276,33 @@ async function renderHorariosYLugares(){
    const titulo=t==='Extraescolar'?'Extraescolares':t==='Selectivo'?'Selectivos':t;
    const contenido=categoriasOrdenadas.map(c=>{
     const filas=porTipo.filter(g=>categoria(g)===c);if(!filas.length)return '';
-    return SGCCPlantillas.rellenar(categoriaHTML,{categoria:escapeH(c),tipo:escapeH(t),cantidad:filas.length,filas:filas.map(fila).join(''),columna_detalle:'Lugar'});
+    return SGAEPlantillas.rellenar(categoriaHTML,{categoria:escapeH(c),tipo:escapeH(t),cantidad:filas.length,filas:filas.map(fila).join(''),columna_detalle:'Lugar'});
    }).join('');
    if(!contenido&&(q||cat))return '';
-   return SGCCVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-1", [`${escapeH(t)}`, `${escapeH(titulo)}`, `${porTipo.length}`, `${contenido||SGCCVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-2", [])}`]);
+   return SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-1", [`${escapeH(t)}`, `${escapeH(titulo)}`, `${porTipo.length}`, `${contenido||SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-2", [])}`]);
   }).join('');
-  el('prog-lista').innerHTML=secciones||SGCCVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#pintar-1", []);
+  el('prog-lista').innerHTML=secciones||SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#pintar-1", []);
   host.querySelectorAll('[data-programa-grupo]').forEach(b=>b.onclick=()=>abrirProgramacion(grupos.find(g=>String(g.id)===b.dataset.programaGrupo),nombre,lugares).catch(e=>notify(e.message,true)));
-  host.querySelectorAll('[data-programa-mapa]').forEach(b=>b.onclick=()=>{const g=grupos.find(g=>String(g.id)===b.dataset.programaMapa);if(g&&lugarDe(g))SGCCMapa.abrir(lugarDe(g));});
+  host.querySelectorAll('[data-programa-mapa]').forEach(b=>b.onclick=()=>{const g=grupos.find(g=>String(g.id)===b.dataset.programaMapa);if(g&&lugarDe(g))SGAEMapa.abrir(lugarDe(g));});
  }
- const f=window.SGCCPaginas?.filtro('jefatura','horarios-lugares')||{};window.SGCCPaginas?.seleccionar(el('prog-tipos'),f.tipo);window.SGCCPaginas?.seleccionar(el('prog-cats'),f.cat);
- const q=window.SGCCPaginas?.parametros();if(q?.has('periodo')&&[...el('prog-periodo').options].some(o=>o.value===q.get('periodo')))el('prog-periodo').value=q.get('periodo');
+ const f=window.SGAEPaginas?.filtro('jefatura','horarios-lugares')||{};window.SGAEPaginas?.seleccionar(el('prog-tipos'),f.tipo);window.SGAEPaginas?.seleccionar(el('prog-cats'),f.cat);
+ const q=window.SGAEPaginas?.parametros();if(q?.has('periodo')&&[...el('prog-periodo').options].some(o=>o.value===q.get('periodo')))el('prog-periodo').value=q.get('periodo');
  // GUÍA: Auxiliar de cambiar: revisar la transformación de entradas y el resultado utilizado por el módulo.
- const cambiar=()=>window.SGCCPaginas?.filtrar('jefatura','horarios-lugares',el('prog-cats').value,el('prog-tipos').value,{periodo:el('prog-periodo').value})||pintar();el('prog-periodo').onchange=pintar;el('prog-tipos').onchange=cambiar;el('prog-cats').onchange=cambiar;el('prog-buscar').oninput=pintar;pintar();
- button('Registrar lugar','line',async()=>{if(window.SGCCPaginas?.cambio('jefatura','lugares',{nuevo:'1'}))return;await navigate('lugares');await openForm('lugares');});
+ const cambiar=()=>window.SGAEPaginas?.filtrar('jefatura','horarios-lugares',el('prog-cats').value,el('prog-tipos').value,{periodo:el('prog-periodo').value})||pintar();el('prog-periodo').onchange=pintar;el('prog-tipos').onchange=cambiar;el('prog-cats').onchange=cambiar;el('prog-buscar').oninput=pintar;pintar();
+ button('Registrar lugar','line',async()=>{if(window.SGAEPaginas?.cambio('jefatura','lugares',{nuevo:'1'}))return;await navigate('lugares');await openForm('lugares');});
  button('Actualizar','line',()=>navigate('horarios-lugares'));
- button('Exportar Excel','line',()=>downloadXLSX(visibles.map(g=>({actividad:nombre(g),grupo:g.nombre_grupo,docente:docente(g),horario:g.horario_texto,lugar:nombreLugar(g),periodo:periodoDe(g),tipo:tipoDe(g),categoria:categoria(g),estado:g.estado_grupo})),[['actividad','Actividad'],['grupo','Grupo'],['docente','Docente'],['horario','Horario habitual'],['lugar','Lugar'],['periodo','Periodo'],['tipo','Tipo'],['categoria','Categoría'],['estado','Estatus']].map(([name,label])=>({name,label})),'sgcc_horarios'));
+ button('Exportar Excel','line',()=>downloadXLSX(visibles.map(g=>({actividad:nombre(g),grupo:g.nombre_grupo,docente:docente(g),horario:g.horario_texto,lugar:nombreLugar(g),periodo:periodoDe(g),tipo:tipoDe(g),categoria:categoria(g),estado:g.estado_grupo})),[['actividad','Actividad'],['grupo','Grupo'],['docente','Docente'],['horario','Horario habitual'],['lugar','Lugar'],['periodo','Periodo'],['tipo','Tipo'],['categoria','Categoría'],['estado','Estatus']].map(([name,label])=>({name,label})),'sgae_horarios'));
  button('Ver planteles','line',()=>navigate('planteles'));
 }
 // UI5: el formulario envía solo el ajuste. La validación definitiva y los avisos se generan en Java.
 let secuenciaDialogoProgramacion=0;
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > OFERTA > Horarios y lugares [horarios-lugares] | abrirProgramacion
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 /* UI13.20 | SUBVISTA: diálogo de ajustes temporales. Editar etiquetas y orden en pestanas/horarios-lugares/ajuste.html; configurar() decide campos visibles y historial() llena #prog-historial. Conservar reglas, fechas, motivo y llamadas API. */
 // GUÍA: Abre la administración de la programación de un grupo; conserva su identificador al consultar o aplicar ajustes.
 // Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
 // Entradas: g, nombre, lugares.
 async function abrirProgramacion(g,nombre,lugares){
  if(!g)return;
- if(window.SGCCPaginas?.abrir('jefatura','horarios-lugares','administrar',{id:String(g.id),periodo:String(g.id_periodo||'')}))return;
+ if(window.SGAEPaginas?.abrir('jefatura','horarios-lugares','administrar',{id:String(g.id),periodo:String(g.id_periodo||'')}))return;
  const solicitud=++secuenciaDialogoProgramacion;
  let dlg=document.getElementById('programacion-ui5-dialog');
  if(!dlg){dlg=document.createElement('dialog');dlg.id='programacion-ui5-dialog';dlg.className='reporte-modal programa-dialog';document.body.appendChild(dlg);}
@@ -325,7 +310,7 @@ async function abrirProgramacion(g,nombre,lugares){
  const activos=lugares.filter(l=>(l.lugar_activo===true||l.lugar_activo===1)&&(!l.ambito_espacio||l.ambito_espacio==='Interno'));
  const max=g.tipo_grupo==='Selectivo'?'23:00':'22:00';
  let htmlAjuste;
- try{htmlAjuste=await SGCCPlantillas.renderPortal('jefatura','horarios-lugares/ajuste',{actividad:escapeH(nombre(g)), grupo:escapeH(g.nombre_grupo), horario:escapeH(g.horario_texto||'Sin horario'), tipo:escapeH(g.tipo_grupo), fecha:fecha, hora_maxima:max, opciones_lugar:activos.map(l=>`<option value="${Number(l.id)}">${escapeH(l.nombre_lugar)}</option>`).join('')});}catch(e){if(state.page==='horarios-lugares'&&solicitud===secuenciaDialogoProgramacion)notify(e.message,true);return;}
+ try{htmlAjuste=await SGAEPlantillas.renderPortal('jefatura','horarios-lugares/ajuste',{actividad:escapeH(nombre(g)), grupo:escapeH(g.nombre_grupo), horario:escapeH(g.horario_texto||'Sin horario'), tipo:escapeH(g.tipo_grupo), fecha:fecha, hora_maxima:max, opciones_lugar:activos.map(l=>SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-5", [`${Number(l.id)}`, `${escapeH(l.nombre_lugar)}`])).join('')});}catch(e){if(state.page==='horarios-lugares'&&solicitud===secuenciaDialogoProgramacion)notify(e.message,true);return;}
  if(state.page!=='horarios-lugares'||solicitud!==secuenciaDialogoProgramacion)return;
  dlg.innerHTML=htmlAjuste;
  const form=dlg.querySelector('form'),modo=dlg.querySelector('#prog-modo');
@@ -334,17 +319,17 @@ async function abrirProgramacion(g,nombre,lugares){
  function configurar(){const m=modo.value;for(const [id,visible] of [['prog-hasta-campo',m==='RANGO'],['prog-destino-campo',m==='SESION'],['prog-horas',!['SUSPENDER','RESTAURAR'].includes(m)]]){const cont=dlg.querySelector('#'+id);cont.hidden=!visible;cont.querySelectorAll('input,select').forEach(c=>c.disabled=!visible);}
  form.elements.hasta.required=m==='RANGO';dlg.querySelector('#prog-explica').textContent=m==='RANGO'||m==='PERMANENTE'?'Se modifican las sesiones del mismo día de la semana que la fecha seleccionada; los otros días se conservan.':m==='REPOSICION'?'Elige un día sin otra sesión de este grupo.':m==='RESTAURAR'?'Revierte solo el ajuste de esa fecha. Si trasladó una sesión, revisa también la otra fecha.':m==='SUSPENDER'?'No se registrarán faltas de esta sesión.':'Si dejas vacía la nueva fecha, solo se cambia la hora o el lugar.';}
  modo.onchange=configurar;configurar();
- dlg.querySelector('#prog-cerrar').onclick=()=>{dlg.close();window.SGCCPaginas?.volver('jefatura');};dlg.querySelector('#prog-habitual').onclick=()=>{dlg.close();openForm('grupos',Number(g.id));};
+ dlg.querySelector('#prog-cerrar').onclick=()=>{dlg.close();window.SGAEPaginas?.volver('jefatura');};dlg.querySelector('#prog-habitual').onclick=()=>{dlg.close();openForm('grupos',Number(g.id));};
  // GUÍA: Auxiliar de historial: revisar la transformación de entradas y el resultado utilizado por el módulo.
  // Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
- async function historial(){try{const h=await api(`/api/jefe/programacion/${Number(g.id)}`);if(!dlg.open)return;dlg.querySelector('#prog-historial').innerHTML=h.map(a=>SGCCVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-3", [`${escapeH(a.fecha)}`, `${escapeH(a.tipo==='HABITUAL'?'Restaurada':a.tipo==='SUSPENDIDA'?'Suspendida':a.inicio+'–'+a.fin)}`, `${a.vigente?'Vigente':'Sustituida'}`, `${escapeH(a.horario_anterior||'—')}`, `${escapeH(a.nombre_lugar||'')}`, `${escapeH(a.motivo)}`, `${escapeH(a.actor)}`, `${escapeH(a.fecha_registro)}`])).join('')||'<p class="hint">Sin ajustes registrados.</p>';}catch(e){dlg.querySelector('#prog-historial').textContent=e.message;}}
+ async function historial(){try{const h=await api(`/api/jefe/programacion/${Number(g.id)}`);if(!dlg.open)return;dlg.querySelector('#prog-historial').innerHTML=h.map(a=>SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-3", [`${escapeH(a.fecha)}`, `${escapeH(a.tipo==='HABITUAL'?'Restaurada':a.tipo==='SUSPENDIDA'?'Suspendida':a.inicio+'–'+a.fin)}`, `${a.vigente?'Vigente':'Sustituida'}`, `${escapeH(a.horario_anterior||'—')}`, `${escapeH(a.nombre_lugar||'')}`, `${escapeH(a.motivo)}`, `${escapeH(a.actor)}`, `${escapeH(a.fecha_registro)}`])).join('')||'<p class="hint">Sin ajustes registrados.</p>';}catch(e){dlg.querySelector('#prog-historial').textContent=e.message;}}
  form.onsubmit=async e=>{e.preventDefault();const btn=form.querySelector('[type=submit]');btn.disabled=true;const err=dlg.querySelector('#prog-error');err.textContent='';try{const data=Object.fromEntries(new FormData(form));data.lugar=data.lugar?Number(data.lugar):null;const r=await api(`/api/jefe/programacion/${Number(g.id)}`,{method:'POST',body:JSON.stringify(data)});err.textContent=`${r.mensaje} ${r.sesiones} fecha(s), ${r.avisos} aviso(s).`;notify(r.mensaje);await historial();}catch(x){err.textContent=x.message;}finally{btn.disabled=false;}};
- if(!window.SGCCPaginas?.dialogo('jefatura',dlg))dlg.showModal();await historial();
+ if(!window.SGAEPaginas?.dialogo('jefatura',dlg))dlg.showModal();await historial();
 }
 
 // GUÍA: Auxiliar de estudiante card HTML for: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: s.
 function studentCardHTMLFor(s){
- return SGCCVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#studentCardHTMLFor-1", [`${escapeH(s.numero_control||'')}`, `${escapeH(s.nombreLegalEstudiante||'')}`, `${escapeH(s.primerApellidoLegalEstudiante||'')}`, `${escapeH(s.segundoApellidoLegalEstudiante||'')}`, `${s.situacion_registro?`<span>${escapeH(s.situacion_registro)}</span>`:''}`, `${s.correoEstudiante?`<span>${escapeH(s.correoEstudiante)}</span>`:''}`]);
+ return SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#studentCardHTMLFor-1", [`${escapeH(s.numero_control||'')}`, `${escapeH(s.nombreLegalEstudiante||'')}`, `${escapeH(s.primerApellidoLegalEstudiante||'')}`, `${escapeH(s.segundoApellidoLegalEstudiante||'')}`, `${s.situacion_registro?SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-6", [`${escapeH(s.situacion_registro)}`]):''}`, `${s.correoEstudiante?SGAEVistaHTML.render("vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-7", [`${escapeH(s.correoEstudiante)}`]):''}`]);
 }

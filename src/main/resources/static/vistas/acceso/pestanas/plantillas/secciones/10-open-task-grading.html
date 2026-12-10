@@ -1,87 +1,105 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: abrir tarea grading. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/acceso/secciones/10-open-task-grading#fragmento-1, vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-1, vistas/acceso/secciones/10-open-task-grading#fragmento-2, vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-2, vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-1.
-  Identificadores de ejemplo: task-grade-{{sgcc_2}}.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal acceso. Muestra 10 open task grading.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L32 | Plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:78 (Usa plantilla)
+  L37 | Campo task-grade-{ {sgae_2} } | Elemento input; clases: form-control; tipo: number
+  L41 | Plantilla vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:79 (Usa plantilla)
+  L43 | Plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:90 (Usa plantilla)
+  L48 | Campo task-grade-{ {sgae_2} } | Elemento input; clases: form-control; tipo: number
+  L52 | Plantilla vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:91 (Usa plantilla)
+  L54 | Plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:196 (Usa plantilla)
+  L62 | Plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:200 (Usa plantilla)
+  L70 | Plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:201 (Usa plantilla)
+  L72 | Plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:209 (Usa plantilla)
+  L80 | Plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:213 (Usa plantilla)
+  L88 | Plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:214 (Usa plantilla)
+  L90 | Plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:237 (Usa plantilla)
+  L100 | Plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherInventory-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:238 (Usa plantilla)
+  L102 | Plantilla vistas/acceso/secciones/10-open-task-grading#buildCertificateHTML-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/10-open-task-grading.js:269 (Usa plantilla)
+  L105 | Texto Instituto Tecnológico de Chetumal | Elemento h2
+  L106 | Texto Departamento de Actividades Extraescolares | Elemento h1; clases: certificate-title
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/10-open-task-grading.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/acceso/secciones/10-open-task-grading.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-1 -->
             <tr>
-                <td style="font-family: monospace; font-weight: 700;">{{sgcc_0}}</td>
-                <td><strong>{{sgcc_1}}</strong></td>
+                <td style="font-family: monospace; font-weight: 700;">{{sgae_0}}</td>
+                <td><strong>{{sgae_1}}</strong></td>
                 <td style="text-align: center;">
-                    <input type="number" min="0" max="100" step="1" id="task-grade-{{sgcc_2}}" value="{{sgcc_3}}" class="form-control" style="width: 80px; text-align: center; margin: 0 auto; padding: 0.25rem;">
+                    <input type="number" min="0" max="100" step="1" id="task-grade-{{sgae_2}}" value="{{sgae_3}}" class="form-control" style="width: 80px; text-align: center; margin: 0 auto; padding: 0.25rem;">
                 </td>
-            </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#fragmento-1 -->
+            </tr><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-1 --><tr><td colspan="3" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-1 --><tr><td colspan="3" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-2 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-2 -->
         <tr>
-            <td style="font-family: monospace; font-weight: 700;">{{sgcc_0}}</td>
-            <td><strong>{{sgcc_1}}</strong></td>
+            <td style="font-family: monospace; font-weight: 700;">{{sgae_0}}</td>
+            <td><strong>{{sgae_1}}</strong></td>
             <td style="text-align: center;">
-                <input type="number" min="0" max="100" step="1" id="task-grade-{{sgcc_2}}" value="{{sgcc_3}}" class="form-control" style="width: 80px; text-align: center; margin: 0 auto; padding: 0.25rem;">
+                <input type="number" min="0" max="100" step="1" id="task-grade-{{sgae_2}}" value="{{sgae_3}}" class="form-control" style="width: 80px; text-align: center; margin: 0 auto; padding: 0.25rem;">
             </td>
-        </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#fragmento-2 -->
+        </tr><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-2 --><tr><td colspan="3" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-2 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-2 --><tr><td colspan="3" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#renderTaskGradingPanel-2 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-1 -->
             <tr>
                 <th>Matrícula</th>
                 <th>Estudiante</th>
-                {{sgcc_0}}
+                {{sgae_0}}
                 <th style="text-align: center;">Final</th>
-            </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-1 -->
+            </tr><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-3 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-3 -->
                 <tr>
-                    <td style="font-family: monospace; font-weight: 700;">{{sgcc_0}}</td>
-                    <td><strong>{{sgcc_1}}</strong></td>
-                    {{sgcc_2}}
-                    <td style="text-align: center;">{{sgcc_3}}</td>
-                </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#fragmento-3 -->
+                    <td style="font-family: monospace; font-weight: 700;">{{sgae_0}}</td>
+                    <td><strong>{{sgae_1}}</strong></td>
+                    {{sgae_2}}
+                    <td style="text-align: center;">{{sgae_3}}</td>
+                </tr><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#fragmento-3 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-2 --><tr><td colspan="{{sgcc_0}}" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-2 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-2 --><tr><td colspan="{{sgae_0}}" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-2 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-3 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-3 -->
         <tr>
             <th>Matrícula</th>
             <th>Estudiante</th>
-            {{sgcc_0}}
+            {{sgae_0}}
             <th style="text-align: center;">Final</th>
-        </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-3 -->
+        </tr><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-3 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-4 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-4 -->
             <tr>
-                <td style="font-family: monospace; font-weight: 700;">{{sgcc_0}}</td>
-                <td><strong>{{sgcc_1}}</strong></td>
-                {{sgcc_2}}
-                <td style="text-align: center;">{{sgcc_3}}</td>
-            </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#fragmento-4 -->
+                <td style="font-family: monospace; font-weight: 700;">{{sgae_0}}</td>
+                <td><strong>{{sgae_1}}</strong></td>
+                {{sgae_2}}
+                <td style="text-align: center;">{{sgae_3}}</td>
+            </tr><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#fragmento-4 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-4 --><tr><td colspan="{{sgcc_0}}" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-4 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-4 --><tr><td colspan="{{sgae_0}}" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherGradesTable-4 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-5 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#fragmento-5 -->
         <tr>
-            <td style="font-family: monospace;">{{sgcc_0}}</td>
-            <td><strong>{{sgcc_1}}</strong></td>
-            <td style="text-align: center;"><strong>{{sgcc_2}}</strong></td>
-            <td style="text-align: center; color: var(--warning-600); font-weight: 700;">{{sgcc_3}}</td>
-            <td style="text-align: center; color: var(--success-600); font-weight: 700;">{{sgcc_4}}</td>
-            <td><span class="badge {{sgcc_5}}">{{sgcc_6}}</span></td>
-        </tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#fragmento-5 -->
+            <td style="font-family: monospace;">{{sgae_0}}</td>
+            <td><strong>{{sgae_1}}</strong></td>
+            <td style="text-align: center;"><strong>{{sgae_2}}</strong></td>
+            <td style="text-align: center; color: var(--warning-600); font-weight: 700;">{{sgae_3}}</td>
+            <td style="text-align: center; color: var(--success-600); font-weight: 700;">{{sgae_4}}</td>
+            <td><span class="badge {{sgae_5}}">{{sgae_6}}</span></td>
+        </tr><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#fragmento-5 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherInventory-1 --><tr><td colspan="6" class="empty-state">No hay material registrado para {{sgcc_0}}.</td></tr><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherInventory-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#renderTeacherInventory-1 --><tr><td colspan="6" class="empty-state">No hay material registrado para {{sgae_0}}.</td></tr><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#renderTeacherInventory-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/10-open-task-grading#buildCertificateHTML-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#buildCertificateHTML-1 -->
         <div class="certificate-sheet print-page">
             <div class="certificate-header">
                 <h2 style="font-size: 0.875rem; text-transform: uppercase; color: var(--slate-500);">Instituto Tecnológico de Chetumal</h2>
@@ -90,9 +108,9 @@
             </div>
             <div class="certificate-body">
                 El que suscribe, Jefe del Departamento de Actividades Extraescolares, hace constar que el estudiante(a):
-                <span class="certificate-student">{{sgcc_0}} · N° CONTROL: {{sgcc_1}}</span>
-                ha cumplido satisfactoriamente su crédito complementario participando en la actividad de <strong style="text-transform: uppercase;">{{sgcc_2}} · Grupo {{sgcc_3}}</strong>, con horario <strong>{{sgcc_4}}</strong>, durante el periodo escolar <strong>{{sgcc_5}}</strong>, obteniendo una evaluación de <strong>{{sgcc_6}}/100</strong> y un porcentaje de asistencia del <strong>{{sgcc_7}}%</strong>.
-                <br><br>Se expide la presente el {{sgcc_8}}.
+                <span class="certificate-student">{{sgae_0}} · N° CONTROL: {{sgae_1}}</span>
+                ha cumplido satisfactoriamente su crédito complementario participando en la actividad de <strong style="text-transform: uppercase;">{{sgae_2}} · Grupo {{sgae_3}}</strong>, con horario <strong>{{sgae_4}}</strong>, durante el periodo escolar <strong>{{sgae_5}}</strong>, obteniendo una evaluación de <strong>{{sgae_6}}/100</strong> y un porcentaje de asistencia del <strong>{{sgae_7}}%</strong>.
+                <br><br>Se expide la presente el {{sgae_8}}.
             </div>
             <div class="certificate-signatures">
                 <div class="signature-line">
@@ -101,7 +119,41 @@
                 </div>
                 <div class="signature-line">
                     Sello Digital de Validación<br>
-                    <span style="font-weight: 400; font-family: monospace; font-size: 0.625rem;">FOLIO: {{sgcc_9}}</span>
+                    <span style="font-weight: 400; font-family: monospace; font-size: 0.625rem;">FOLIO: {{sgae_9}}</span>
                 </div>
             </div>
-        </div><!-- SGCC:fin vistas/acceso/secciones/10-open-task-grading#buildCertificateHTML-1 -->
+        </div><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#buildCertificateHTML-1 -->
+
+<!-- BLOQUE html-local-1 | Elementos: th.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/10-open-task-grading.js.
+     {{sgae_0}}: escapeHTML(c.nombre_criterio)
+     {{sgae_1}}: c.ponderacion
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#html-local-1 --><th style="text-align: center;">{{sgae_0}} · {{sgae_1}}%</th><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: td.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/10-open-task-grading.js.
+     {{sgae_0}}: result.breakdown[c.id_rubrica] ?? '<span style="color: var(—slate-400);">—</span>'
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#html-local-2 --><td style="text-align: center;">{{sgae_0}}</td><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: th.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/10-open-task-grading.js.
+     {{sgae_0}}: escapeHTML(c.name)
+     {{sgae_1}}: c.weight
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#html-local-3 --><th style="text-align: center;">{{sgae_0}} · {{sgae_1}}%</th><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#html-local-3 -->
+
+<!-- BLOQUE html-local-4 | Elementos: td.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/10-open-task-grading.js.
+     {{sgae_0}}: result.breakdown[c.id] ?? '<span style="color: var(—slate-400);">—</span>'
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/10-open-task-grading#html-local-4 --><td style="text-align: center;">{{sgae_0}}</td><!-- SGAE:fin vistas/acceso/secciones/10-open-task-grading#html-local-4 -->

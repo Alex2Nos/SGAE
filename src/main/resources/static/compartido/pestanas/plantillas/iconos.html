@@ -1,19 +1,70 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: iconos. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/compartido/pestanas/plantillas/iconos.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: compartido/iconos#svg-1, compartido/iconos#boton-1, compartido/iconos#leyendaEstatus-1, compartido/iconos#leyendaSiglas-1.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/compartido/pestanas/plantillas/iconos.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Muestra iconos.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L20 | Plantilla compartido/iconos#svg-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/iconos.js:116 (Usa plantilla)
+  L22 | Botón { {sgae_5} } { {sgae_6} } | Elemento button; clases: icon-btn { {sgae_0} }; tipo: button
+  L22 | Plantilla compartido/iconos#boton-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/iconos.js:129 (Usa plantilla)
+  L24 | Plantilla compartido/iconos#leyendaEstatus-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/iconos.js:172 (Usa plantilla)
+  L26 | Plantilla compartido/iconos#leyendaSiglas-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/iconos.js:209 (Usa plantilla)
 -->
-<!-- SGCC UI13.35 | Plantillas de compartido/iconos.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de compartido/iconos.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla compartido/iconos#svg-1 --><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{sgcc_0}}</svg><!-- SGCC:fin compartido/iconos#svg-1 -->
+<!-- SGAE:plantilla compartido/iconos#svg-1 --><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{sgae_0}}</svg><!-- SGAE:fin compartido/iconos#svg-1 -->
 
-<!-- SGCC:plantilla compartido/iconos#boton-1 --><button type="button" class="icon-btn {{sgcc_0}}" data-sgcc-archivo="/compartido/js/iconos.js" data-sgcc-funcion="SGCCIconos.boton" data-sgcc-icono="{{sgcc_1}}" data-sgcc-editar="Texto de título en llamada a SGCCIconos.boton; evento en el JS que define data-act" {{sgcc_2}} title="{{sgcc_3}}" aria-label="{{sgcc_4}}">{{sgcc_5}}<span class="sr-only">{{sgcc_6}}</span></button><!-- SGCC:fin compartido/iconos#boton-1 -->
+<!-- SGAE:plantilla compartido/iconos#boton-1 --><button type="button" class="icon-btn {{sgae_0}}" data-sgae-archivo="/compartido/js/iconos.js" data-sgae-funcion="SGAEIconos.boton" data-sgae-icono="{{sgae_1}}" data-sgae-editar="Texto de título en llamada a SGAEIconos.boton; evento en el JS que define data-act" {{sgae_2}} title="{{sgae_3}}" aria-label="{{sgae_4}}">{{sgae_5}}<span class="sr-only">{{sgae_6}}</span></button><!-- SGAE:fin compartido/iconos#boton-1 -->
 
-<!-- SGCC:plantilla compartido/iconos#leyendaEstatus-1 --><p class="hint icon-leyenda leyenda-estatus"><span class="estatus estatus-azul">Inscrito / Activo</span><span class="estatus estatus-verde">Acreditado</span><span class="estatus estatus-ambar">Pendiente</span><span class="estatus estatus-rojo">Cancelada / Baja</span><span class="estatus estatus-gris">No acreditado / Inactivo</span></p><!-- SGCC:fin compartido/iconos#leyendaEstatus-1 -->
+<!-- SGAE:plantilla compartido/iconos#leyendaEstatus-1 --><p class="hint icon-leyenda leyenda-estatus"><span class="estatus estatus-azul">Inscrito / Activo</span><span class="estatus estatus-verde">Acreditado</span><span class="estatus estatus-ambar">Pendiente</span><span class="estatus estatus-rojo">Cancelada / Baja</span><span class="estatus estatus-gris">No acreditado / Inactivo</span></p><!-- SGAE:fin compartido/iconos#leyendaEstatus-1 -->
 
-<!-- SGCC:plantilla compartido/iconos#leyendaSiglas-1 --><p class="hint icon-leyenda leyenda-siglas"><strong>{{sgcc_0}}:</strong>{{sgcc_1}}</p><!-- SGCC:fin compartido/iconos#leyendaSiglas-1 -->
+<!-- SGAE:plantilla compartido/iconos#leyendaSiglas-1 --><p class="hint icon-leyenda leyenda-siglas"><strong>{{sgae_0}}:</strong>{{sgae_1}}</p><!-- SGAE:fin compartido/iconos#leyendaSiglas-1 -->
+
+<!-- BLOQUE html-local-1 | Elementos: p.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/iconos.js.
+     {{sgae_0}}: items.map(i => { const [n, t] = Array.isArray(i) ? i : [i, NOMBRES[i]]; return `<span>${svg(n)} ${esc(t)}</span>`; }).join('')
+-->
+<!-- SGAE:plantilla compartido/iconos#html-local-1 --><p class="hint icon-leyenda">{{sgae_0}}</p><!-- SGAE:fin compartido/iconos#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/iconos.js.
+     {{sgae_0}}: svg(n)
+     {{sgae_1}}: esc(t)
+-->
+<!-- SGAE:plantilla compartido/iconos#html-local-2 --><span>{{sgae_0}} {{sgae_1}}</span><!-- SGAE:fin compartido/iconos#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/iconos.js.
+     {{sgae_0}}: colorEstatus(v)
+     {{sgae_1}}: esc(v)
+-->
+<!-- SGAE:plantilla compartido/iconos#html-local-3 --><span class="estatus estatus-{{sgae_0}}">{{sgae_1}}</span><!-- SGAE:fin compartido/iconos#html-local-3 -->
+
+<!-- BLOQUE html-local-4 | Elementos: abbr.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/iconos.js.
+     {{sgae_0}}: esc(completa)
+     {{sgae_1}}: esc(corta)
+-->
+<!-- SGAE:plantilla compartido/iconos#html-local-4 --><abbr class="sigla" title="{{sgae_0}}">{{sgae_1}}</abbr><!-- SGAE:fin compartido/iconos#html-local-4 -->
+
+<!-- BLOQUE html-local-5 | Elementos: span, b.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: compartido/js/iconos.js.
+     {{sgae_0}}: esc(a)
+     {{sgae_1}}: esc(b)
+-->
+<!-- SGAE:plantilla compartido/iconos#html-local-5 --><span><b>{{sgae_0}}</b> = {{sgae_1}}</span><!-- SGAE:fin compartido/iconos#html-local-5 -->

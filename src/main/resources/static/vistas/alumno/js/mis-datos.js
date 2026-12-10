@@ -1,13 +1,23 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Estudiante: mis datos. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/alumno/js/mis-datos.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: esc, vacio, enviar, renderMisDatos, vigente.
- * Segmentos API: /api/alumno/mis-datos, /api/alumno/mis-datos/telefono/solicitar, /api/alumno/mis-datos/telefono/confirmar.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de alumno: mis datos. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   esc, vacio, enviar, renderMisDatos, vigente
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   page-body, #mis-datos-telefono-mensaje, #mis-datos-solicitar, #mis-datos-telefono
+ *   #mis-datos-contrasena, #mis-datos-confirmar, #mis-datos-codigo, mis-datos-confirmar
+ *   #mis-datos-correo
  */
 
-/* SGCC V20.28.3 | Alumno > Mis datos
+/* SGAE V20.28.3 | Alumno > Mis datos
  * Ruta de menú: alumno/js/navegacion/menu.js :: "mis-datos".
  * Render: renderMisDatos() en este archivo; CSS: alumno/css/estilos-locales.css.
  * API GET /api/alumno/mis-datos: solo datos propios; NUNCA permite cambiar
@@ -29,19 +39,13 @@
   const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.mensaje||'Error de verificación.');return d;
  }
  let versionDatos=0; // V20.30: no reemplazar otra pestaña con una consulta tardía.
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Estudiantes > CUENTA > Mis datos [mis-datos] | renderMisDatos
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
  // GUÍA: Prepara la presentación de mis datos. Los cambios visuales deben respetar identificadores y datos recibidos.
  // Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
  async function renderMisDatos(){
   // GUÍA: Auxiliar de vigente: revisar la transformación de entradas y el resultado utilizado por el módulo.
   const version=++versionDatos, vigente=()=>version===versionDatos&&vistaActual==='mis-datos';
   const caja=document.getElementById('page-body');
-  caja.innerHTML=SGCCVistaHTML.render("vistas/alumno/mis-datos#renderMisDatos-1", []);
+  caja.innerHTML=SGAEVistaHTML.render("vistas/alumno/mis-datos#renderMisDatos-1", []);
   try{
    const r=await fetch('/api/alumno/mis-datos',{credentials:'same-origin',cache:'no-store'});
    const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.mensaje||'No se pudo consultar el expediente.');
@@ -53,7 +57,7 @@
     ['Periodo de ingreso',d.periodoIngreso ? `${d.periodoIngreso}${/^\d{4}-/.test(d.inicioPeriodoIngreso||'')?' · '+d.inicioPeriodoIngreso.slice(0,4):''}` : null],
     ['País de nacionalidad',d.pais],['Idioma',d.idioma],['Estatus',d.situacion],
     ['Correo del expediente',d.correoExpediente],['Teléfono del expediente',d.telefono||d.telefonoExpediente]];
-   caja.innerHTML=SGCCVistaHTML.render("vistas/alumno/mis-datos#renderMisDatos-2", [`${campos.map(([titulo,valor])=>`<div><small>${esc(titulo)}</small><strong>${esc(vacio(valor))}</strong></div>`).join('')}`, `${esc(vacio(d.telefono||d.telefonoExpediente))}`, `${d.telefonoVerificado?'Verificado':'Sin verificación SMS registrada'}`, `${d.telefonoEnvio?`<p class="notice">${d.telefonoEnvio==='Aceptado'?'El proveedor aceptó una solicitud reciente; confirma el código si lo recibiste.':'Hay una solicitud reciente de entrega no confirmada. Si recibiste el código, confírmalo; si no, puedes solicitar otro respetando la pausa y el límite diario.'}</p>`:''}`, `${esc(d.telefono||'')}`]);
+   caja.innerHTML=SGAEVistaHTML.render("vistas/alumno/mis-datos#renderMisDatos-2", [`${campos.map(([titulo,valor])=>SGAEVistaHTML.render("vistas/alumno/mis-datos#html-local-1", [`${esc(titulo)}`, `${esc(vacio(valor))}`])).join('')}`, `${esc(vacio(d.telefono||d.telefonoExpediente))}`, `${d.telefonoVerificado?'Verificado':'Sin verificación SMS registrada'}`, `${d.telefonoEnvio?SGAEVistaHTML.render("vistas/alumno/mis-datos#html-local-2", [`${d.telefonoEnvio==='Aceptado'?'El proveedor aceptó una solicitud reciente; confirma el código si lo recibiste.':'Hay una solicitud reciente de entrega no confirmada. Si recibiste el código, confírmalo; si no, puedes solicitar otro respetando la pausa y el límite diario.'}`]):''}`, `${esc(d.telefono||'')}`]);
    const aviso=caja.querySelector('#mis-datos-telefono-mensaje');
    caja.querySelector('#mis-datos-solicitar').addEventListener('submit',async ev=>{
      ev.preventDefault();const b=ev.submitter;b.disabled=true;
@@ -70,7 +74,7 @@
        aviso.textContent=res.mensaje;if(res.mensaje)setTimeout(()=>{if(document.getElementById('mis-datos-confirmar'))renderMisDatos();},600);}
      catch(e){aviso.textContent=e.message;}finally{b.disabled=false;}
    });
-   global.SGCCCorreoSeguridad?.render(caja.querySelector('#mis-datos-correo'));
+   global.SGAECorreoSeguridad?.render(caja.querySelector('#mis-datos-correo'));
   }catch(e){if(vigente())caja.textContent='No se pudo consultar Mis datos: '+e.message;}
  }
  global.renderMisDatos=renderMisDatos;

@@ -1,14 +1,39 @@
 /*
- * GUÍA SGCC UI13.39 | Hoja de estilos de Jefatura: base jefatura. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
- * Ubicación: src/main/resources/static/vistas/jefatura/css/base-jefatura.css
- * Ejemplos de selectores reales: .gcard-grid, .gcard, .gcard-head, .gcard-title, .gcard-sub.
- * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
- * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/jefatura/css/base-jefatura.css
+ * PARA QUÉ SIRVE: Apariencia de jefatura: base jefatura. Los selectores de abajo indican qué elementos se modifican.
+ * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L51 | Selector .gcard-grid | display = grid; grid-template-columns = repeat(auto-fill,minmax(300px,1fr)); gap = 16px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:71 (HTML)
+ * L54 | Selector .gcard | background = #fff; border = 1px solid #e9eaec; border-radius = 12px; overflow = hidden | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:55 (HTML)
+ * L57 | Selector .gcard-head | display = flex; justify-content = space-between; align-items = flex-start; padding = 16px 16px 10px; gap = 12px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:56 (HTML)
+ * L60 | Selector .gcard-title | font-size = 1rem; font-weight = 600; color = #101828; line-height = 1.3 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:57 (HTML)
+ * L63 | Selector .gcard-sub | font-size = .82rem; color = #667085; margin-top = 2px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:57 (HTML)
+ * L66 | Selector .gcard-info | padding = 0 16px 10px; display = flex; flex-direction = column; gap = 5px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:60 (HTML)
+ * L69 | Selector .cir | display = flex; gap = 8px; align-items = baseline; font-size = .85rem | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:60 (HTML)
+ * L72 | Selector .cir span | color = #667085; min-width = 60px; flex-shrink = 0 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:60 (HTML)
+ * L75 | Selector .cir strong | color = #344054; font-weight = 500 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:60 (HTML)
+ * L78 | Selector .gcard-extra | padding = 10px 16px 0; border-top = 1px solid #f0f1f3
+ * L81 | Selector .cxr | display = flex; gap = 8px; align-items = baseline; font-size = .82rem; padding = 3px 0
+ * L84 | Selector .cxr span | color = #98a2b3; min-width = 90px; flex-shrink = 0
+ * L87 | Selector .cxr strong | color = #667085; font-weight = 400
+ * L90 | Selector .gcard-foot | display = flex; justify-content = space-between; align-items = center; padding = 10px 16px; background = #f9fafb; border-top = 1px solid #f0f1f3; flex-wrap = wrap; gap = 6px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:61 (HTML)
+ * L95 | Selector #constancias-overlay .editor | width = min(980px,96vw); max-height = 90vh; overflow = auto | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:211 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:235 (Control); src/main/resources/static/vistas/jefatura/actividades.html:235 (HTML)
+ * L98 | Selector .constancia-selector | display = flex; gap = 12px; flex-wrap = wrap; align-items = center; margin = 14px 0 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:78 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:114 (HTML)
+ * L101 | Selector .constancia-selector select | max-width = 360px; min-width = 215px; padding = 9px; border = 1px solid #cbd5e1; border-radius = 8px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:78 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:114 (HTML)
+ * L104 | Selector .constancia-actions | display = flex; gap = 8px; flex-wrap = wrap; margin-top = 12px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:84 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:100 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:119 (HTML)
+ * L108 | Selector body:has(#constancias-overlay:not(.hidden))>*:not(#constancias-overlay) | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:202 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:235 (Control); src/main/resources/static/vistas/jefatura/actividades.html:235 (HTML)
+ * L109 | Selector body:has(#constancias-overlay:not(.hidden)) #constancias-overlay | Dentro de @media print | position = static; display = block; background = white | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:202 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:235 (Control); src/main/resources/static/vistas/jefatura/actividades.html:235 (HTML)
+ * L110 | Selector body:has(#constancias-overlay:not(.hidden)) #constancias-overlay .editor | Dentro de @media print | width = 100%; max-height = none; overflow = visible; box-shadow = none | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:202 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:211 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:235 (Control)
+ * L111 | Selector #close-constancias,.constancia-selector,.constancia-actions | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:237 (Botón); src/main/resources/static/vistas/jefatura/actividades.html:237 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:240 (Botón)
  */
 
 
 
-/* SGCC V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/jefatura/css/base-jefatura.css
+/* SGAE V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/jefatura/css/base-jefatura.css
  * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
  * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
  * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
@@ -20,7 +45,7 @@
 
 
 
-/* SGCC · Estilos específicos de Jefatura: grupos, reportes, actividades y constancias. */
+/* SGAE · Estilos específicos de Jefatura: grupos, reportes, actividades y constancias. */
 
 /* Selector: .gcard-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
 .gcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
@@ -64,7 +89,7 @@
 /* Selector: .gcard-foot | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
 .gcard-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#f9fafb;border-top:1px solid #f0f1f3;flex-wrap:wrap;gap:6px}
 
-/* SGCC V11: consulta emergente de constancias */
+/* SGAE V11: consulta emergente de constancias */
 
 /* Selector: #constancias-overlay .editor | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: jefatura. */
 #constancias-overlay .editor{width:min(980px,96vw);max-height:90vh;overflow:auto}

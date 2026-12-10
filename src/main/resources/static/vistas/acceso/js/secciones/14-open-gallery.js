@@ -1,9 +1,25 @@
 /*
- * GUÍA SGCC UI13.39 | Galería y medios en Acceso y mapa público. Selecciona actividades con ubicación y representa los elementos visibles del mapa; no reintroducir instalaciones fijas como oferta registrada.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/14-open-gallery.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: openGallery, openEventGallery, openGalleryView, openMediaForm, previewMediaLogo, handleMediaSubmit, removeMediaLogo, clearMediaPhotos, resolvePlace.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 14 open gallery. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/14-open-gallery.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   openGallery, openEventGallery, openGalleryView, openMediaForm, previewMediaLogo, handleMediaSubmit
+ *   removeMediaLogo, clearMediaPhotos, resolvePlace, getMapActivities, getCurrentMap, switchMap
+ *   getVisibleMapItems, renderMapPage, renderMapCanvas, selectMapActivity, handleMapCalibrationClick
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   gallery-title, gallery-grid, gallery-note, gallery-album
+ *   media-form, media-title, media-logo-preview, media-album
+ *   media-photo-count, media-clear-photos, media-logo, media-cover
+ *   media-photos, map-institution, map-address, map-directions
+ *   map-tabs, map-places-title, map-places, map-frame
+ *   map-canvas
  */
 
 
@@ -46,12 +62,12 @@ function openEventGallery(eventId) {
  */
 
 // GUÍA: Control de acceso a la interfaz o flujo: abrir gallery view. Conservar el contexto y los identificadores utilizados.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 // Entradas: title, media, emptyText.
 function openGalleryView(title, media, emptyText) {
     document.getElementById('gallery-title').textContent = title;
     document.getElementById('gallery-grid').innerHTML = media.photos.length
-        ? media.photos.map(p => SGCCVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-1", [`${escapeHTML(p.src)}`, `${escapeHTML(p.caption || title)}`, `${p.caption ? `<figcaption>${escapeHTML(p.caption)}</figcaption>` : ''}`])).join('')
+        ? media.photos.map(p => SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-1", [`${escapeHTML(p.src)}`, `${escapeHTML(p.caption || title)}`, `${p.caption ? SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#html-local-1", [`${escapeHTML(p.caption)}`]) : ''}`])).join('')
         : [1, 2, 3].map(() => '<div class="gallery-item is-empty">Foto de evento</div>').join('');
     document.getElementById('gallery-note').textContent = media.photos.length ? '' : emptyText;
 
@@ -97,13 +113,13 @@ function openMediaForm(activityId) {
 /** Vista previa del logo elegido antes de guardar. */
 
 // GUÍA: Auxiliar de preview media logo: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 // Entradas: input.
 function previewMediaLogo(input) {
     const file = input.files[0];
     if (!file) return;
     document.getElementById('media-logo-preview').innerHTML =
-        SGCCVistaHTML.render("vistas/acceso/secciones/14-open-gallery#previewMediaLogo-1", [`${URL.createObjectURL(file)}`]);
+        SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#previewMediaLogo-1", [`${URL.createObjectURL(file)}`]);
 }
 
 /** Guarda logo, fotos nuevas y enlace del álbum. */
@@ -220,7 +236,7 @@ function getCurrentMap() {
 // Entradas: mapKey.
 function switchMap(mapKey) {
     if(!MAP_CONFIG.maps[mapKey])return;
-    if(window.SGCCPaginas?.abrir('acceso','page-map',mapKey==='campus'?'campus':'unidad-deportiva'))return;
+    if(window.SGAEPaginas?.abrir('acceso','page-map',mapKey==='campus'?'campus':'unidad-deportiva'))return;
     if (!MAP_CONFIG.maps[mapKey] || mapKey === currentMapKey) return;
     currentMapKey = mapKey;
     selectedMapActivity = null;
@@ -236,9 +252,9 @@ function getVisibleMapItems() {
 /** Dibuja la sección completa: datos del Instituto, pestañas, lista y mapa. */
 
 // GUÍA: Prepara la presentación de mapa página. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderMapPage() {
-    const p=window.SGCCPaginas?.sub('acceso');if(p?.action==='mapa')currentMapKey=p.id==='campus'?'campus':Object.keys(MAP_CONFIG.maps).find(k=>k!=='campus')||'campus';
+    const p=window.SGAEPaginas?.sub('acceso');if(p?.action==='mapa')currentMapKey=p.id==='campus'?'campus':Object.keys(MAP_CONFIG.maps).find(k=>k!=='campus')||'campus';
     document.getElementById('map-institution').textContent = MAP_CONFIG.institution;
     document.getElementById('map-address').textContent = getCurrentMap().address || MAP_CONFIG.address;
 
@@ -255,7 +271,7 @@ function renderMapPage() {
     if (tabs) {
         tabs.innerHTML = Object.entries(MAP_CONFIG.maps).map(([key, m]) => {
             const count = all.filter(a => a.map === key).length;
-            return SGCCVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-2", [`${key === currentMapKey ? 'active' : ''}`, `${key}`, `${escapeHTML(m.label)}`, `${m.beta ? ' <span class="map-beta">beta</span>' : ''}`, `${count}`]);
+            return SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-2", [`${key === currentMapKey ? 'active' : ''}`, `${key}`, `${escapeHTML(m.label)}`, `${m.beta ? ' <span class="map-beta">beta</span>' : ''}`, `${count}`]);
         }).join('');
     }
 
@@ -263,9 +279,9 @@ function renderMapPage() {
     const activityCount = visible.length;
     if (!visible.some(a => a.key === selectedMapActivity)) selectedMapActivity = null;
     if (listTitle) listTitle.textContent = `Actividades · ${getCurrentMap().label} (${activityCount})`;
-    const emptyActivities = SGCCVistaHTML.render("vistas/acceso/secciones/14-open-gallery#renderMapPage-1", []);
+    const emptyActivities = SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#renderMapPage-1", []);
 
-    document.getElementById('map-places').innerHTML = (activityCount ? '' : emptyActivities) + visible.map((a, i) => SGCCVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-3", [`${a.key === selectedMapActivity ? 'active' : ''}`, `${i}`, `${escapeHTML(a.location || '')}`, `${a.building && !getCurrentMap().buildings[a.building]?.pending ? '' : 'is-pending'}`, `${a.building ? escapeHTML(getCurrentMap().buildings[a.building]?.name || a.building) : 'Pendiente de ubicar'}`, `${escapeHTML(getCurrentMap().buildings[a.building]?.directoryCode?.slice(-2) || a.building || '?')}`, `${escapeHTML(a.name)}`, `${escapeHTML([a.location || 'Sin lugar', a.groups?.length ? 'Grupo(s) '+a.groups.join(', ') : '', a.type, a.period].filter(Boolean).join(' · '))}`])).join('');
+    document.getElementById('map-places').innerHTML = (activityCount ? '' : emptyActivities) + visible.map((a, i) => SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-3", [`${a.key === selectedMapActivity ? 'active' : ''}`, `${i}`, `${escapeHTML(a.location || '')}`, `${a.building && !getCurrentMap().buildings[a.building]?.pending ? '' : 'is-pending'}`, `${a.building ? escapeHTML(getCurrentMap().buildings[a.building]?.name || a.building) : 'Pendiente de ubicar'}`, `${escapeHTML(getCurrentMap().buildings[a.building]?.directoryCode?.slice(-2) || a.building || '?')}`, `${escapeHTML(a.name)}`, `${escapeHTML([a.location || 'Sin lugar', a.groups?.length ? 'Grupo(s) '+a.groups.join(', ') : '', a.type, a.period].filter(Boolean).join(' · '))}`])).join('');
 
     renderMapCanvas(visible);
 }
@@ -276,7 +292,7 @@ function renderMapPage() {
  */
 
 // GUÍA: Prepara la presentación de mapa canvas. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 // Entradas: activities.
 function renderMapCanvas(activities) {
     const frame = document.getElementById('map-frame');
@@ -291,9 +307,7 @@ function renderMapCanvas(activities) {
     if (target && !target.pending) {
         const points = [[entrance.x, entrance.y], ...(target.route || []), (target.routeEnd || [target.x, target.y])]
             .map(([x, y]) => `${x},${y}`).join(' ');
-        routeSVG = `
-            <polyline class="map-route-casing" points="${points}" vector-effect="non-scaling-stroke"/>
-            <polyline class="map-route" points="${points}" vector-effect="non-scaling-stroke"/>`;
+        routeSVG = SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#html-local-2", [`${points}`, `${points}`]);
     }
 
     // Un pin por edificio que tenga actividades en este mapa
@@ -302,17 +316,17 @@ function renderMapCanvas(activities) {
         const b = map.buildings[code];
         const firstIndex = activities.findIndex(a => a.building === code);
         const state = !selectedBuilding ? '' : (code === selectedBuilding ? 'is-selected' : 'is-dimmed');
-        return SGCCVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-4", [`${state}`, `${b.x}`, `${b.y}`, `${firstIndex}`, `${escapeHTML(b.name)}`, `${escapeHTML(b.directoryCode?.slice(-2) || code)}`]);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-4", [`${state}`, `${b.x}`, `${b.y}`, `${firstIndex}`, `${escapeHTML(b.name)}`, `${escapeHTML(b.directoryCode?.slice(-2) || code)}`]);
     }).join('');
 
     let caption = activities.length ? 'Elige una actividad de la lista o un punto del mapa para ver cómo llegar.' : 'Plano de referencia. No hay destinos de actividades publicados en esta sede.';
-    if (selected && target?.pending) caption = `<strong>${escapeHTML(target.directoryCode+' · '+target.name)}:</strong> ubicación pendiente de confirmar. Consulta al Departamento antes de desplazarte; no se genera una ruta.`;
-    else if (selected && target) caption = `<strong>Ruta a:</strong> ${escapeHTML(selected.name+' · '+target.name)}`;
-    else if (selected) caption = SGCCVistaHTML.render("vistas/acceso/secciones/14-open-gallery#renderMapCanvas-1", [`${escapeHTML(selected.name)}`]);
-    if (map.routeNote) caption += ` <br><small>${escapeHTML(map.routeNote)}</small>`;
+    if (selected && target?.pending) caption = SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#html-local-3", [`${escapeHTML(target.directoryCode+' · '+target.name)}`]);
+    else if (selected && target) caption = SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#html-local-4", [`${escapeHTML(selected.name+' · '+target.name)}`]);
+    else if (selected) caption = SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#renderMapCanvas-1", [`${escapeHTML(selected.name)}`]);
+    if (map.routeNote) caption += SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#html-local-5", [`${escapeHTML(map.routeNote)}`]);
     if (map.beta) caption += ' <span class="map-beta">Mapa beta ilustrativo</span>';
 
-    frame.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/14-open-gallery#renderMapCanvas-2", [`${currentMapKey==='unidad' ? SGCCVistaHTML.render("vistas/acceso/secciones/14-open-gallery#renderMapCanvas-3", [`${controlesZoomUnidad()}`]) : ''}`, `${currentMapKey==='unidad' ? 'ud-numbered-map' : ''}`, `${escapeHTML(map.image)}`, `${escapeHTML(map.label)}`, `${routeSVG}`, `${entrance.x}`, `${entrance.y}`, `${escapeHTML(entrance.label)}`, `${pins}`, `${currentMapKey==='unidad' ? '</div></div>' : ''}`, `${caption}`]);
+    frame.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#renderMapCanvas-2", [`${currentMapKey==='unidad' ? SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#renderMapCanvas-3", [`${controlesZoomUnidad()}`]) : ''}`, `${currentMapKey==='unidad' ? 'ud-numbered-map' : ''}`, `${escapeHTML(map.image)}`, `${escapeHTML(map.label)}`, `${routeSVG}`, `${entrance.x}`, `${entrance.y}`, `${escapeHTML(entrance.label)}`, `${pins}`, `${currentMapKey==='unidad' ? '</div></div>' : ''}`, `${caption}`]);
 }
 
 /**

@@ -1,10 +1,47 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: mostrar pantalla. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: todayISO, parseISODate, formatDate, formatLongDate, daysBetween, generateNextId, downloadBlob, downloadExcel, notify.
- * Segmentos API: /api/auth/login, /api/estudiantes, /api/actividades, /api/mis-inscripciones, /api/periodo-actual.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js
+ * PARA QUÉ SIRVE: Acciones de acceso: 02 show screen. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L56–58 | Función todayISO | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: toISODate | controles/rutas:
+ * L68–71 | Función parseISODate | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: iso | llamadas: iso.split('-').map, iso.split | controles/rutas:
+ * L77–81 | Función formatDate | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: iso | llamadas: String(iso).match, String | controles/rutas:
+ * L85 | Función formatLongDate | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: iso | llamadas: formatDate | controles/rutas:
+ * L94–96 | Función daysBetween | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: fromIso, toIso | llamadas: Math.round, parseISODate | controles/rutas:
+ * L110–116 | Función generateNextId | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: list, prefix, width | llamadas: list.reduce, parseInt, String(item.id).replace, String, isNaN, Math.max, String(max + 1).padStart | controles/rutas:
+ * L126–135 | Función downloadBlob | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: blob, filename | llamadas: URL.createObjectURL, document.createElement, document.body.appendChild, link.click, link.remove, setTimeout, URL.revokeObjectURL | controles/rutas:
+ * L150–171 | Función downloadExcel | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: filename, headers, rows, title | llamadas: notify, sheetRows.push, formatPeriod, formatDate, todayISO, styles.push, rows.forEach, headers.map, Math.min, Math.max, [h, ...rows.map(r => r[c])].map, rows.map | controles/rutas:
+ * L186–194 | Función notify | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: message | llamadas: document.getElementById, /^(❌|⛔|⚠)/u.test, message.replace, toast.classList.toggle, toast.classList.remove, clearTimeout, setTimeout, toast.classList.add | controles/rutas: toast | Buscar también: src/main/resources/static/vistas/acceso/index.html:2629 (Control); src/main/resources/static/vistas/acceso/index.html:2629 (HTML); src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js:61 (Control)
+ * L187 | Control toast | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2629 (Control); src/main/resources/static/vistas/acceso/index.html:2629 (HTML); src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js:61 (Control)
+ * L203–205 | Función formatDateTime | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: isoDateTime | llamadas: formatDate | controles/rutas:
+ * L228 | Control .modal-overlay:not(.hidden) | Localiza este elemento en el documento HTML.
+ * L236–238 | Función getCurrentStudentNc | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: | llamadas: | controles/rutas:
+ * L243–245 | Función getCurrentTeacherName | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: | llamadas: | controles/rutas:
+ * L254–260 | Función showScreen | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: name | llamadas: ['login', 'register', 'app'].forEach, document.getElementById(`screen-${screen}`).classList.toggle, document.getElementById, resetRegisterForm, window.scrollTo | controles/rutas: hidden, screen-${screen} | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html:76 (HTML); src/main/resources/static/vistas/acceso/index.html:740 (HTML); src/main/resources/static/vistas/acceso/index.html:752 (HTML)
+ * L267–271 | Función showLoginAlert | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: message | llamadas: document.getElementById, box.classList.remove | controles/rutas: login-alert | Buscar también: src/main/resources/static/vistas/acceso/index.html:740 (HTML); src/main/resources/static/vistas/acceso/index.html:740 (Control); src/main/resources/static/vistas/acceso/js/autoregistro.js:52 (Uso en JS)
+ * L268 | Control login-alert | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:740 (HTML); src/main/resources/static/vistas/acceso/index.html:740 (Control); src/main/resources/static/vistas/acceso/js/autoregistro.js:52 (Uso en JS)
+ * L283–315 | Función handleLogin | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: event | llamadas: event.preventDefault, document.getElementById('login-alert').classList.add, document.getElementById, document.getElementById('login-user').value.trim, showLoginAlert, fetch, JSON.stringify, res.json, String, new Date().toISOString, window.location.assign, startSession | controles/rutas: hidden, login-alert, login-user, login-password, /api/auth/login | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html:76 (HTML); src/main/resources/static/vistas/acceso/index.html:720 (Campo); src/main/resources/static/vistas/acceso/index.html:720 (HTML)
+ * L285 | Control login-alert | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:740 (HTML); src/main/resources/static/vistas/acceso/index.html:740 (Control); src/main/resources/static/vistas/acceso/js/autoregistro.js:52 (Uso en JS)
+ * L286 | Control login-user | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:720 (HTML); src/main/resources/static/vistas/acceso/index.html:720 (Campo); src/main/resources/static/vistas/acceso/js/acceso-matricula-local.js:53 (Control)
+ * L287 | Control login-password | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:728 (HTML); src/main/resources/static/vistas/acceso/index.html:728 (Campo); src/main/resources/static/vistas/acceso/js/acceso-matricula-local.js:80 (Control)
+ * L290 | Ruta /api/auth/login | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/autenticacion/AuthController.java:88 (Ruta Java Post)
+ * L326–331 | Función peticionSQL | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: url, options | llamadas: fetch, res.json().catch, res.json | controles/rutas:
+ * L336–340 | Función cargarAlumnosSQL | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: | llamadas: peticionSQL, rows.map | controles/rutas: /api/estudiantes
+ * L337 | Ruta /api/estudiantes | Solicitud al servidor; mantenga los nombres y datos acordados.
+ * L344–346 | Función cargarActividadesSQL | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: | llamadas: peticionSQL | controles/rutas: /api/actividades
+ * L345 | Ruta /api/actividades | Solicitud al servidor; mantenga los nombres y datos acordados.
+ * L352–375 | Función normalizarInscripcionSQL | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: row | llamadas: activitiesState.find, Number, String(row.motivoBaja).replace, String, String(row.id).padStart | controles/rutas:
+ * L381–384 | Función cargarInscripcionesSQL | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: | llamadas: peticionSQL, rows.map | controles/rutas: /api/mis-inscripciones
+ * L382 | Ruta /api/mis-inscripciones | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/inscripciones/InscripcionController.java:62 (Ruta Java Get); src/main/java/sgae/modulos/inscripciones/InscripcionController.java:76 (Ruta Java Post)
+ * L390–398 | Función cargarPeriodoActualSQL | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: | llamadas: peticionSQL, Number | controles/rutas: /api/periodo-actual
+ * L392 | Ruta /api/periodo-actual | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/inscripciones/InscripcionController.java:48 (Ruta Java Get)
+ * L402–408 | Función cargarCatalogosSQL | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: | llamadas: Promise.all, peticionSQL, fillCatalogoSelects, renderCatalogosSQL | controles/rutas: /api/catalogos/periodos, /api/catalogos/turnos
+ * L404 | Ruta /api/catalogos/periodos | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/catalogos/CatalogoController.java:75 (Ruta Java Get); src/main/java/sgae/modulos/catalogos/CatalogoController.java:89 (Ruta Java Post)
+ * L404 | Ruta /api/catalogos/turnos | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/catalogos/CatalogoController.java:128 (Ruta Java Get); src/main/java/sgae/modulos/catalogos/CatalogoController.java:142 (Ruta Java Post)
  */
 
 
@@ -179,11 +216,11 @@ let currentPage = null;
 let loginFailedAttempts = 0;
 let loginLockedUntil = 0;
 
-SGCCVistaHTML.alListo(() => {
+SGAEVistaHTML.alListo(() => {
     cargarOpcionesPublicas();
     // Contacto y redes en el inicio de sesión, el registro y todas las secciones
     ['login-footer', 'register-footer', 'app-footer'].forEach(renderContactLinks);
-    if(window.SGCCPaginas?.actual('acceso'))void loginAsGuest();else showScreen('login');
+    if(window.SGAEPaginas?.actual('acceso'))void loginAsGuest();else showScreen('login');
 
     // La tecla Escape cierra cualquier ventana emergente abierta
     document.addEventListener('keydown', event => {

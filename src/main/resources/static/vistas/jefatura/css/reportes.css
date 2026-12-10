@@ -1,17 +1,31 @@
 /*
- * GUÍA SGCC UI13.39 | Hoja de estilos de Jefatura: reportes. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
- * Ubicación: src/main/resources/static/vistas/jefatura/css/reportes.css
- * Ejemplos de selectores reales: .reporte-modal, .reporte-modal::backdrop, .reporte-modal h2, .reporte-modal p, .reporte-modal fieldset.
- * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
- * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/jefatura/css/reportes.css
+ * PARA QUÉ SIRVE: Apariencia de jefatura: reportes. Los selectores de abajo indican qué elementos se modifican.
+ * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L30 | Selector .reporte-modal | border = 0; border-radius = 12px; padding = 24px; width = min(770px,96vw); max-height = 88vh; overflow = auto; box-shadow = 0 20px 65px #0005 | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
+ * L33 | Selector .reporte-modal::backdrop | background = #18243590 | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
+ * L35 | Selector .reporte-modal h2 | font-size = 1.3rem; margin = 0 24px 8px 0 | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
+ * L38 | Selector .reporte-modal p | color = #667085; margin-bottom = 16px | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
+ * L40 | Selector .reporte-modal fieldset | border = 1px solid #e3e7ed; border-radius = 8px; padding = 12px 14px; margin = 10px 0 | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
+ * L43 | Selector .reporte-modal legend | font-weight = 700; color = #1b396a; padding = 0 6px | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
+ * L45 | Selector .reporte-opcion | display = inline-flex; gap = 6px; align-items = center; padding = 8px 10px; margin = 3px; border = 1px solid #cdd5df; border-radius = 7px; cursor = pointer | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:54 (HTML)
+ * L48 | Selector .reporte-filtros | display = grid; grid-template-columns = 1fr 1fr; gap = 8px 16px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:44 (HTML)
+ * L50 | Selector .reporte-filtros label | font-weight = 600; font-size = .82rem | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:44 (HTML)
+ * L52 | Selector .reporte-filtros select | width = 100% | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:44 (HTML)
+ * L55 | Selector .reporte-cerrar | position = absolute; right = 16px; top = 12px; border = 0; background = none; font-size = 27px; cursor = pointer | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:231 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:234 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:234 (HTML)
+ * L58 | Selector .reporte-seccion | margin = 20px 15px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:56 (HTML)
+ * L60 | Selector .reporte-subgrupo | border = 1px solid #e7ecf2; border-radius = 8px; margin-bottom = 12px; overflow = hidden | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:59 (HTML)
+ * L62 | Selector .reporte-subgrupo h3 | font-size = .9rem; padding = 12px; background = #f7f9fc; margin = 0 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:59 (HTML)
+ * L65 | Selector .reporte-descripcion | display = flex; gap = 12px; flex-wrap = wrap; padding = 18px; border-bottom = 1px solid #eef0f3 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:66 (HTML)
+ * L68 | Selector .reporte-filtros | Dentro de @media (max-width:650px) | grid-template-columns = 1fr | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:44 (HTML)
+ * L71 | Selector .reporte-modal,.reporte-panel .panel-head,.grupos-lista-filtros | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > SUPERVISIÓN > Reportes del periodo [reportes-vivo] | reportes.css
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 /* Selector: .reporte-modal | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
 .reporte-modal{border:0;border-radius:12px;padding:24px;width:min(770px,96vw);max-height:88vh;overflow:auto;box-shadow:0 20px 65px #0005}
 

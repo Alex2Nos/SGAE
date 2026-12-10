@@ -1,44 +1,20 @@
 /*
- * GUÍA SGCC UI13.39 | Hoja de estilos de Jefatura: personalizacion. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
- * Ubicación: src/main/resources/static/vistas/jefatura/css/personalizacion.css
- * Ejemplos de selectores reales: #sgcc-anexo.
- * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
- * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/jefatura/css/personalizacion.css
+ * PARA QUÉ SIRVE: Apariencia de jefatura: personalizacion. Los selectores de abajo indican qué elementos se modifican.
+ * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L17 | Selector #sgae-anexo | margin-top = 16px; padding = 16px | Buscar también: src/main/resources/static/compartido/js/anexos.js:43 (Uso en JS); src/main/resources/static/compartido/js/anexos.js:43 (Control); src/main/resources/static/compartido/js/anexos.js:53 (Uso en JS)
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > SUPERVISIÓN > Inicio [inicio] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > SUPERVISIÓN > Reportes del periodo [reportes-vivo] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > OFERTA > Actividades [actividades] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > OFERTA > Grupos y cupos [grupos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > OFERTA > Periodos escolares [periodos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > OFERTA > Horarios y lugares [horarios-lugares] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > OFERTA > Turnos [turnos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > OFERTA > Categorías [categorias] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > OFERTA > Lugares internos [lugares] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > OFERTA > Lugares externos [planteles] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > OFERTA > Eventos [eventos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > INVENTARIO > Inventario / Artículos [inventario] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > ESTUDIANTES > Estudiantes [alumnos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > ESTUDIANTES > Importación masiva y cuentas [altas-masivas] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > ESTUDIANTES > Periodo de inscripciones [ventana-cuentas] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > ESTUDIANTES > Listas de estudiantes [listas] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > CONSTANCIAS > Continuidad y créditos [creditos] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > CONSTANCIAS > Constancias [constancias] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > CONSTANCIAS > Regularización histórica [historicas] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > CONSTANCIAS > Exportar a Excel / CSV [exportar] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > PERSONAL > Docentes y empleados [docentes] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > PERSONAL > Gestión de Docentes [maestros] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Jefe de Departamento > PERSONAL > Mis datos y seguridad [micuenta] | ficha en docs/mantenimiento/INDICE_ARCHIVOS.md
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
-/* SGCC UI13.17 | Estilos opcionales SOLO del portal jefatura.
- * Ejemplo: #sgcc-anexo[data-pestana="inicio"] .anexo-titulo { color: #1b396a; }
+/* SGAE UI13.17 | Estilos opcionales SOLO del portal jefatura.
+ * Ejemplo: #sgae-anexo[data-pestana="inicio"] .anexo-titulo { color: #1b396a; }
  * Agrega clases propias aquí. No cambies reglas globales sin revisar otras vistas.
  */
-#sgcc-anexo { margin-top: 16px; padding: 16px; }
+#sgae-anexo { margin-top: 16px; padding: 16px; }
 
 
 /* UI13.26: los límites de pantalla ahora se comparten en /compartido/css/panel.css. */

@@ -1,43 +1,51 @@
 /*
- * GUÍA SGCC UI13.39 | Construye iconos, botones, colores de estatus y siglas compartidas. Los estilos no cambian el estado almacenado.
- * Ubicación: src/main/resources/static/compartido/js/iconos.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: esc, svg, boton, leyenda, norm, colorEstatus, estatus, leyendaEstatus, sigla.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de recursos compartidos: iconos. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/compartido/pestanas/plantillas/iconos.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   esc, svg, boton, leyenda, norm, colorEstatus
+ *   estatus, leyendaEstatus, sigla, siglaTurno, siglaGenero, leyendaSiglas
  */
 
 
-/* SGCC V20.24 | GUÍA DE EDICIÓN DE COMPONENTE COMPARTIDO
+/* SGAE V20.24 | GUÍA DE EDICIÓN DE COMPONENTE COMPARTIDO
  * Archivo: /compartido/js/iconos.js
  * ICONOS, abreviaturas y leyendas reutilizadas; para cambiar una palabra de una columna, priorizar catálogo/JS de la vista. Modificar nombres de exportaciones aquí puede afectar varias vistas.
  * No renombres funciones, IDs de DOM ni rutas /api/ si sólo quieres cambiar un texto.
  */
 
 
-/* SGCC V20.16 | REFERENCIAS ESPECÍFICAS DE iconos.js
+/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE iconos.js
  * Archivo: src/main/resources/static/compartido/js/iconos.js
  * HTML: src/main/resources/static/vistas/administracion/index.html
  * HTML: src/main/resources/static/vistas/alumno/index.html
  * HTML: src/main/resources/static/vistas/docente/index.html
  * HTML: src/main/resources/static/vistas/jefatura/index.html
  * HTML: src/main/resources/static/vistas/secretaria/index.html
- * Controller: src/main/java/sgcc/modulos/administracion/AdministracionController.java
- * Controller: src/main/java/sgcc/modulos/alumnos/EstudianteController.java
- * Controller: src/main/java/sgcc/modulos/alumnos/PortalAlumnoController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AltaMasivaController.java
- * Controller: src/main/java/sgcc/modulos/constancias/ConstanciaHistoricaController.java
- * Controller: src/main/java/sgcc/modulos/eventos/EventoAsistenciaController.java
- * Controller: src/main/java/sgcc/modulos/inscripciones/InscripcionController.java
- * Controller: src/main/java/sgcc/modulos/inventario/InventarioPrestamosController.java
- * Controller: src/main/java/sgcc/modulos/inventario/SolicitudPrestamoDocenteController.java
- * Controller: src/main/java/sgcc/modulos/jefatura/JefeDepartamentoController.java
- * Controller: src/main/java/sgcc/modulos/maestros/MaestroController.java
- * Controller: src/main/java/sgcc/modulos/matriculas/NoControlController.java
- * Controller: src/main/java/sgcc/modulos/notificaciones/NotificacionController.java
- * Controller: src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
- * Controller: src/main/java/sgcc/modulos/reportes/ReporteDepartamentoController.java
- * Controller: src/main/java/sgcc/modulos/secretaria/SecretariaController.java
- * Controller: src/main/java/sgcc/modulos/usuarios/UsuarioController.java
+ * Controller: src/main/java/sgae/modulos/administracion/AdministracionController.java
+ * Controller: src/main/java/sgae/modulos/alumnos/EstudianteController.java
+ * Controller: src/main/java/sgae/modulos/alumnos/PortalAlumnoController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java
+ * Controller: src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java
+ * Controller: src/main/java/sgae/modulos/eventos/EventoAsistenciaController.java
+ * Controller: src/main/java/sgae/modulos/inscripciones/InscripcionController.java
+ * Controller: src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java
+ * Controller: src/main/java/sgae/modulos/inventario/SolicitudPrestamoDocenteController.java
+ * Controller: src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/maestros/MaestroController.java
+ * Controller: src/main/java/sgae/modulos/matriculas/NoControlController.java
+ * Controller: src/main/java/sgae/modulos/notificaciones/NotificacionController.java
+ * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
+ * Controller: src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java
+ * Controller: src/main/java/sgae/modulos/secretaria/SecretariaController.java
+ * Controller: src/main/java/sgae/modulos/usuarios/UsuarioController.java
  * CSS: /compartido/css/panel.css
  * CSS: /vistas/administracion/css/estilos-locales.css
  * CSS: /vistas/alumno/css/estilos-locales.css
@@ -51,13 +59,13 @@
  */
 
 /**
- * SGCC - iconos.js | Iconos compartidos para los botones de acción de las tablas (V20.6).
+ * SGAE - iconos.js | Iconos compartidos para los botones de acción de las tablas (V20.6).
  * Vista(s): admin.html, jefe.html, secretaria.html, maestro.html.
  * Cada botón de icono lleva aria-label y title con su nombre: el lector de pantalla y el globo
  * al pasar el mouse dicen qué hace, y las pruebas lo encuentran por su nombre (get_by_role).
  *
- *   SGCCIconos.boton('editar', 'Editar', 'data-act="edit" data-id="5"')
- *   SGCCIconos.leyenda(['editar','eliminar'])   → renglón con el significado de cada icono
+ *   SGAEIconos.boton('editar', 'Editar', 'data-act="edit" data-id="5"')
+ *   SGAEIconos.leyenda(['editar','eliminar'])   → renglón con el significado de cada icono
  */
 (function () {
   'use strict';
@@ -95,33 +103,33 @@
   const    
 esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // GUÍA: Auxiliar de svg: revisar la transformación de entradas y el resultado utilizado por el módulo.
-  // Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+  // Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
   // Entradas: n.
   const    
-svg = n => SGCCVistaHTML.render("compartido/iconos#svg-1", [`${P[n] || P.ver}`]);
+svg = n => SGAEVistaHTML.render("compartido/iconos#svg-1", [`${P[n] || P.ver}`]);
   /** Botón de solo icono. clase: '', 'peligro', 'activar' o 'primario'. */
     
 // GUÍA: Auxiliar de boton: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: icono, titulo, atributos = '', clase = ''.
 function boton(icono, titulo, atributos = '', clase = '') {
     const t = esc(titulo || NOMBRES[icono] || icono);
     /* Icono SVG y botón aparecen en HTML generado por JS, NO en index.html.
-     * La función que LLAMA a SGCCIconos.boton decide qué acción ejecuta al pulsarlo.
+     * La función que LLAMA a SGAEIconos.boton decide qué acción ejecuta al pulsarlo.
      * En Jefatura: 07-cerrar-constancias.js: tableHTML() / listener [data-act],
      * o grupos/grupos-lista.js: [data-grupo-accion]. Estilo .icon-btn en panel.css.
      */
-    return SGCCVistaHTML.render("compartido/iconos#boton-1", [`${clase}`, `${esc(icono)}`, `${atributos}`, `${t}`, `${t}`, `${svg(icono)}`, `${t}`]);
+    return SGAEVistaHTML.render("compartido/iconos#boton-1", [`${clase}`, `${esc(icono)}`, `${atributos}`, `${t}`, `${t}`, `${svg(icono)}`, `${t}`]);
   }
   /** Leyenda bajo la tabla: [['editar','Editar'], 'eliminar', ...]. */
     
 // GUÍA: Auxiliar de leyenda: revisar la transformación de entradas y el resultado utilizado por el módulo.
 // Entradas: items.
 function leyenda(items) {
-    return `<p class="hint icon-leyenda">${items.map(i => {
+    return SGAEVistaHTML.render("compartido/iconos#html-local-1", [`${items.map(i => {
       const [n, t] = Array.isArray(i) ? i : [i, NOMBRES[i]];
-      return `<span>${svg(n)} ${esc(t)}</span>`;
-    }).join('')}</p>`;
+      return SGAEVistaHTML.render("compartido/iconos#html-local-2", [`${svg(n)}`, `${esc(t)}`]);
+    }).join('')}`]);
   }
   /* ── Estatus con color (V20.7): Inscrito azul, Acreditado verde, Cancelada rojo… ── */
   // GUÍA: Auxiliar de norm: revisar la transformación de entradas y el resultado utilizado por el módulo.
@@ -148,13 +156,13 @@ function colorEstatus(v) {
 // Entradas: v.
 function estatus(v) {
     if (v === null || v === undefined || v === '') return '<span class="muted">—</span>';
-    return `<span class="estatus estatus-${colorEstatus(v)}">${esc(v)}</span>`;
+    return SGAEVistaHTML.render("compartido/iconos#html-local-3", [`${colorEstatus(v)}`, `${esc(v)}`]);
   }
     
 // GUÍA: Auxiliar de leyenda estatus: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 function leyendaEstatus() {
-    return SGCCVistaHTML.render("compartido/iconos#leyendaEstatus-1", []);
+    return SGAEVistaHTML.render("compartido/iconos#leyendaEstatus-1", []);
   }
   /* ── Siglas con su nombre completo al pasar el mouse ── */
     
@@ -162,7 +170,7 @@ function leyendaEstatus() {
 // Entradas: corta, completa.
 function sigla(corta, completa) {
     if (!corta) return '<span class="muted">—</span>';
-    return completa && completa !== corta ? `<abbr class="sigla" title="${esc(completa)}">${esc(corta)}</abbr>` : esc(corta);
+    return completa && completa !== corta ? SGAEVistaHTML.render("compartido/iconos#html-local-4", [`${esc(completa)}`, `${esc(corta)}`]) : esc(corta);
   }
   /** Turno: Matutino → M, Vespertino → V (si dos empiezan igual, se usan tres letras). */
     
@@ -186,17 +194,17 @@ function siglaGenero(codigo) {
   /** Leyenda de siglas: [['M','Matutino'],['ISC','Ingeniería en Sistemas…']]. */
     
 // GUÍA: Auxiliar de leyenda siglas: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: titulo, pares.
 function leyendaSiglas(titulo, pares) {
     const unicos = [...new Map(pares.filter(([a, b]) => a && b && a !== b).map(p => [p[0], p])).values()];
     if (!unicos.length) return '';
-    return SGCCVistaHTML.render("compartido/iconos#leyendaSiglas-1", [`${esc(titulo)}`, `${unicos.map(([a, b]) => `<span><b>${esc(a)}</b> = ${esc(b)}</span>`).join('')}`]);
+    return SGAEVistaHTML.render("compartido/iconos#leyendaSiglas-1", [`${esc(titulo)}`, `${unicos.map(([a, b]) => SGAEVistaHTML.render("compartido/iconos#html-local-5", [`${esc(a)}`, `${esc(b)}`])).join('')}`]);
   }
   /** Títulos profesionales válidos: en el desplegable se ve completo, en tablas la abreviatura. */
   const TITULOS = [['Lic.', 'Licenciado(a)'], ['Ing.', 'Ingeniero(a)'], ['Arq.', 'Arquitecto(a)'], ['C.P.', 'Contador(a) Público(a)'],
     ['Mtro.', 'Maestro'], ['Mtra.', 'Maestra'], ['Dr.', 'Doctor'], ['Dra.', 'Doctora'], ['Prof.', 'Profesor'], ['Profa.', 'Profesora'],
     ['Téc.', 'Técnico(a)']];
 
-  window.SGCCIconos = {svg, boton, leyenda, NOMBRES, estatus, colorEstatus, leyendaEstatus, sigla, siglaTurno, siglaGenero, leyendaSiglas, TITULOS};
+  window.SGAEIconos = {svg, boton, leyenda, NOMBRES, estatus, colorEstatus, leyendaEstatus, sigla, siglaTurno, siglaGenero, leyendaSiglas, TITULOS};
 })();

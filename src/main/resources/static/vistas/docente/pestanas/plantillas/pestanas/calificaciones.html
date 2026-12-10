@@ -1,20 +1,53 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Docente: calificaciones. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/calificaciones.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/docente/pestanas/calificaciones#fragmento-1, vistas/docente/pestanas/calificaciones#fragmento-2, vistas/docente/pestanas/calificaciones#renderCalificaciones-1.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/calificaciones.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal docente. Muestra calificaciones.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L20 | Plantilla vistas/docente/pestanas/calificaciones#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/calificaciones.js:89 (Usa plantilla)
+  L22 | Botón Guardar final | Elemento button; clases: btn btn-primary btn-small
+  L22 | Plantilla vistas/docente/pestanas/calificaciones#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/calificaciones.js:89 (Usa plantilla)
+  L24 | Plantilla vistas/docente/pestanas/calificaciones#renderCalificaciones-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/calificaciones.js:91 (Usa plantilla)
+  L25 | Texto Evaluación final del grupo | Elemento h1
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/docente/pestanas/calificaciones.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/docente/pestanas/calificaciones.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/calificaciones#fragmento-1 --><tr><td class="mono">{{sgcc_0}}</td><td>{{sgcc_1}}</td><td>{{sgcc_2}}{{sgcc_3}}</td><td>{{sgcc_4}}</td><td>{{sgcc_5}}</td><td>{{sgcc_6}}</td></tr><!-- SGCC:fin vistas/docente/pestanas/calificaciones#fragmento-1 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/calificaciones#fragmento-1 --><tr><td class="mono">{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}{{sgae_3}}</td><td>{{sgae_4}}</td><td>{{sgae_5}}</td><td>{{sgae_6}}</td></tr><!-- SGAE:fin vistas/docente/pestanas/calificaciones#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/calificaciones#fragmento-2 --><button class="btn btn-primary btn-small" data-final="{{sgcc_0}}">Guardar final</button><!-- SGCC:fin vistas/docente/pestanas/calificaciones#fragmento-2 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/calificaciones#fragmento-2 --><button class="btn btn-primary btn-small" data-final="{{sgae_0}}">Guardar final</button><!-- SGAE:fin vistas/docente/pestanas/calificaciones#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/docente/pestanas/calificaciones#renderCalificaciones-1 -->{{sgcc_0}}
- <div class="teacher-banner"><h1>Evaluación final del grupo</h1><p>Una nota solo puede calcularse cuando todos los criterios tienen evidencias. Secretaría acredita después de revisar nota y asistencia.</p>{{sgcc_1}}</div>
- <div class="panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Asistencia</th><th>Calculada</th><th>Guardada en SQL</th><th>Acción</th></tr></thead><tbody>{{sgcc_2}}</tbody></table></div></div>
- <p class="tiny-note">No se acredita automáticamente al guardar la nota; se requiere validación posterior de Secretaría.</p><!-- SGCC:fin vistas/docente/pestanas/calificaciones#renderCalificaciones-1 -->
+<!-- SGAE:plantilla vistas/docente/pestanas/calificaciones#renderCalificaciones-1 -->{{sgae_0}}
+ <div class="teacher-banner"><h1>Evaluación final del grupo</h1><p>Una nota solo puede calcularse cuando todos los criterios tienen evidencias. Secretaría acredita después de revisar nota y asistencia.</p>{{sgae_1}}</div>
+ <div class="panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Asistencia</th><th>Calculada</th><th>Guardada en SQL</th><th>Acción</th></tr></thead><tbody>{{sgae_2}}</tbody></table></div></div>
+ <p class="tiny-note">No se acredita automáticamente al guardar la nota; se requiere validación posterior de Secretaría.</p><!-- SGAE:fin vistas/docente/pestanas/calificaciones#renderCalificaciones-1 -->
+
+<!-- BLOQUE html-local-1 | Elementos: span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/docente/js/pestanas/calificaciones.js.
+     {{sgae_0}}: conflicto?'En revisión':'Pendiente'
+-->
+<!-- SGAE:plantilla vistas/docente/pestanas/calificaciones#html-local-1 --><span class="pill warn">{{sgae_0}}</span><!-- SGAE:fin vistas/docente/pestanas/calificaciones#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/docente/js/pestanas/calificaciones.js.
+     {{sgae_0}}: nota>=70?'good':'warn'
+     {{sgae_1}}: nota
+-->
+<!-- SGAE:plantilla vistas/docente/pestanas/calificaciones#html-local-2 --><span class="pill {{sgae_0}}">{{sgae_1}}</span><!-- SGAE:fin vistas/docente/pestanas/calificaciones#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: p, strong.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/docente/js/pestanas/calificaciones.js.
+     {{sgae_0}}: esc(window.SGAEFormularios.fecha(estado.grupo.fecha_limite_calificaciones))
+     {{sgae_1}}: plazoCerrado()?' · El plazo terminó: solicita a Jefatura cualquier corrección.':''
+-->
+<!-- SGAE:plantilla vistas/docente/pestanas/calificaciones#html-local-3 --><p><strong>Fecha límite de calificaciones: {{sgae_0}}</strong>{{sgae_1}}</p><!-- SGAE:fin vistas/docente/pestanas/calificaciones#html-local-3 -->

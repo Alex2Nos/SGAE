@@ -1,29 +1,90 @@
+<!--
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/alumno/oferta/deportivas.html
+  PARA QUÉ SIRVE: Página de entrada del navegador. Portal alumno. SGAE · Deportiva; Subapartado oferta/deportivas. Muestra deportivas.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L107 | Control viewport | Elemento meta; campo: viewport | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:104 (Control); src/main/resources/static/vistas/alumno/constancias.html:104 (Control); src/main/resources/static/vistas/alumno/constancias/consultar.html:107 (Control)
+  L108 | Recurso src/main/resources/static/compartido/css/panel.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/panel.css:262 (Archivo cargado)
+  L108 | Texto SGAE · Deportiva | Elemento title
+  L109 | Recurso src/main/resources/static/vistas/alumno/css/portal.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/alumno/css/portal.css:38 (Archivo cargado)
+  L110 | Recurso src/main/resources/static/vistas/alumno/css/estilos-locales.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/alumno/css/estilos-locales.css:37 (Archivo cargado)
+  L113 | Recurso src/main/resources/static/compartido/css/tablas-adaptables.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/tablas-adaptables.css:33 (Archivo cargado)
+  L114 | Recurso src/main/resources/static/vistas/alumno/css/personalizacion.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/alumno/css/personalizacion.css:12 (Archivo cargado)
+  L115 | Recurso src/main/resources/static/compartido/js/tablas-adaptables.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/tablas-adaptables.js:14 (Archivo cargado)
+  L116 | Recurso src/main/resources/static/compartido/css/responsivo.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/responsivo.css:93 (Archivo cargado)
+  L117 | Recurso src/main/resources/static/compartido/css/formularios-simples.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/formularios-simples.css:43 (Archivo cargado)
+  L118 | Recurso src/main/resources/static/compartido/js/formularios-simples.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/formularios-simples.js:42 (Archivo cargado)
+  L119 | Recurso src/main/resources/static/compartido/css/subpaginas.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/subpaginas.css:18 (Archivo cargado)
+  L122 | Control app | Elemento div; clases: layout | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:119 (Control); src/main/resources/static/vistas/alumno/avisos.html:119 (HTML); src/main/resources/static/vistas/alumno/constancias.html:119 (Control)
+  L127 | Control alumno-nav | Menú de Estudiante | Elemento nav; clases: navigation | Buscar también: src/main/resources/static/vistas/alumno/js/navegacion/menu.js:199 (Uso en JS); src/main/resources/static/vistas/alumno/avisos.html:124 (Control); src/main/resources/static/vistas/alumno/avisos.html:124 (HTML)
+  L128 | Control identity | Elemento small | Buscar también: src/main/resources/static/vistas/alumno/js/alumno.js:131 (Control); src/main/resources/static/vistas/alumno/js/alumno.js:131 (Uso en JS); src/main/resources/static/vistas/alumno/js/alumno.js:155 (Control)
+  L129 | Botón btn-exit | Cerrar sesión | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/alumno/js/inicializacion.js:44 (Uso en JS); src/main/resources/static/vistas/alumno/js/inicializacion.js:44 (Control); src/main/resources/static/vistas/alumno/avisos.html:126 (Botón)
+  L134 | Botón toggle-menu | ☰ Menú | Elemento button; clases: btn btn-line menu-btn; tipo: button | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:131 (Botón); src/main/resources/static/vistas/alumno/avisos.html:131 (HTML); src/main/resources/static/vistas/alumno/constancias.html:131 (HTML)
+  L135 | Control periodo-label | Elemento span | Buscar también: src/main/resources/static/vistas/alumno/js/alumno.js:167 (Control); src/main/resources/static/vistas/alumno/js/alumno.js:167 (Uso en JS); src/main/resources/static/vistas/alumno/js/alumno.js:219 (Control)
+  L139 | Control notice | Elemento div; clases: notice hidden | Buscar también: src/main/resources/static/vistas/alumno/js/mis-datos.js:69 (Uso en JS); src/main/resources/static/vistas/alumno/js/secciones/03-show-notice.js:36 (Control); src/main/resources/static/vistas/alumno/js/secciones/03-show-notice.js:36 (Uso en JS)
+  L144 | Control page-body | Elemento div | Buscar también: src/main/resources/static/vistas/alumno/js/alumno.js:176 (Control); src/main/resources/static/vistas/alumno/js/alumno.js:176 (Uso en JS); src/main/resources/static/vistas/alumno/js/alumno.js:247 (Uso en JS)
+  L144 | Recurso src/main/resources/static/vistas/alumno/oferta.html | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/alumno/oferta.html:68 (Archivo cargado)
+  L144 | Recurso src/main/resources/static/vistas/alumno/oferta.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/alumno/oferta.html:68 (Archivo cargado)
+  L144 | Texto ← Volver al apartado | Elemento a; clases: btn btn-line
+  L150 | Control baja-overlay | Elemento div; clases: modal-mask hidden | Buscar también: src/main/resources/static/vistas/alumno/js/inicializacion.js:45 (Control); src/main/resources/static/vistas/alumno/js/inicializacion.js:45 (Uso en JS); src/main/resources/static/vistas/alumno/js/inicializacion.js:46 (Control)
+  L152 | Texto Solicitar baja | Elemento h2
+  L153 | Botón close-baja | Cerrar × | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/alumno/js/inicializacion.js:45 (Control); src/main/resources/static/vistas/alumno/js/inicializacion.js:45 (Uso en JS); src/main/resources/static/vistas/alumno/avisos.html:150 (Botón)
+  L155 | Control baja-info | Elemento p | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:180 (Control); src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:180 (Uso en JS); src/main/resources/static/vistas/alumno/avisos.html:152 (Control)
+  L162 | Botón cancel-baja | Entendido | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/vistas/alumno/js/inicializacion.js:46 (Control); src/main/resources/static/vistas/alumno/js/inicializacion.js:46 (Uso en JS); src/main/resources/static/vistas/alumno/avisos.html:159 (Botón)
+  L165 | Recurso src/main/resources/static/vistas/alumno/js/creditos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:16 (Archivo cargado)
+  L166 | Recurso src/main/resources/static/compartido/js/config.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/config.js:23 (Archivo cargado)
+  L167 | Recurso src/main/resources/static/compartido/js/mapa-lugar.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:36 (Archivo cargado)
+  L168 | Recurso src/main/resources/static/compartido/js/correo-seguridad.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:28 (Archivo cargado)
+  L169 | Recurso src/main/resources/static/compartido/js/iconos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/iconos.js:23 (Archivo cargado)
+  L170 | Recurso src/main/resources/static/compartido/js/mi-cuenta.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/mi-cuenta.js:23 (Archivo cargado)
+  L171 | Recurso src/main/resources/static/compartido/js/anexos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/anexos.js:16 (Archivo cargado)
+  L172 | Recurso src/main/resources/static/compartido/js/navegacion.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/navegacion.js:17 (Archivo cargado)
+  L173 | Recurso src/main/resources/static/vistas/alumno/js/navegacion/menu.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/alumno/js/navegacion/menu.js:15 (Archivo cargado)
+  L175 | Recurso src/main/resources/static/vistas/alumno/js/alumno.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/alumno/js/alumno.js:36 (Archivo cargado)
+  L177 | Recurso src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:21 (Archivo cargado)
+  L179 | Recurso src/main/resources/static/vistas/alumno/js/secciones/03-show-notice.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/03-show-notice.js:17 (Archivo cargado)
+  L180 | Recurso src/main/resources/static/vistas/alumno/js/expediente.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:22 (Archivo cargado)
+  L181 | Recurso src/main/resources/static/vistas/alumno/js/mis-datos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/alumno/js/mis-datos.js:28 (Archivo cargado)
+  L182 | Recurso src/main/resources/static/vistas/alumno/js/inicializacion.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/alumno/js/inicializacion.js:16 (Archivo cargado)
+  L183 | Recurso src/main/resources/static/compartido/js/validacion-campos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/validacion-campos.js:33 (Archivo cargado)
+  L184 | Recurso src/main/resources/static/compartido/js/trazabilidad-codigo.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/trazabilidad-codigo.js:29 (Archivo cargado)
+  L185 | Control sgae-html-archivos | Elemento script; tipo: application/json | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:182 (HTML); src/main/resources/static/vistas/alumno/avisos.html:182 (Control); src/main/resources/static/vistas/alumno/constancias.html:182 (Control)
+  L187 | Recurso src/main/resources/static/compartido/pestanas/plantillas/formularios-simples.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/formularios-simples.html:14 (Archivo cargado)
+  L188 | Recurso src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:29 (Archivo cargado)
+  L189 | Recurso src/main/resources/static/compartido/pestanas/plantillas/config.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/config.html:14 (Archivo cargado)
+  L190 | Recurso src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:35 (Archivo cargado)
+  L191 | Recurso src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:32 (Archivo cargado)
+  L192 | Recurso src/main/resources/static/compartido/pestanas/plantillas/iconos.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:16 (Archivo cargado)
+  L193 | Recurso src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:28 (Archivo cargado)
+  L194 | Recurso src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:46 (Archivo cargado)
+  L195 | Recurso src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/03-show-notice.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/03-show-notice.html:16 (Archivo cargado)
+  L196 | Recurso src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:33 (Archivo cargado)
+  L197 | Recurso src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:28 (Archivo cargado)
+  L200 | Recurso src/main/resources/static/compartido/js/paginas-rutas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/paginas-rutas.js:11 (Archivo cargado)
+  L201 | Recurso src/main/resources/static/compartido/js/subpaginas-rutas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/subpaginas-rutas.js:11 (Archivo cargado)
+  L202 | Recurso src/main/resources/static/compartido/js/paginas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/paginas.js:31 (Archivo cargado)
+  L203 | Recurso src/main/resources/static/compartido/js/vistas-html.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/vistas-html.js:18 (Archivo cargado)
+-->
 
 
 
 
 
 <!doctype html>
-<!--
-  GUÍA SGCC UI13.39 | Documento independiente de Estudiante: SGCC · Deportiva. La subruta oferta/deportivas identifica el filtro o acción; el contenido se prepara con los módulos JS del portal.
-  Archivo: src/main/resources/static/vistas/alumno/oferta/deportivas.html
-  head contiene metadatos y estilos; body contiene la interfaz. id conecta un elemento con JS; class conecta con CSS; name identifica un dato del formulario.
-  No escribas registros de alumnos, cupos o actividades directamente en el HTML. Los datos llegan desde Java/SQL.
-  Documento generado: los cambios comunes deben hacerse en index.html o el generador correspondiente. Regenerar después de modificar el marco; no editar todas las copias manualmente.
-  Identificadores de ejemplo: app, alumno-nav, identity, btn-exit, toggle-menu.
-  Recursos de ejemplo: /compartido/css/panel.css, /vistas/alumno/css/portal.css, /vistas/alumno/css/estilos-locales.css, /compartido/css/tablas-adaptables.css.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
--->
 
 
 <!--
-  SGCC | Vista alumno (rutas y dependencias verificadas por el inventario).
+  SGAE | Vista alumno (rutas y dependencias verificadas por el inventario).
   HTML físico: src/main/resources/static/vistas/alumno/index.html.
   Controllers Java (verificar permisos en backend):
-    src/main/java/sgcc/modulos/alumnos/PortalAlumnoController.java
-    src/main/java/sgcc/modulos/inscripciones/InscripcionController.java
-    src/main/java/sgcc/modulos/notificaciones/NotificacionController.java
-    src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
+    src/main/java/sgae/modulos/alumnos/PortalAlumnoController.java
+    src/main/java/sgae/modulos/inscripciones/InscripcionController.java
+    src/main/java/sgae/modulos/notificaciones/NotificacionController.java
+    src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
   Scripts cargados:
     /compartido/js/config.js
     /compartido/js/correo-seguridad.js
@@ -42,53 +103,53 @@
 
 
 
-<!-- SGCC V19: Portal del estudiante: diseño de sgcc(4).zip adaptado a SGCC_DB. -->
+<!-- SGAE V19: Portal del estudiante: diseño de sgae(4).zip adaptado a SGCC_DB. -->
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SGCC · Deportiva</title><link rel="stylesheet" href="/compartido/css/panel.css?v=ui13.38">
+<title>SGAE · Deportiva</title><link rel="stylesheet" href="/compartido/css/panel.css?v=ui13.38">
 <link rel="stylesheet" href="/vistas/alumno/css/portal.css">
-<link rel="stylesheet" href="/vistas/alumno/css/estilos-locales.css"><!-- SGCC V20.22 | ID DE LOS CONTROLES DEL HTML «alumno»: app, alumno-nav, identity, btn-exit, toggle-menu, periodo-label, notice, page-body, baja-overlay, close-baja, baja-info, cancel-baja.
+<link rel="stylesheet" href="/vistas/alumno/css/estilos-locales.css"><!-- SGAE V20.22 | ID DE LOS CONTROLES DEL HTML «alumno»: app, alumno-nav, identity, btn-exit, toggle-menu, periodo-label, notice, page-body, baja-overlay, close-baja, baja-info, cancel-baja.
      Si renombras uno, buscar ese literal en los .js y en los .css de esta vista.
      La navegación se define en /vistas/alumno/js/navegacion/menu.js y la forma visual en /compartido/css/panel.css. -->
 <link rel="stylesheet" href="/compartido/css/tablas-adaptables.css?v=20.30.13-ui7">
 <link rel="stylesheet" href="/vistas/alumno/css/personalizacion.css?v=ui13.38">
-<script type="application/sgcc-script" data-src="/compartido/js/tablas-adaptables.js?v=20.30.13-ui7" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/tablas-adaptables.js?v=20.30.13-ui7" data-defer></script>
 <link rel="stylesheet" href="/compartido/css/responsivo.css?v=ui13.38">
 <link rel="stylesheet" href="/compartido/css/formularios-simples.css?v=ui13.38">
-<script type="application/sgcc-script" data-src="/compartido/js/formularios-simples.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/formularios-simples.js?v=ui13.38" data-defer></script>
 <link rel="stylesheet" href="/compartido/css/subpaginas.css?v=ui13.38"></head>
-<body class="sgcc-portal" data-sgcc-portal="alumno" data-sgcc-pagina="oferta" data-sgcc-subpagina="oferta/deportivas" data-sgcc-clase="filtro">
-<!-- SGCC | Control #app: div de alumno; JS asociado: vistas/alumno/js/alumno.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<body class="sgae-portal" data-sgae-portal="alumno" data-sgae-pagina="oferta" data-sgae-subpagina="oferta/deportivas" data-sgae-clase="filtro">
+<!-- SGAE | Control #app: div de alumno; JS asociado: vistas/alumno/js/alumno.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <div id="app" class="layout">
  <aside class="sidebar">
-  <div class="brand"><div class="brand-emblem">SGCC</div><div><strong>Créditos Complementarios</strong><small>Portal del Estudiante</small></div></div>
+  <div class="brand"><div class="brand-emblem">SGAE</div><div><strong>Actividades Extraescolares</strong><small>Portal del Estudiante</small></div></div>
   <!-- Opciones configuradas en /vistas/alumno/js/navegacion/menu.js; comportamiento compartido en /compartido/js/navegacion.js. -->
-  <!-- SGCC | Control #alumno-nav: nav de alumno; JS asociado: vistas/alumno/js/navegacion/menu.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+  <!-- SGAE | Control #alumno-nav: nav de alumno; JS asociado: vistas/alumno/js/navegacion/menu.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <nav class="navigation" id="alumno-nav" aria-label="Menú de Estudiante"></nav>
-  <div class="sidebar-bottom"><small id="identity">Verificando sesión…</small><!-- SGCC | Control #btn-exit: button de alumno; JS asociado: vistas/alumno/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+  <div class="sidebar-bottom"><small id="identity">Verificando sesión…</small><!-- SGAE | Control #btn-exit: button de alumno; JS asociado: vistas/alumno/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <button id="btn-exit" class="btn btn-line" type="button">Cerrar sesión</button></div>
  </aside>
  <main class="main">
   <header class="topbar">
-   <!-- SGCC | Control #toggle-menu: button de alumno; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+   <!-- SGAE | Control #toggle-menu: button de alumno; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <button class="btn btn-line menu-btn" id="toggle-menu" type="button">☰ Menú</button>
    <div><strong>Portal del Estudiante</strong><span id="periodo-label">Cargando…</span></div>
   </header>
   <div class="page-content">
-   <!-- SGCC | Control #notice: div de alumno; JS asociado: vistas/alumno/js/secciones/03-show-notice.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+   <!-- SGAE | Control #notice: div de alumno; JS asociado: vistas/alumno/js/secciones/03-show-notice.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <div id="notice" role="alert" class="notice hidden"></div>
-   <!-- SGCC | Control #page-body: div de alumno; JS asociado: vistas/alumno/js/expediente.js, vistas/alumno/js/alumno.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<!-- SGCC V20.22 | AQUÍ se dibujan las subpantallas. Para editar su HTML BUSCAR el renderizador
+   <!-- SGAE | Control #page-body: div de alumno; JS asociado: vistas/alumno/js/expediente.js, vistas/alumno/js/alumno.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- SGAE V20.22 | AQUÍ se dibujan las subpantallas. Para editar su HTML BUSCAR el renderizador
        señalado arriba por cada opción; este div NO contiene las tablas definitivas. -->
-<!-- SGCC V20.24 | ¡EDITAR LAS PESTAÑAS EN SUS JS! El HTML interior de #page-body se reemplaza al navegar; consulta el mapa al inicio de este archivo. -->
-<nav class="sgcc-subruta-nav" aria-label="Apartado actual"><a class="btn btn-line" href="/vistas/alumno/oferta.html">← Volver al apartado</a><span>Deportiva</span></nav><div id="page-body"><div class="loading" role="status">Cargando Oferta de actividades…</div></div>
-   <footer class="real-footer">SGCC · Portal del Estudiante · TecNM Chetumal</footer>
+<!-- SGAE V20.24 | ¡EDITAR LAS PESTAÑAS EN SUS JS! El HTML interior de #page-body se reemplaza al navegar; consulta el mapa al inicio de este archivo. -->
+<nav class="sgae-subruta-nav" aria-label="Apartado actual"><a class="btn btn-line" href="/vistas/alumno/oferta.html">← Volver al apartado</a><span>Deportiva</span></nav><div id="page-body"><div class="loading" role="status">Cargando Oferta de actividades…</div></div>
+   <footer class="real-footer">SGAE · Portal del Estudiante · TecNM Chetumal</footer>
   </div>
  </main>
 </div>
-<!-- SGCC | Control #baja-overlay: div de alumno; JS asociado: vistas/alumno/js/inicializacion.js, vistas/alumno/js/secciones/02-render-oferta.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- SGAE | Control #baja-overlay: div de alumno; JS asociado: vistas/alumno/js/inicializacion.js, vistas/alumno/js/secciones/02-render-oferta.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <div class="modal-mask hidden" id="baja-overlay">
  <section class="editor" role="dialog">
-  <div class="editor-head"><h2>Solicitar baja</h2><!-- SGCC | Control #close-baja: button de alumno; JS asociado: vistas/alumno/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+  <div class="editor-head"><h2>Solicitar baja</h2><!-- SGAE | Control #close-baja: button de alumno; JS asociado: vistas/alumno/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <button class="btn btn-line" id="close-baja" type="button">Cerrar ×</button></div>
   <div style="padding:22px 24px">
    <p id="baja-info" style="margin:0 0 14px;color:#344054;font-weight:600"></p>
@@ -97,31 +158,31 @@
     <p style="margin:8px 0 0;font-size:.875rem">El personal del departamento procesará tu solicitud. Las bajas no se gestionan directamente desde el portal estudiantil.</p>
    </div>
   </div>
-  <div class="form-actions"><!-- SGCC | Control #cancel-baja: button de alumno; JS asociado: vistas/alumno/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+  <div class="form-actions"><!-- SGAE | Control #cancel-baja: button de alumno; JS asociado: vistas/alumno/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
 <button class="btn btn-primary" id="cancel-baja" type="button">Entendido</button></div>
  </section>
 </div>
-<script type="application/sgcc-script" data-src="/vistas/alumno/js/creditos.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/compartido/js/config.js?v=ui13.38"></script>
-<script type="application/sgcc-script" data-src="/compartido/js/mapa-lugar.js?v=ui13.38"></script>
-<script type="application/sgcc-script" data-src="/compartido/js/correo-seguridad.js?v=ui13.38"></script>
-<script type="application/sgcc-script" data-src="/compartido/js/iconos.js?v=ui13.38"></script>
-<script type="application/sgcc-script" data-src="/compartido/js/mi-cuenta.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/compartido/js/anexos.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/compartido/js/navegacion.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/vistas/alumno/js/navegacion/menu.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/vistas/alumno/js/creditos.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/config.js?v=ui13.38"></script>
+<script type="application/sgae-script" data-src="/compartido/js/mapa-lugar.js?v=ui13.38"></script>
+<script type="application/sgae-script" data-src="/compartido/js/correo-seguridad.js?v=ui13.38"></script>
+<script type="application/sgae-script" data-src="/compartido/js/iconos.js?v=ui13.38"></script>
+<script type="application/sgae-script" data-src="/compartido/js/mi-cuenta.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/anexos.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/compartido/js/navegacion.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/vistas/alumno/js/navegacion/menu.js?v=ui13.38" data-defer></script>
 <!-- Bloque 1/3 (alumno.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/alumno/js/alumno.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/alumno/js/alumno.js?v=ui13.38"></script>
 <!-- Bloque 2/3 (secciones/02-render-oferta.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/alumno/js/secciones/02-render-oferta.js?v=ui13.38"></script>
+<script type="application/sgae-script"  data-defer data-src="/vistas/alumno/js/secciones/02-render-oferta.js?v=ui13.38"></script>
 <!-- Bloque 3/3 (secciones/03-show-notice.js): función y dependencias documentadas dentro del propio JS. -->
-<script type="application/sgcc-script"  data-defer data-src="/vistas/alumno/js/secciones/03-show-notice.js?v=ui13.38"></script>
-<script type="application/sgcc-script" data-src="/vistas/alumno/js/expediente.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/vistas/alumno/js/mis-datos.js?v=ui13.38" data-defer></script>
-<script type="application/sgcc-script" data-src="/vistas/alumno/js/inicializacion.js?v=ui13.38"></script>
-<script type="application/sgcc-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script><!-- Localizador V20.19: solo añade atributos data-sgcc-* para DevTools. No toca SQL ni sesión. -->
-<script type="application/sgcc-script" data-src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" data-defer></script>
-<script type="application/json" id="sgcc-html-archivos">
+<script type="application/sgae-script"  data-defer data-src="/vistas/alumno/js/secciones/03-show-notice.js?v=ui13.38"></script>
+<script type="application/sgae-script" data-src="/vistas/alumno/js/expediente.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/vistas/alumno/js/mis-datos.js?v=ui13.38" data-defer></script>
+<script type="application/sgae-script" data-src="/vistas/alumno/js/inicializacion.js?v=ui13.38"></script>
+<script type="application/sgae-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script><!-- Localizador V20.19: solo añade atributos data-sgae-* para DevTools. No toca SQL ni sesión. -->
+<script type="application/sgae-script" data-src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" data-defer></script>
+<script type="application/json" id="sgae-html-archivos">
 [
   "/compartido/pestanas/plantillas/formularios-simples.html",
   "/vistas/alumno/pestanas/plantillas/creditos.html",

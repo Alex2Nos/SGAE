@@ -1,13 +1,21 @@
 /*
- * GUÍA SGCC UI13.39 | Auxiliares de Jefatura para cierre de constancias, carga de referencias, presentación de valores y construcción de tablas y opciones.
- * Ubicación: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: cerrarConstancias, preloadReferences, refLabel, fechaLocalHoy, fechaLimiteDosAnios, fechaSoloDia, esCampoFecha, displayValue, tablaPeriodosCompacta.
- * Segmentos API: /api/jefe/carreras, /api/jefe/datos/{key}, /api/jefe/datos/eventos, /api/jefe/estudiantes, /api/jefe/datos.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de jefatura: 07 cerrar constancias. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/07-cerrar-constancias.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   cerrarConstancias, preloadReferences, refLabel, fechaLocalHoy, fechaLimiteDosAnios, fechaSoloDia
+ *   esCampoFecha, displayValue, tablaPeriodosCompacta, fecha, si, tableHTML
+ *   filter, loadReference, optionLabel
  */
 
-/* SGCC V20.30.6 | Hallazgos: G09 | Ver docs/42_CORRECCIONES_V20_30_6.md antes de editar. */
+/* SGAE V20.30.6 | Hallazgos: G09 | Ver docs/42_CORRECCIONES_V20_30_6.md antes de editar. */
 
 
 
@@ -17,7 +25,7 @@
 
 // GUÍA: Control de acceso a la interfaz o flujo: cerrar constancias. Conservar el contexto y los identificadores utilizados.
 // Llama a: volver.
-function cerrarConstancias(){if(!el('constancias-overlay').classList.contains('hidden')&&['constancias-grupo','consulta-constancias'].includes(window.SGCCPaginas?.sub('jefatura')?.action)){window.SGCCPaginas.volver('jefatura');return;}el('constancias-overlay').classList.add('hidden');}
+function cerrarConstancias(){if(!el('constancias-overlay').classList.contains('hidden')&&['constancias-grupo','consulta-constancias'].includes(window.SGAEPaginas?.sub('jefatura')?.action)){window.SGAEPaginas.volver('jefatura');return;}el('constancias-overlay').classList.add('hidden');}
 
 /* Carga los catálogos que usan las columnas de referencia (turno, periodo, rol...). */
 
@@ -39,7 +47,7 @@ function refLabel(ref,value){
  const item=items.find(x=>String(x.id)===String(value));if(!item)return null;
  return optionLabel(item,findMeta(ref));
 }
-/** SGCC V9: fechas en pantalla AAAA-MM-DD; conserva la hora en SQL y en los formularios. */
+/** SGAE V9: fechas en pantalla AAAA-MM-DD; conserva la hora en SQL y en los formularios. */
 /** Fecha de hoy local (evita que UTC cambie al día siguiente en México). */
 
 // GUÍA: Auxiliar de fecha local hoy: revisar la transformación de entradas y el resultado utilizado por el módulo.
@@ -56,7 +64,7 @@ function fechaLimiteDosAnios(){
  const fecha=new Date(Date.UTC(anio+2,mes-1,Math.min(dia,new Date(Date.UTC(anio+2,mes,0)).getUTCDate())));
  return fecha.toISOString().slice(0,10);
 }
-/* SGCC V20.22 | LOCALIZADOR DE FUNCIÓN fechaSoloDia()
+/* SGAE V20.22 | LOCALIZADOR DE FUNCIÓN fechaSoloDia()
  * EDITAR AQUÍ: vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js :: fechaSoloDia.
  * DETALLES del cuerpo: función utilitaria/handler; para cambiar su contrato buscar sus llamadas en el mismo módulo.
  * SI LA CAMBIAS: mantener nombres de IDs, firmas y controles; comprobar vista consumidora.
@@ -80,10 +88,10 @@ function esCampoFecha(nombre,tipo){return tipo==='date'||tipo==='datetime'||/^(f
 // Llama a: insignia.
 // Entradas: value, field.
 function displayValue(value,field){
- const I=window.SGCCIconos;
+ const I=window.SGAEIconos;
  if(I&&field){
   if(CAMPOS_ESTATUS.has(field.name)&&value!==null&&value!==undefined&&value!==''&&typeof value!=='boolean')return I.estatus(value);
-  if(field.type==='mapa')return window.SGCCMapa?SGCCMapa.insignia(value):'';
+  if(field.type==='mapa')return window.SGAEMapa?SGAEMapa.insignia(value):'';
   if(field.name==='nombre_lugar'&&value&&typeof stripLocationTag==='function')return escapeH(stripLocationTag(value));
   if(field.type==='ref'&&field.ref==='turnos'&&value){const n=refLabel('turnos',value);if(n)return I.sigla(I.siglaTurno(n,nombresTurno()),n);}
   if(field.name==='turno'&&field.type!=='ref'&&value)return I.sigla(I.siglaTurno(value,nombresTurno()),value);
@@ -95,7 +103,7 @@ function displayValue(value,field){
  if(field?.type==='carrera'&&value&&state.careerLabels?.[String(value)])return escapeH(state.careerLabels[String(value)]);
  if(field?.type==='genero'&&value!==null&&value!==undefined&&state.genreLabels[String(value)])return escapeH(state.genreLabels[String(value)]);
  if(value===null||value===undefined||value==='')return '<span class="muted">—</span>';
- if(field && esCampoFecha(field.name,field.type))return escapeH(window.SGCCFormularios?.fecha(value,field.type==='datetime')??fechaSoloDia(value));
+ if(field && esCampoFecha(field.name,field.type))return escapeH(window.SGAEFormularios?.fecha(value,field.type==='datetime')??fechaSoloDia(value));
  if(typeof value==='boolean')return value?'<span class="tag">Sí</span>':'<span class="muted">No</span>';
  if(typeof value==='object')return escapeH(JSON.stringify(value));
  if((field?.type==='int'||field?.type==='decimal') && Number.isFinite(Number(value)) && Number.isInteger(Number(value)))
@@ -103,21 +111,21 @@ function displayValue(value,field){
  if(String(value).length>160)return '<span title="'+escapeH(value)+'">'+escapeH(String(value).slice(0,160))+'…</span>';
  return escapeH(value);
 }
-/* SGCC V20.19 | ¿DÓNDE EDITAR UNA COLUMNA DE LA TABLA DE JEFATURA?
+/* SGAE V20.19 | ¿DÓNDE EDITAR UNA COLUMNA DE LA TABLA DE JEFATURA?
  * Este método CONSTRUYE los <th>/<td> como cadenas HTML; por eso no aparecen
- * físicamente en index.html. En DevTools cada <th> muestra data-sgcc-campo.
+ * físicamente en index.html. En DevTools cada <th> muestra data-sgae-campo.
  * TEXTO DEL ENCABEZADO: /vistas/jefatura/js/catalogos-comunes/05-render-resource.js
  *     ETIQUETAS / etiqueta() y JefeDepartamentoCatalogo.java: spec(clave).fields[].label.
  * ORDEN/OCULTACIÓN: 05-render-resource.js: columns(), HIDDEN_COLUMNS, VIRTUALES.
  * VALORES: /api/jefe/datos/{key} -> JefeDepartamentoController.java / Service / Repository.
  * CSS: /compartido/css/panel.css (.data-table, th, td) y /vistas/jefatura/css/vistas.css.
- * BOTONES «Editar/Eliminar»: SGCCIconos.boton en /compartido/js/iconos.js;
+ * BOTONES «Editar/Eliminar»: SGAEIconos.boton en /compartido/js/iconos.js;
  *     delegación de clics abajo en este mismo archivo [data-act].
  * No cambies c.name sin modificar también el campo mapeado por el backend y la BD.
  */
 
-/* SGCC V20.22 | CAMBIO PRÁCTICO EN EVALUACIÓN: encabezado «Folio» / «Tipo de reporte».
- * 1) data-sgcc-campo en el <th> revela la clave SQL (folio, tipo_reporte...).
+/* SGAE V20.22 | CAMBIO PRÁCTICO EN EVALUACIÓN: encabezado «Folio» / «Tipo de reporte».
+ * 1) data-sgae-campo en el <th> revela la clave SQL (folio, tipo_reporte...).
  * 2) Para RENOMBRAR columna: JefeDepartamentoCatalogo.java -> spec("reportes")
  *    o etiqueta() en 05-render-resource.js. NO cambies c.name solo por presentación.
  * 3) Para OCULTAR o REORDENAR: HIDDEN_COLUMNS/columns() en 05-render-resource.js.
@@ -125,33 +133,20 @@ function displayValue(value,field){
  * 5) Para CAMBIAR estilo: panel.css (.data-table, th, td), afecta otros portales.
  * 6) Para BOTÓN Editar/Eliminar: onClick delegado [data-act] abajo; permiso real en Java.
  */
-/* SGCC V20.24 | PUNTO EXACTO PARA EDITAR: ENCABEZADOS <th> y celdas <td> comunes de las tablas de recursos de Jefatura: aquí se genera el HTML; los nombres de columnas se reciben de columns()/JefeDepartamentoCatalogo.java. */
+/* SGAE V20.24 | PUNTO EXACTO PARA EDITAR: ENCABEZADOS <th> y celdas <td> comunes de las tablas de recursos de Jefatura: aquí se genera el HTML; los nombres de columnas se reciben de columns()/JefeDepartamentoCatalogo.java. */
 // UI6: tabla compacta de periodos. No modifica datos ni las columnas exportadas.
 // GUÍA: Auxiliar de tabla periodos compacta: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, boton.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, boton.
 // Entradas: rows, meta.
 function tablaPeriodosCompacta(rows,meta){
  // GUÍA: Auxiliar de fecha: revisar la transformación de entradas y el resultado utilizado por el módulo.
  // Entradas: r, k.
  const fecha=(r,k)=>displayValue(r[k],{name:k,type:'date'});
  const si=v=>v===true||v===1||v==='1'||v==='true';
- return SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tablaPeriodosCompacta-1", [`${rows.map(r=>SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-1", [`${escapeH(r.nombre_periodo)}`, `${fecha(r,'fecha_inicio')}`, `${fecha(r,'fecha_fin')}`, `${fecha(r,'fecha_limite_cambios')}`, `${fecha(r,'fecha_cierre_inscripcion')}`, `${fecha(r,'fecha_limite_calificaciones')}`, `${si(r.periodo_actual)?'<span class="tag">Actual</span>':'No actual'}`, `${si(r.periodo_activo)?'Habilitado':'Deshabilitado'}`, `${meta?.editable?SGCCIconos.boton('editar','Editar',`data-act="edit" data-id="${Number(r.id)}"`):''}`, `${meta?.hardDeletable?SGCCIconos.boton('eliminar','Eliminar',`data-act="remove" data-id="${Number(r.id)}"`,'peligro'):''}`])).join('')}`]);
+ return SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tablaPeriodosCompacta-1", [`${rows.map(r=>SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-1", [`${escapeH(r.nombre_periodo)}`, `${fecha(r,'fecha_inicio')}`, `${fecha(r,'fecha_fin')}`, `${fecha(r,'fecha_limite_cambios')}`, `${fecha(r,'fecha_cierre_inscripcion')}`, `${fecha(r,'fecha_limite_calificaciones')}`, `${si(r.periodo_actual)?'<span class="tag">Actual</span>':'No actual'}`, `${si(r.periodo_activo)?'Habilitado':'Deshabilitado'}`, `${meta?.editable?SGAEIconos.boton('editar','Editar',`data-act="edit" data-id="${Number(r.id)}"`):''}`, `${meta?.hardDeletable?SGAEIconos.boton('eliminar','Eliminar',`data-act="remove" data-id="${Number(r.id)}"`,'peligro'):''}`])).join('')}`]);
 }
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Jefe de Departamento > OFERTA > Periodos escolares [periodos] | tableHTML
- * Jefe de Departamento > OFERTA > Turnos [turnos] | tableHTML
- * Jefe de Departamento > OFERTA > Categorías [categorias] | tableHTML
- * Jefe de Departamento > OFERTA > Lugares internos [lugares] | tableHTML
- * Jefe de Departamento > OFERTA > Lugares externos [planteles] | tableHTML
- * Jefe de Departamento > OFERTA > Eventos [eventos] | tableHTML
- * Jefe de Departamento > ESTUDIANTES > Estudiantes [alumnos] | tableHTML
- * Jefe de Departamento > PERSONAL > Docentes y empleados [docentes] | tableHTML
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 // GUÍA: Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, boton, leyenda.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render, boton, leyenda.
 // Entradas: rows, cols, key, meta=null.
 function tableHTML(rows,cols,key,meta=null){
  if(key==='periodos'&&rows.length)return tablaPeriodosCompacta(rows,meta);
@@ -161,8 +156,8 @@ function tableHTML(rows,cols,key,meta=null){
  const mayHardDelete=!!meta?.hardDeletable;
  const mayEnroll=key==='grupos'&&!!meta;
  const actions=mayEdit||mayDelete||mayHardDelete||mayEnroll;
- if(!rows.length)return SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tableHTML-1", []);
- return SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tableHTML-2", [`${escapeH(key)}`, `${cols.map(c=>`<th data-sgcc-campo="${escapeH(c.name)}" data-sgcc-archivo="/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js" data-sgcc-configuracion="src/main/java/sgcc/modulos/jefatura/JefeDepartamentoCatalogo.java: spec(${escapeH(key)}), campo ${escapeH(c.name)}" data-sgcc-columnas="/vistas/jefatura/js/catalogos-comunes/05-render-resource.js: columns, ETIQUETAS, HIDDEN_COLUMNS">${escapeH(c.label)}</th>`).join('')}`, `${actions?'<th data-sgcc-archivo="/compartido/js/iconos.js" data-sgcc-funcion="SGCCIconos.boton">Acciones</th>':''}`])+
+ if(!rows.length)return SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tableHTML-1", []);
+ return SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#tableHTML-2", [`${escapeH(key)}`, `${cols.map(c=>SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#html-local-1", [`${escapeH(c.name)}`, `${escapeH(key)}`, `${escapeH(c.name)}`, `${escapeH(c.label)}`])).join('')}`, `${actions?'<th data-sgae-archivo="/compartido/js/iconos.js" data-sgae-funcion="SGAEIconos.boton">Acciones</th>':''}`])+
  rows.map(r=>{
   const estado=String(r.estado_grupo??r.estado_inscripcion??r.estado??'Activo').toLowerCase();
   const grupoHabilitado=key!=='grupos'||estado==='activo';
@@ -171,15 +166,15 @@ function tableHTML(rows,cols,key,meta=null){
   const eliminarVisible=(bajaVisible || (mayHardDelete && grupoHabilitado));
   const inscribirVisible=mayEnroll&&grupoHabilitado;
   const cancelarEvento=key==='eventos'&&mayEdit&&r.estado_evento!=='Cancelado';
-  return `<tr>${cols.map(c=>SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-2", [`${escapeH(c.name)}`, `${escapeH(key)}`, `${escapeH(r[c.name]??'')}`, `${displayValue(r[c.name],c)}`])).join('')}`+
-  (actions?`<td class="action-cell"><div class="icon-row">${key==='lugares'?SGCCIconos.boton('mapa','Ver en el mapa',`data-act="ver-mapa" data-id="${r.id}"`):''}${mayEdit?SGCCIconos.boton('editar','Editar',`data-act="edit" data-id="${r.id}"`):''}${key==='alumnos'&&Number(r.invitacion_pendiente)===1?SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-3", [`${r.id}`]):''}${inscribirVisible?SGCCIconos.boton('estudiantes','Ver estudiantes',`data-act="view-students" data-id="${r.id}" data-name="${escapeH(r.nombre_grupo||'')}"`)+SGCCIconos.boton('inscribir','Inscripción excepcional (solo si no puede desde el portal)',`data-act="enroll" data-id="${r.id}"`):''}${cancelarEvento?SGCCVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-4", [`${Number(r.id)}`]):''}${eliminarVisible?SGCCIconos.boton('eliminar','Eliminar',`data-act="remove" data-id="${r.id}"`,'peligro'):''}</div></td>`:'')+'</tr>';}).join('')+'</tbody></table>'+
-  (actions?SGCCIconos.leyenda([...(key==='lugares'?['mapa']:[]),...(mayEdit?['editar']:[]),...(mayEnroll?['estudiantes','inscribir']:[]),...(mayDelete||mayHardDelete?['eliminar']:[])]):'')+
+  return SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#html-local-2", [`${cols.map(c=>SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-2", [`${escapeH(c.name)}`, `${escapeH(key)}`, `${escapeH(r[c.name]??'')}`, `${displayValue(r[c.name],c)}`])).join('')}`])+
+  (actions?SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#html-local-3", [`${key==='lugares'?SGAEIconos.boton('mapa','Ver en el mapa',`data-act="ver-mapa" data-id="${r.id}"`):''}`, `${mayEdit?SGAEIconos.boton('editar','Editar',`data-act="edit" data-id="${r.id}"`):''}`, `${key==='alumnos'&&Number(r.invitacion_pendiente)===1?SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-3", [`${r.id}`]):''}`, `${inscribirVisible?SGAEIconos.boton('estudiantes','Ver estudiantes',`data-act="view-students" data-id="${r.id}" data-name="${escapeH(r.nombre_grupo||'')}"`)+SGAEIconos.boton('inscribir','Inscripción excepcional (solo si no puede desde el portal)',`data-act="enroll" data-id="${r.id}"`):''}`, `${cancelarEvento?SGAEVistaHTML.render("vistas/jefatura/catalogos-comunes/07-cerrar-constancias#fragmento-4", [`${Number(r.id)}`]):''}`, `${eliminarVisible?SGAEIconos.boton('eliminar','Eliminar',`data-act="remove" data-id="${r.id}"`,'peligro'):''}`]):'')+'</tr>';}).join('')+'</tbody></table>'+
+  (actions?SGAEIconos.leyenda([...(key==='lugares'?['mapa']:[]),...(mayEdit?['editar']:[]),...(mayEnroll?['estudiantes','inscribir']:[]),...(mayDelete||mayHardDelete?['eliminar']:[])]):'')+
   leyendasTabla(rows,cols);
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b||!b.closest('#result-table,.inventario-results'))return;
  // UI9: las inscripciones del periodo se muestran dentro de Grupos; usar el recurso de la tabla, no el menú activo.
- const id=Number(b.dataset.id);const recurso=b.closest('table')?.dataset.sgccRecurso||state.page;
+ const id=Number(b.dataset.id);const recurso=b.closest('table')?.dataset.sgaeRecurso||state.page;
  if(b.dataset.act==='cancelar-evento'&&recurso==='eventos'){
   if(state.busy||!confirm('¿Cancelar este evento? Se conservará su historial.'))return;
   state.busy=true;b.disabled=true;
@@ -190,7 +185,7 @@ document.addEventListener('click',e=>{
  }
  if(b.dataset.act==='edit')openForm(recurso,id).catch(error=>notify(error.message,true));
  if(b.dataset.act==='remove'||b.dataset.act==='hard-delete')eliminarRegistro(recurso,id).catch(error=>notify(error.message,true));
- if(b.dataset.act==='ver-mapa'&&window.SGCCMapa){const r=state.rows.find(x=>Number(x.id)===id);SGCCMapa.abrir(r||'');}
+ if(b.dataset.act==='ver-mapa'&&window.SGAEMapa){const r=state.rows.find(x=>Number(x.id)===id);SGAEMapa.abrir(r||'');}
  if(b.dataset.act==='enroll')openForm('inscripciones',null,{id_grupo:id});
  if(b.dataset.act==='view-students')renderGroupStudents(Number(b.dataset.id),b.dataset.name||'');
  if(b.dataset.act==='reenviar-invitacion'){
@@ -244,7 +239,7 @@ function optionLabel(item,meta){
  return String(val??'(sin nombre)');
 }
 /**
- * Reglas de presentación (servidor: sgcc.validation.ValidacionesEntrada).
+ * Reglas de presentación (servidor: sgae.validation.ValidacionesEntrada).
  * Datos de catálogo: JefeDepartamentoService -> JefeDepartamentoRepository -> base configurada (SGCC_BD por defecto).
  * Los controles HTML son una ayuda, no reemplazan las verificaciones del backend.
  */

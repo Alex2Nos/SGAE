@@ -1,10 +1,24 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: mostrar admin requests tables. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: renderAdminRequestsTables, actionsFor, getStatusActionLabel, changeEnrollmentStatus, approveStudentRegistration, rejectStudentRegistration, renderInventoryTable, renderAdminEventsTable, handleCreateEvent.
- * Segmentos API: /api/actividades.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 05 render admin requests tables. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   renderAdminRequestsTables, actionsFor, getStatusActionLabel, changeEnrollmentStatus, approveStudentRegistration, rejectStudentRegistration
+ *   renderInventoryTable, renderAdminEventsTable, handleCreateEvent, deleteEvent, handleCreateActivity, handleCreateInventory
+ *   deleteActivity
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   kpi-pending-requests, admin-recent-requests-tbody, admin-requests-tbody, inventory-tbody
+ *   admin-events-tbody, evt-start, evt-end, evt-title
+ *   evt-category, evt-audience, evt-time, evt-location
+ *   evt-description, inv-name, inv-category, inv-discipline
+ *   inv-qty, inv-status
  */
 
 
@@ -19,38 +33,38 @@
  */
 
 // GUÍA: Prepara la presentación de admin requests tables. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderAdminRequestsTables() {
     const current = enrollmentsState.filter(e => e.period === SYSTEM_CONFIG.currentPeriod);
     document.getElementById('kpi-pending-requests').innerText = current.filter(e => e.status === 'Baja').length;
 
     // Acciones según el estado de cada inscripción
     // GUÍA: Auxiliar de actions for: revisar la transformación de entradas y el resultado utilizado por el módulo.
-    // Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+    // Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
     // Entradas: enr.
     const      
 actionsFor = enr => {
         if (enr.status === 'Pendiente') {
-            return SGCCVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-1", [`${enr.id}`, `${enr.groupType === GROUP_TYPES.SELECTIVO ? 'Aceptar' : 'Aprobar'}`, `${enr.id}`]);
+            return SGAEVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-1", [`${enr.id}`, `${enr.groupType === GROUP_TYPES.SELECTIVO ? 'Aceptar' : 'Aprobar'}`, `${enr.id}`]);
         }
         if (enr.status === 'Inscrito' && enr.period === SYSTEM_CONFIG.currentPeriod) {
-            return SGCCVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-2", [`${enr.id}`, `${enr.id}`]);
+            return SGAEVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-2", [`${enr.id}`, `${enr.id}`]);
         }
         return '<span class="muted">—</span>';
     };
 
     // Inscripciones recientes (Inicio)
     const recent = [...current].sort((a, b) => b.requestDate.localeCompare(a.requestDate)).slice(0, 8);
-    document.getElementById('admin-recent-requests-tbody').innerHTML = recent.length ? recent.map(enr => SGCCVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-1", [`${escapeHTML(findStudent(enr.nc)?.name || enr.nc)}`, `${enr.nc}`, `${escapeHTML(enr.activityName)}`, `${escapeHTML(enr.group)}`, `${buildGroupTypeBadge(enr)}`, `${escapeHTML(enr.schedule)}`, `${formatDate(enr.requestDate)}`, `${STATUS_BADGES[enr.status]}`, `${enr.status}`, `${actionsFor(enr)}`])).join('') : SGCCVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminRequestsTables-1", []);
+    document.getElementById('admin-recent-requests-tbody').innerHTML = recent.length ? recent.map(enr => SGAEVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-1", [`${escapeHTML(findStudent(enr.nc)?.name || enr.nc)}`, `${enr.nc}`, `${escapeHTML(enr.activityName)}`, `${escapeHTML(enr.group)}`, `${buildGroupTypeBadge(enr)}`, `${escapeHTML(enr.schedule)}`, `${formatDate(enr.requestDate)}`, `${STATUS_BADGES[enr.status]}`, `${enr.status}`, `${actionsFor(enr)}`])).join('') : SGAEVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminRequestsTables-1", []);
 
     // Control de estados (todas las inscripciones, más recientes primero)
     const sorted = [...enrollmentsState].sort((a, b) => b.period.localeCompare(a.period) || b.requestDate.localeCompare(a.requestDate));
     document.getElementById('admin-requests-tbody').innerHTML = sorted.map(enr => {
         const options = (STATUS_TRANSITIONS[enr.status] || []);
         const select = options.length
-            ? SGCCVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-2", [`${enr.id}`, `${options.map(o => `<option value="${o}">${getStatusActionLabel(enr, o)}</option>`).join('')}`, `${enr.status === 'Inscrito' && enr.period === SYSTEM_CONFIG.currentPeriod ? SGCCVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-3", [`${enr.id}`]) : ''}`])
-            : `<span class="muted">${enr.status === 'Baja' && enr.dropReason ? `Causa: ${escapeHTML(enr.dropReason)}` : 'Estado final'}</span>`;
-        return SGCCVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-4", [`${escapeHTML(findStudent(enr.nc)?.name || enr.nc)}`, `${enr.nc}`, `${escapeHTML(enr.activityName)}`, `${escapeHTML(enr.group)}`, `${buildGroupTypeBadge(enr)}`, `${formatPeriod(enr.period)}`, `${STATUS_BADGES[enr.status]}`, `${enr.status}`, `${select}`]);
+            ? SGAEVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-2", [`${enr.id}`, `${options.map(o => SGAEVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#html-local-1", [`${o}`, `${getStatusActionLabel(enr, o)}`])).join('')}`, `${enr.status === 'Inscrito' && enr.period === SYSTEM_CONFIG.currentPeriod ? SGAEVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-3", [`${enr.id}`]) : ''}`])
+            : SGAEVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#html-local-2", [`${enr.status === 'Baja' && enr.dropReason ? `Causa: ${escapeHTML(enr.dropReason)}` : 'Estado final'}`]);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-4", [`${escapeHTML(findStudent(enr.nc)?.name || enr.nc)}`, `${enr.nc}`, `${escapeHTML(enr.activityName)}`, `${escapeHTML(enr.group)}`, `${buildGroupTypeBadge(enr)}`, `${formatPeriod(enr.period)}`, `${STATUS_BADGES[enr.status]}`, `${enr.status}`, `${select}`]);
     }).join('');
 }
 
@@ -159,16 +173,16 @@ function rejectStudentRegistration(enrollmentId) {
 /** Inventario completo del almacén (solo Departamento). */
 
 // GUÍA: Prepara la presentación de inventario tabla. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderInventoryTable() {
-    document.getElementById('inventory-tbody').innerHTML = inventoryState.map(item => SGCCVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-5", [`${item.id}`, `${escapeHTML(item.name)}`, `${escapeHTML(item.category)}`, `${escapeHTML(item.discipline)}`, `${item.qty}`, `${item.loan}`, `${item.qty - item.loan}`, `${ITEM_STATUS_BADGES[item.status] || 'badge-neutral'}`, `${escapeHTML(item.status)}`, `${item.id}`])).join('');
+    document.getElementById('inventory-tbody').innerHTML = inventoryState.map(item => SGAEVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-5", [`${item.id}`, `${escapeHTML(item.name)}`, `${escapeHTML(item.category)}`, `${escapeHTML(item.discipline)}`, `${item.qty}`, `${item.loan}`, `${item.qty - item.loan}`, `${ITEM_STATUS_BADGES[item.status] || 'badge-neutral'}`, `${escapeHTML(item.status)}`, `${item.id}`])).join('');
     renderInventoryMovements();
 }
 
 /** Tabla de eventos del Departamento, con estado calculado automáticamente. */
 
 // GUÍA: Prepara la presentación de admin eventos tabla. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderAdminEventsTable() {
     const tbody = document.getElementById('admin-events-tbody');
     const today = todayISO();
@@ -178,8 +192,8 @@ function renderAdminEventsTable() {
         const status = getEventTemporalStatus(ev, today);
         const meta = EVENT_STATUS_META[status];
         const dateRange = ev.start === ev.end ? formatDate(ev.start) : `${formatDate(ev.start)} al ${formatDate(ev.end)}`;
-        return SGCCVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-6", [`${escapeHTML(ev.title)}`, `${EVENT_CATEGORY_BADGES[ev.category] || 'badge-info'}`, `${escapeHTML(ev.category)}`, `${dateRange}`, `${escapeHTML(ev.location)}`, `${ev.audience === 'Público' ? 'Público en general' : 'Solo estudiantes'}`, `${meta.badge}`, `${meta.text}`, `${ev.id}`]);
-    }).join('') : SGCCVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminEventsTable-1", []);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-6", [`${escapeHTML(ev.title)}`, `${EVENT_CATEGORY_BADGES[ev.category] || 'badge-info'}`, `${escapeHTML(ev.category)}`, `${dateRange}`, `${escapeHTML(ev.location)}`, `${ev.audience === 'Público' ? 'Público en general' : 'Solo estudiantes'}`, `${meta.badge}`, `${meta.text}`, `${ev.id}`]);
+    }).join('') : SGAEVistaHTML.render("vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminEventsTable-1", []);
 }
 
 /** Registra un evento nuevo (valida que la fecha de término no sea anterior). */

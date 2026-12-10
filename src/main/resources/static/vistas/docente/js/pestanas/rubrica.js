@@ -1,27 +1,46 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Docente: rubrica. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: desdeDB, capturar, renderRubrica, guardar.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js
+ * PARA QUÉ SIRVE: Acciones de docente: rubrica. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L60 | Función desdeDB | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: estado.rubrica.map, Number | controles/rutas:
+ * L64–67 | Función capturar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: document.querySelectorAll, fields.map, Number, el.querySelector('.crit-nombre').value.trim, el.querySelector, el.querySelector('.crit-peso').value.trim, el.querySelector('.crit-desc').value.trim | controles/rutas: .criterion-row, .crit-nombre, .crit-peso, .crit-tipo, .crit-desc
+ * L65 | Control .criterion-row | Localiza este elemento en el documento HTML.
+ * L66 | Control .crit-desc | Localiza este elemento en el documento HTML.
+ * L66 | Control .crit-nombre | Localiza este elemento en el documento HTML.
+ * L66 | Control .crit-peso | Localiza este elemento en el documento HTML.
+ * L66 | Control .crit-tipo | Localiza este elemento en el documento HTML.
+ * L78–95 | Función renderRubrica | Prepara o actualiza lo que se muestra en pantalla. | Entradas: reset | llamadas: grupoId, desdeDB, borrador.reduce, Number, dibujar, SGAEVistaHTML.render, titulo, borrador.map((c,i)=>SGAEVistaHTML.render ("vistas/docente/pestanas/rubrica#fragmento-1", [`${Number(c.id)||0}`, `${i}`, `${esc(c.nombre_criterio)}`, `${i+1}`, `${esc(c.descripcion)}`, `${i+1}`, `${i+1}`, `${c.tipo_criterio==='actividades'?'selected':''}`, `${c.tipo_criterio==='asistencia'?'selected':''}`, `${esc(c.ponderacion)}`, `${i+1}`, `${window.SGAEIconos.boton('eliminar','Eliminar criterio',`data-remove="${i}"`,'peligro')}`])).join, borrador.map, esc, window.SGAEIconos.boton, document.querySelectorAll('.crit-peso').forEach | controles/rutas: vistas/docente/pestanas/rubrica#renderRubrica-1, , vistas/docente/pestanas/rubrica#fragmento-1, .crit-peso, input, .rubric-summary, agregar-criterio, [data-remove], descartar-rubrica, guardar-rubrica | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:26 (Plantilla); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:28 (Botón); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:28 (HTML)
+ * L83 | Control .crit-peso | Localiza este elemento en el documento HTML.
+ * L84 | Control .crit-peso | Localiza este elemento en el documento HTML.
+ * L87 | Control .rubric-summary | Localiza este elemento en el documento HTML.
+ * L91 | Control agregar-criterio | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:28 (Botón); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:28 (HTML)
+ * L92 | Control [data-remove] | Localiza este elemento en el documento HTML.
+ * L93 | Control descartar-rubrica | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:30 (Botón); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:30 (HTML)
+ * L94 | Control guardar-rubrica | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:30 (Botón); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:30 (HTML)
+ * L99–109 | Función guardar | Recibe o prepara una operación de registro; revise las llamadas y el resultado. | Entradas: | llamadas: capturar, aviso, borrador.some, entero, borrador.filter, borrador.reduce, Number, grupoId, api, JSON.stringify, borrador.map, renderRubrica | controles/rutas: /maestro/grupos/${idGrupo}/rubrica
  */
 
 
 
-/* SGCC V20.17 | Referencia de mantenimiento
+/* SGAE V20.17 | Referencia de mantenimiento
  * JavaScript: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js
  * Vista(s): docente
  * HTML: src/main/resources/static/vistas/docente/index.html
  * CSS: /compartido/css/panel.css y /vistas/<rol>/css/ cuando aplica
  * Controllers: AuthController.java, EventoAsistenciaController.java, MaestroController.java, RecuperacionController.java, SolicitudPrestamoDocenteController.java
  */
-/* SGCC V20.16 | REFERENCIAS ESPECÍFICAS DE rubrica.js
+/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE rubrica.js
  * Archivo: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js
  * HTML: src/main/resources/static/vistas/docente/index.html
- * Controller: src/main/java/sgcc/modulos/eventos/EventoAsistenciaController.java
- * Controller: src/main/java/sgcc/modulos/inventario/SolicitudPrestamoDocenteController.java
- * Controller: src/main/java/sgcc/modulos/maestros/MaestroController.java
- * Controller: src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
+ * Controller: src/main/java/sgae/modulos/eventos/EventoAsistenciaController.java
+ * Controller: src/main/java/sgae/modulos/inventario/SolicitudPrestamoDocenteController.java
+ * Controller: src/main/java/sgae/modulos/maestros/MaestroController.java
+ * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
  * CSS: /compartido/css/panel.css
  * CSS: /vistas/docente/css/estilos-locales.css
  * CSS: /vistas/docente/css/portal.css
@@ -29,9 +48,9 @@
  */
 
 /**
- * SGCC - rubrica.js | Vista maestros.
+ * SGAE - rubrica.js | Vista maestros.
  * Depende de: ./comun.js.
- * Backend: endpoints SGCC bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
+ * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
  */
 /** Edición de criterios de evaluación sobre rubrica_departamento. */
 import {estado,api,aviso,esc,dibujar,grupoId,titulo,entero} from '../comun.js?v=ui13.38';
@@ -47,7 +66,7 @@ function capturar(){
  borrador=fields.map(el=>({id:Number(el.dataset.id)||null,nombre_criterio:el.querySelector('.crit-nombre').value.trim(),ponderacion:el.querySelector('.crit-peso').value.trim(),tipo_criterio:el.querySelector('.crit-tipo').value,descripcion:el.querySelector('.crit-desc').value.trim()}));
 }
 
-/* SGCC V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderRubrica()
+/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderRubrica()
  * ARCHIVO REAL: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js
  * MENÚ: docente -> «Mi rúbrica» (clave rubrica). criterios, ponderaciones y guardar.
  * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
@@ -56,16 +75,10 @@ function capturar(){
  * NO CAMBIAR para renombrar: IDs DOM, claves del menú, nombres JSON/SQL ni rutas /api/.
  */
 
-/*
- * SGCC UI13.18 | LOCALIZADOR DE EDICIÓN (solo documentación).
- * Docentes > DOCENCIA > Mi rúbrica [rubrica] | renderRubrica
- * Para cambiar texto/recuadro: consulta la ficha por clave en docs/mantenimiento/00_EMPEZAR.html.
- * No cambies id, name, data-*, rutas API, expresiones de plantilla ni validaciones.
- */
 export function renderRubrica(reset=false){
  if(!borrador||reset||grupoBorrador!==grupoId()){desdeDB();grupoBorrador=grupoId();}
  const suma=borrador.reduce((a,c)=>a+(Number(c.ponderacion)||0),0);const correcta=suma===100;
- dibujar(SGCCVistaHTML.render("vistas/docente/pestanas/rubrica#renderRubrica-1", [`${titulo('Mi rúbrica','Define criterios y pesos enteros; la suma debe ser 100 %.')}`, `${borrador.map((c,i)=>SGCCVistaHTML.render("vistas/docente/pestanas/rubrica#fragmento-1", [`${Number(c.id)||0}`, `${i}`, `${esc(c.nombre_criterio)}`, `${i+1}`, `${esc(c.descripcion)}`, `${i+1}`, `${i+1}`, `${c.tipo_criterio==='actividades'?'selected':''}`, `${c.tipo_criterio==='asistencia'?'selected':''}`, `${esc(c.ponderacion)}`, `${i+1}`, `${window.SGCCIconos.boton('eliminar','Eliminar criterio',`data-remove="${i}"`,'peligro')}`])).join('')||'<tr><td colspan="5">Añade al menos un criterio.</td></tr>'}`, `${correcta?'good':'bad'}`, `${suma}`]));
+ dibujar(SGAEVistaHTML.render("vistas/docente/pestanas/rubrica#renderRubrica-1", [`${titulo('Mi rúbrica','Define criterios y pesos enteros; la suma debe ser 100 %.')}`, `${borrador.map((c,i)=>SGAEVistaHTML.render("vistas/docente/pestanas/rubrica#fragmento-1", [`${Number(c.id)||0}`, `${i}`, `${esc(c.nombre_criterio)}`, `${i+1}`, `${esc(c.descripcion)}`, `${i+1}`, `${i+1}`, `${c.tipo_criterio==='actividades'?'selected':''}`, `${c.tipo_criterio==='asistencia'?'selected':''}`, `${esc(c.ponderacion)}`, `${i+1}`, `${window.SGAEIconos.boton('eliminar','Eliminar criterio',`data-remove="${i}"`,'peligro')}`])).join('')||'<tr><td colspan="5">Añade al menos un criterio.</td></tr>'}`, `${correcta?'good':'bad'}`, `${suma}`]));
  // U06: actualizar solo el total sin reconstruir los campos mientras se escribe.
  document.querySelectorAll('.crit-peso').forEach(input=>input.addEventListener('input',()=>{
   const pesos=[...document.querySelectorAll('.crit-peso')];

@@ -1,14 +1,43 @@
 /*
- * GUÍA SGCC UI13.39 | Hoja de estilos de Estudiante: estilos locales. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
- * Ubicación: src/main/resources/static/vistas/alumno/css/estilos-locales.css
- * Ejemplos de selectores reales: body, .activity-grid, .activity-card, .activity-card .act-name, .activity-card .act-meta.
- * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
- * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/alumno/css/estilos-locales.css
+ * PARA QUÉ SIRVE: Apariencia de alumno: estilos locales. Los selectores de abajo indican qué elementos se modifican.
+ * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L55 | Selector body | visibility = hidden
+ * L58 | Selector .activity-grid | display = grid; grid-template-columns = repeat(auto-fill,minmax(300px,1fr)); gap = 14px; margin-top = 4px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:42 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:95 (HTML)
+ * L61 | Selector .activity-card | background = #fff; border = 1px solid #e4e7ec; border-radius = 10px; padding = 18px; display = flex; flex-direction = column; gap = 10px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:52 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:74 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/03-show-notice.html:24 (HTML)
+ * L64 | Selector .activity-card .act-name | font-size = 14px; font-weight = 700; color = #1d2939; line-height = 1.3 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:52 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:74 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:75 (HTML)
+ * L67 | Selector .activity-card .act-meta | font-size = 12px; color = #667085; display = flex; flex-direction = column; gap = 4px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:52 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:74 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:76 (HTML)
+ * L70 | Selector .activity-card .act-meta span | display = flex; align-items = center; gap = 5px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:52 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:74 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:76 (HTML)
+ * L73 | Selector .activity-card .act-footer | display = flex; align-items = center; justify-content = space-between; margin-top = 4px; flex-wrap = wrap; gap = 8px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:52 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:74 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:84 (HTML)
+ * L76 | Selector .capacity-badge | font-size = 11px; font-weight = 700; padding = 4px 10px; border-radius = 20px; background = #e8f5e9; color = #2e7d32
+ * L79 | Selector .capacity-badge.low | background = #fff3e0; color = #e65100
+ * L82 | Selector .capacity-badge.full | background = #fde8e8; color = #a62f34 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:49 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:70 (HTML)
+ * L85 | Selector .status-chip | font-size = 11px; font-weight = 700; padding = 4px 10px; border-radius = 20px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:51 (HTML)
+ * L88 | Selector .status-chip.activa | background = #e8f5e9; color = #2e7d32 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:51 (HTML)
+ * L91 | Selector .status-chip.cancelada | background = #f5f5f5; color = #667085 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:51 (HTML)
+ * L94 | Selector .status-chip.pendiente | background = #fff3e0; color = #e65100 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:51 (HTML)
+ * L97 | Selector .section-toggle | display = flex; gap = 0; margin-bottom = 20px; border = 1px solid #d0d5dd; border-radius = 8px; overflow = hidden; width = fit-content
+ * L100 | Selector .section-toggle button | border = none; background = #fff; padding = 10px 22px; font-size = 13px; font-weight = 650; cursor = pointer; color = #667085
+ * L103 | Selector .section-toggle button.active | background = #1c3b6e; color = #fff
+ * L106 | Selector .insc-table-wrap | overflow = auto
+ * L110 | Selector .sgae-datos-grid | display = grid; grid-template-columns = repeat(auto-fit,minmax(190px,1fr)); gap = 10px; margin-top = 12px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:37 (HTML)
+ * L111 | Selector .sgae-datos-grid>div | border = 1px solid #e1e8f3; padding = 10px 13px; border-radius = 8px; background = #f8fafd | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:37 (HTML)
+ * L112 | Selector .sgae-datos-grid small | display = block; color = #64748b; margin-bottom = 4px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:37 (HTML)
+ * L113 | Selector .sgae-datos-grid strong | display = block; overflow-wrap = anywhere | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:37 (HTML)
+ * L114 | Selector .sgae-datos-form | display = flex; flex-wrap = wrap; align-items = end; gap = 10px; margin-top = 10px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:42 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:48 (HTML)
+ * L115 | Selector .sgae-datos-form label | display = flex; flex-direction = column; gap = 5px; min-width = 170px; flex = 1 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:42 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:48 (HTML)
+ * L116 | Selector .sgae-datos-form input | padding = 9px; border = 1px solid #c6d2e4; border-radius = 7px; width = 100% | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:42 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:48 (HTML)
+ * L117 | Selector .sgae-datos-form button | align-self = end | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:42 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:48 (HTML)
  */
 
 
 
-/* SGCC V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/alumno/css/estilos-locales.css
+/* SGAE V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/alumno/css/estilos-locales.css
  * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
  * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
  * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
@@ -19,7 +48,7 @@
 
 
 
-/* SGCC | Estilos que estaban embebidos en la vista alumno; se mantienen separados del HTML. */
+/* SGAE | Estilos que estaban embebidos en la vista alumno; se mantienen separados del HTML. */
 
 
 /* Selector: body | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
@@ -78,11 +107,11 @@ body{visibility:hidden}
 
 
 /* V20.28.3 | Mis datos: toda la identidad académica es SOLO LECTURA. */
-.sgcc-datos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
-.sgcc-datos-grid>div{border:1px solid #e1e8f3;padding:10px 13px;border-radius:8px;background:#f8fafd}
-.sgcc-datos-grid small{display:block;color:#64748b;margin-bottom:4px}
-.sgcc-datos-grid strong{display:block;overflow-wrap:anywhere}
-.sgcc-datos-form{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:10px}
-.sgcc-datos-form label{display:flex;flex-direction:column;gap:5px;min-width:170px;flex:1}
-.sgcc-datos-form input{padding:9px;border:1px solid #c6d2e4;border-radius:7px;width:100%}
-.sgcc-datos-form button{align-self:end}
+.sgae-datos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.sgae-datos-grid>div{border:1px solid #e1e8f3;padding:10px 13px;border-radius:8px;background:#f8fafd}
+.sgae-datos-grid small{display:block;color:#64748b;margin-bottom:4px}
+.sgae-datos-grid strong{display:block;overflow-wrap:anywhere}
+.sgae-datos-form{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:10px}
+.sgae-datos-form label{display:flex;flex-direction:column;gap:5px;min-width:170px;flex:1}
+.sgae-datos-form input{padding:9px;border:1px solid #c6d2e4;border-radius:7px;width:100%}
+.sgae-datos-form button{align-self:end}

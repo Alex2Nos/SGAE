@@ -1,32 +1,44 @@
 /*
- * GUÍA SGCC UI13.39 | Mantiene catálogos, estructuras de estado y auxiliares de Acceso; UI13.38 eliminó las filas de demostración. No almacenar expedientes ficticios o reales como datos iniciales.
- * Ubicación: src/main/resources/static/vistas/acceso/js/datos.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: getActivityMedia, slugify, createEnrollmentRecord, findUser, findActivity, findStudent, findEnrollment, getAttendancePct, getGroupRoster.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/acceso/js/datos.js
+ * PARA QUÉ SIRVE: Acciones de acceso: datos. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L73–86 | Función getActivityMedia | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: name | llamadas: slugify, (gallery.fotos || []).map | controles/rutas:
+ * L95–98 | Función slugify | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: text | llamadas: String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '') .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace, String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '') .toLowerCase().replace, String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '') .toLowerCase, String(text).normalize('NFD').replace, String(text).normalize, String | controles/rutas:
+ * L149–171 | Función createEnrollmentRecord | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: data | llamadas: activitiesState.find | controles/rutas:
+ * L219 | Función findUser | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: id | llamadas: usersState.find | controles/rutas:
+ * L225 | Función findActivity | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: id | llamadas: activitiesState.find | controles/rutas:
+ * L229 | Función findStudent | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: nc | llamadas: studentsState.find | controles/rutas:
+ * L233 | Función findEnrollment | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: id | llamadas: enrollmentsState.find | controles/rutas:
+ * L243–245 | Función getAttendancePct | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: enr | llamadas: | controles/rutas:
+ * L255–259 | Función getGroupRoster | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: activityId | llamadas: enrollmentsState .filter(e => e.activityId === activityId && e.period === SYSTEM_CONFIG.currentPeriod && ROSTER_STATUSES.includes(e.status)) .sort, enrollmentsState .filter, ROSTER_STATUSES.includes, (findStudent(a.nc)?.name || '').localeCompare, findStudent | controles/rutas:
  */
 
 
 
 
-/* SGCC V20.16 | REFERENCIAS ESPECÍFICAS DE datos.js
+/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE datos.js
  * Archivo: src/main/resources/static/vistas/acceso/js/datos.js
  * HTML: src/main/resources/static/vistas/acceso/index.html
- * Controller: src/main/java/sgcc/modulos/actividades/ActividadController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AuthController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AutorregistroController.java
- * Controller: src/main/java/sgcc/modulos/catalogos/CatalogoController.java
- * Controller: src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
+ * Controller: src/main/java/sgae/modulos/actividades/ActividadController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AuthController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AutorregistroController.java
+ * Controller: src/main/java/sgae/modulos/catalogos/CatalogoController.java
+ * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
  * CSS: /vistas/acceso/css/style.css
  * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
  */
 
 /**
- * SGCC - datos.js | Vista autenticacion.
- * Depende de: DOM + fetch/API SGCC.
- * Backend: endpoints SGCC bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
+ * SGAE - datos.js | Vista autenticacion.
+ * Depende de: DOM + fetch/API SGAE.
+ * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
  */
-/* SGCC V8 | datos.js
+/* SGAE V8 | datos.js
  * Vista(s): index.html
  * Relacionado con: Datos heredados en memoria; no sustituyen SQL Server
  * Recorrido y líneas de inicio-fin: comentarios junto al código relacionado

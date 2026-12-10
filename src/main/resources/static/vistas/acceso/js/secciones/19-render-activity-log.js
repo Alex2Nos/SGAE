@@ -1,9 +1,23 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: mostrar actividad bitácora. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/19-render-activity-log.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: getCertificateProblems, issueCertificate, generateSelectedCertificates, printSelectedCertificates, printCertificate, printViewedCertificate, applySectionBanners, applyCaptureLock, toggleSidebar.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 19 render activity log. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/19-render-activity-log.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   getCertificateProblems, issueCertificate, generateSelectedCertificates, printSelectedCertificates, printCertificate, printViewedCertificate
+ *   applySectionBanners, applyCaptureLock, toggleSidebar, labelResponsiveTables, logEvent, renderActivityLog
+ *   exportActivityLog, renderSupervision, bar, renderBackupPage, downloadBackup
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   sec-certificate-container, [data-banner], teacher-capture-status, menu-toggle
+ *   #screen-app table.data-table, thead th, tbody tr, screen-app
+ *   log-tbody, log-role-filter, log-search, supervision-progress
+ *   supervision-log, backup-tbody, backup-last
  */
 
 
@@ -173,7 +187,7 @@ function labelResponsiveTables() {
 
 /** Vuelve a etiquetar las tablas cada vez que su contenido cambia. */
 let tableLabelQueued = false;
-SGCCVistaHTML.alListo(() => {
+SGAEVistaHTML.alListo(() => {
     new MutationObserver(() => {
         if (tableLabelQueued) return;
         tableLabelQueued = true;
@@ -217,14 +231,14 @@ function logEvent(action, detail) {
 /** Tabla de la bitácora con búsqueda y filtro por rol. */
 
 // GUÍA: Prepara la presentación de actividad bitácora. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderActivityLog() {
     const tbody = document.getElementById('log-tbody');
     if (!tbody) return;
     const roleFilter = document.getElementById('log-role-filter');
     if (!roleFilter.options.length) {
         roleFilter.innerHTML = '<option value="all">Todos los roles</option>' +
-            ROLE_ORDER.map(r => `<option value="${r}">${ROLE_LABELS[r]}</option>`).join('') +
+            ROLE_ORDER.map(r => SGAEVistaHTML.render("vistas/acceso/secciones/19-render-activity-log#html-local-1", [`${r}`, `${ROLE_LABELS[r]}`])).join('') +
             '<option value="invitado">Invitado / sistema</option>';
     }
     const query = document.getElementById('log-search').value.trim().toLowerCase();
@@ -233,7 +247,7 @@ function renderActivityLog() {
         (role === 'all' || l.role === role) &&
         (!query || [l.user, l.action, l.detail].some(v => v.toLowerCase().includes(query))));
 
-    tbody.innerHTML = rows.length ? rows.slice(0, 200).map(l => SGCCVistaHTML.render("vistas/acceso/secciones/19-render-activity-log#fragmento-1", [`${formatDateTime(l.date)}`, `${escapeHTML(l.user)}`, `${ROLE_LABELS[l.role] || 'Sistema'}`, `${escapeHTML(l.action)}`, `${escapeHTML(l.detail)}`])).join('') : SGCCVistaHTML.render("vistas/acceso/secciones/19-render-activity-log#renderActivityLog-1", []);
+    tbody.innerHTML = rows.length ? rows.slice(0, 200).map(l => SGAEVistaHTML.render("vistas/acceso/secciones/19-render-activity-log#fragmento-1", [`${formatDateTime(l.date)}`, `${escapeHTML(l.user)}`, `${ROLE_LABELS[l.role] || 'Sistema'}`, `${escapeHTML(l.action)}`, `${escapeHTML(l.detail)}`])).join('') : SGAEVistaHTML.render("vistas/acceso/secciones/19-render-activity-log#renderActivityLog-1", []);
 }
 
 /** Exporta la bitácora a Excel. */
@@ -251,7 +265,7 @@ function exportActivityLog() {
  */
 
 // GUÍA: Prepara la presentación de supervision. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderSupervision() {
     const box = document.getElementById('supervision-progress');
     if (!box) return;
@@ -265,12 +279,12 @@ function renderSupervision() {
     const certificates = accredited.filter(e => e.constancia);
 
     // GUÍA: Auxiliar de bar: revisar la transformación de entradas y el resultado utilizado por el módulo.
-    // Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+    // Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
     // Entradas: label, done, total, hint.
     const      
 bar = (label, done, total, hint) => {
         const pct = total ? Math.round(done / total * 100) : 0;
-        return SGCCVistaHTML.render("vistas/acceso/secciones/19-render-activity-log#bar-1", [`${label}`, `${done}`, `${total}`, `${pct}`, `${hint}`]);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/19-render-activity-log#bar-1", [`${label}`, `${done}`, `${total}`, `${pct}`, `${hint}`]);
     };
 
     box.innerHTML =
@@ -279,13 +293,13 @@ bar = (label, done, total, hint) => {
         bar('Calificaciones validadas por Secretaría', validated.length, withGrade.length, 'Necesario para generar constancias') +
         bar('Constancias generadas', certificates.length, accredited.length, 'De los estudiantes acreditados');
 
-    document.getElementById('supervision-log').innerHTML = activityLog.slice(0, 6).map(l => SGCCVistaHTML.render("vistas/acceso/secciones/19-render-activity-log#fragmento-2", [`${escapeHTML(l.action)}`, `${escapeHTML(l.detail)}`, `${escapeHTML(l.user)}`, `${formatDateTime(l.date)}`])).join('') || '<li class="muted">Sin actividad registrada.</li>';
+    document.getElementById('supervision-log').innerHTML = activityLog.slice(0, 6).map(l => SGAEVistaHTML.render("vistas/acceso/secciones/19-render-activity-log#fragmento-2", [`${escapeHTML(l.action)}`, `${escapeHTML(l.detail)}`, `${escapeHTML(l.user)}`, `${formatDateTime(l.date)}`])).join('') || '<li class="muted">Sin actividad registrada.</li>';
 }
 
 /** Estado del sistema y respaldo (Administrador). */
 
 // GUÍA: Prepara la presentación de respaldo página. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderBackupPage() {
     const tbody = document.getElementById('backup-tbody');
     if (!tbody) return;
@@ -295,7 +309,7 @@ function renderBackupPage() {
         ['Eventos', eventsState.length], ['Artículos de inventario', inventoryState.length],
         ['Movimientos de inventario', inventoryMovements.length], ['Registros de bitácora', activityLog.length]
     ];
-    tbody.innerHTML = tables.map(([name, n]) => SGCCVistaHTML.render("vistas/acceso/secciones/19-render-activity-log#fragmento-3", [`${name}`, `${n}`])).join('');
+    tbody.innerHTML = tables.map(([name, n]) => SGAEVistaHTML.render("vistas/acceso/secciones/19-render-activity-log#fragmento-3", [`${name}`, `${n}`])).join('');
     document.getElementById('backup-last').textContent = lastBackupAt ? formatDateTime(lastBackupAt) : 'Aún no se ha descargado ningún respaldo en esta sesión';
 }
 
@@ -330,7 +344,7 @@ function downloadBackup() {
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `respaldo_sgcc_${todayISO()}.json`;
+        link.download = `respaldo_sgae_${todayISO()}.json`;
         document.body.appendChild(link);
         link.click();
         link.remove();

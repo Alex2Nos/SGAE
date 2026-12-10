@@ -1,14 +1,19 @@
 <!--
-  GUÍA SGCC UI13.39 | Fragmento HTML de Jefatura: categoria. Contiene marcado que se inserta en la interfaz; no es una ruta de navegación independiente.
-  Archivo: src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html
-  Puedes editar textos y clases visuales; conserva las claves {{...}}, ids y atributos data-* que utiliza JavaScript.
-  Espacios de plantilla: categoria, tipo, cantidad, columna_detalle, filas.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra categoria.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L16 | Recurso src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html | Plantilla declarada para cargar al abrir el portal.
+  L17 | Texto { {categoria} } { {cantidad} } grupo(s) | Elemento h2
 -->
 
 
 <!-- UI13.16 | Los encabezados deben mantener el orden de fila.html. -->
-<section data-sgcc-archivo="/vistas/jefatura/pestanas/grupos/categoria.html" data-sgcc-css="/vistas/jefatura/css/grupos.css" class="categoria-grupo" data-categoria="{{categoria}}" data-tipo="{{tipo}}">
+<section data-sgae-archivo="/vistas/jefatura/pestanas/grupos/categoria.html" data-sgae-css="/vistas/jefatura/css/grupos.css" class="categoria-grupo" data-categoria="{{categoria}}" data-tipo="{{tipo}}">
  <h2>{{categoria}} <span class="tag">{{cantidad}} grupo(s)</span></h2>
  <div class="table-scroll"><table class="data-table grupos-tabla"><thead><tr>
   <th>Grupo</th><th>Actividad</th><th>Periodo</th><th>Docente / horario</th><th>{{columna_detalle}}</th><th>Estatus</th><th>Acciones</th>

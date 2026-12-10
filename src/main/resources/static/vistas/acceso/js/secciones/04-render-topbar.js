@@ -1,10 +1,24 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: mostrar barra superior. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: startSession, logout, renderTopbar, renderSidebar, navigate, renderAll, getEventTemporalStatus, getVisibleEvents, renderEventsBoard.
- * Segmentos API: /api/auth/logout.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 04 render topbar. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/04-render-topbar.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   startSession, logout, renderTopbar, renderSidebar, navigate, renderAll
+ *   getEventTemporalStatus, getVisibleEvents, renderEventsBoard, selectEventsTab, buildEventCard, populateDisciplineOptions
+ *   renderAdminActivitiesTable
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   toast, login-form, .modal-overlay, topbar-user-name
+ *   topbar-user-role, topbar-session-btn, sidebar-nav, .page
+ *   .nav-item, teacher-toolbar, public-activities-grid, public-events-board
+ *   map-places, discipline-options, inv-discipline, admin-activities-tbody
+ *   kpi-total-activities, kpi-open-groups, kpi-total-enrolled
  */
 
 
@@ -39,7 +53,7 @@ function startSession(user) {
     renderSidebar();
     renderAll();
     showScreen('app');
-    navigate(window.SGCCPaginas?.actual('acceso')||getAllowedPages(currentRole)[0]);
+    navigate(window.SGAEPaginas?.actual('acceso')||getAllowedPages(currentRole)[0]);
 }
 
 /** Cierra la sesión y regresa al inicio de sesión. */
@@ -48,7 +62,7 @@ function startSession(user) {
 // Utiliza fetch para comunicarse por HTTP. Puede cambiar la dirección del navegador.
 function logout() {
     const wasGuest = !currentUser;
-    if(wasGuest&&window.SGCCPaginas?.actual('acceso')){location.assign('/');return;}
+    if(wasGuest&&window.SGAEPaginas?.actual('acceso')){location.assign('/');return;}
     if (!wasGuest) fetch('/api/auth/logout',{method:'POST',credentials:'same-origin'}).catch(()=>{});
     currentUser = null;
     currentRole = 'invitado';
@@ -71,17 +85,14 @@ function renderTopbar() {
 /** Menú lateral con las páginas permitidas para el rol. */
 
 // GUÍA: Prepara la presentación de barra lateral. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderSidebar() {
     const nav = document.getElementById('sidebar-nav');
-    if(currentRole==='invitado'&&window.SGCCPaginas){
+    if(currentRole==='invitado'&&window.SGAEPaginas){
       nav.replaceChildren();
-      for(const group of ROLE_MENUS.invitado){const title=document.createElement('div');title.className='nav-group-title';title.textContent=group.title;nav.append(title);for(const item of group.items){const a=document.createElement('a');a.className='nav-item';a.dataset.page=item.page;a.href=window.SGCCPaginas.url('acceso',item.page);a.textContent=item.label;nav.append(a);}}return;
+      for(const group of ROLE_MENUS.invitado){const title=document.createElement('div');title.className='nav-group-title';title.textContent=group.title;nav.append(title);for(const item of group.items){const a=document.createElement('a');a.className='nav-item';a.dataset.page=item.page;a.href=window.SGAEPaginas.url('acceso',item.page);a.textContent=item.label;nav.append(a);}}return;
     }
-    nav.innerHTML = (ROLE_MENUS[currentRole] || []).map(group=>({...group,items:group.items.filter(item=>getAllowedPages(currentRole).includes(item.page))})).filter(group=>group.items.length).map(group => `
-        <div class="nav-group-title">${group.title}</div>
-        ${group.items.map(item => SGCCVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-1", [`${item.page}`, `${item.page}`, `${item.label}`])).join('')}
-    `).join('');
+    nav.innerHTML = (ROLE_MENUS[currentRole] || []).map(group=>({...group,items:group.items.filter(item=>getAllowedPages(currentRole).includes(item.page))})).filter(group=>group.items.length).map(group => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#html-local-1", [`${group.title}`, `${group.items.map(item => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-1", [`${item.page}`, `${item.page}`, `${item.label}`])).join('')}`])).join('');
 }
 
 /**
@@ -99,7 +110,7 @@ function navigate(pageId) {
         return;
     }
 
-    if(currentRole==='invitado'&&window.SGCCPaginas?.cambio('acceso',pageId))return;
+    if(currentRole==='invitado'&&window.SGAEPaginas?.cambio('acceso',pageId))return;
     document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
     document.getElementById(pageId).classList.remove('hidden');
     document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.page === pageId));
@@ -131,7 +142,7 @@ function navigate(pageId) {
 // GUÍA: Prepara la presentación de all. Los cambios visuales deben respetar identificadores y datos recibidos.
 // Busca elementos: public-activities-grid, public-events-board, map-places.
 function renderAll() {
-    if(currentRole==='invitado'&&window.SGCCPaginas?.actual('acceso')){
+    if(currentRole==='invitado'&&window.SGAEPaginas?.actual('acceso')){
       if(document.getElementById('public-activities-grid'))renderPublicActivitiesGrid();
       if(document.getElementById('public-events-board'))renderEventsBoard('public-events-board','invitado');
       if(document.getElementById('map-places'))renderMapPage();
@@ -238,7 +249,7 @@ function getVisibleEvents(viewerRole) {
  */
 
 // GUÍA: Prepara la presentación de eventos board. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 // Entradas: containerId, viewerRole.
 function renderEventsBoard(containerId, viewerRole) {
     const container = document.getElementById(containerId);
@@ -255,17 +266,17 @@ function renderEventsBoard(containerId, viewerRole) {
     groups.presente.sort((a, b) => a.end.localeCompare(b.end));
     groups.pasado.sort((a, b) => b.end.localeCompare(a.end));
 
-    const p=window.SGCCPaginas?.sub('acceso');
+    const p=window.SGAEPaginas?.sub('acceso');
     const active = (viewerRole==='invitado'&&p?.action==='eventos'?p.id:null)||eventsBoardSelection[containerId] || (groups.presente.length?'presente':groups.futuro.length?'futuro':groups.pasado.length?'pasado':'presente');
     const list = groups[active];
 
-    const tabsHTML = ['futuro', 'presente', 'pasado'].map(status => SGCCVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-2", [`${status === active ? 'active' : ''}`, `${containerId}`, `${status}`, `${EVENT_STATUS_META[status].label}`, `${groups[status].length}`])).join('');
+    const tabsHTML = ['futuro', 'presente', 'pasado'].map(status => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-2", [`${status === active ? 'active' : ''}`, `${containerId}`, `${status}`, `${EVENT_STATUS_META[status].label}`, `${groups[status].length}`])).join('');
 
     const cardsHTML = list.length
         ? list.map(ev => buildEventCard(ev, active, today)).join('')
-        : SGCCVistaHTML.render("vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1", [`${EVENT_STATUS_META[active].empty}`]);
+        : SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1", [`${EVENT_STATUS_META[active].empty}`]);
 
-    container.innerHTML = `<nav class="tabs-nav">${tabsHTML}</nav><div class="cards-grid">${cardsHTML}</div>`;
+    container.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#html-local-2", [`${tabsHTML}`, `${cardsHTML}`]);
 }
 
 /**
@@ -277,7 +288,7 @@ function renderEventsBoard(containerId, viewerRole) {
 // GUÍA: Consulta o preparación de seleccionar eventos tab. Revisar los criterios de selección y el resultado que usa la función llamadora.
 // Entradas: containerId, status.
 function selectEventsTab(containerId, status) {
-    if(currentRole==='invitado'&&window.SGCCPaginas?.abrir('acceso','page-guest-events',status))return;
+    if(currentRole==='invitado'&&window.SGAEPaginas?.abrir('acceso','page-guest-events',status))return;
     eventsBoardSelection[containerId] = status;
     renderEventsBoard(containerId, eventsBoardAudience[containerId]);
 }
@@ -288,7 +299,7 @@ function selectEventsTab(containerId, status) {
  */
 
 // GUÍA: Auxiliar de construir evento card: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: ev, status, today.
 function buildEventCard(ev, status, today) {
     const meta = EVENT_STATUS_META[status];
@@ -306,7 +317,7 @@ function buildEventCard(ev, status, today) {
         relative = n === 1 ? '✔️ Finalizó ayer' : `✔️ Finalizó hace ${n} días`;
     }
 
-    return SGCCVistaHTML.render("vistas/acceso/secciones/04-render-topbar#buildEventCard-1", [`${EVENT_CATEGORY_BADGES[ev.category] || 'badge-info'}`, `${escapeHTML(ev.category)}`, `${meta.badge}`, `${meta.text}`, `${escapeHTML(ev.title)}`, `${dateRange}`, `${escapeHTML(ev.time)}`, `${escapeHTML(ev.location)}`, `${escapeHTML(ev.description)}`, `${relative}`, `${status === 'pasado' ? SGCCVistaHTML.render("vistas/acceso/secciones/04-render-topbar#buildEventCard-2", [`${ev.id}`, `${(ev.photos || []).length ? ` · ${ev.photos.length} fotos` : ''}`]) : ''}`]);
+    return SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#buildEventCard-1", [`${EVENT_CATEGORY_BADGES[ev.category] || 'badge-info'}`, `${escapeHTML(ev.category)}`, `${meta.badge}`, `${meta.text}`, `${escapeHTML(ev.title)}`, `${dateRange}`, `${escapeHTML(ev.time)}`, `${escapeHTML(ev.location)}`, `${escapeHTML(ev.description)}`, `${relative}`, `${status === 'pasado' ? SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#buildEventCard-2", [`${ev.id}`, `${(ev.photos || []).length ? ` · ${ev.photos.length} fotos` : ''}`]) : ''}`]);
 }
 
 /* ==========================================================================
@@ -324,12 +335,12 @@ function populateDisciplineOptions() {
     const disciplines = [...new Set(activitiesState.map(a => a.discipline))].sort();
 
     const datalist = document.getElementById('discipline-options');
-    if (datalist) datalist.innerHTML = disciplines.map(d => `<option value="${escapeHTML(d)}">`).join(''); // legado opcional
+    if (datalist) datalist.innerHTML = disciplines.map(d => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#html-local-3", [`${escapeHTML(d)}`])).join(''); // legado opcional
 
     const select = document.getElementById('inv-discipline');
     if (select) {
         const current = select.value;
-        select.innerHTML = [...disciplines, 'General'].map(d => `<option value="${escapeHTML(d)}">${escapeHTML(d)}</option>`).join('');
+        select.innerHTML = [...disciplines, 'General'].map(d => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#html-local-4", [`${escapeHTML(d)}`, `${escapeHTML(d)}`])).join('');
         if (current) select.value = current;
     }
 }
@@ -337,10 +348,10 @@ function populateDisciplineOptions() {
 /** Tabla de actividades y grupos del Departamento (UC-01). */
 
 // GUÍA: Prepara la presentación de admin actividades tabla. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderAdminActivitiesTable() {
     const tbody = document.getElementById('admin-activities-tbody');
-    tbody.innerHTML = activitiesState.map(act => SGCCVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-3", [`${act.id}`, `${buildActivityLogo(act.name, 'sm')}`, `${escapeHTML(act.name)}`, `${CATEGORY_BADGES[act.category] || 'badge-info'}`, `${act.category}`, `${escapeHTML(act.discipline)}`, `${escapeHTML(act.teacher)}`, `${escapeHTML(act.group)}`, `${buildGroupTypeBadge(act)}`, `${escapeHTML(act.schedule)}`, `${escapeHTML(act.location)}`, `${act.taken}`, `${act.capacity}`, `${formatDate(act.closeDate)}`, `${act.status === 'Activo' ? 'badge-success' : 'badge-danger'}`, `${act.status}`, `${act.id}`, `${currentRole === 'departamento' && act.idSql ? SGCCVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-4", [`${act.idSql}`]) : ''}`, `${act.id}`])).join('');
+    tbody.innerHTML = activitiesState.map(act => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-3", [`${act.id}`, `${buildActivityLogo(act.name, 'sm')}`, `${escapeHTML(act.name)}`, `${CATEGORY_BADGES[act.category] || 'badge-info'}`, `${act.category}`, `${escapeHTML(act.discipline)}`, `${escapeHTML(act.teacher)}`, `${escapeHTML(act.group)}`, `${buildGroupTypeBadge(act)}`, `${escapeHTML(act.schedule)}`, `${escapeHTML(act.location)}`, `${act.taken}`, `${act.capacity}`, `${formatDate(act.closeDate)}`, `${act.status === 'Activo' ? 'badge-success' : 'badge-danger'}`, `${act.status}`, `${act.id}`, `${currentRole === 'departamento' && act.idSql ? SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-4", [`${act.idSql}`]) : ''}`, `${act.id}`])).join('');
 
     // Indicadores del inicio del Departamento (calculados con los datos)
     const active = activitiesState.filter(a => a.status === 'Activo');

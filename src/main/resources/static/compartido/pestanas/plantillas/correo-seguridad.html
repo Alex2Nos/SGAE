@@ -1,39 +1,61 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Componentes compartidos: correo seguridad. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: compartido/correo-seguridad#render-1, compartido/correo-seguridad#render-2, compartido/correo-seguridad#recordarVerificacion-1, compartido/correo-seguridad#fragmento-1.
-  Identificadores de ejemplo: sgcc-correo-titulo, sgcc-correo-actual, sgcc-correo-estado, sgcc-correo-configurar, sgcc-correo-nuevo.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Muestra correo seguridad.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L36 | Plantilla compartido/correo-seguridad#render-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:102 (Usa plantilla)
+  L36 | Texto Correo verificado y recuperación | Elemento h2
+  L38 | Plantilla compartido/correo-seguridad#render-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:106 (Usa plantilla)
+  L39 | Control sgae-correo-titulo | Correo verificado y recuperación | Elemento h2
+  L41 | Control sgae-correo-actual | Elemento span | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:121 (Uso en JS)
+  L42 | Control sgae-correo-estado | Elemento p; clases: { {sgae_1} } | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:122 (Uso en JS); src/main/resources/static/compartido/js/correo-seguridad.js:132 (Uso en JS); src/main/resources/static/compartido/js/correo-seguridad.js:133 (Uso en JS)
+  L44 | Control sgae-correo-configurar | Elemento form; clases: form-grid | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:113 (Uso en JS)
+  L45 | Texto Correo electrónico de recuperación | Elemento label
+  L46 | Campo sgae-correo-nuevo | Elemento input; tipo: email; obligatorio | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:118 (Uso en JS)
+  L47 | Texto Contraseña actual | Elemento label
+  L48 | Campo sgae-correo-clave | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:118 (Uso en JS); src/main/resources/static/compartido/js/correo-seguridad.js:119 (Uso en JS)
+  L49 | Botón Enviar código de verificación | Elemento button; clases: btn btn-primary; tipo: submit
+  L51 | Control sgae-correo-confirmar | Elemento form; clases: form-grid | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:125 (Uso en JS)
+  L52 | Texto Código recibido | Elemento label
+  L53 | Campo sgae-correo-codigo | 6 dígitos | Elemento input; tipo: text; obligatorio | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:128 (Uso en JS); src/main/resources/static/compartido/js/correo-seguridad.js:131 (Uso en JS); src/main/resources/static/compartido/js/validacion-campos.js:94 (Uso en JS)
+  L54 | Botón Confirmar mi correo | Elemento button; clases: btn btn-secondary; tipo: submit
+  L56 | Control sgae-correo-mensaje | Elemento p | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:112 (Uso en JS)
+  L59 | Botón Verificar mi correo | Elemento button; clases: btn btn-primary; tipo: button
+  L59 | Plantilla compartido/correo-seguridad#recordarVerificacion-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:148 (Usa plantilla)
+  L61 | Botón Cerrar | Elemento button; clases: btn btn-secondary; tipo: button | Buscar también: src/main/resources/static/compartido/js/formularios-simples.js:141 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:1649 (Botón); src/main/resources/static/vistas/acceso/index.html:2047 (Botón)
+  L61 | Plantilla compartido/correo-seguridad#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:151 (Usa plantilla)
 -->
-<!-- SGCC UI13.35 | Plantillas de compartido/correo-seguridad.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de compartido/correo-seguridad.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla compartido/correo-seguridad#render-1 --><div class="panel" style="padding:18px"><h2>Correo verificado y recuperación</h2><p>Consultando tu correo…</p></div><!-- SGCC:fin compartido/correo-seguridad#render-1 -->
+<!-- SGAE:plantilla compartido/correo-seguridad#render-1 --><div class="panel" style="padding:18px"><h2>Correo verificado y recuperación</h2><p>Consultando tu correo…</p></div><!-- SGAE:fin compartido/correo-seguridad#render-1 -->
 
-<!-- SGCC:plantilla compartido/correo-seguridad#render-2 --><section class="panel" aria-labelledby="sgcc-correo-titulo">
-      <div class="panel-head"><h2 id="sgcc-correo-titulo">Correo verificado y recuperación</h2></div>
+<!-- SGAE:plantilla compartido/correo-seguridad#render-2 --><section class="panel" aria-labelledby="sgae-correo-titulo">
+      <div class="panel-head"><h2 id="sgae-correo-titulo">Correo verificado y recuperación</h2></div>
       <div style="padding:18px 20px">
-        <p><strong>Correo asociado:</strong> <span id="sgcc-correo-actual">{{sgcc_0}}</span></p>
-        <p id="sgcc-correo-estado" class="{{sgcc_1}}">{{sgcc_2}}</p>
+        <p><strong>Correo asociado:</strong> <span id="sgae-correo-actual">{{sgae_0}}</span></p>
+        <p id="sgae-correo-estado" class="{{sgae_1}}">{{sgae_2}}</p>
         <p class="hint">Para asociar o cambiar un correo se requiere tu contraseña actual. Enviaremos un código de 6 dígitos válido durante 10 minutos. El correo verificado no reemplaza la comprobación institucional de identidad.</p>
-        <form id="sgcc-correo-configurar" class="form-grid" autocomplete="off">
-          <div class="field"><label for="sgcc-correo-nuevo">Correo electrónico de recuperación</label>
-            <input id="sgcc-correo-nuevo" type="email" maxlength="180" required autocomplete="email" value="{{sgcc_3}}"></div>
-          <div class="field"><label for="sgcc-correo-clave">Contraseña actual</label>
-            <input id="sgcc-correo-clave" type="password" required autocomplete="current-password"></div>
+        <form id="sgae-correo-configurar" class="form-grid" autocomplete="off">
+          <div class="field"><label for="sgae-correo-nuevo">Correo electrónico de recuperación</label>
+            <input id="sgae-correo-nuevo" type="email" maxlength="180" required autocomplete="email" value="{{sgae_3}}"></div>
+          <div class="field"><label for="sgae-correo-clave">Contraseña actual</label>
+            <input id="sgae-correo-clave" type="password" required autocomplete="current-password"></div>
           <div class="field full"><button class="btn btn-primary" type="submit">Enviar código de verificación</button></div>
         </form>
-        <form id="sgcc-correo-confirmar" class="form-grid" autocomplete="off" style="margin-top:14px">
-          <div class="field"><label for="sgcc-correo-codigo">Código recibido</label>
-            <input id="sgcc-correo-codigo" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" placeholder="6 dígitos" required></div>
+        <form id="sgae-correo-confirmar" class="form-grid" autocomplete="off" style="margin-top:14px">
+          <div class="field"><label for="sgae-correo-codigo">Código recibido</label>
+            <input id="sgae-correo-codigo" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" placeholder="6 dígitos" required></div>
           <div class="field" style="align-self:end"><button class="btn btn-secondary" type="submit">Confirmar mi correo</button></div>
         </form>
-        <p role="status" id="sgcc-correo-mensaje" aria-live="polite"></p>
-      </div></section><!-- SGCC:fin compartido/correo-seguridad#render-2 -->
+        <p role="status" id="sgae-correo-mensaje" aria-live="polite"></p>
+      </div></section><!-- SGAE:fin compartido/correo-seguridad#render-2 -->
 
-<!-- SGCC:plantilla compartido/correo-seguridad#recordarVerificacion-1 --><div style="flex:1;min-width:190px"><strong>Verifica tu correo de recuperación</strong><div style="font-size:.9em;margin-top:4px">Confirma personalmente tu correo para poder restablecer tu contraseña si la olvidas.</div></div><button class="btn btn-primary" type="button">Verificar mi correo</button><!-- SGCC:fin compartido/correo-seguridad#recordarVerificacion-1 -->
+<!-- SGAE:plantilla compartido/correo-seguridad#recordarVerificacion-1 --><div style="flex:1;min-width:190px"><strong>Verifica tu correo de recuperación</strong><div style="font-size:.9em;margin-top:4px">Confirma personalmente tu correo para poder restablecer tu contraseña si la olvidas.</div></div><button class="btn btn-primary" type="button">Verificar mi correo</button><!-- SGAE:fin compartido/correo-seguridad#recordarVerificacion-1 -->
 
-<!-- SGCC:plantilla compartido/correo-seguridad#fragmento-1 --><div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button type="button" class="btn btn-secondary">Cerrar</button></div><div></div><!-- SGCC:fin compartido/correo-seguridad#fragmento-1 -->
+<!-- SGAE:plantilla compartido/correo-seguridad#fragmento-1 --><div style="display:flex;justify-content:flex-end;margin-bottom:12px"><button type="button" class="btn btn-secondary">Cerrar</button></div><div></div><!-- SGAE:fin compartido/correo-seguridad#fragmento-1 -->

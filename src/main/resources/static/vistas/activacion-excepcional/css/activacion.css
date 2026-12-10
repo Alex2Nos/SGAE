@@ -1,9 +1,19 @@
 /*
- * GUÍA SGCC UI13.39 | Hoja de estilos de Activación excepcional: activacion. Sus selectores identifican elementos del HTML; las propiedades controlan su apariencia, no los datos de SQL.
- * Ubicación: src/main/resources/static/vistas/activacion-excepcional/css/activacion.css
- * Ejemplos de selectores reales: body, main, label, input, button.
- * Una clase comienza con punto; un id comienza con #. Cambia valores como color, padding o font-size, no el nombre del selector sin revisar HTML/JS.
- * Si una regla está dentro de @media, solo aplica bajo esa condición de pantalla. Las reglas posteriores y la especificidad pueden cambiar el resultado.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/activacion-excepcional/css/activacion.css
+ * PARA QUÉ SIRVE: Apariencia de activacion-excepcional: activacion. Los selectores de abajo indican qué elementos se modifican.
+ * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L21 | Selector body | background = #eef2f8; color = #18263e; font-family = system-ui,sans-serif; margin = 0
+ * L22 | Selector main | max-width = 510px; margin = 6vh auto; padding = 24px; background = #fff; border-radius = 15px; box-shadow = 0 8px 25px #122b4b18
+ * L23 | Selector label | display = block; font-weight = 600; margin = 14px 0 5px
+ * L24 | Selector input | display = block; width = 100%; box-sizing = border-box; padding = 11px; border = 1px solid #bcc9dc; border-radius = 7px
+ * L25 | Selector button | margin-top = 18px; background = #1d4178; color = #fff; border = 0; border-radius = 7px; padding = 12px 20px; cursor = pointer
+ * L26 | Selector #mensaje | padding-top = 12px; line-height = 1.5 | Buscar también: src/main/resources/static/vistas/activacion-excepcional/index.html:52 (Control); src/main/resources/static/vistas/activacion-excepcional/index.html:52 (HTML); src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:27 (Control)
+ * L26 | Selector button:disabled | opacity = .6
  */
 
 /* UI13.16 | Apariencia de la activación excepcional. */

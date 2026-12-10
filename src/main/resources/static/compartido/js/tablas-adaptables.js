@@ -1,9 +1,15 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Componentes compartidos: tablas adaptables. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/compartido/js/tablas-adaptables.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: programar, actualizar, iniciar.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/compartido/js/tablas-adaptables.js
+ * PARA QUÉ SIRVE: Acciones de recursos compartidos: tablas adaptables. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L28–30 | Función programar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: requestAnimationFrame | controles/rutas:
+ * L38–87 | Función actualizar | Interviene en una modificación; revise qué datos recibe y a dónde los envía. | Entradas: | llamadas: resize?.unobserve, hosts.delete, document.querySelectorAll, tabla.closest, host.classList.add, hosts.has, hosts.add, resize?.observe, tabla.classList.add, tabla.getClientRects, Array.from, Array.from(tabla.tBodies).flatMap | controles/rutas:
+ * L90–99 | Función iniciar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: cambios.some, c.target.parentElement?.closest, c.target.closest, [...c.addedNodes,...c.removedNodes].some, n.matches, n.querySelector, programar, observer.observe, window.addEventListener | controles/rutas: table.data-table, resize
  */
 
 /* UI7 | Presentación compartida. No modifica el contenido ni los eventos.
@@ -14,7 +20,7 @@
 (() => {
   'use strict';
   const selector = 'table.data-table:not(.ui6-tabla):not(.print-table)';
-  const excluir = '.sec-print,#sgcc-impresion,.print-info,[data-sgcc-tabla-fija]';
+  const excluir = '.sec-print,#sgae-impresion,.print-info,[data-sgae-tabla-fija]';
   const hosts = new Set();
   const anchos = new WeakMap();
   let pendiente = false;
@@ -36,9 +42,9 @@
       if (tabla.closest(excluir)) continue;
       const host = tabla.parentElement;
       if (!host) continue;
-      host.classList.add('sgcc-tabla-host');
+      host.classList.add('sgae-tabla-host');
       if (!hosts.has(host)) { hosts.add(host); resize?.observe(host); }
-      tabla.classList.add('sgcc-tabla-adaptable');
+      tabla.classList.add('sgae-tabla-adaptable');
       if (!host.clientWidth || !tabla.getClientRects().length) continue;
       const encabezado = tabla.tHead?.rows;
       const cab = encabezado?.length === 1 ? Array.from(encabezado[0].cells) : [];
@@ -48,26 +54,26 @@
         && filas.every(f => Array.from(f.cells).every(c => c.rowSpan === 1)
           && (f.cells.length === cab.length && Array.from(f.cells).every(c => c.colSpan === 1)
             || f.cells.length === 1 && f.cells[0].colSpan === cab.length));
-      if (!simple) { tabla.classList.remove('sgcc-tabla-apilada'); continue; }
+      if (!simple) { tabla.classList.remove('sgae-tabla-apilada'); continue; }
       const ancho = host.clientWidth;
       const limite = Math.max(440, cab.length * 102);
       for (const fila of filas) {
         Array.from(fila.cells).forEach((c, i) => {
           const etiqueta = (cab[i]?.textContent || '').trim() || 'Acciones';
-          if (c.colSpan > 1) { c.removeAttribute('data-sgcc-columna'); c.setAttribute('data-sgcc-ancho-completo',''); }
+          if (c.colSpan > 1) { c.removeAttribute('data-sgae-columna'); c.setAttribute('data-sgae-ancho-completo',''); }
           else {
-            c.setAttribute('data-sgcc-columna', etiqueta);
-            c.toggleAttribute('data-sgcc-ancho-completo', i === 0 || /^(acci[oó]n(?:es)?|opciones)$/i.test(etiqueta));
+            c.setAttribute('data-sgae-columna', etiqueta);
+            c.toggleAttribute('data-sgae-ancho-completo', i === 0 || /^(acci[oó]n(?:es)?|opciones)$/i.test(etiqueta));
           }
         });
       }
       // En escritorio se conserva la tabla de Grupos y cupos. Si un listado
       // resulta aún más ancho por controles largos, se usa el modo por registros.
-      tabla.classList.toggle('sgcc-tabla-apilada', ancho < limite);
+      tabla.classList.toggle('sgae-tabla-apilada', ancho < limite);
       if (ancho >= limite && (tabla.scrollWidth > ancho + 2 || tabla.getBoundingClientRect().width > ancho + 2)) {
-        tabla.classList.add('sgcc-tabla-apilada');
+        tabla.classList.add('sgae-tabla-apilada');
       }
-      tabla.style.setProperty('--sgcc-tabla-columnas', ancho >= 580 ? '2' : '1');
+      tabla.style.setProperty('--sgae-tabla-columnas', ancho >= 580 ? '2' : '1');
       // Mantener semántica cuando CSS usa display:grid/block.
       if (!tabla.hasAttribute('role')) tabla.setAttribute('role','table');
       for (const grupo of [tabla.tHead,...tabla.tBodies].filter(Boolean)) {

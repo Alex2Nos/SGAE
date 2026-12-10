@@ -1,50 +1,114 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Acceso e Invitados: mostrar contact links. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/15-render-contact-links.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/acceso/secciones/15-render-contact-links#fragmento-1, vistas/acceso/secciones/15-render-contact-links#fragmento-2, vistas/acceso/secciones/15-render-contact-links#renderContactLinks-1, vistas/acceso/secciones/15-render-contact-links#fragmento-3, vistas/acceso/secciones/15-render-contact-links#fragmento-4.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/15-render-contact-links.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal acceso. Muestra 15 render contact links.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L23 | Plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/15-render-contact-links.js:63 (Usa plantilla)
+  L25 | Plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/15-render-contact-links.js:67 (Usa plantilla)
+  L27 | Plantilla vistas/acceso/secciones/15-render-contact-links#renderContactLinks-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/15-render-contact-links.js:70 (Usa plantilla)
+  L31 | Plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/15-render-contact-links.js:101 (Usa plantilla)
+  L38 | Plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/15-render-contact-links.js:106 (Usa plantilla)
+  L43 | Plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/15-render-contact-links.js:106 (Usa plantilla)
+  L49 | Plantilla vistas/acceso/secciones/15-render-contact-links#renderPermissionsMatrix-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/15-render-contact-links.js:113 (Usa plantilla)
+  L60 | Plantilla vistas/acceso/secciones/15-render-contact-links#buildScheduleChip-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/15-render-contact-links.js:321 (Usa plantilla)
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/acceso/secciones/15-render-contact-links.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/acceso/secciones/15-render-contact-links.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-1 --><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{sgcc_0}}</svg><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#fragmento-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-1 --><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{sgae_0}}</svg><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-2 --><span class="contact-link is-disabled" title="Enlace próximamente">{{sgcc_0}}</span><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#fragmento-2 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-2 --><span class="contact-link is-disabled" title="Enlace próximamente">{{sgae_0}}</span><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#renderContactLinks-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#renderContactLinks-1 -->
         <div class="footer-title">Contacto y redes del Departamento de Actividades Extraescolares</div>
-        <div class="contact-links">{{sgcc_0}}</div><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#renderContactLinks-1 -->
+        <div class="contact-links">{{sgae_0}}</div><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#renderContactLinks-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-3 -->
-        <div class="role-card {{sgcc_0}}">
-            <div class="role-card-name">{{sgcc_1}}{{sgcc_2}}</div>
-            <div class="role-card-desc">{{sgcc_3}}</div>
-            <div class="role-card-count">{{sgcc_4}} permisos</div>
-        </div><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#fragmento-3 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-3 -->
+        <div class="role-card {{sgae_0}}">
+            <div class="role-card-name">{{sgae_1}}{{sgae_2}}</div>
+            <div class="role-card-desc">{{sgae_3}}</div>
+            <div class="role-card-count">{{sgae_4}} permisos</div>
+        </div><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#fragmento-3 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-4 -->
-        <tr class="module-row"><td colspan="{{sgcc_0}}">{{sgcc_1}}</td></tr>
-        {{sgcc_2}}
-    <!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#fragmento-4 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-4 -->
+        <tr class="module-row"><td colspan="{{sgae_0}}">{{sgae_1}}</td></tr>
+        {{sgae_2}}
+    <!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#fragmento-4 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-5 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#fragmento-5 -->
             <tr>
-                <td>{{sgcc_0}}</td>
-                {{sgcc_1}}
-            </tr><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#fragmento-5 -->
+                <td>{{sgae_0}}</td>
+                {{sgae_1}}
+            </tr><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#fragmento-5 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#renderPermissionsMatrix-1 -->
-        <div class="role-cards">{{sgcc_0}}</div>
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#renderPermissionsMatrix-1 -->
+        <div class="role-cards">{{sgae_0}}</div>
         <div class="card">
             <div class="table-wrapper">
                 <table class="data-table matrix-table">
-                    <thead>{{sgcc_1}}</thead>
-                    <tbody>{{sgcc_2}}</tbody>
+                    <thead>{{sgae_1}}</thead>
+                    <tbody>{{sgae_2}}</tbody>
                 </table>
             </div>
-        </div><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#renderPermissionsMatrix-1 -->
+        </div><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#renderPermissionsMatrix-1 -->
 
-<!-- SGCC:plantilla vistas/acceso/secciones/15-render-contact-links#buildScheduleChip-1 --><span class="group-when {{sgcc_0}}"><span class="day-chip">{{sgcc_1}}</span><span class="group-time">{{sgcc_2}}</span></span><!-- SGCC:fin vistas/acceso/secciones/15-render-contact-links#buildScheduleChip-1 -->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#buildScheduleChip-1 --><span class="group-when {{sgae_0}}"><span class="day-chip">{{sgae_1}}</span><span class="group-time">{{sgae_2}}</span></span><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#buildScheduleChip-1 -->
+
+<!-- BLOQUE html-local-1 | Elementos: span, strong, small.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/15-render-contact-links.js.
+     {{sgae_0}}: icon
+     {{sgae_1}}: link.label
+     {{sgae_2}}: escapeHTML(link.text)
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#html-local-1 -->{{sgae_0}}<span><strong>{{sgae_1}}</strong><small>{{sgae_2}}</small></span><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: a.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/15-render-contact-links.js.
+     {{sgae_0}}: escapeHTML(link.url)
+     {{sgae_1}}: link.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''
+     {{sgae_2}}: body
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#html-local-2 --><a class="contact-link" href="{{sgae_0}}" {{sgae_1}}>{{sgae_2}}</a><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: tr, th.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/15-render-contact-links.js.
+     {{sgae_0}}: ROLE_ORDER.map(role => `<th class="role-col ${role === highlightRole ? 'is-current' : ''}">${ROLE_SHORT_LABELS[role]}</th>`).join('')
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#html-local-3 --><tr><th>Función</th>{{sgae_0}}</tr><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#html-local-3 -->
+
+<!-- BLOQUE html-local-4 | Elementos: th.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/15-render-contact-links.js.
+     {{sgae_0}}: role === highlightRole ? 'is-current' : ''
+     {{sgae_1}}: ROLE_SHORT_LABELS[role]
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#html-local-4 --><th class="role-col {{sgae_0}}">{{sgae_1}}</th><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#html-local-4 -->
+
+<!-- BLOQUE html-local-5 | Elementos: td.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/15-render-contact-links.js.
+     {{sgae_0}}: role === highlightRole ? 'is-current' : ''
+     {{sgae_1}}: allowed ? '<span class="mark-yes" aria-label="Permitido">✓</span>' : '<span class="mark-no" aria-label="No permitido">—</span>'
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#html-local-5 --><td class="role-col {{sgae_0}}">{{sgae_1}}</td><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#html-local-5 -->
+
+<!-- BLOQUE html-local-6 | Elementos: span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/acceso/js/secciones/15-render-contact-links.js.
+     {{sgae_0}}: escapeHTML(schedule)
+-->
+<!-- SGAE:plantilla vistas/acceso/secciones/15-render-contact-links#html-local-6 --><span class="group-time">{{sgae_0}}</span><!-- SGAE:fin vistas/acceso/secciones/15-render-contact-links#html-local-6 -->

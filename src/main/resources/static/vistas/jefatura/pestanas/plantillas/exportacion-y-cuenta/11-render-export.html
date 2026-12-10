@@ -1,22 +1,56 @@
 <!--
-  GUÍA SGCC UI13.39 | Plantilla reutilizable de Jefatura: mostrar exportar. SGCCVistaHTML carga este archivo y rellena los bloques delimitados con valores de JavaScript.
-  Archivo: src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html
-  No edites los delimitadores SGCC:plantilla / SGCC:fin ni muevas los espacios numerados; los valores los proporciona el JS en el orden declarado.
-  Bloques: vistas/jefatura/exportacion-y-cuenta/11-render-export#renderExport-1, vistas/jefatura/exportacion-y-cuenta/11-render-export#renderAccount-1, vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-1, vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-1, vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-2.
-  Identificadores de ejemplo: export-resource, export-go, export-csv, profile-form, own-password.
-  Espacios de plantilla: sgcc_N, sgcc_0, sgcc_1, sgcc_2, sgcc_3, sgcc_4, sgcc_5, sgcc_6, sgcc_7.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra 11 render export.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L48 | Botón export-csv | Descargar CSV | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:103 (Uso en JS)
+  L48 | Botón export-go | Descargar Excel (.xlsx) | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:103 (Uso en JS)
+  L48 | Campo export-resource | Elemento select; clases: btn | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:91 (Uso en JS)
+  L48 | Plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderExport-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:90 (Usa plantilla)
+  L48 | Texto Elige el conjunto de datos | Elemento h2
+  L50 | Plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderAccount-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:120 (Usa plantilla)
+  L50 | Texto Cuenta activa · { {sgae_0} } | Elemento h2
+  L52 | Control profile-form | Elemento form | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:122 (Uso en JS); src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:126 (Uso en JS)
+  L54 | Botón Guardar mis datos | Elemento button; clases: btn btn-primary; tipo: submit
+  L55 | Control own-password | Elemento form | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:123 (Uso en JS); src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:124 (Uso en JS); src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:127 (Uso en JS)
+  L55 | Texto Cambiar mi contraseña | Elemento h2
+  L56 | Campo actual | Elemento input; campo: actual; tipo: password; obligatorio | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:297 (Uso en JS); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:37 (Campo)
+  L56 | Texto Contraseña actual | Elemento label
+  L57 | Campo confirmar | Elemento input; campo: confirmar; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:137 (Uso en JS); src/main/resources/static/vistas/jefatura/js/inventario/04-open-prestamo-form.js:133 (Uso en JS); src/main/resources/static/vistas/jefatura/js/inventario/04-open-prestamo-form.js:136 (Uso en JS)
+  L57 | Campo nueva | Elemento input; campo: nueva; tipo: password; obligatorio | Buscar también: src/main/resources/static/compartido/js/validacion-campos.js:102 (Uso en JS); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:38 (Campo)
+  L57 | Texto Confirmar contraseña nueva | Elemento label
+  L57 | Texto Contraseña nueva (mín. 10) | Elemento label
+  L58 | Botón Actualizar contraseña | Elemento button; clases: btn btn-primary; tipo: submit
+  L59 | Texto Cancelar mi cuenta (baja lógica) | Elemento h2
+  L61 | Botón Desactivar mi cuenta | Elemento button; clases: btn btn-danger; tipo: submit
+  L61 | Campo actual | Contraseña actual | Elemento input; campo: actual; tipo: password; obligatorio | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:297 (Uso en JS); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:37 (Campo)
+  L61 | Campo confirmacion | Escribe CANCELAR | Elemento input; campo: confirmacion; tipo: text; obligatorio
+  L61 | Control cancel-own-account | Elemento form | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:125 (Uso en JS); src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:128 (Uso en JS)
+  L62 | Control jefe-correo-seguridad | Elemento div | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:121 (Uso en JS)
+  L64 | Campo profile-{ {sgae_2} } | Elemento input; campo: { {sgae_3} }
+  L64 | Plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:120 (Usa plantilla)
+  L64 | Texto { {sgae_1} } | Elemento label
+  L66 | Plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:152 (Usa plantilla)
+  L68 | Plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:153 (Usa plantilla)
+  L70 | Plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:154 (Usa plantilla)
+  L81 | Plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:156 (Usa plantilla)
+  L83 | Plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:157 (Usa plantilla)
+  L84 | Texto Docentes registrados ({ {sgae_0} }) | Elemento h2
 -->
-<!-- SGCC UI13.35 | Plantillas de vistas/jefatura/exportacion-y-cuenta/11-render-export.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgcc_N}}, id, name, data-* y eventos.
+<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/exportacion-y-cuenta/11-render-export.
+     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
      Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
 
-<!-- SGCC:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderExport-1 --><div class="panel"><div class="panel-head"><h2>Elige el conjunto de datos</h2></div><div class="detail"><div class="inline-field"><select id="export-resource" class="btn"></select><button class="btn btn-primary" id="export-go">Descargar Excel (.xlsx)</button><button class="btn btn-line" id="export-csv">Descargar CSV</button></div><p class="hint">Estudiantes: padrón completo de expedientes. Otras tablas y vistas pueden estar limitadas a 500 o 1,000 filas; las listas del periodo actual no se recortan.</p></div></div><!-- SGCC:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#renderExport-1 -->
+<!-- SGAE:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderExport-1 --><div class="panel"><div class="panel-head"><h2>Elige el conjunto de datos</h2></div><div class="detail"><div class="inline-field"><select id="export-resource" class="btn"></select><button class="btn btn-primary" id="export-go">Descargar Excel (.xlsx)</button><button class="btn btn-line" id="export-csv">Descargar CSV</button></div><p class="hint">Estudiantes: padrón completo de expedientes. Otras tablas y vistas pueden estar limitadas a 500 o 1,000 filas; las listas del periodo actual no se recortan.</p></div></div><!-- SGAE:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#renderExport-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderAccount-1 --><div class="panel"><div class="panel-head"><h2>Cuenta activa · {{sgcc_0}}</h2></div>
- <div class="detail"><p><strong>Rol:</strong> {{sgcc_1}} · <strong>Último acceso:</strong> {{sgcc_2}}</p>
- <dl class="sgcc-profile-summary">{{sgcc_3}}</dl><form id="profile-form"><div class="form-grid">
- {{sgcc_4}}
+<!-- SGAE:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderAccount-1 --><div class="panel"><div class="panel-head"><h2>Cuenta activa · {{sgae_0}}</h2></div>
+ <div class="detail"><p><strong>Rol:</strong> {{sgae_1}} · <strong>Último acceso:</strong> {{sgae_2}}</p>
+ <dl class="sgae-profile-summary">{{sgae_3}}</dl><form id="profile-form"><div class="form-grid">
+ {{sgae_4}}
  </div><div class="form-actions"><button class="btn btn-primary" type="submit">Guardar mis datos</button></div></form></div></div>
  <div class="panel"><div class="panel-head"><h2>Cambiar mi contraseña</h2></div><form id="own-password">
  <div class="form-grid"><div class="field"><label>Contraseña actual</label><input name="actual" type="password" required autocomplete="current-password"></div>
@@ -25,32 +59,58 @@
  <div class="panel"><div class="panel-head"><h2>Cancelar mi cuenta (baja lógica)</h2></div><div class="detail">
  <p class="warn">Acción irreversible desde este panel. Se requiere otra cuenta activa de Jefe de Departamento, tu contraseña y la confirmación exacta CANCELAR. Los registros que gestionaste se conservan.</p>
  <form id="cancel-own-account"><div class="inline-field"><input type="password" name="actual" required placeholder="Contraseña actual" autocomplete="current-password"><input type="text" name="confirmacion" required placeholder="Escribe CANCELAR"><button class="btn btn-danger" type="submit">Desactivar mi cuenta</button></div></form>
- </div></div><div id="jefe-correo-seguridad"></div><!-- SGCC:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#renderAccount-1 -->
+ </div></div><div id="jefe-correo-seguridad"></div><!-- SGAE:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#renderAccount-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-1 --><div class="field"><label for="profile-{{sgcc_0}}">{{sgcc_1}}</label><input id="profile-{{sgcc_2}}" name="{{sgcc_3}}" value="{{sgcc_4}}" {{sgcc_5}}></div><!-- SGCC:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-1 -->
+<!-- SGAE:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-1 --><div class="field"><label for="profile-{{sgae_0}}">{{sgae_1}}</label><input id="profile-{{sgae_2}}" name="{{sgae_3}}" value="{{sgae_4}}" {{sgae_5}}></div><!-- SGAE:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-1 --><div class="panel"><div class="empty">No se pudo cargar la lista de docentes.</div></div><!-- SGCC:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-1 -->
+<!-- SGAE:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-1 --><div class="panel"><div class="empty">No se pudo cargar la lista de docentes.</div></div><!-- SGAE:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-1 -->
 
-<!-- SGCC:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-2 --><div class="panel"><div class="empty">No hay docentes registrados. Pide a Administración que cree la cuenta del docente; aparecerá aquí automáticamente.</div></div><!-- SGCC:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-2 -->
+<!-- SGAE:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-2 --><div class="panel"><div class="empty">No hay docentes registrados. Pide a Administración que cree la cuenta del docente; aparecerá aquí automáticamente.</div></div><!-- SGAE:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-2 -->
 
-<!-- SGCC:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-2 --><tr>
-  <td><strong>{{sgcc_0}}</strong><br><small style="color:#667085">{{sgcc_1}}</small></td>
-  <td><code>{{sgcc_2}}</code></td>
-  <td>{{sgcc_3}}</td>
-  <td>{{sgcc_4}}</td>
-  <td><span class="tag" style="{{sgcc_5}}">{{sgcc_6}}</span></td>
+<!-- SGAE:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-2 --><tr>
+  <td><strong>{{sgae_0}}</strong><br><small style="color:#667085">{{sgae_1}}</small></td>
+  <td><code>{{sgae_2}}</code></td>
+  <td>{{sgae_3}}</td>
+  <td>{{sgae_4}}</td>
+  <td><span class="tag" style="{{sgae_5}}">{{sgae_6}}</span></td>
   <td class="action-cell">
-   {{sgcc_7}}
+   {{sgae_7}}
   </td>
- </tr><!-- SGCC:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-2 -->
+ </tr><!-- SGAE:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-2 -->
 
-<!-- SGCC:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-3 --><span class="hint">Sin cuenta: solicitarla a Administración</span><!-- SGCC:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-3 -->
+<!-- SGAE:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-3 --><span class="hint">Sin cuenta: solicitarla a Administración</span><!-- SGAE:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#fragmento-3 -->
 
-<!-- SGCC:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-3 --><div class="panel">
-  <div class="panel-head"><h2>Docentes registrados ({{sgcc_0}})</h2></div>
+<!-- SGAE:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-3 --><div class="panel">
+  <div class="panel-head"><h2>Docentes registrados ({{sgae_0}})</h2></div>
   <p class="hint" style="padding:0 18px">Asignar un grupo a otro docente lo sustituye: el docente anterior deja de ver ese grupo. Las contraseñas las restablece Administración.</p>
   <div class="table-scroll"><table class="data-table">
    <thead><tr><th>Nombre</th><th>Usuario</th><th>N° Empleado</th><th>Grupos activos</th><th>Estatus</th><th>Acciones</th></tr></thead>
-   <tbody>{{sgcc_1}}</tbody>
+   <tbody>{{sgae_1}}</tbody>
   </table></div>
- </div><!-- SGCC:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-3 -->
+ </div><!-- SGAE:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#renderMaestros-3 -->
+
+<!-- BLOQUE html-local-1 | Elementos: option.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js.
+     {{sgae_0}}: escapeH(x.key)
+     {{sgae_1}}: escapeH(x.title)
+-->
+<!-- SGAE:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#html-local-1 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#html-local-1 -->
+
+<!-- BLOQUE html-local-2 | Elementos: dt, dd.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js.
+     {{sgae_0}}: label
+     {{sgae_1}}: escapeH(me[field]||'Sin registrar')
+-->
+<!-- SGAE:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#html-local-2 --><dt>{{sgae_0}}</dt><dd>{{sgae_1}}</dd><!-- SGAE:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#html-local-2 -->
+
+<!-- BLOQUE html-local-3 | Elementos: span.
+     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
+     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
+     Archivo de acciones: vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js.
+     {{sgae_0}}: escapeH(m.grupos_activos)
+-->
+<!-- SGAE:plantilla vistas/jefatura/exportacion-y-cuenta/11-render-export#html-local-3 --><span class="tag">{{sgae_0}}</span><!-- SGAE:fin vistas/jefatura/exportacion-y-cuenta/11-render-export#html-local-3 -->

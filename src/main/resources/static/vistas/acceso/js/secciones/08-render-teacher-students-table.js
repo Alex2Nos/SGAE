@@ -1,10 +1,19 @@
 /*
- * GUÍA SGCC UI13.39 | Módulo JavaScript de Acceso e Invitados: mostrar docente students tabla. Contiene las funciones de interacción y preparación de datos descritas debajo.
- * Ubicación: src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: computeFinalGrade, renderTeacherStudentsTable, renderAttendanceRecorder, renderAttendanceRows, updateAttendanceTableForDate, formatGradeBadge, saveAttendanceAndGrades, saveAttendanceToAPI, resetRubricDraft.
- * Segmentos API: /api/maestro/inscripciones/{id}/calificacion, /api/maestro/inscripciones/${v.id_inscripcion}/calificacion, /api/maestro/grupos/${groupId}/asistencias.
+ * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
+ * PARA QUÉ SIRVE: Acciones de acceso: 08 render teacher students table. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/08-render-teacher-students-table.html
+ * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
+ * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
+ * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
+ * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
+ * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
+ * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
+ * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
+ * Funciones del módulo (buscar por nombre):
+ *   computeFinalGrade, renderTeacherStudentsTable, renderAttendanceRecorder, renderAttendanceRows, updateAttendanceTableForDate, formatGradeBadge
+ *   saveAttendanceAndGrades, saveAttendanceToAPI, resetRubricDraft
+ * Algunos identificadores que vinculan las acciones con el HTML:
+ *   teacher-students-tbody, teacher-attendance-recorder, att-date-input, att-roster-tbody
  */
 
 
@@ -92,7 +101,7 @@ function computeFinalGrade(groupId, enr) {
  */
 
 // GUÍA: Prepara la presentación de docente students tabla. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 function renderTeacherStudentsTable() {
     const tbody = document.getElementById('teacher-students-tbody');
 
@@ -100,7 +109,7 @@ function renderTeacherStudentsTable() {
     if (sqlTeacherRoster[currentTeacherGroupId]) {
         const roster = sqlTeacherRoster[currentTeacherGroupId];
         if (!roster.length) {
-            tbody.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#renderTeacherStudentsTable-1", []);
+            tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#renderTeacherStudentsTable-1", []);
             renderAttendanceRecorder([]);
             return;
         }
@@ -110,8 +119,8 @@ function renderTeacherStudentsTable() {
             const calificacion = gradeData?.calificacion ?? null;
             const pctBadge = pct === null
                 ? '<span class="badge badge-info">Sin registros</span>'
-                : `<span class="badge ${pct >= SYSTEM_CONFIG.minAttendancePct ? 'badge-success' : 'badge-danger'}">${pct}%</span>`;
-            return SGCCVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#fragmento-1", [`${escapeHTML(enr.numero_control)}`, `${escapeHTML(enr.nombre)}`, `${escapeHTML(enr.carrera)}`, `${pctBadge}`, `${enr.id_inscripcion}`, `${calificacion !== null ? calificacion : ''}`]);
+                : SGAEVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#html-local-1", [`${pct >= SYSTEM_CONFIG.minAttendancePct ? 'badge-success' : 'badge-danger'}`, `${pct}`]);
+            return SGAEVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#fragmento-1", [`${escapeHTML(enr.numero_control)}`, `${escapeHTML(enr.nombre)}`, `${escapeHTML(enr.carrera)}`, `${pctBadge}`, `${enr.id_inscripcion}`, `${calificacion !== null ? calificacion : ''}`]);
         }).join('');
         renderAttendanceRecorder(roster);
         return;
@@ -120,7 +129,7 @@ function renderTeacherStudentsTable() {
     // Fallback: datos ficticios
     const roster = getGroupRoster(currentTeacherGroupId);
     if (!roster.length) {
-        tbody.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#renderTeacherStudentsTable-2", []);
+        tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#renderTeacherStudentsTable-2", []);
         return;
     }
     tbody.innerHTML = roster.map(enr => {
@@ -128,14 +137,14 @@ function renderTeacherStudentsTable() {
         const pct = getAttendancePct(enr);
         const result = computeFinalGrade(currentTeacherGroupId, enr);
         const locked = Boolean(enr.constancia);
-        return SGCCVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#fragmento-2", [`${enr.nc}`, `${escapeHTML(student?.name || enr.nc)}`, `${escapeHTML(student?.career || '—')}`, `${enr.id}`, `${pct ?? ''}`, `${locked ? 'disabled title="Con constancia emitida"' : ''}`, `${formatGradeBadge(result.value)}`, `${locked ? ' 🔒' : ''}`]);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#fragmento-2", [`${enr.nc}`, `${escapeHTML(student?.name || enr.nc)}`, `${escapeHTML(student?.career || '—')}`, `${enr.id}`, `${pct ?? ''}`, `${locked ? 'disabled title="Con constancia emitida"' : ''}`, `${formatGradeBadge(result.value)}`, `${locked ? ' 🔒' : ''}`]);
     }).join('');
 }
 
 /** Dibuja el registrador de asistencia por fecha en el contenedor #teacher-attendance-recorder. */
 
 // GUÍA: Prepara la presentación de asistencia recorder. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
 // Entradas: roster.
 function renderAttendanceRecorder(roster) {
     const container = document.getElementById('teacher-attendance-recorder');
@@ -145,13 +154,13 @@ function renderAttendanceRecorder(roster) {
         return;
     }
     const today = todayISO(); // La fecha local, no UTC, determina el día del formulario.
-    container.innerHTML = SGCCVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#renderAttendanceRecorder-1", [`${today}`, `${today}`, `${renderAttendanceRows(roster, today)}`]);
+    container.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#renderAttendanceRecorder-1", [`${today}`, `${today}`, `${renderAttendanceRows(roster, today)}`]);
 }
 
 /** Genera las filas de la tabla de asistencia pre-populadas desde sqlAttendance para la fecha dada. */
 
 // GUÍA: Prepara la presentación de asistencia filas. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Rellena bloques HTML de SGCCVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
+// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
 // Entradas: roster, fecha.
 function renderAttendanceRows(roster, fecha) {
     const groupId = currentTeacherGroupId;
@@ -161,7 +170,7 @@ function renderAttendanceRows(roster, fecha) {
     const opts = ['Presente', 'Ausente', 'Justificada'];
     return roster.map(enr => {
         const saved = byEnr[String(enr.id_inscripcion)];
-        return SGCCVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#fragmento-3", [`${escapeHTML(enr.numero_control)}`, `${escapeHTML(enr.nombre)}`, `${enr.id_inscripcion}`, `${!saved ? 'selected' : ''}`, `${opts.map(o => `<option value="${o}" ${saved === o ? 'selected' : ''}>${o}</option>`).join('')}`]);
+        return SGAEVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#fragmento-3", [`${escapeHTML(enr.numero_control)}`, `${escapeHTML(enr.nombre)}`, `${enr.id_inscripcion}`, `${!saved ? 'selected' : ''}`, `${opts.map(o => SGAEVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#html-local-2", [`${o}`, `${saved === o ? 'selected' : ''}`, `${o}`])).join('')}`]);
     }).join('');
 }
 
@@ -186,7 +195,7 @@ function updateAttendanceTableForDate() {
 function formatGradeBadge(value) {
     if (value === null) return '<span class="badge badge-info">Pendiente</span>';
     const cls = value >= SYSTEM_CONFIG.passingGrade ? 'badge-success' : 'badge-danger';
-    return `<span class="badge ${cls}">${value}</span>`;
+    return SGAEVistaHTML.render("vistas/acceso/secciones/08-render-teacher-students-table#html-local-3", [`${cls}`, `${value}`]);
 }
 
 /**

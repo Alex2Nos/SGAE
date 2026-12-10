@@ -1,15 +1,23 @@
 <!--
-  GUÍA SGCC UI13.39 | Fragmento HTML de Jefatura: listado. Contiene marcado que se inserta en la interfaz; no es una ruta de navegación independiente.
-  Archivo: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html
-  Puedes editar textos y clases visuales; conserva las claves {{...}}, ids y atributos data-* que utiliza JavaScript.
-  Identificadores de ejemplo: grupos-buscar, grupos-tipo, grupos-categoria, grupos-resultado, grupos-secciones.
-  Espacios de plantilla: categorias, contador, vacio, secciones, leyenda.
-  Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
+  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html
+  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra listado.
+  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
+  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+  L20 | Recurso src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html | Plantilla declarada para cargar al abrir el portal.
+  L22 | Campo grupos-buscar | Buscar grupo, actividad, docente o periodo… | Elemento input; clases: input; tipo: search | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js:120 (Uso en JS)
+  L23 | Campo grupos-tipo | Tipo de grupo | Elemento select | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js:120 (Uso en JS); tests/ui1325-nombres-tipo.test.cjs:35 (Uso en JS)
+  L24 | Campo grupos-categoria | Categoría de actividad | Elemento select | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js:120 (Uso en JS)
+  L25 | Control grupos-resultado | Elemento span; clases: search-counter | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js:132 (Uso en JS)
+  L28 | Control grupos-secciones | Elemento div | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js:137 (Uso en JS)
 -->
 
 
 <!-- UI13.16 | Filtros y estructura de Grupos y cupos. No cambiar id ni espacios {{...}}. -->
-<section data-sgcc-archivo="/vistas/jefatura/pestanas/grupos/listado.html" data-sgcc-css="/vistas/jefatura/css/grupos.css" class="panel grupos-listado-panel">
+<section data-sgae-archivo="/vistas/jefatura/pestanas/grupos/listado.html" data-sgae-css="/vistas/jefatura/css/grupos.css" class="panel grupos-listado-panel">
  <div class="grupos-lista-filtros">
   <input type="search" class="input" id="grupos-buscar" placeholder="Buscar grupo, actividad, docente o periodo…" aria-label="Buscar grupo">
   <select id="grupos-tipo" aria-label="Tipo de grupo"><option value="">Todos los tipos</option><option value="Extraescolar">Extraescolares</option><option value="Selectivo">Selectivos</option></select>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1170" height="1135" viewBox="0 0 1170 1135" role="img" aria-labelledby="title desc">
   <title id="title">Unidad Deportiva ITCH</title>
-  <desc id="desc">Redibujo vectorial del plano proporcionado. Sin rutas fijas. Domo como un solo recinto con dos zonas interiores esquemáticas, dos canchas con marcas de básquetbol, campo de béisbol y pista alrededor del campo de fútbol. Se asume que las dos zonas de vóleibol están dentro del domo y que el estacionamiento se ubica del lado de Av. de los Cien Metros. Los números UD son claves de referencia del SGCC.</desc>
+  <desc id="desc">Redibujo vectorial del plano proporcionado. Sin rutas fijas. Domo como un solo recinto con dos zonas interiores esquemáticas, dos canchas con marcas de básquetbol, campo de béisbol y pista alrededor del campo de fútbol. Se asume que las dos zonas de vóleibol están dentro del domo y que el estacionamiento se ubica del lado de Av. de los Cien Metros. Los números UD son claves de referencia del SGAE.</desc>
   <!-- UI13.4: coordenadas redibujadas sobre el plano original. No mover las instalaciones sin recalibrar config.js.
        Las líneas azules de navegación se generan en JavaScript, no en este dibujo. Los colores son ilustrativos. -->
   <defs>

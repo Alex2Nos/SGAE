@@ -1,9 +1,17 @@
 /*
- * GUÍA SGCC UI13.39 | Constantes y auxiliares de Acceso: permisos de interfaz, páginas permitidas y funciones básicas. Los permisos visibles no sustituyen los controles de Java.
- * Ubicación: src/main/resources/static/vistas/acceso/js/app.js
- * Empieza por buscar el nombre de la función o método con Ctrl+F. Consulta docs/mantenimiento/00_EMPEZAR.html (guía desde cero e índice de código).
- * JavaScript se ejecuta en el navegador. Para cambiar diseño usa HTML/CSS; no reemplaza los permisos de Java. Conserva id, name, data-* y rutas.
- * Puntos de entrada: hasPermission, requirePermission, getAllowedPages, escapeHTML, toISODate.
+ * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
+ * ARCHIVO: src/main/resources/static/vistas/acceso/js/app.js
+ * PARA QUÉ SIRVE: Acciones de acceso: app. Los nombres, llamadas y controles se obtuvieron del archivo.
+ * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
+ * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
+ * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
+ * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
+ * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
+ * L319–321 | Función hasPermission | Comprueba una condición que otras funciones utilizan. | Entradas: permission | llamadas: (ROLE_PERMISSIONS[currentRole] || []).includes | controles/rutas:
+ * L331–335 | Función requirePermission | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: permission | llamadas: hasPermission, notify | controles/rutas:
+ * L341–344 | Función getAllowedPages | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: role | llamadas: (ROLE_MENUS[role] || []).flatMap(group => group.items.map(item => item.page)) .filter, (ROLE_MENUS[role] || []).flatMap, group.items.map, ['page-dept-inventory','page-teacher-inventory'].includes | controles/rutas:
+ * L361–365 | Función escapeHTML | Comprueba una condición que otras funciones utilizan. | Entradas: value | llamadas: String(value ?? '').replace, String | controles/rutas:
+ * L375–380 | Función toISODate | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: date | llamadas: date.getFullYear, String(date.getMonth() + 1).padStart, String, date.getMonth, String(date.getDate()).padStart, date.getDate | controles/rutas:
  */
 
 
@@ -11,31 +19,31 @@
 
 'use strict';
 
-/* SGCC V20.16 | REFERENCIAS ESPECÍFICAS DE app.js
+/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE app.js
  * Archivo: src/main/resources/static/vistas/acceso/js/app.js
  * HTML: src/main/resources/static/vistas/acceso/index.html
- * Controller: src/main/java/sgcc/modulos/actividades/ActividadController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AuthController.java
- * Controller: src/main/java/sgcc/modulos/autenticacion/AutorregistroController.java
- * Controller: src/main/java/sgcc/modulos/catalogos/CatalogoController.java
- * Controller: src/main/java/sgcc/modulos/recuperacion/RecuperacionController.java
+ * Controller: src/main/java/sgae/modulos/actividades/ActividadController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AuthController.java
+ * Controller: src/main/java/sgae/modulos/autenticacion/AutorregistroController.java
+ * Controller: src/main/java/sgae/modulos/catalogos/CatalogoController.java
+ * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
  * CSS: /vistas/acceso/css/style.css
  * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
  */
 
 /**
- * SGCC - app.js | Vista autenticacion.
- * Depende de: DOM + fetch/API SGCC.
- * Backend: endpoints SGCC bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
+ * SGAE - app.js | Vista autenticacion.
+ * Depende de: DOM + fetch/API SGAE.
+ * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
  */
-/* SGCC V8 | app.js
+/* SGAE V8 | app.js
  * Vista(s): index.html
  * Relacionado con: AuthController / CatalogoController / EstudianteController / ActividadController
  * Recorrido y líneas de inicio-fin: comentarios junto al código relacionado
  */
 /**
  * @file js/app.js
- * @description Lógica del Sistema de Gestión de Créditos Complementarios (SGCC).
+ * @description Lógica del Sistema de Gestión de Actividades Extraescolares (SGAE).
  *
  * Flujo general:
  *   Inicio de sesión → se identifica al usuario → se arma el menú de su rol →
