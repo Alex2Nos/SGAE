@@ -1,20 +1,18 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/constancias-historicas.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra constancias historicas.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L18 | Plantilla vistas/jefatura/constancias/constancias-historicas#renderHistoricasPendientes-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/constancias-historicas.js:63 (Usa plantilla)
-  L18 | Texto Constancias históricas en revisión | Elemento h2
-  L24 | Plantilla vistas/jefatura/constancias/constancias-historicas#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/constancias-historicas.js:63 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/constancias-historicas.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/plantillas/constancias/constancias-historicas.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/constancias/constancias-historicas.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de jefatura; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/constancias-historicas.html.md -->
 
+<!-- [ENCABEZADO] Título «Constancias históricas en revisión». -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estudiante». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Actividad». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Calificación». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Folio histórico». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Autorización». -->
 <!-- SGAE:plantilla vistas/jefatura/constancias/constancias-historicas#renderHistoricasPendientes-1 --><section class="panel"><div class="panel-head"><h2>Constancias históricas en revisión</h2></div>
  <p class="hint" style="margin:15px">No se inventan inscripciones ni semestres. Autoriza únicamente si has cotejado la identidad y la documentación que acredita el expediente.</p>
  <div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Actividad</th><th>Calificación</th><th>Folio histórico</th><th>Autorización</th></tr></thead><tbody>

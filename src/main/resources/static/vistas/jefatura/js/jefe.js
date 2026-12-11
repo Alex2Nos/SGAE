@@ -1,360 +1,367 @@
-/*
- * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
- * PARA QUÉ SIRVE: Acciones de jefatura: jefe. Los nombres, llamadas y controles se obtuvieron del archivo.
- * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/jefe.html
- * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
- * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
- * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
- * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
- * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
- * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
- * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
- * Funciones del módulo (buscar por nombre):
- *   el, escapeH, notify, clearNotice, api, startup
- *   logout, setHeading, button, findMeta, navigate, navigateUna
- *   renderDiagnostic, metrics, iniciarSubpaginaJefatura
- * Algunos identificadores que vinculan las acciones con el HTML:
- *   #app > .main, .sidebar, [data-programa-grupo], [data-asignar-grupo]
- */
+// [BÁSICO] Código de jefatura que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/js/jefe.js.md
 
 
 
 
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
-/* SGAE V20.17 | Referencia de mantenimiento
- * JavaScript: src/main/resources/static/vistas/jefatura/js/jefe.js
- * Vista(s): jefatura
- * HTML: src/main/resources/static/vistas/jefatura/index.html
- * CSS: /compartido/css/panel.css y /vistas/<rol>/css/ cuando aplica
- * Controllers: AltaMasivaController.java, ConstanciaHistoricaController.java, InventarioPrestamosController.java, JefeDepartamentoController.java, NoControlController.java, OfertaGestionController.java (y catálogo backend)
- */
-/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE jefe.js
- * Archivo: src/main/resources/static/vistas/jefatura/js/jefe.js
- * HTML: src/main/resources/static/vistas/jefatura/index.html
- * Controller: src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java
- * Controller: src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java
- * Controller: src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java
- * Controller: src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java
- * Controller: src/main/java/sgae/modulos/matriculas/NoControlController.java
- * Controller: src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java
- * CSS: /compartido/css/panel.css
- * CSS: /vistas/jefatura/css/vistas.css
- * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
- */
-/*
- * SGAE V20.17 | Archivo: jefe.js
- * Ruta física: src/main/resources/static/vistas/jefatura/js/jefe.js
- * Vistas consumidoras: jefatura.
- * Entrada HTML: vistas/<rol>/index.html; API Java: src/main/java/sgae/modulos/*.
- * Trazabilidad de controllers, pestañas y CSS: comentarios junto al código relacionado y comentarios junto al código relacionado
- * No sustituir autorizaciones de servidor por controles de interfaz.
- */
-/**
- * SGAE - jefe.js | Vista jefatura.
- * Depende de: DOM + fetch/API SGAE.
- * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
- */
-/* SGAE | jefe.js
- * Vista(s): jefe.html
- * Relacionado con: JefeDepartamentoController / JefeDepartamentoService / JefeDepartamentoRepository
- * Recorrido y líneas de inicio-fin: comentarios junto al código relacionado
- */
-/* Jefe de Departamento · Portal del Departamento de Actividades Extraescolares */
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
-/* SGAE V20.19 | LOCALIZADOR REAL DEL CÓDIGO DE JEFATURA
- * IMPORTANTE: los elementos visibles no están necesariamente escritos en index.html.
- * Al pulsar una opción del menú, navigate(id) invoca el renderizador señalado aquí.
- * Menú/etiquetas: /vistas/jefatura/js/navegacion/menu.js (GRUPOS).
- * Tabla genérica: /vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js (tableHTML).
- * Columnas visibles y exclusiones: /vistas/jefatura/js/catalogos-comunes/05-render-resource.js
- *                             (HIDDEN_COLUMNS, ETIQUETAS, columns).
- * Nombres de campos, formularios y títulos recibidos de /api/jefe/meta:
- *       src/main/java/sgae/modulos/jefatura/JefeDepartamentoCatalogo.java (spec(...)).
- * Servidor: JefeDepartamentoController -> JefeDepartamentoService -> Repository -> base configurada (SGCC_BD por defecto).
- * CSS general: /compartido/css/panel.css; CSS específico: /vistas/jefatura/css/vistas.css.
- * DevTools/Inspeccionar: busca atributos data-sgae-archivo, data-sgae-funcion y
- * data-sgae-campo del elemento: son pistas de archivo, NO son reglas de permisos.
- * Cambios seguros: cambiar etiqueta NO exige cambiar id; cambiar id o columna sí exige
- * coordinar menú, router, metadatos Java, SQL y pruebas. No editar #page-body estático:
- * se reemplaza cada vez que navegas.
- */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const FUENTES_JEFATURA=Object.freeze({
-  // Menú «inicio»: vista generada por renderHome; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "inicio":Object.freeze({js:"/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js",funcion:"renderHome",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «reportes-vivo»: vista generada por renderReports; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "reportes-vivo":Object.freeze({js:"/vistas/jefatura/js/reportes/reportes-personalizados.js",funcion:"renderReports",java:"src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «reportes»: vista generada por renderResource("reportes"); no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "reportes":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"reportes\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «actividades»: vista generada por renderActividades; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "actividades":Object.freeze({js:"/vistas/jefatura/js/actividades/actividades-lista.js",funcion:"renderActividades",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/actividades.css"}),
-  // Menú «grupos»: vista generada por renderGrupos; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "grupos":Object.freeze({js:"/vistas/jefatura/js/grupos/grupos-lista.js",funcion:"renderGrupos",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/grupos.css"}),
-  // Menú «periodos»: vista generada por renderResource("periodos"); no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "periodos":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"periodos\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «horarios-lugares»: vista generada por renderHorariosYLugares; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "horarios-lugares":Object.freeze({js:"/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js",funcion:"renderHorariosYLugares",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «turnos»: vista generada por renderResource("turnos"); no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "turnos":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"turnos\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «categorias»: vista generada por renderResource("categorias"); no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "categorias":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"categorias\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «lugares»: vista generada por renderResource("lugares"); no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "lugares":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"lugares\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // SGAE V20.26: Lugares externos se genera con directorio TecNM y CRUD común.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "planteles":Object.freeze({js:"/vistas/jefatura/js/lugares/lugares-externos.js",funcion:"renderLugaresExternos",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «eventos»: vista generada por renderResource("eventos"); no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "eventos":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"eventos\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «inventario»: vista generada por renderInventario; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "inventario":Object.freeze({js:"/vistas/jefatura/js/inventario/03-render-inventario.js",funcion:"renderInventario",java:"src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «alumnos»: vista generada por renderResource("alumnos"); no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "alumnos":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderResource(\"alumnos\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «altas-masivas»: vista generada por SGAEAltas.importar; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "altas-masivas":Object.freeze({js:"/compartido/js/altas-cuentas.js",funcion:"SGAEAltas.importar",java:"src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «ventana-cuentas»: vista generada por SGAEAltas.ventana; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "ventana-cuentas":Object.freeze({js:"/compartido/js/altas-cuentas.js",funcion:"SGAEAltas.ventana",java:"src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «listas»: vista generada por renderView("listas"); no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "listas":Object.freeze({js:"/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js",funcion:"renderView(\"listas\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «porgrupo»: vista generada por renderView("porgrupo"); no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "porgrupo":Object.freeze({js:"/vistas/jefatura/js/inicio-y-navegacion/02-render-home.js",funcion:"renderView(\"porgrupo\")",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «inscripciones»: vista generada por renderInscripcionesDelPeriodo; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "inscripciones":Object.freeze({js:"/vistas/jefatura/js/catalogos-comunes/05-render-resource.js",funcion:"renderInscripcionesDelPeriodo",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «constancias»: vista generada por renderConstancias; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "constancias":Object.freeze({js:"/vistas/jefatura/js/constancias/06-render-constancias.js",funcion:"renderConstancias",java:"src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «historicas»: vista generada por renderHistoricasPendientes; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "historicas":Object.freeze({js:"/vistas/jefatura/js/constancias/constancias-historicas.js",funcion:"renderHistoricasPendientes",java:"src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «maestros»: vista generada por renderMaestros; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "maestros":Object.freeze({js:"/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js",funcion:"renderMaestros",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «micuenta»: vista generada por renderAccount; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "micuenta":Object.freeze({js:"/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js",funcion:"renderAccount",java:"src/main/java/sgae/modulos/recuperacion/RecuperacionController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «diagnostico»: vista generada por renderDiagnostic; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "diagnostico":Object.freeze({js:"/vistas/jefatura/js/jefe.js",funcion:"renderDiagnostic",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
-  // Menú «exportar»: vista generada por renderExport; no buscar su tabla en index.html.
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "exportar":Object.freeze({js:"/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js",funcion:"renderExport",java:"src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java",css:"/vistas/jefatura/css/vistas.css"}),
 });
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 window.SGAEFuentesJefatura=FUENTES_JEFATURA;
 
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const VIEWS = {
+ // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
  listas:{title:'Listas de estudiantes',subtitle:'Consulta de inscripciones y grupo',description:'Listado por estudiante y por grupo con cupos; descarga e impresión.'},
+ // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
  porgrupo:{title:'Estudiantes por grupo',subtitle:'Ocupación de grupos',description:'Inscritos y cupos calculados del periodo actual.'}
 };
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const  
+// [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
 el = id => document.getElementById(id);
-// GUÍA: Escapa caracteres especiales para que el texto se represente sin confundirse con marcado.
-// Entradas: value.
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const  
+// [BÁSICO] Prepara un valor llamado escapeH; se reutiliza en las instrucciones siguientes.
 escapeH = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const state = {meta:[],metaByKey:{},page:'inicio',rows:[],displayRows:[],cols:[],editing:null,formResource:null,formMeta:null,refCache:{},logged:null,filter:'',genreLabels:{},busy:false,diag:null};
 
-// GUÍA: Presenta un mensaje al usuario; no confirma por sí mismo que una operación haya sido guardada.
-// Entradas: message, isError=false.
+// [BÁSICO] Función/método notify: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [BÁSICO] Prepara un valor llama…
 function notify(message,isError=false){let n=el('notice');n.textContent=message;n.className='notice'+(isError?' error':'');n.scrollIntoView({behavior:'smooth',block:'nearest'});}
 
-// GUÍA: Auxiliar de limpiar aviso: revisar la transformación de entradas y el resultado utilizado por el módulo.
+// [BÁSICO] Función/método clearNotice: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
 function clearNotice(){el('notice').className='notice hidden';el('notice').textContent='';}
 
-// GUÍA: Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores.
-// Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
-// Entradas: url, options={}.
+// [BÁSICO] Función/método api: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador.
 async function api(url, options={}){
+ // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const res=await fetch(url,{credentials:'same-origin',...options,headers:{...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}});
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const contentType=res.headers.get('content-type')||'';
+ // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  let data=contentType.includes('json')?await res.json().catch(()=>({})):null;
+ // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  if(!res.ok){
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const detalle=data?.restriccion?` (${data.restriccion})`:'';
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const err = new Error((data?.mensaje || `HTTP ${res.status}: ${url}`)+detalle);
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   err.status = res.status; err.codigoSQL = data?.codigoSQL;
+  // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
   throw err;
  }
+ // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
  return data;
 }
 
-// GUÍA: Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí.
-// Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
+// [BÁSICO] Función/método startup: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function startup(){
- // El menú vive en js/navegacion/menu.js y usa /compartido/js/navegacion.js.
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
  el('btn-exit').onclick=logout;
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
  el('close-editor').onclick=closeForm;el('cancel-editor').onclick=closeForm;el('edit-form').onsubmit=saveForm;
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  el('edit-overlay').addEventListener('click',e=>{if(e.target===el('edit-overlay'))closeForm();});
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
  el('close-constancias').onclick=cerrarConstancias;
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  el('constancias-overlay').addEventListener('click',e=>{if(e.target===el('constancias-overlay'))cerrarConstancias();});
+ // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm();cerrarConstancias();}});
+ // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
  try{
+  // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes. [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comprobaciones.
   const sesion=await api('/api/auth/me');
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comprobaciones.
   if(sesion.role!=='departamento'){location.replace('/');return;}
+  // [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comprobaciones.
   state.inventarioHabilitado=sesion.inventarioHabilitado===true;
-  // UI13.21 | Montar una sola vez, después de consultar la configuración del servidor.
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   window.SGAEJefaturaMenu.iniciar(navigate,state.inventarioHabilitado);
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes. [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comp…
   const pagina=window.SGAEPaginas?.inicio('jefatura',sesion.requiereCambioContrasena?'micuenta':null);if(window.SGAEPaginas&&!pagina)return;
+  // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condició…
   if(sesion.requiereCambioContrasena){const me=await api('/api/jefe/yo');state.logged=me;el('identity').textContent=`${me.usuario} · ${me.rol}`;await navigate('micuenta');return;}
+  // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const [meta,me]=await Promise.all([api('/api/jefe/meta'),api('/api/jefe/yo')]);
+  // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
   state.meta=meta;state.metaByKey=Object.fromEntries(meta.map(x=>[x.key,x]));state.logged=me;
+  // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
   el('identity').textContent=`${me.usuario} · ${me.rol}`;
+  // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
   try{
+    // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador.
     state.diag=await api('/api/jefe/diagnostico');
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const ok=state.diag.compatible;
+    // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(!ok)notify('Algunos módulos tienen incidencias. Los demás apartados siguen disponibles.',true);
   }catch(diagError){
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     state.diag=null;
+    // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     notify('No se completó la verificación. Puedes consultar los apartados por separado.',true);
   }
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   await navigate(pagina||'inicio');
-  // Acciones de enlace autorizadas, únicamente al entrar al documento correspondiente.
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   await iniciarSubpaginaJefatura();
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const abrir=new URLSearchParams(location.search).get('nuevo');
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
   if(abrir==='1'&&['lugares','periodos'].includes(pagina)){await openForm(pagina);}
  }catch(e){
+  // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
   el('page-body').innerHTML=SGAEVistaHTML.render("vistas/jefatura/jefe#startup-1", []);
+  // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
   notify(e.message+'. Debes iniciar sesión como jefe.depto.',true);
+  // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
   el('head-actions').innerHTML=SGAEVistaHTML.render("vistas/jefatura/jefe#startup-2", []);
  }
 }
 
-// GUÍA: Auxiliar de logout: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Es async: puede esperar operaciones mediante await. Puede cambiar la dirección del navegador.
+// [BÁSICO] Función/método logout: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
 async function logout(){try{await api('/api/auth/logout',{method:'POST'});}finally{location.replace('/');}}
-/* LOCALIZACIÓN: texto de #section-title puede venir de m.title (backend /api/jefe/meta).
- * Si dice «Reportes archivados», editar spec("reportes") en JefeDepartamentoCatalogo.java;
- * para el nombre del menú «Archivo de reportes», editar GRUPOS en js/navegacion/menu.js.
- * Este método actualiza el DOM: no busques el título dentro del HTML estático.
- */
 
-// GUÍA: Auxiliar de establecer heading: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Entradas: title, subtitle, description.
+// [BÁSICO] Función/método setHeading: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
 function setHeading(title,subtitle,description){
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
  el('section-title').textContent=title;el('section-subtitle').textContent=subtitle;
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
  el('section-description').textContent=description;el('head-actions').replaceChildren();
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const fuente=FUENTES_JEFATURA[state.page]||{};
+ // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  for (const id of ['section-title','section-subtitle','section-description','head-actions']){
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
    window.SGAECodigo?.marcar(el(id),{archivo:fuente.js||'/vistas/jefatura/js/jefe.js',funcion:fuente.funcion||'setHeading',java:fuente.java||'',css:'/compartido/css/panel.css'});
  }
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  if(state.page!=='reportes')el('section-title').removeAttribute('data-sgae-editar');
+ // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  if(state.page==='reportes'){
-   /* Título «Reportes archivados» definido en el catálogo Java; no en HTML. */
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
    el('section-title').setAttribute('data-sgae-editar','JefeDepartamentoCatalogo.java : spec("reportes") / title');
  }
 }
-/* SGAE V20.19 | LOS BOTONES EN LA BARRA SUPERIOR SON DINÁMICOS.
- * «+ Nuevo registro» / «Exportar CSV» / «Actualizar» se deciden al llamar
- * button('Texto', ...) desde /vistas/jefatura/js/catalogos-comunes/05-render-resource.js
- * (renderResource) o desde el renderizador indicado en FUENTES_JEFATURA.
- * Estilos: /compartido/css/panel.css (.btn / .btn-primary / .btn-line).
- */
 
-// GUÍA: Auxiliar de button: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Conecta eventos del navegador con acciones.
-// Entradas: text, method='primary', fn.
+// [BÁSICO] Función/método button: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
 function button(text,method='primary',fn){
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const b=document.createElement('button');b.type='button';b.className=`btn btn-${method}`;
+ // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
  b.textContent=text;b.addEventListener('click',fn);
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const fuente=FUENTES_JEFATURA[state.page]||{};
+ // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
  window.SGAECodigo?.marcar(b,{archivo:fuente.js||'/vistas/jefatura/js/jefe.js',
+   // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
    funcion:fuente.funcion||'button',css:'/compartido/css/panel.css',editar:'Texto declarado en llamada a button(...) del renderizador de esta pestaña'});
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar…
  el('head-actions').appendChild(b);return b;
 }
 
-// GUÍA: Consulta o preparación de buscar meta. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Entradas: key.
+// [BÁSICO] Función/método findMeta: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
 function findMeta(key){return state.metaByKey[key]||null;}
 
-// V20.30: un único render de navegación a la vez; la última petición sustituye las intermedias.
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let sgaeNavPendiente=null, sgaeNavActiva=null;
-// GUÍA: Control de acceso a la interfaz o flujo: navigate. Conservar el contexto y los identificadores utilizados.
-// Entradas: key.
+// [BÁSICO] Función/método navigate: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function navigate(key) {
+ // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  if(key==='reportes')key='reportes-vivo';
+ // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
  if(window.SGAEPaginas?.cambio('jefatura',key))return Promise.resolve();
+ // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
  sgaeNavPendiente=key;
+ // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  if(!sgaeNavActiva){
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   sgaeNavActiva=Promise.resolve().then(async()=>{
+   // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    while(sgaeNavPendiente!==null){const destino=sgaeNavPendiente;sgaeNavPendiente=null;await navigateUna(destino);}
   }).finally(()=>{sgaeNavActiva=null;});
  }
+ // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
  return sgaeNavActiva;
 }
-/* UI13.20 | CAMBIO DE PESTAÑA. state.page es la clave del menú; el contenido central #page-body se limpia y se vuelve a dibujar. Los if de abajo indican el renderizador de cada apartado; las opciones de catálogo terminan en renderResource(key). Cambiar sólo los textos de pantalla en el renderizador correspondiente. */
-// GUÍA: Control de acceso a la interfaz o flujo: navigate una. Conservar el contexto y los identificadores utilizados.
-// Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
-// Entradas: key.
+// [BÁSICO] Función/método navigateUna: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function navigateUna(key) {
- // V20.28.9: un enlace antiguo al archivo de reportes abre el reporte del periodo.
+ // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  if(key==='reportes')key='reportes-vivo';
+ // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
  state.grupoEstudiantesToken=(state.grupoEstudiantesToken||0)+1;
- // UI13.23: al cambiar de pestaña se vuelve al inicio del área central;
- // al actualizar la misma pestaña no se fuerza el salto (p. ej. tras guardar).
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  if(state.page!==key){const area=document.querySelector('#app > .main');if(area)area.scrollTop=0;}
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
  state.page=key;state.filter='';clearNotice();document.querySelector('.sidebar').classList.remove('show');
- /* Al navegar: informar al inspector qué JS genera la pestaña, y dónde está la API.
-  * La marca en #page-body es actualizada también por el observador compartido después
-  * de que innerHTML se reemplace por cada renderizador. */
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const fuente=FUENTES_JEFATURA[key]||{};
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
  el('page-body').setAttribute('data-sgae-pestana',key);
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
  window.SGAECodigo?.marcar(el('page-body'),{archivo:fuente.js||'/vistas/jefatura/js/jefe.js',funcion:fuente.funcion||'navigate',java:fuente.java||'',css:fuente.css||'/compartido/css/panel.css'});
+ // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
  window.SGAEJefaturaMenu.seleccionar(key);
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
  el('page-body').innerHTML='<div class="loading">Cargando información…</div>';
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
  el('head-actions').replaceChildren();
+ // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
  try{
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='inicio'){await renderHome();return;}
+  // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='altas-masivas'){await SGAEAltas.importar('page-body',notify,(eyebrow,title,desc)=>setHeading(title,eyebrow,desc));return;}
+  // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='ventana-cuentas'){await SGAEAltas.ventana('page-body',notify,(eyebrow,title,desc)=>setHeading(title,eyebrow,desc));return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='diagnostico'){await renderDiagnostic();return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='reportes-vivo'){await renderReports();return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='exportar'){await renderExport();return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
   if(key==='inventario'||key==='movimientos'){
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la f…
    if(!state.inventarioHabilitado){setHeading('Inventario no disponible','Módulo temporalmente deshabilitado','Reservado para una etapa posterior.');el('page-body').innerHTML=SGAEVistaHTML.render("vistas/jefatura/jefe#navigateUna-1", []);return;}
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    if(key==='inventario'){await renderInventario();return;}
   }
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='grupos'){await renderGrupos();return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='horarios-lugares'){await renderHorariosYLugares();return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='planteles'){await renderLugaresExternos();return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='actividades'){await renderActividades();return;}
+  // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condició…
   if(key==='creditos'){setHeading('Continuidad y créditos','Trayectoria académica','Consulta y configura la regla de acreditación.');await SGAECreditosGestion.render(el('page-body'),true,async(path,opts={})=>{const r=await fetch('/api'+path,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...opts});const d=await r.json();if(!r.ok)throw Error(d.mensaje||'Error de consulta');return d;},()=>state.page==='creditos');return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='constancias'){await renderConstancias();return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='historicas'){await renderHistoricasPendientes();return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='inscripciones'){await renderInscripcionesDelPeriodo();return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='maestros'){await renderMaestros();return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='micuenta'){await renderAccount();return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(key==='porgrupo'){await renderListasView('porgrupo');return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(VIEWS[key]){await renderView(key);return;}
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const m=findMeta(key);if(!m)throw Error('El módulo no está definido en el sistema.');
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   await renderResource(key);
  }catch(e){
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(sgaeNavPendiente!==null)return;
+  // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
   setHeading('No se pudo cargar','Error al cargar el apartado',window.SGAEJefaturaMenu.etiqueta(key));
+  // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
   el('page-body').innerHTML=SGAEVistaHTML.render("vistas/jefatura/jefe#navigateUna-2", []);
+  // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
   notify(e.message,true);
  }
 }
-/* SGAE V20.22 | LOCALIZADOR DE FUNCIÓN renderDiagnostic()
- * EDITAR AQUÍ: vistas/jefatura/js/jefe.js :: renderDiagnostic.
- * DETALLES del cuerpo: genera HTML/controles visibles (NO buscar su contenido en index.html); API observada en este bloque: /api/jefe/diagnostico; IDs/selectores consultados: page-body.
- * SI LA CAMBIAS: mantener nombres de IDs, firmas y controles; comprobar vista consumidora.
- */
-// GUÍA: Prepara la presentación de diagnostic. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
+// [BÁSICO] Función/método renderDiagnostic: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function renderDiagnostic(){
+ // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
  setHeading('Diagnóstico del sistema','Solo lectura','Comprueba cada tabla y consulta sin modificar los registros. Un módulo con error no bloquea los demás.');
+ // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const d=await api('/api/jefe/diagnostico');state.diag=d;
+ // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const failures=(d.comprobaciones||[]).filter(x=>x.estado!=='OK');
- const checks=(d.comprobaciones||[]).map(x=>SGAEVistaHTML.render("vistas/jefatura/jefe#html-local-1", [`${escapeH(x.modulo)}`, `${x.estado==='OK'?'✔ OK':'⚠ '+escapeH(x.estado)}`, `${escapeH(x.detalle||'—')}`])).join('');
- el('page-body').innerHTML=SGAEVistaHTML.render("vistas/jefatura/jefe#renderDiagnostic-1", [`${d.compatible?'Sistema compatible':'Incidencias detectadas'}`, `${escapeH(d.base||'desconocida')}`, `${failures.length}`, `${(d.faltantes||[]).length}`, `${(d.faltantes||[]).length?SGAEVistaHTML.render("vistas/jefatura/jefe#html-local-2", [`${d.faltantes.map(x=>SGAEVistaHTML.render("vistas/jefatura/jefe#html-local-3", [`${escapeH(x)}`])).join('')}`]):'<p>No se detectaron estructuras faltantes.</p>'}`, `${checks}`]);
+ // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+ const checks=(d.comprobaciones||[]).map(x=>`<tr><td>${escapeH(x.modulo)}</td><td>${x.estado==='OK'?'✔ OK':'⚠ '+escapeH(x.estado)}</td><td>${escapeH(x.detalle||'—')}</td></tr>`).join('');
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un eleme…
+ el('page-body').innerHTML=SGAEVistaHTML.render("vistas/jefatura/jefe#renderDiagnostic-1", [`${d.compatible?'Sistema compatible':'Incidencias detectadas'}`, `${escapeH(d.base||'desconocida')}`, `${failures.length}`, `${(d.faltantes||[]).length}`, `${(d.faltantes||[]).length?`<h3>Estructuras faltantes</h3><ul>${d.faltantes.map(x=>`<li><code>${escapeH(x)}</code></li>`).join('')}</ul>`:'<p>No se detectaron estructuras faltantes.</p>'}`, `${checks}`]);
+ // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
  button('Volver a comprobar','primary',()=>navigate('diagnostico'));
+ // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
  button('Ir al inicio','line',()=>navigate('inicio'));
 }
 
-// GUÍA: Auxiliar de metrics: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Entradas: items.
-function metrics(items){return '<div class="cards">'+items.map(([label,value])=>SGAEVistaHTML.render("vistas/jefatura/jefe#html-local-4", [`${escapeH(label)}`, `${escapeH(value)}`])).join('')+'</div>';}
-/* UI13.37: ejecutar la pantalla solicitada solo después de autenticar y cargar el módulo. */
-// GUÍA: Auxiliar de iniciar subpagina jefatura: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/datos/grupos.
+// [BÁSICO] Función/método metrics: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+function metrics(items){return '<div class="cards">'+items.map(([label,value])=>`<div class="metric"><span>${escapeH(label)}</span><strong>${escapeH(value)}</strong></div>`).join('')+'</div>';}
+// [BÁSICO] Función/método iniciarSubpaginaJefatura: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function iniciarSubpaginaJefatura(){
+ // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const nav=window.SGAEPaginas,p=nav?.sub('jefatura');if(!p||p.kind==='filtro')return;
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const q=nav.parametros(),id=nav.id();
+ // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
  if(['inventario','movimientos'].includes(p.parent)&&!state.inventarioHabilitado)return;
+ // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  if(p.action==='form'){
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const preset={};if(p.id==='cupos')preset.soloCupos=true;
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
   if(q.has('id_grupo')&&Number(q.get('id_grupo'))>0)preset.id_grupo=Number(q.get('id_grupo'));
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   for(const k of ['id_grupo','ambito_espacio','tipo_plantel','nombre_lugar','entidad_federativa','municipio','localidad','institucion','id_plantel_destino','nombre_plantel','id_estudiante','id_actividad'])if(q.has(k))preset[k]=q.get(k);
+  // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(!p.id.endsWith('registrar')&&!id){notify('Selecciona un registro válido desde el listado.',true);return;}
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   await openForm(p.id.startsWith('lugar-')?'lugares':p.parent,p.id.endsWith('registrar')?null:id,preset);
  }else if(p.action==='estudiantes'&&id){const g=state.rows.find(x=>Number(x.id)===id);if(g)await renderGroupStudents(id,g.nombre_grupo,p.id==='historial');else notify('Grupo no encontrado.',true);}
  else if(p.action==='inscripciones')await renderInscripcionesDelPeriodo();
@@ -367,6 +374,8 @@ async function iniciarSubpaginaJefatura(){
  else if(p.action==='solicitud'&&id)abrirSolicitud(id,p.id==='autorizar-solicitud'?'autorizar':'rechazar');
  else if(p.action==='solicitud-devolucion'&&id)abrirSolicitudDevolucion(id,p.id==='confirmar-devolucion'?'confirmar':'rechazar');
  else if(p.action==='asignar-grupo'&&id){const b=[...document.querySelectorAll('[data-asignar-grupo]')].find(b=>Number(b.dataset.asignarGrupo)===id);if(b)b.click();else notify('Docente no disponible para asignación.',true);}
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  if(p.kind==='editor'&&!el('edit-overlay').classList.contains('hidden'))nav.editor('jefatura');
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  if(['consulta-constancias','constancias-grupo'].includes(p.action)&&!el('constancias-overlay').classList.contains('hidden')){const body=el('page-body'),overlay=el('constancias-overlay');body.hidden=true;body.after(overlay);overlay.classList.add('sgae-editor-pagina');}
 }

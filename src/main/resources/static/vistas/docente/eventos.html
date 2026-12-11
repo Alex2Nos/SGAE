@@ -1,91 +1,18 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/docente/eventos.html
-  PARA QUÉ SIRVE: Página de entrada del navegador. Portal docente. SGAE · Eventos y asistencia; Apartado eventos. Muestra eventos.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L92 | Control viewport | Elemento meta; campo: viewport | Buscar también: src/main/resources/static/vistas/docente/alumnos.html:92 (Control); src/main/resources/static/vistas/docente/calificaciones.html:92 (Control); src/main/resources/static/vistas/docente/cuenta.html:92 (Control)
-  L93 | Texto SGAE · Eventos y asistencia | Elemento title
-  L94 | Recurso src/main/resources/static/compartido/css/panel.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/panel.css:262 (Archivo cargado)
-  L95 | Recurso src/main/resources/static/vistas/docente/css/portal.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/docente/css/portal.css:53 (Archivo cargado)
-  L96 | Recurso src/main/resources/static/vistas/docente/css/estilos-locales.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/docente/css/estilos-locales.css:12 (Archivo cargado)
-  L99 | Recurso src/main/resources/static/compartido/css/tablas-adaptables.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/tablas-adaptables.css:33 (Archivo cargado)
-  L100 | Recurso src/main/resources/static/vistas/docente/css/personalizacion.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/docente/css/personalizacion.css:12 (Archivo cargado)
-  L101 | Recurso src/main/resources/static/compartido/js/tablas-adaptables.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/tablas-adaptables.js:14 (Archivo cargado)
-  L102 | Recurso src/main/resources/static/compartido/css/responsivo.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/responsivo.css:93 (Archivo cargado)
-  L103 | Recurso src/main/resources/static/compartido/css/formularios-simples.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/formularios-simples.css:43 (Archivo cargado)
-  L104 | Recurso src/main/resources/static/compartido/js/formularios-simples.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/formularios-simples.js:42 (Archivo cargado)
-  L107 | Control app | Elemento div; clases: layout | Buscar también: src/main/resources/static/vistas/docente/alumnos.html:107 (Control); src/main/resources/static/vistas/docente/alumnos.html:107 (HTML); src/main/resources/static/vistas/docente/calificaciones.html:107 (HTML)
-  L112 | Control docente-nav | Menú de Docente | Elemento nav; clases: navigation | Buscar también: src/main/resources/static/vistas/docente/js/navegacion/menu.js:195 (Uso en JS); src/main/resources/static/vistas/docente/alumnos.html:112 (HTML); src/main/resources/static/vistas/docente/alumnos.html:112 (Control)
-  L113 | Control identity | Elemento small | Buscar también: src/main/resources/static/vistas/docente/js/maestro.js:138 (Control); src/main/resources/static/vistas/docente/js/maestro.js:138 (Uso en JS); src/main/resources/static/vistas/docente/alumnos.html:113 (HTML)
-  L114 | Botón btn-exit | Cerrar sesión | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/docente/js/maestro.js:156 (Uso en JS); src/main/resources/static/vistas/docente/js/maestro.js:156 (Control); src/main/resources/static/vistas/docente/alumnos.html:114 (Botón)
-  L118 | Botón toggle-menu | ☰ Menú | Elemento button; clases: btn btn-line menu-btn; tipo: button | Buscar también: src/main/resources/static/vistas/docente/alumnos.html:118 (Botón); src/main/resources/static/vistas/docente/alumnos.html:118 (HTML); src/main/resources/static/vistas/docente/calificaciones.html:118 (Botón)
-  L119 | Control grupo-resumen | Elemento span | Buscar también: src/main/resources/static/vistas/docente/js/maestro.js:80 (Uso en JS); src/main/resources/static/vistas/docente/js/maestro.js:80 (Control); src/main/resources/static/vistas/docente/js/maestro.js:81 (Control)
-  L123 | Control notice | Elemento div; clases: notice hidden | Buscar también: src/main/resources/static/vistas/docente/js/comun.js:70 (Uso en JS); src/main/resources/static/vistas/docente/js/comun.js:70 (Control); src/main/resources/static/vistas/docente/alumnos.html:123 (Control)
-  L124 | Texto Grupo que estás gestionando | Elemento label
-  L125 | Campo selector-grupo | Grupo del docente | Elemento select | Buscar también: src/main/resources/static/vistas/docente/js/maestro.js:144 (Control); src/main/resources/static/vistas/docente/js/maestro.js:144 (Uso en JS); src/main/resources/static/vistas/docente/js/maestro.js:154 (Control)
-  L126 | Botón refresh-teacher | Actualizar | Elemento button; clases: btn; tipo: button | Buscar también: src/main/resources/static/vistas/docente/js/maestro.js:155 (Control); src/main/resources/static/vistas/docente/js/maestro.js:155 (Uso en JS); src/main/resources/static/vistas/docente/alumnos.html:126 (Botón)
-  L131 | Control ajustes-docente-ui5 | Elemento aside | Buscar también: src/main/resources/static/vistas/docente/js/maestro.js:101 (Uso en JS); src/main/resources/static/vistas/docente/js/maestro.js:101 (Control); src/main/resources/static/vistas/docente/alumnos.html:131 (Control)
-  L131 | Control page-body | Elemento div | Buscar también: src/main/resources/static/vistas/docente/js/comun.js:80 (Uso en JS); src/main/resources/static/vistas/docente/js/comun.js:80 (Control); src/main/resources/static/vistas/docente/js/maestro.js:69 (Uso en JS)
-  L136 | Recurso src/main/resources/static/compartido/js/correo-seguridad.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:28 (Archivo cargado)
-  L137 | Recurso src/main/resources/static/compartido/js/iconos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/iconos.js:23 (Archivo cargado)
-  L138 | Recurso src/main/resources/static/compartido/js/mi-cuenta.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/mi-cuenta.js:23 (Archivo cargado)
-  L139 | Recurso src/main/resources/static/compartido/js/anexos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/anexos.js:16 (Archivo cargado)
-  L140 | Recurso src/main/resources/static/compartido/js/navegacion.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/navegacion.js:17 (Archivo cargado)
-  L141 | Recurso src/main/resources/static/vistas/docente/js/navegacion/menu.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/docente/js/navegacion/menu.js:15 (Archivo cargado)
-  L142 | Recurso src/main/resources/static/vistas/docente/js/maestro.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/docente/js/maestro.js:30 (Archivo cargado)
-  L143 | Recurso src/main/resources/static/compartido/js/validacion-campos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/validacion-campos.js:33 (Archivo cargado)
-  L144 | Recurso src/main/resources/static/compartido/js/trazabilidad-codigo.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/trazabilidad-codigo.js:29 (Archivo cargado)
-  L145 | Control sgae-html-archivos | Elemento script; tipo: application/json | Buscar también: src/main/resources/static/vistas/docente/alumnos.html:145 (HTML); src/main/resources/static/vistas/docente/alumnos.html:145 (Control); src/main/resources/static/vistas/docente/calificaciones.html:145 (HTML)
-  L147 | Recurso src/main/resources/static/compartido/pestanas/plantillas/formularios-simples.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/formularios-simples.html:14 (Archivo cargado)
-  L148 | Recurso src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:32 (Archivo cargado)
-  L149 | Recurso src/main/resources/static/compartido/pestanas/plantillas/iconos.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:16 (Archivo cargado)
-  L150 | Recurso src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:28 (Archivo cargado)
-  L151 | Recurso src/main/resources/static/vistas/docente/pestanas/plantillas/maestro.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/maestro.html:15 (Archivo cargado)
-  L152 | Recurso src/main/resources/static/vistas/docente/pestanas/plantillas/comun.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/comun.html:13 (Archivo cargado)
-  L153 | Recurso src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:22 (Archivo cargado)
-  L154 | Recurso src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/calificaciones.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/calificaciones.html:16 (Archivo cargado)
-  L155 | Recurso src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:30 (Archivo cargado)
-  L156 | Recurso src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:28 (Archivo cargado)
-  L157 | Recurso src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:58 (Archivo cargado)
-  L158 | Recurso src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:22 (Archivo cargado)
-  L161 | Recurso src/main/resources/static/compartido/js/paginas-rutas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/paginas-rutas.js:11 (Archivo cargado)
-  L162 | Recurso src/main/resources/static/compartido/js/subpaginas-rutas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/subpaginas-rutas.js:11 (Archivo cargado)
-  L163 | Recurso src/main/resources/static/compartido/js/paginas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/paginas.js:31 (Archivo cargado)
-  L164 | Recurso src/main/resources/static/compartido/js/vistas-html.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/vistas-html.js:18 (Archivo cargado)
--->
-<!-- UI13.36 | Página independiente docente/eventos. Marco común: index.html. Plantillas: pestanas/; lógica: js/. -->
 
 
 
 
 
 <!doctype html>
-
-
-<!--
-  SGAE | Vista docente (rutas y dependencias verificadas por el inventario).
-  HTML físico: src/main/resources/static/vistas/docente/index.html.
-  Controllers Java (verificar permisos en backend):
-    src/main/java/sgae/modulos/maestros/MaestroController.java
-    src/main/java/sgae/modulos/inventario/SolicitudPrestamoDocenteController.java
-    src/main/java/sgae/modulos/eventos/EventoAsistenciaController.java
-    src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
-  Scripts cargados:
-    /compartido/js/correo-seguridad.js
-    /compartido/js/iconos.js
-    /compartido/js/mi-cuenta.js
-    /vistas/docente/js/maestro.js
-    /compartido/js/validacion-campos.js
-  CSS cargados:
-    /compartido/css/panel.css
-    /vistas/docente/css/portal.css
-    /vistas/docente/css/estilos-locales.css
-  Mapas y documentación: comentarios junto al código relacionado, comentarios junto al código relacionado
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/docente/eventos.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/docente/eventos.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
+
+<!-- [BÁSICO] Pantalla «SGAE · Eventos y asistencia» del portal docente. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/docente/eventos.html.md -->
+
+
 
 
 
@@ -93,9 +20,7 @@
 <title>SGAE · Eventos y asistencia</title>
 <link rel="stylesheet" href="/compartido/css/panel.css?v=ui13.38">
 <link rel="stylesheet" href="/vistas/docente/css/portal.css?v=20.30.7">
-<link rel="stylesheet" href="/vistas/docente/css/estilos-locales.css"><!-- SGAE V20.22 | ID DE LOS CONTROLES DEL HTML «docente»: app, docente-nav, identity, btn-exit, toggle-menu, grupo-resumen, notice, selector-grupo, refresh-teacher, page-body.
-     Si renombras uno, buscar ese literal en los .js y en los .css de esta vista.
-     La navegación se define en /vistas/docente/js/navegacion/menu.js y la forma visual en /compartido/css/panel.css. -->
+<link rel="stylesheet" href="/vistas/docente/css/estilos-locales.css">
 <link rel="stylesheet" href="/compartido/css/tablas-adaptables.css?v=20.30.13-ui7">
 <link rel="stylesheet" href="/vistas/docente/css/personalizacion.css?v=ui13.38">
 <script type="application/sgae-script" data-src="/compartido/js/tablas-adaptables.js?v=20.30.13-ui7" data-defer></script>
@@ -103,32 +28,52 @@
 <link rel="stylesheet" href="/compartido/css/formularios-simples.css?v=ui13.38">
 <script type="application/sgae-script" data-src="/compartido/js/formularios-simples.js?v=ui13.38" data-defer></script>
 </head><body class="sgae-portal" data-sgae-portal="docente" data-sgae-pagina="eventos">
-<!-- SGAE | Control #app: div de docente; JS asociado: vistas/docente/js/comun.js, vistas/docente/js/pestanas/inventario.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: app. | USO JS: src/main/resources/static/compartido/js/navegacion.js:100 (coincidencia de identificador; revisar la función). -->
 <div id="app" class="layout">
+ <!-- [TABLA/ESTRUCTURA] aside: zona lateral. -->
  <aside class="sidebar">
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [TEXTO VISIBLE] strong: «Actividades Extraescolares». -->
+  <!-- [TEXTO VISIBLE] small: «Portal del Docente». -->
   <div class="brand"><div class="brand-emblem">SGAE</div><div><strong>Actividades Extraescolares</strong><small>Portal del Docente</small></div></div>
-  <!-- Opciones configuradas en /vistas/docente/js/navegacion/menu.js; comportamiento compartido en /compartido/js/navegacion.js. -->
-  <!-- SGAE | Control #docente-nav: nav de docente; JS asociado: vistas/docente/js/navegacion/menu.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] nav: menú de navegación. Identificador: docente-nav. | USO JS: src/main/resources/static/vistas/docente/js/navegacion/menu.js:79 (coincidencia de identificador; revisar la función). -->
 <nav class="navigation" id="docente-nav" aria-label="Menú de Docente"></nav>
-  <div class="sidebar-bottom"><small id="identity">Verificando sesión…</small><!-- SGAE | Control #btn-exit: button de docente; JS asociado: vistas/docente/js/maestro.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [TEXTO VISIBLE] small: «Verificando sesión…». Identificador: identity. | USO JS: src/main/resources/static/vistas/docente/js/maestro.js:117 (coincidencia de identificador; revisar la función). -->
+  <div class="sidebar-bottom"><small id="identity">Verificando sesión…</small>
+<!-- [BOTÓN/ID] Botón «Cerrar sesión». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: btn-exit. | USO JS: src/main/resources/static/vistas/docente/js/maestro.js:149 (coincidencia de identificador; revisar la función). -->
 <button id="btn-exit" class="btn btn-line" type="button">Cerrar sesión</button></div>
  </aside>
+ <!-- [TABLA/ESTRUCTURA] main: contenido principal. -->
+ <!-- [TABLA/ESTRUCTURA] header: cabecera. -->
  <main class="main"><header class="topbar">
-   <!-- SGAE | Control #toggle-menu: button de docente; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [BOTÓN/ID] Botón «☰ Menú». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: toggle-menu. | USO JS: src/main/resources/static/compartido/js/trazabilidad-codigo.js:116 (coincidencia de identificador; revisar la función). -->
 <button class="btn btn-line menu-btn" id="toggle-menu" type="button">☰ Menú</button>
+   <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+   <!-- [TEXTO VISIBLE] strong: «Portal del Docente». -->
+   <!-- [TEXTO VISIBLE] span: «Mis grupos y evaluaciones». Identificador: grupo-resumen. | USO JS: src/main/resources/static/vistas/docente/js/maestro.js:39 (coincidencia de identificador; revisar la función). -->
    <div class="portal-header"><strong>Portal del Docente</strong><span id="grupo-resumen">Mis grupos y evaluaciones</span></div>
   </header>
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
   <div class="page-content">
-   <!-- SGAE | Control #notice: div de docente; JS asociado: vistas/docente/js/comun.js, vistas/docente/js/pestanas/inventario.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: notice. | USO JS: src/main/resources/static/vistas/docente/js/comun.js:25 (coincidencia de identificador; revisar la función). -->
 <div id="notice" class="notice hidden" role="alert" aria-live="polite"></div>
-   <div class="teacher-selector"><div><label for="selector-grupo">Grupo que estás gestionando</label><!-- SGAE | Control #selector-grupo: select de docente; JS asociado: vistas/docente/js/maestro.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<select id="selector-grupo" aria-label="Grupo del docente"><option>Cargando…</option></select></div><!-- SGAE | Control #refresh-teacher: button de docente; JS asociado: vistas/docente/js/maestro.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+   <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+   <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+   <!-- [TEXTO VISIBLE] label: «Grupo que estás gestionando». -->
+   <div class="teacher-selector"><div><label for="selector-grupo">Grupo que estás gestionando</label>
+<!-- [BOTÓN/ID] Campo selector-grupo, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: selector-grupo. | USO JS: src/main/resources/static/vistas/docente/js/maestro.js:129 (coincidencia de identificador; revisar la función). -->
+<!-- [TEXTO VISIBLE] Opción «Cargando…»; value=vacío o texto de la opción. El valor es lo que recibe el programa. -->
+<select id="selector-grupo" aria-label="Grupo del docente"><option>Cargando…</option></select></div>
+<!-- [BOTÓN/ID] Botón «Actualizar». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: refresh-teacher. | USO JS: src/main/resources/static/vistas/docente/js/maestro.js:147 (coincidencia de identificador; revisar la función). -->
 <button class="btn" id="refresh-teacher" type="button">Actualizar</button></div>
-   <!-- SGAE | Control #page-body: div de docente; JS asociado: vistas/docente/js/comun.js, vistas/docente/js/maestro.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<!-- SGAE V20.22 | AQUÍ se dibujan las subpantallas. Para editar su HTML BUSCAR el renderizador
-       señalado arriba por cada opción; este div NO contiene las tablas definitivas. -->
-<!-- SGAE V20.24 | ¡EDITAR LAS PESTAÑAS EN SUS JS! El HTML interior de #page-body se reemplaza al navegar; consulta el mapa al inicio de este archivo. -->
+<!-- [TABLA/ESTRUCTURA] aside: zona lateral. Identificador: ajustes-docente-ui5. [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. | USO JS: src/main/resources/static/vistas/docente/js/maestro.js:70 (coincidencia de identificador; revisar la función). -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: page-body. | USO JS: src/main/resources/static/vistas/docente/js/comun.js:39 (coincidencia de identificador; revisar la función). -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
 <aside id="ajustes-docente-ui5" hidden style="margin:12px 0;padding:12px;background:#fff5e4;border-left:4px solid #a77827" aria-live="polite"></aside><div id="page-body" aria-live="polite"><div class="loading" role="status">Cargando Eventos y asistencia…</div></div>
+   <!-- [TABLA/ESTRUCTURA] footer: pie de página. -->
    <footer class="real-footer">SGAE · Actividades Extraescolares · TecNM Campus Chetumal</footer>
   </div>
  </main>
@@ -140,7 +85,7 @@
 <script type="application/sgae-script" data-src="/compartido/js/navegacion.js?v=ui13.38" data-defer></script>
 <script type="application/sgae-script" data-src="/vistas/docente/js/navegacion/menu.js?v=ui13.38" data-defer></script>
 <script type="application/sgae-script" data-module data-defer data-src="/vistas/docente/js/maestro.js?v=ui13.38"></script>
-<script type="application/sgae-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script><!-- Localizador V20.19: solo añade atributos data-sgae-* para DevTools. No toca SQL ni sesión. -->
+<script type="application/sgae-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script>
 <script type="application/sgae-script" data-src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" data-defer></script>
 <script type="application/json" id="sgae-html-archivos">
 [

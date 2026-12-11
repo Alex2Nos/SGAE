@@ -1,42 +1,33 @@
-/*
- * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
- * PARA QUÉ SIRVE: Acciones de administracion: 07 estado servicios. Los nombres, llamadas y controles se obtuvieron del archivo.
- * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/07-estado-servicios.html
- * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
- * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
- * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
- * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
- * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
- * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
- * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
- * Funciones del módulo (buscar por nombre):
- *   renderServicios
- */
+// [BÁSICO] Código de administracion que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js.md
 
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
-/* V20.28.6 | Administración > Estado de servicios.
- * Para cambiar textos o botones, editar aquí; para renombrar el menú, editar navegacion/menu.js.
- * El servidor comprueba el rol y devuelve estados, no credenciales ni datos personales.
- * GET revisa configuración; POST prueba conexiones sin enviar correo ni SMS. */
-// GUÍA: Prepara la presentación de servicios. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
-// Entradas: probar=false.
+// [BÁSICO] Función/método renderServicios: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function renderServicios(probar=false){
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const body=$('page-body');
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
     body.innerHTML=head('Servidor','Estado de servicios','Diagnóstico del registro ordinario y excepcional. No se envían mensajes durante esta comprobación.',
         SGAEVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-1", []))+
         SGAEVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-2", []);
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const resultado=$('servicios-resultado'),actualizar=$('servicios-actualizar'),prueba=$('servicios-probar');
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     actualizar.disabled=prueba.disabled=true;
+    // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     try{
+        // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const data=await api(probar?'/admin/servicios/comprobar':'/admin/servicios',probar?{method:'POST'}:{});
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         if(S.section!=='servicios'||!resultado.isConnected)return;
+        // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
         resultado.innerHTML=SGAEVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-3", [])+
             (data.configuracionLista?'Configuración básica del registro presente. La entrega de códigos aún debe probarse.':'El registro ordinario requiere revisar los servicios indicados.')+
             SGAEVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-4", [])+
-            (data.servicios||[]).map(f=>SGAEVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#html-local-1", [`${esc(f.servicio)}`, `${esc(f.estado)}`, `${esc(f.detalle)}`])).join('')+
+            (data.servicios||[]).map(f=>`<tr><td>${esc(f.servicio)}</td><td>${esc(f.estado)}</td><td>${esc(f.detalle)}</td></tr>`).join('')+
             SGAEVistaHTML.render("vistas/administracion/secciones/07-estado-servicios#renderServicios-5", []);
     }catch(error){if(resultado.isConnected)resultado.textContent=error.message;}
     finally{actualizar.disabled=prueba.disabled=false;}
+    // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
     actualizar.onclick=()=>renderServicios(false);prueba.onclick=()=>renderServicios(true);
 }

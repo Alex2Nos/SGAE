@@ -1,265 +1,190 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/acceso/js/datos.js
- * PARA QUÉ SIRVE: Acciones de acceso: datos. Los nombres, llamadas y controles se obtuvieron del archivo.
- * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L73–86 | Función getActivityMedia | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: name | llamadas: slugify, (gallery.fotos || []).map | controles/rutas:
- * L95–98 | Función slugify | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: text | llamadas: String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '') .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace, String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '') .toLowerCase().replace, String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '') .toLowerCase, String(text).normalize('NFD').replace, String(text).normalize, String | controles/rutas:
- * L149–171 | Función createEnrollmentRecord | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: data | llamadas: activitiesState.find | controles/rutas:
- * L219 | Función findUser | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: id | llamadas: usersState.find | controles/rutas:
- * L225 | Función findActivity | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: id | llamadas: activitiesState.find | controles/rutas:
- * L229 | Función findStudent | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: nc | llamadas: studentsState.find | controles/rutas:
- * L233 | Función findEnrollment | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: id | llamadas: enrollmentsState.find | controles/rutas:
- * L243–245 | Función getAttendancePct | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: enr | llamadas: | controles/rutas:
- * L255–259 | Función getGroupRoster | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: activityId | llamadas: enrollmentsState .filter(e => e.activityId === activityId && e.period === SYSTEM_CONFIG.currentPeriod && ROSTER_STATUSES.includes(e.status)) .sort, enrollmentsState .filter, ROSTER_STATUSES.includes, (findStudent(a.nc)?.name || '').localeCompare, findStudent | controles/rutas:
- */
+// [BÁSICO] Código de acceso que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/acceso/js/datos.js.md
 
 
 
 
-/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE datos.js
- * Archivo: src/main/resources/static/vistas/acceso/js/datos.js
- * HTML: src/main/resources/static/vistas/acceso/index.html
- * Controller: src/main/java/sgae/modulos/actividades/ActividadController.java
- * Controller: src/main/java/sgae/modulos/autenticacion/AuthController.java
- * Controller: src/main/java/sgae/modulos/autenticacion/AutorregistroController.java
- * Controller: src/main/java/sgae/modulos/catalogos/CatalogoController.java
- * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
- * CSS: /vistas/acceso/css/style.css
- * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
- */
 
-/**
- * SGAE - datos.js | Vista autenticacion.
- * Depende de: DOM + fetch/API SGAE.
- * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
- */
-/* SGAE V8 | datos.js
- * Vista(s): index.html
- * Relacionado con: Datos heredados en memoria; no sustituyen SQL Server
- * Recorrido y líneas de inicio-fin: comentarios junto al código relacionado
- */
-/**
- * @file js/datos.js
- * @description Estado de Acceso e Invitados, inicialmente vacío.
- * Los portales autenticados consultan las API Java. No contiene registros de demostración.
- */
 
-// Estado inicial vacío: la oferta y los eventos se cargan exclusivamente desde las API públicas.
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let activitiesState = [];
 
-/**
- * Logo oficial y galería de eventos de cada actividad (por nombre).
- * Por defecto toma las imágenes de img/actividades/<carpeta>/ (ver
- * ACTIVITY_GALLERIES en config.js). Si un archivo no existe se muestra el
- * espacio reservado.
- * - cover: imagen representativa que se muestra arriba de la tarjeta.
- * - logo: logo que diseña la escuela.
- *   Mientras sea null se muestra un espacio reservado con las iniciales.
- * - photos: fotos de eventos [{ src: '/assets/img/eventos/torneo-voley-1.jpg', caption: 'Torneo regional' }].
- * - albumUrl: enlace a un álbum externo (Facebook, Google Drive, etc.).
- * Ejemplo: activityMediaState['Vóleibol Femenino'] = { logo: '/assets/img/actividades/voleibol.png', photos: [], albumUrl: '' };
- */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let activityMediaState = {};
 
-/** @returns {{logo: string|null, photos: object[], albumUrl: string}} */
 
-// GUÍA: Consulta o preparación de obtener actividad media. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Entradas: name.
+// [BÁSICO] Función/método getActivityMedia: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function getActivityMedia(name) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (!activityMediaState[name]) {
-        // Rutas por convención: img/actividades/<carpeta>/logo.png y portada.jpg
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const folder = `img/actividades/${slugify(name)}`;
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const gallery = ACTIVITY_GALLERIES[slugify(name)] || {};
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         activityMediaState[name] = {
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             logo: `${folder}/logo.png`,
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             cover: `${folder}/portada.jpg`,
+            // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
             photos: (gallery.fotos || []).map(f => ({ src: `${folder}/galeria/${f.archivo}`, caption: f.pie || '' })),
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             albumUrl: gallery.album || ''
         };
     }
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return activityMediaState[name];
 }
 
-/**
- * Nombre de carpeta a partir del nombre de la actividad.
- * 'Karate / Defensa Personal' → 'karate-defensa-personal'
- */
 
-// GUÍA: Auxiliar de slugify: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Entradas: text.
+// [BÁSICO] Función/método slugify: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function slugify(text) {
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     return String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-/**
- * Inventario del almacén. "discipline" indica a qué disciplina pertenece el
- * material; el docente solo ve el material de la disciplina de su grupo.
- * 'General' = material de uso común (solo lo ve el Departamento).
- */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let inventoryState = [];
 
-/** Historial de movimientos del inventario. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let inventoryMovements = [];
 
-/** Padrón de estudiantes (carga de datos de la Secretaria). gender: 'M' (masculino) | 'F' (femenino), igual que la BD. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let studentsState = [];
 
-/**
- * Estados de inscripción y transiciones permitidas (UC-04 p6:
- * "el actor registra el nuevo estado permitido por el proceso").
- */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const STATUS_TRANSITIONS = {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Pendiente': ['Inscrito', 'Rechazado'],
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Inscrito': ['Acreditado', 'No acreditado', 'Baja'],
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Acreditado': [],
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'No acreditado': [],
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Rechazado': [],
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Baja': []
 };
 
-/** Estados con los que un estudiante aparece en la lista del docente. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const ROSTER_STATUSES = ['Inscrito', 'Acreditado', 'No acreditado'];
 
-/** Clase de badge para cada estado de inscripción. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const STATUS_BADGES = {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Pendiente': 'badge-warning',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Inscrito': 'badge-info',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Acreditado': 'badge-success',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'No acreditado': 'badge-danger',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Rechazado': 'badge-danger',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Baja': 'badge-neutral'
 };
 
-/**
- * Crea un registro de inscripción guardando una "foto" de los datos de la
- * actividad (nombre, grupo, horario). Así el historial del estudiante se conserva
- * aunque la actividad se modifique o elimine después (UC-01 p17, UC-09).
- * @param {object} data - Datos mínimos: id, nc, activityId, period, status, requestDate
- * @returns {object} Registro de inscripción completo
- */
 
-// GUÍA: Operación de crear inscripción record. Revisar sus entradas y las comprobaciones que preceden a la operación.
-// Entradas: data.
+// [BÁSICO] Función/método createEnrollmentRecord: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function createEnrollmentRecord(data) {
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const act = activitiesState.find(a => a.id === data.activityId) || {};
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return {
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         id: data.id,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         nc: data.nc,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         activityId: data.activityId,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         activityName: act.name,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         group: act.group,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         schedule: act.schedule,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         category: act.category,
-        groupType: act.type || GROUP_TYPES.EXTRAESCOLAR,   // 'Extraescolar' | 'Selectivo'
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
+        groupType: act.type || GROUP_TYPES.EXTRAESCOLAR,    
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         period: data.period || SYSTEM_CONFIG.currentPeriod,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         requestDate: data.requestDate,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         status: data.status,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         history: data.history || [{ status: data.status, date: data.requestDate }],
-        attendancePct: data.attendancePct ?? null,   // % de asistencia final (de la lista impresa)
-        dropReason: data.dropReason || null,        // causa de la baja (reporte de abandono)
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
+        attendancePct: data.attendancePct ?? null,    
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
+        dropReason: data.dropReason || null,         
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         dropNote: data.dropNote || '',
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         finalGrade: data.finalGrade ?? null,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         validated: data.validated || false,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         constancia: data.constancia || null
     };
 }
 
-/**
- * Inscripciones: fuente única de verdad para solicitudes (Departamento),
- * listas (Docente), validación y constancias (Secretaria) e historial (Estudiante).
- */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let enrollmentsState = [];
 
-/** Consecutivo para los folios de constancias nuevas. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let certificateSequence = 9922;
 
-/**
- * Rúbricas por grupo. Cada docente define sus propios criterios y porcentajes.
- * type:
- *   - 'asistencia'  → se calcula solo con el % de asistencia acumulada.
- *   - 'actividades' → promedio de las actividades evaluables de ese criterio.
- */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let rubricsState = {};
 
-/**
- * Actividades evaluables por grupo. No se suben archivos: solo nombre,
- * criterio al que pertenece y la calificación de cada inscripción (0-100).
- * grades: { [idInscripción]: calificación }
- */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let tasksState = {};
 
-/**
- * Eventos del Departamento. NO guardan un estado fijo: si son futuros,
- * presentes o pasados se calcula en tiempo real con getEventTemporalStatus()
- * comparando sus fechas con la fecha de hoy. Así nunca quedan desactualizados.
- * audience: 'Público' (lo ven invitados y estudiantes) | 'Estudiantes' (solo estudiantes).
- */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let eventsState = [];
 
-/**
- * Cuentas de usuario.
- * TEMPORAL: sustituir por la tabla "usuarios" de la base de datos. En la base
- * real la contraseña NUNCA se guarda en texto plano: se guarda su hash
- * (por ejemplo, con bcrypt) y se compara el hash al iniciar sesión.
- * - nc: matrícula, solo para estudiantes (enlaza con el padrón).
- * - teacherName: solo para docentes; es el nombre que aparece en las
- *   actividades y con el que se le asignan sus grupos.
- * - status: 'Activo' | 'Cancelado'
- */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let usersState = [];
 
-/** Busca un usuario por su ID. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const  
+// [BÁSICO] Instrucción variabledeclaration: realiza el paso que aparece en esta línea dentro del bloque.
 findUser = id => usersState.find(u => u.id === id);
 
-/** Búsquedas rápidas por ID. */
-// GUÍA: Consulta o preparación de buscar actividad. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Entradas: id.
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const  
+// [BÁSICO] Instrucción variabledeclaration: realiza el paso que aparece en esta línea dentro del bloque.
 findActivity = id => activitiesState.find(a => a.id === id);
-// GUÍA: Consulta o preparación de buscar estudiante. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Entradas: nc.
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const  
+// [BÁSICO] Instrucción variabledeclaration: realiza el paso que aparece en esta línea dentro del bloque.
 findStudent = nc => studentsState.find(s => s.nc === nc);
-// GUÍA: Consulta o preparación de buscar inscripción. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Entradas: id.
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const  
+// [BÁSICO] Instrucción variabledeclaration: realiza el paso que aparece en esta línea dentro del bloque.
 findEnrollment = id => enrollmentsState.find(e => e.id === id);
 
-/**
- * % de asistencia final de una inscripción. El docente lo captura a partir
- * de la lista impresa (el pase de lista no se hace en el sistema).
- * @returns {number|null} null si aún no se captura
- */
 
-// GUÍA: Consulta o preparación de obtener asistencia pct. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Entradas: enr.
+// [BÁSICO] Función/método getAttendancePct: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function getAttendancePct(enr) {
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return typeof enr.attendancePct === 'number' ? enr.attendancePct : null;
 }
 
-/**
- * Estudiantes de un grupo en el periodo vigente.
- * @param {string} activityId
- * @returns {object[]} inscripciones ordenadas por nombre
- */
 
-// GUÍA: Consulta o preparación de obtener grupo roster. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Entradas: activityId.
+// [BÁSICO] Función/método getGroupRoster: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function getGroupRoster(activityId) {
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return enrollmentsState
         .filter(e => e.activityId === activityId && e.period === SYSTEM_CONFIG.currentPeriod && ROSTER_STATUSES.includes(e.status))
         .sort((a, b) => (findStudent(a.nc)?.name || '').localeCompare(findStudent(b.nc)?.name || ''));
 }
 
-/**
- * Bitácora: quién hizo qué y cuándo (la consultan el Jefe de Departamento y
- * el Administrador). Ejemplos del periodo.
- */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let activityLog = [];

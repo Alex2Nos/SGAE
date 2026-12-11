@@ -1,107 +1,24 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/administracion/estado.html
-  PARA QUÉ SIRVE: Página de entrada del navegador. Portal administracion. SGAE · Estado del sistema; Apartado estado. Muestra estado.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L100 | Control viewport | Elemento meta; campo: viewport | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:100 (Control); src/main/resources/static/vistas/administracion/activacion/padron.html:103 (Control); src/main/resources/static/vistas/administracion/activacion/sin-control.html:103 (Control)
-  L101 | Recurso src/main/resources/static/compartido/css/panel.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/panel.css:262 (Archivo cargado)
-  L101 | Texto SGAE · Estado del sistema | Elemento title
-  L102 | Recurso src/main/resources/static/vistas/administracion/css/estilos-locales.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/administracion/css/estilos-locales.css:31 (Archivo cargado)
-  L105 | Recurso src/main/resources/static/compartido/css/tablas-adaptables.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/tablas-adaptables.css:33 (Archivo cargado)
-  L106 | Recurso src/main/resources/static/vistas/administracion/css/personalizacion.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/administracion/css/personalizacion.css:12 (Archivo cargado)
-  L107 | Recurso src/main/resources/static/compartido/js/tablas-adaptables.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/tablas-adaptables.js:14 (Archivo cargado)
-  L108 | Recurso src/main/resources/static/compartido/css/responsivo.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/responsivo.css:93 (Archivo cargado)
-  L109 | Recurso src/main/resources/static/compartido/css/formularios-simples.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/formularios-simples.css:43 (Archivo cargado)
-  L110 | Recurso src/main/resources/static/compartido/js/formularios-simples.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/formularios-simples.js:42 (Archivo cargado)
-  L114 | Control app | Elemento div; clases: layout | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:114 (Control); src/main/resources/static/vistas/administracion/activacion.html:114 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:117 (Control)
-  L119 | Control admin-nav | Menú de Administración | Elemento nav; clases: navigation | Buscar también: src/main/resources/static/vistas/administracion/js/navegacion/menu.js:194 (Uso en JS); src/main/resources/static/vistas/administracion/activacion.html:119 (Control); src/main/resources/static/vistas/administracion/activacion.html:119 (HTML)
-  L120 | Control identity | Elemento small | Buscar también: src/main/resources/static/vistas/administracion/js/admin.js:141 (Uso en JS); src/main/resources/static/vistas/administracion/activacion.html:120 (Control); src/main/resources/static/vistas/administracion/activacion.html:120 (HTML)
-  L121 | Botón btn-exit | Cerrar sesión | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/administracion/js/admin.js:143 (Uso en JS); src/main/resources/static/vistas/administracion/activacion.html:121 (HTML); src/main/resources/static/vistas/administracion/activacion.html:121 (Botón)
-  L126 | Botón toggle-menu | ☰ Menú | Elemento button; clases: btn btn-line menu-btn; tipo: button | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:126 (HTML); src/main/resources/static/vistas/administracion/activacion.html:126 (Botón); src/main/resources/static/vistas/administracion/activacion/padron.html:129 (Botón)
-  L131 | Control notice | Elemento div; clases: notice hidden | Buscar también: src/main/resources/static/vistas/administracion/js/admin.js:101 (Uso en JS); src/main/resources/static/vistas/administracion/js/admin.js:103 (Uso en JS); src/main/resources/static/vistas/administracion/js/admin.js:108 (Uso en JS)
-  L136 | Control page-body | Elemento div | Buscar también: src/main/resources/static/vistas/administracion/js/admin.js:194 (Uso en JS); src/main/resources/static/vistas/administracion/js/admin.js:197 (Uso en JS); src/main/resources/static/vistas/administracion/js/admin.js:203 (Uso en JS)
-  L142 | Control edit-overlay | Elemento div; clases: modal-mask hidden | Buscar también: src/main/resources/static/vistas/administracion/js/admin.js:152 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:75 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:81 (Uso en JS)
-  L143 | Control editor-title | Cuenta | Elemento h2 | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:72 (Uso en JS); src/main/resources/static/vistas/administracion/activacion.html:143 (Control); src/main/resources/static/vistas/administracion/activacion.html:143 (HTML)
-  L144 | Botón close-editor | Cerrar × | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/administracion/js/admin.js:144 (Uso en JS); src/main/resources/static/vistas/administracion/activacion.html:144 (HTML); src/main/resources/static/vistas/administracion/activacion.html:144 (Botón)
-  L146 | Control edit-form | Elemento form | Buscar también: src/main/resources/static/vistas/administracion/js/admin.js:145 (Uso en JS); src/main/resources/static/vistas/administracion/activacion.html:146 (Control); src/main/resources/static/vistas/administracion/activacion.html:146 (HTML)
-  L147 | Control edit-fields | Elemento div; clases: form-grid | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:73 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:76 (Uso en JS); src/main/resources/static/vistas/administracion/activacion.html:147 (Control)
-  L148 | Control form-message | Elemento div; clases: error hidden | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:74 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:90 (Uso en JS); src/main/resources/static/vistas/administracion/activacion.html:148 (Control)
-  L150 | Botón cancel-editor | Cancelar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/administracion/js/admin.js:144 (Uso en JS); src/main/resources/static/vistas/administracion/activacion.html:150 (Botón); src/main/resources/static/vistas/administracion/activacion.html:150 (HTML)
-  L151 | Botón submit-editor | Guardar | Elemento button; clases: btn btn-primary; tipo: submit | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:88 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:91 (Uso en JS); src/main/resources/static/vistas/administracion/activacion.html:151 (HTML)
-  L153 | Recurso src/main/resources/static/compartido/js/plantillas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/plantillas.js:15 (Archivo cargado)
-  L154 | Recurso src/main/resources/static/compartido/js/correo-seguridad.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:28 (Archivo cargado)
-  L155 | Recurso src/main/resources/static/compartido/js/iconos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/iconos.js:23 (Archivo cargado)
-  L156 | Recurso src/main/resources/static/compartido/js/altas-cuentas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:91 (Archivo cargado)
-  L157 | Recurso src/main/resources/static/compartido/js/anexos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/anexos.js:16 (Archivo cargado)
-  L158 | Recurso src/main/resources/static/compartido/js/navegacion.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/navegacion.js:17 (Archivo cargado)
-  L159 | Recurso src/main/resources/static/vistas/administracion/js/navegacion/menu.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/administracion/js/navegacion/menu.js:15 (Archivo cargado)
-  L161 | Recurso src/main/resources/static/vistas/administracion/js/admin.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/administracion/js/admin.js:27 (Archivo cargado)
-  L163 | Recurso src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:16 (Archivo cargado)
-  L165 | Recurso src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:17 (Archivo cargado)
-  L167 | Recurso src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:21 (Archivo cargado)
-  L169 | Recurso src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:17 (Archivo cargado)
-  L171 | Recurso src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:12 (Archivo cargado)
-  L172 | Recurso src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js:12 (Archivo cargado)
-  L173 | Recurso src/main/resources/static/compartido/js/validacion-campos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/validacion-campos.js:33 (Archivo cargado)
-  L174 | Recurso src/main/resources/static/compartido/js/trazabilidad-codigo.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/trazabilidad-codigo.js:29 (Archivo cargado)
-  L175 | Control sgae-html-archivos | Elemento script; tipo: application/json | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:175 (Control); src/main/resources/static/vistas/administracion/activacion.html:175 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:178 (HTML)
-  L177 | Recurso src/main/resources/static/compartido/pestanas/plantillas/formularios-simples.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/formularios-simples.html:14 (Archivo cargado)
-  L178 | Recurso src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:32 (Archivo cargado)
-  L179 | Recurso src/main/resources/static/compartido/pestanas/plantillas/iconos.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:16 (Archivo cargado)
-  L180 | Recurso src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:66 (Archivo cargado)
-  L181 | Recurso src/main/resources/static/vistas/administracion/pestanas/plantillas/admin.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/admin.html:26 (Archivo cargado)
-  L182 | Recurso src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:31 (Archivo cargado)
-  L183 | Recurso src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:57 (Archivo cargado)
-  L184 | Recurso src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:55 (Archivo cargado)
-  L185 | Recurso src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:47 (Archivo cargado)
-  L186 | Recurso src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html:23 (Archivo cargado)
-  L187 | Recurso src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/07-estado-servicios.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/07-estado-servicios.html:20 (Archivo cargado)
-  L190 | Recurso src/main/resources/static/compartido/js/paginas-rutas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/paginas-rutas.js:11 (Archivo cargado)
-  L191 | Recurso src/main/resources/static/compartido/js/subpaginas-rutas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/subpaginas-rutas.js:11 (Archivo cargado)
-  L192 | Recurso src/main/resources/static/compartido/js/paginas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/paginas.js:31 (Archivo cargado)
-  L193 | Recurso src/main/resources/static/compartido/js/vistas-html.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/vistas-html.js:18 (Archivo cargado)
--->
-<!-- UI13.36 | Página independiente administracion/estado. Marco común: index.html. Plantillas: pestanas/; lógica: js/. -->
 
 
 
 
 
 <!doctype html>
-
-
-<!--
-  SGAE | Vista administracion (rutas y dependencias verificadas por el inventario).
-  HTML físico: src/main/resources/static/vistas/administracion/index.html.
-  Controllers Java (verificar permisos en backend):
-    src/main/java/sgae/modulos/administracion/AdministracionController.java
-    src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java
-    src/main/java/sgae/modulos/matriculas/NoControlController.java
-    src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
-    src/main/java/sgae/modulos/usuarios/UsuarioController.java
-  Scripts cargados:
-    /compartido/js/correo-seguridad.js
-    /compartido/js/iconos.js
-    /compartido/js/altas-cuentas.js
-    /vistas/administracion/js/admin.js
-    /compartido/js/validacion-campos.js
-  CSS cargados:
-    /compartido/css/panel.css
-    /vistas/administracion/css/estilos-locales.css
-  Mapas y documentación: comentarios junto al código relacionado, comentarios junto al código relacionado
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/administracion/estado.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/administracion/estado.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
+
+<!-- [BÁSICO] Pantalla «SGAE · Estado del sistema» del portal administracion. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/administracion/estado.html.md -->
+
+
 
 
 
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SGAE · Estado del sistema</title><link rel="stylesheet" href="/compartido/css/panel.css?v=ui13.38">
-<link rel="stylesheet" href="/vistas/administracion/css/estilos-locales.css"><!-- SGAE V20.22 | ID DE LOS CONTROLES DEL HTML «administracion»: app, admin-nav, identity, btn-exit, toggle-menu, notice, page-body, edit-overlay, editor-title, close-editor, edit-form, edit-fields, form-message, cancel-editor, submit-editor.
-     Si renombras uno, buscar ese literal en los .js y en los .css de esta vista.
-     La navegación se define en /vistas/administracion/js/navegacion/menu.js y la forma visual en /compartido/css/panel.css. -->
+<link rel="stylesheet" href="/vistas/administracion/css/estilos-locales.css">
 <link rel="stylesheet" href="/compartido/css/tablas-adaptables.css?v=20.30.13-ui7">
 <link rel="stylesheet" href="/vistas/administracion/css/personalizacion.css?v=ui13.38">
 <script type="application/sgae-script" data-src="/compartido/js/tablas-adaptables.js?v=20.30.13-ui7" data-defer></script>
@@ -110,44 +27,66 @@
 <script type="application/sgae-script" data-src="/compartido/js/formularios-simples.js?v=ui13.38" data-defer></script>
 </head>
 <body class="sgae-portal" data-sgae-portal="administracion" data-sgae-pagina="estado">
-<!-- SGAE | Control #app: div de administracion; JS asociado: vistas/administracion/js/admin.js, vistas/administracion/js/secciones/05-render-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: app. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:140 (coincidencia de identificador; revisar la función). -->
 <div id="app" class="layout">
+ <!-- [TABLA/ESTRUCTURA] aside: zona lateral. -->
  <aside class="sidebar">
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [TEXTO VISIBLE] strong: «Actividades Extraescolares». -->
+  <!-- [TEXTO VISIBLE] small: «Administración del sistema». -->
   <div class="brand"><div class="brand-emblem">SGAE</div><div><strong>Actividades Extraescolares</strong><small>Administración del sistema</small></div></div>
-  <!-- Opciones configuradas en /vistas/administracion/js/navegacion/menu.js; comportamiento compartido en /compartido/js/navegacion.js. -->
-  <!-- SGAE | Control #admin-nav: nav de administracion; JS asociado: vistas/administracion/js/navegacion/menu.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] nav: menú de navegación. Identificador: admin-nav. | USO JS: src/main/resources/static/vistas/administracion/js/navegacion/menu.js:79 (coincidencia de identificador; revisar la función). -->
 <nav class="navigation" id="admin-nav" aria-label="Menú de Administración"></nav>
-  <div class="sidebar-bottom"><small id="identity">Verificando…</small><!-- SGAE | Control #btn-exit: button de administracion; JS asociado: vistas/administracion/js/admin.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [TEXTO VISIBLE] small: «Verificando…». Identificador: identity. | USO JS: src/main/resources/static/vistas/administracion/js/admin.js:110 (coincidencia de identificador; revisar la función). -->
+  <div class="sidebar-bottom"><small id="identity">Verificando…</small>
+<!-- [BOTÓN/ID] Botón «Cerrar sesión». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: btn-exit. | USO JS: src/main/resources/static/vistas/administracion/js/admin.js:114 (coincidencia de identificador; revisar la función). -->
 <button id="btn-exit" class="btn btn-line" type="button">Cerrar sesión</button></div>
  </aside>
+ <!-- [TABLA/ESTRUCTURA] main: contenido principal. -->
  <main class="main">
+  <!-- [TABLA/ESTRUCTURA] header: cabecera. -->
   <header class="topbar">
-   <!-- SGAE | Control #toggle-menu: button de administracion; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [BOTÓN/ID] Botón «☰ Menú». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: toggle-menu. | USO JS: src/main/resources/static/compartido/js/trazabilidad-codigo.js:116 (coincidencia de identificador; revisar la función). -->
 <button class="btn btn-line menu-btn" id="toggle-menu" type="button">☰ Menú</button>
+   <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+   <!-- [TEXTO VISIBLE] strong: «Administración del sistema». -->
+   <!-- [TEXTO VISIBLE] span: «Soporte técnico · Gestión de accesos y permisos individuales». -->
    <div><strong>Administración del sistema</strong><span>Soporte técnico · Gestión de accesos y permisos individuales</span></div>
   </header>
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
   <div class="page-content">
-   <!-- SGAE | Control #notice: div de administracion; JS asociado: vistas/administracion/js/admin.js, vistas/administracion/js/secciones/05-render-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: notice. | USO JS: src/main/resources/static/vistas/administracion/js/admin.js:68 (coincidencia de identificador; revisar la función). -->
 <div id="notice" role="alert" class="notice hidden"></div>
-   <!-- SGAE | Control #page-body: div de administracion; JS asociado: vistas/administracion/js/admin.js, vistas/administracion/js/secciones/05-render-log.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<!-- SGAE V20.22 | AQUÍ se dibujan las subpantallas. Para editar su HTML BUSCAR el renderizador
-       señalado arriba por cada opción; este div NO contiene las tablas definitivas. -->
-<!-- SGAE V20.24 | ¡EDITAR LAS PESTAÑAS EN SUS JS! El HTML interior de #page-body se reemplaza al navegar; consulta el mapa al inicio de este archivo. -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: page-body. | USO JS: src/main/resources/static/vistas/administracion/js/admin.js:174 (coincidencia de identificador; revisar la función). -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
 <div id="page-body"><div class="loading" role="status">Cargando Estado del sistema…</div></div>
-   <footer class="real-footer">SGAE · Administración del sistema</footer>
+   <!-- [TABLA/ESTRUCTURA] footer: pie de página. -->
+   <footer class="real-footer">SGAE · Administración del sistema · Datos procedentes de SGCC_DB</footer>
   </div>
  </main>
 </div>
-<!-- SGAE | Control #edit-overlay: div de administracion; JS asociado: vistas/administracion/js/secciones/04-open-relevo-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: edit-overlay. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:80 (coincidencia de identificador; revisar la función). -->
+<!-- [TABLA/ESTRUCTURA] section: sección de contenido. -->
 <div class="modal-mask hidden" id="edit-overlay"><section class="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title">
- <div class="editor-head"><h2 id="editor-title">Cuenta</h2><!-- SGAE | Control #close-editor: button de administracion; JS asociado: vistas/administracion/js/admin.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+ <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+ <!-- [ENCABEZADO] Título «Cuenta». Puede ser reemplazado al cargar el módulo. Identificador: editor-title. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:68 (coincidencia de identificador; revisar la función). -->
+ <div class="editor-head"><h2 id="editor-title">Cuenta</h2>
+<!-- [BOTÓN/ID] Botón «Cerrar ×». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: close-editor. | USO JS: src/main/resources/static/vistas/administracion/js/admin.js:116 (coincidencia de identificador; revisar la función). -->
 <button class="btn btn-line" id="close-editor" type="button">Cerrar ×</button></div>
- <!-- SGAE | Control #edit-form: form de administracion; JS asociado: vistas/administracion/js/admin.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<form id="edit-form"><!-- SGAE | Control #edit-fields: div de administracion; JS asociado: vistas/administracion/js/secciones/04-open-relevo-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<div id="edit-fields" class="form-grid"></div><!-- SGAE | Control #form-message: div de administracion; JS asociado: vistas/administracion/js/secciones/04-open-relevo-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] Formulario que agrupa campos y el botón de envío. El evento submit puede ser controlado por JS. Identificador: edit-form. | USO JS: src/main/resources/static/vistas/administracion/js/admin.js:118 (coincidencia de identificador; revisar la función). -->
+<form id="edit-form">
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: edit-fields. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:76 (coincidencia de identificador; revisar la función). -->
+<div id="edit-fields" class="form-grid"></div>
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: form-message. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:72 (coincidencia de identificador; revisar la función). -->
 <div id="form-message" class="error hidden"></div>
- <div class="form-actions"><!-- SGAE | Control #cancel-editor: button de administracion; JS asociado: vistas/administracion/js/admin.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<button class="btn btn-line" id="cancel-editor" type="button">Cancelar</button><!-- SGAE | Control #submit-editor: button de administracion; JS asociado: vistas/administracion/js/secciones/04-open-relevo-form.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+ <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+ <div class="form-actions">
+<!-- [BOTÓN/ID] Botón «Cancelar». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: cancel-editor. | USO JS: src/main/resources/static/vistas/administracion/js/admin.js:116 (coincidencia de identificador; revisar la función). -->
+<button class="btn btn-line" id="cancel-editor" type="button">Cancelar</button>
+<!-- [BOTÓN/ID] Botón «Guardar». type=submit: envía el formulario al que pertenece. Identificador: submit-editor. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:87 (coincidencia de identificador; revisar la función). -->
 <button class="btn btn-primary" type="submit" id="submit-editor">Guardar</button></div></form>
 </section></div>
 <script type="application/sgae-script" data-defer data-src="/compartido/js/plantillas.js?v=ui13.38"></script>
@@ -157,20 +96,14 @@
 <script type="application/sgae-script" data-src="/compartido/js/anexos.js?v=ui13.38" data-defer></script>
 <script type="application/sgae-script" data-src="/compartido/js/navegacion.js?v=ui13.38" data-defer></script>
 <script type="application/sgae-script" data-src="/vistas/administracion/js/navegacion/menu.js?v=ui13.38" data-defer></script>
-<!-- Bloque 1/6 (admin.js): función y dependencias documentadas dentro del propio JS. -->
 <script type="application/sgae-script"  data-defer data-src="/vistas/administracion/js/admin.js?v=ui13.38"></script>
-<!-- Bloque 2/6 (secciones/02-render-users.js): función y dependencias documentadas dentro del propio JS. -->
 <script type="application/sgae-script"  data-defer data-src="/vistas/administracion/js/secciones/02-render-users.js?v=ui13.38"></script>
-<!-- Bloque 3/6 (secciones/03-open-user-form.js): función y dependencias documentadas dentro del propio JS. -->
 <script type="application/sgae-script"  data-defer data-src="/vistas/administracion/js/secciones/03-open-user-form.js?v=ui13.38"></script>
-<!-- Bloque 4/6 (secciones/04-open-relevo-form.js): función y dependencias documentadas dentro del propio JS. -->
 <script type="application/sgae-script"  data-defer data-src="/vistas/administracion/js/secciones/04-open-relevo-form.js?v=ui13.38"></script>
-<!-- Bloque 5/6 (secciones/05-render-log.js): función y dependencias documentadas dentro del propio JS. -->
 <script type="application/sgae-script"  data-defer data-src="/vistas/administracion/js/secciones/05-render-log.js?v=ui13.38"></script>
-<!-- Bloque 6/6 (secciones/06-render-account.js): función y dependencias documentadas dentro del propio JS. -->
 <script type="application/sgae-script"  data-defer data-src="/vistas/administracion/js/secciones/06-render-account.js?v=ui13.38"></script>
 <script type="application/sgae-script" data-defer data-src="/vistas/administracion/js/secciones/07-estado-servicios.js?v=ui13.38"></script>
-<script type="application/sgae-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script><!-- Localizador V20.19: solo añade atributos data-sgae-* para DevTools. No toca SQL ni sesión. -->
+<script type="application/sgae-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script>
 <script type="application/sgae-script" data-src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" data-defer></script>
 <script type="application/json" id="sgae-html-archivos">
 [

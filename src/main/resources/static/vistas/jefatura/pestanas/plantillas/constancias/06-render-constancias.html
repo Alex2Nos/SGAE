@@ -1,57 +1,13 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra 06 render constancias.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L53 | Plantilla vistas/jefatura/constancias/06-render-constancias#renderConstancias-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:49 (Usa plantilla)
-  L55 | Plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:63 (Usa plantilla)
-  L62 | Botón Ver constancias → | Elemento button; clases: btn btn-small btn-primary; tipo: button
-  L66 | Plantilla vistas/jefatura/constancias/06-render-constancias#renderConstancias-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:65 (Usa plantilla)
-  L68 | Campo search-grp-const | Buscar grupo… | Elemento input; clases: input; tipo: search | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:66 (Uso en JS)
-  L69 | Control grp-const-counter | Elemento span; clases: search-counter | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:71 (Uso en JS)
-  L71 | Control result-table | Elemento div; clases: gcard-grid | Buscar también: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:164 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:235 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:299 (Uso en JS)
-  L73 | Plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:84 (Usa plantilla)
-  L75 | Plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:97 (Usa plantilla)
-  L78 | Texto Consultar | Elemento label
-  L79 | Campo constancias-mode | Elemento select | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:98 (Uso en JS)
-  L80 | Control constancias-label-alumno | Estudiante | Elemento label; clases: hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:117 (Uso en JS)
-  L81 | Campo constancias-alumno | Elemento select; clases: hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:98 (Uso en JS)
-  L83 | Control constancias-resultado | Elemento div | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:98 (Uso en JS)
-  L84 | Botón constancias-exportar | Exportar listado CSV | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:134 (Uso en JS)
-  L85 | Botón constancias-imprimir | Imprimir consulta | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:139 (Uso en JS)
-  L87 | Plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:119 (Usa plantilla)
-  L90 | Plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:119 (Usa plantilla)
-  L92 | Plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:120 (Usa plantilla)
-  L94 | Plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:124 (Usa plantilla)
-  L96 | Plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:125 (Usa plantilla)
-  L96 | Texto { {sgae_0} } | Elemento h3
-  L105 | Plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:125 (Usa plantilla)
-  L107 | Botón constancia-editar | Ver / editar registro | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:128 (Uso en JS)
-  L107 | Plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:125 (Usa plantilla)
-  L109 | Plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:140 (Usa plantilla)
-  L111 | Plantilla vistas/jefatura/constancias/06-render-constancias#abrirConstanciasGlobal-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:149 (Usa plantilla)
-  L113 | Plantilla vistas/jefatura/constancias/06-render-constancias#abrirConstanciasGlobal-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:162 (Usa plantilla)
-  L114 | Texto Vista | Elemento label
-  L115 | Campo constancias-global-modo | Elemento select | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:163 (Uso en JS)
-  L116 | Control constancias-global-label | Constancia | Elemento label; clases: hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:169 (Uso en JS)
-  L117 | Campo constancias-global-seleccion | Elemento select; clases: hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:163 (Uso en JS)
-  L119 | Control constancias-global-resultado | Elemento div | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:163 (Uso en JS)
-  L120 | Botón constancias-global-exportar | Exportar CSV | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:174 (Uso en JS)
-  L121 | Botón constancias-global-imprimir | Imprimir consulta | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:179 (Uso en JS)
-  L123 | Plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-7 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:171 (Usa plantilla)
-  L126 | Plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:171 (Usa plantilla)
-  L128 | Plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-8 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:171 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/constancias/06-render-constancias.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de jefatura; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html.md -->
 
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#renderConstancias-1 --><div class="empty" style="margin-top:40px">No hay grupos registrados.</div><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#renderConstancias-1 -->
 
+<!-- [BOTÓN/ID] Botón «Ver constancias →». type=button: no envía por sí solo el formulario; busca su evento en JS. -->
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-1 --><div class="gcard" data-search="{{sgae_0}}">
    <div class="gcard-head">
     <div><div class="gcard-title">{{sgae_1}}</div><div class="gcard-sub">{{sgae_2}}</div></div>
@@ -63,6 +19,7 @@
    </div>
   </div><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#fragmento-1 -->
 
+<!-- [BOTÓN/ID] Campo search-grp-const, tipo search. Cuadro de búsqueda. placeholder=Buscar grupo…. Identificador: search-grp-const. [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. | USO JS: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:55 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#renderConstancias-2 -->
   <div style="display:flex;gap:8px;margin-bottom:16px;align-items:center">
    <input type="search" id="search-grp-const" placeholder="Buscar grupo…" class="input" style="flex:1;max-width:280px">
@@ -72,6 +29,10 @@
 
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-2 --><div class="loading">Consultando estudiantes y constancias…</div><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#fragmento-2 -->
 
+<!-- [BOTÓN/ID] Campo constancias-mode, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: constancias-mode. | USO JS: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:102 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo constancias-alumno, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: constancias-alumno. | USO JS: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:102 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Exportar listado CSV». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: constancias-exportar. | USO JS: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:162 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Imprimir consulta». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: constancias-imprimir. | USO JS: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:171 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-3 -->
    <p class="hint">{{sgae_0}} de {{sgae_1}} estudiantes con registro de constancia en la actividad. Esta vista es informativa; la constancia oficial firmada se expide mediante el procedimiento institucional.</p>
    <p class="hint">Las constancias se relacionan con el estudiante y la actividad, no con un grupo específico. Se muestran únicamente las de esta actividad.</p>
@@ -84,6 +45,13 @@
    <div class="constancia-actions"><button type="button" class="btn btn-line" id="constancias-exportar">Exportar listado CSV</button>
    <button type="button" class="btn btn-line" id="constancias-imprimir">Imprimir consulta</button></div><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#fragmento-3 -->
 
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estudiante». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Calificación». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estatus». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Folio». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Fecha». -->
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-1 --><div class="table-scroll"><table class="data-table"><thead><tr><th>Estudiante</th><th>Matrícula</th><th>Calificación</th><th>Estatus</th><th>Folio</th><th>Fecha</th></tr></thead><tbody>
      {{sgae_0}}</tbody></table></div><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#dibujar-1 -->
 
@@ -93,6 +61,7 @@
 
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-3 --><div class="empty">Selecciona un estudiante para consultar su constancia.</div><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#dibujar-3 -->
 
+<!-- [ENCABEZADO] Título «[dato automático]». -->
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-4 --><div class="panel"><div class="detail"><h3>{{sgae_0}}</h3>
     <p><strong>Matrícula:</strong> {{sgae_1}} · <strong>Actividad:</strong> {{sgae_2}}</p>
     <p><strong>Estado de inscripción:</strong> {{sgae_3}} · <strong>Calificación:</strong> {{sgae_4}}</p>
@@ -104,12 +73,17 @@
 
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-5 --><p class="hint">Consulta el historial y Seguimiento de créditos; la emisión corresponde a Secretaría.</p><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#dibujar-5 -->
 
+<!-- [BOTÓN/ID] Botón «Ver / editar registro». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: constancia-editar. | USO JS: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:152 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-6 --><button type="button" class="btn btn-line" id="constancia-editar">Ver / editar registro</button><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#dibujar-6 -->
 
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-5 --><div class="empty">No fue posible consultar las constancias: {{sgae_0}}</div><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#fragmento-5 -->
 
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#abrirConstanciasGlobal-1 --><div class="loading">Cargando registros de constancias…</div><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#abrirConstanciasGlobal-1 -->
 
+<!-- [BOTÓN/ID] Campo constancias-global-modo, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: constancias-global-modo. | USO JS: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:209 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo constancias-global-seleccion, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: constancias-global-seleccion. | USO JS: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:209 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Exportar CSV». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: constancias-global-exportar. | USO JS: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:226 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Imprimir consulta». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: constancias-global-imprimir. | USO JS: src/main/resources/static/vistas/jefatura/js/constancias/06-render-constancias.js:234 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#abrirConstanciasGlobal-2 --><p class="hint">Consulta de hasta 500 constancias recientes. No sustituye la emisión oficial de documentos firmados.</p>
    <div class="constancia-selector"><label for="constancias-global-modo">Vista</label>
     <select id="constancias-global-modo"><option value="general">General · todos los registros cargados</option><option value="individual">Individual · una constancia</option></select>
@@ -120,38 +94,16 @@
     <button id="constancias-global-exportar" type="button" class="btn btn-line">Exportar CSV</button>
     <button id="constancias-global-imprimir" type="button" class="btn btn-line">Imprimir consulta</button></div><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#abrirConstanciasGlobal-2 -->
 
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Folio». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estudiante». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Actividad». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estatus». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Fecha». -->
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-7 --><div class="table-scroll"><table class="data-table"><thead><tr><th>Folio</th><th>Estudiante</th><th>Matrícula</th><th>Actividad</th><th>Estatus</th><th>Fecha</th></tr></thead><tbody>
     {{sgae_0}}</tbody></table></div><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#dibujar-7 -->
 
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#fragmento-6 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td><td>{{sgae_4}}</td><td>{{sgae_5}}</td></tr><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#fragmento-6 -->
 
 <!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#dibujar-8 --><div class="empty">No hay registros para la opción seleccionada.</div><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#dibujar-8 -->
-
-<!-- BLOQUE html-local-1 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/constancias/06-render-constancias.js.
-     {{sgae_0}}: estadoStyle
-     {{sgae_1}}: escapeH(estado)
--->
-<!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#html-local-1 --><span class="tag" style="{{sgae_0}}">{{sgae_1}}</span><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/constancias/06-render-constancias.js.
-     {{sgae_0}}: Number(s.id_estudiante)
-     {{sgae_1}}: escapeH(s.alumno||'Estudiante')
-     {{sgae_2}}: escapeH(s.matricula||'')
--->
-<!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#html-local-2 --><option value="{{sgae_0}}">{{sgae_1}} · {{sgae_2}}</option><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/constancias/06-render-constancias.js.
-     {{sgae_0}}: Number(f.id)
-     {{sgae_1}}: escapeH(f.folio)
-     {{sgae_2}}: escapeH(f.alumno)
--->
-<!-- SGAE:plantilla vistas/jefatura/constancias/06-render-constancias#html-local-3 --><option value="{{sgae_0}}">{{sgae_1}} · {{sgae_2}}</option><!-- SGAE:fin vistas/jefatura/constancias/06-render-constancias#html-local-3 -->

@@ -1,40 +1,19 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra grupos lista.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L23 | Botón Cupos | Elemento button; clases: btn btn-line; tipo: button
-  L23 | Plantilla vistas/jefatura/grupos/grupos-lista#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js:99 (Usa plantilla)
-  L25 | Botón Dar de baja | Elemento button; clases: btn btn-line; tipo: button
-  L25 | Plantilla vistas/jefatura/grupos/grupos-lista#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js:103 (Usa plantilla)
-  L27 | Plantilla vistas/jefatura/grupos/grupos-lista#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js:109 (Usa plantilla)
-  L29 | Plantilla vistas/jefatura/grupos/grupos-lista#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js:113 (Usa plantilla)
-  L29 | Texto { {sgae_1} } { {sgae_2} } grupo(s) | Elemento h2
-  L31 | Plantilla vistas/jefatura/grupos/grupos-lista#fragmento-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-lista.js:113 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/grupos/grupos-lista.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de jefatura; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html.md -->
 
+<!-- [BOTÓN/ID] Botón «Cupos». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: cupos. -->
 <!-- SGAE:plantilla vistas/jefatura/grupos/grupos-lista#fragmento-1 --><button type="button" class="btn btn-line" data-grupo-accion="cupos" title="Administrar cupos habilitados">Cupos</button><!-- SGAE:fin vistas/jefatura/grupos/grupos-lista#fragmento-1 -->
 
+<!-- [BOTÓN/ID] Botón «Dar de baja». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: bajas. -->
 <!-- SGAE:plantilla vistas/jefatura/grupos/grupos-lista#fragmento-2 --><button type="button" class="btn btn-line" data-grupo-accion="bajas" title="Dar de baja inscripciones sin borrar historial">Dar de baja</button><!-- SGAE:fin vistas/jefatura/grupos/grupos-lista#fragmento-2 -->
 
 <!-- SGAE:plantilla vistas/jefatura/grupos/grupos-lista#fragmento-3 --><strong>{{sgae_0}} / {{sgae_1}}</strong><div class="hint">Capacidad total: {{sgae_2}}</div><div class="grupos-progress" role="progressbar" aria-valuenow="{{sgae_3}}" aria-valuemin="0" aria-valuemax="100" aria-label="Ocupación"><i style="width:{{sgae_4}}%"></i></div><!-- SGAE:fin vistas/jefatura/grupos/grupos-lista#fragmento-3 -->
 
+<!-- [ENCABEZADO] Título «[dato automático] [dato automático] grupo(s)». -->
 <!-- SGAE:plantilla vistas/jefatura/grupos/grupos-lista#fragmento-4 --><div class="grupos-tipo-seccion" data-tipo="{{sgae_0}}"><h2>{{sgae_1}} <span class="tag">{{sgae_2}} grupo(s)</span></h2>{{sgae_3}}</div><!-- SGAE:fin vistas/jefatura/grupos/grupos-lista#fragmento-4 -->
 
 <!-- SGAE:plantilla vistas/jefatura/grupos/grupos-lista#fragmento-5 --><p class="hint grupos-tipo-vacio">No hay grupos registrados de este tipo.</p><!-- SGAE:fin vistas/jefatura/grupos/grupos-lista#fragmento-5 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/grupos/grupos-lista.js.
-     {{sgae_0}}: escapeH(c)
-     {{sgae_1}}: escapeH(c)
--->
-<!-- SGAE:plantilla vistas/jefatura/grupos/grupos-lista#html-local-1 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/jefatura/grupos/grupos-lista#html-local-1 -->

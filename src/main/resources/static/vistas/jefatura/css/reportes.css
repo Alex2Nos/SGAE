@@ -1,72 +1,46 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/jefatura/css/reportes.css
- * PARA QUÉ SIRVE: Apariencia de jefatura: reportes. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L30 | Selector .reporte-modal | border = 0; border-radius = 12px; padding = 24px; width = min(770px,96vw); max-height = 88vh; overflow = auto; box-shadow = 0 20px 65px #0005 | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
- * L33 | Selector .reporte-modal::backdrop | background = #18243590 | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
- * L35 | Selector .reporte-modal h2 | font-size = 1.3rem; margin = 0 24px 8px 0 | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
- * L38 | Selector .reporte-modal p | color = #667085; margin-bottom = 16px | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
- * L40 | Selector .reporte-modal fieldset | border = 1px solid #e3e7ed; border-radius = 8px; padding = 12px 14px; margin = 10px 0 | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
- * L43 | Selector .reporte-modal legend | font-weight = 700; color = #1b396a; padding = 0 6px | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
- * L45 | Selector .reporte-opcion | display = inline-flex; gap = 6px; align-items = center; padding = 8px 10px; margin = 3px; border = 1px solid #cdd5df; border-radius = 7px; cursor = pointer | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:54 (HTML)
- * L48 | Selector .reporte-filtros | display = grid; grid-template-columns = 1fr 1fr; gap = 8px 16px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:44 (HTML)
- * L50 | Selector .reporte-filtros label | font-weight = 600; font-size = .82rem | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:44 (HTML)
- * L52 | Selector .reporte-filtros select | width = 100% | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:44 (HTML)
- * L55 | Selector .reporte-cerrar | position = absolute; right = 16px; top = 12px; border = 0; background = none; font-size = 27px; cursor = pointer | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:231 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:234 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:234 (HTML)
- * L58 | Selector .reporte-seccion | margin = 20px 15px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:56 (HTML)
- * L60 | Selector .reporte-subgrupo | border = 1px solid #e7ecf2; border-radius = 8px; margin-bottom = 12px; overflow = hidden | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:59 (HTML)
- * L62 | Selector .reporte-subgrupo h3 | font-size = .9rem; padding = 12px; background = #f7f9fc; margin = 0 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:59 (HTML)
- * L65 | Selector .reporte-descripcion | display = flex; gap = 12px; flex-wrap = wrap; padding = 18px; border-bottom = 1px solid #eef0f3 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:66 (HTML)
- * L68 | Selector .reporte-filtros | Dentro de @media (max-width:650px) | grid-template-columns = 1fr | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:44 (HTML)
- * L71 | Selector .reporte-modal,.reporte-panel .panel-head,.grupos-lista-filtros | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:221 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:224 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:224 (HTML)
- */
+/* [BÁSICO] Estilos de jefatura: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/css/reportes.css.md */
 
-/* Selector: .reporte-modal | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-modal: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (0). [BÁSICO] border-radius = redondeo de esquinas (12px). [BÁSICO] padding = espacio interior (24px). [BÁSICO] width = ancho (min(770px,96vw)). [BÁSICO] overflow = cómo tratar contenido que sobresale (auto). */
 .reporte-modal{border:0;border-radius:12px;padding:24px;width:min(770px,96vw);max-height:88vh;overflow:auto;box-shadow:0 20px 65px #0005}
 
-/* Selector: .reporte-modal::backdrop | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-modal::backdrop: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#18243590). */
 .reporte-modal::backdrop{background:#18243590}
-/* Selector: .reporte-modal h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-modal h2: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (1.3rem). [BÁSICO] margin = espacio exterior (0 24px 8px 0). */
 .reporte-modal h2{font-size:1.3rem;margin:0 24px 8px 0}
 
-/* Selector: .reporte-modal p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-modal p: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#667085). */
 .reporte-modal p{color:#667085;margin-bottom:16px}
-/* Selector: .reporte-modal fieldset | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-modal fieldset: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (1px solid #e3e7ed). [BÁSICO] border-radius = redondeo de esquinas (8px). [BÁSICO] padding = espacio interior (12px 14px). [BÁSICO] margin = espacio exterior (10px 0). */
 .reporte-modal fieldset{border:1px solid #e3e7ed;border-radius:8px;padding:12px 14px;margin:10px 0}
 
-/* Selector: .reporte-modal legend | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-modal legend: indica qué elementos reciben estas reglas. [BÁSICO] font-weight = grosor de letra (700). [COLOR/FONDO] color = color de la letra (#1b396a). [BÁSICO] padding = espacio interior (0 6px). */
 .reporte-modal legend{font-weight:700;color:#1b396a;padding:0 6px}
-/* Selector: .reporte-opcion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-opcion: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (inline-flex). [BÁSICO] gap = espacio entre elementos (6px). [BÁSICO] align-items = alineación (center). [BÁSICO] padding = espacio interior (8px 10px). [BÁSICO] margin = espacio exterior (3px). [BÁSICO] border = borde (1px solid #cdd5df). [BÁSICO] bord… */
 .reporte-opcion{display:inline-flex;gap:6px;align-items:center;padding:8px 10px;margin:3px;border:1px solid #cdd5df;border-radius:7px;cursor:pointer}
 
-/* Selector: .reporte-filtros | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-filtros: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (1fr 1fr). [BÁSICO] gap = espacio entre elementos (8px 16px). */
 .reporte-filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
-/* Selector: .reporte-filtros label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-filtros label: indica qué elementos reciben estas reglas. [BÁSICO] font-weight = grosor de letra (600). [BÁSICO] font-size = tamaño de letra (.82rem). */
 .reporte-filtros label{font-weight:600;font-size:.82rem}
-/* Selector: .reporte-filtros select | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-filtros select: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (100%). */
 .reporte-filtros select{width:100%}
 
-/* Selector: .reporte-cerrar | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-cerrar: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (absolute). [BÁSICO] border = borde (0). [COLOR/FONDO] background = fondo (none). [BÁSICO] font-size = tamaño de letra (27px). [BÁSICO] cursor = forma del puntero (pointer). */
 .reporte-cerrar{position:absolute;right:16px;top:12px;border:0;background:none;font-size:27px;cursor:pointer}
 
-/* Selector: .reporte-seccion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-seccion: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (20px 15px). */
 .reporte-seccion{margin:20px 15px}
-/* Selector: .reporte-subgrupo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-subgrupo: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (1px solid #e7ecf2). [BÁSICO] border-radius = redondeo de esquinas (8px). [BÁSICO] overflow = cómo tratar contenido que sobresale (hidden). */
 .reporte-subgrupo{border:1px solid #e7ecf2;border-radius:8px;margin-bottom:12px;overflow:hidden}
-/* Selector: .reporte-subgrupo h3 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-subgrupo h3: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (.9rem). [BÁSICO] padding = espacio interior (12px). [COLOR/FONDO] background = fondo (#f7f9fc). [BÁSICO] margin = espacio exterior (0). */
 .reporte-subgrupo h3{font-size:.9rem;padding:12px;background:#f7f9fc;margin:0}
 
-/* Selector: .reporte-descripcion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .reporte-descripcion: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (12px). [BÁSICO] padding = espacio interior (18px). */
 .reporte-descripcion{display:flex;gap:12px;flex-wrap:wrap;padding:18px;border-bottom:1px solid #eef0f3}
 
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] max-width = ancho máximo (650px)). [BÁSICO] grid-template-columns = columnas de cuadrícula (1fr). */
 @media(max-width:650px){.reporte-filtros{grid-template-columns:1fr}}
 
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] display = forma de organizar o mostrar elementos (none!important). */
 @media print{.reporte-modal,.reporte-panel .panel-head,.grupos-lista-filtros{display:none!important}}
 

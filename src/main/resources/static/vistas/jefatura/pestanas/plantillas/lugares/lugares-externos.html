@@ -1,37 +1,19 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/lugares/lugares-externos.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra lugares externos.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L35 | Plantilla vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:46 (Usa plantilla)
-  L36 | Texto Directorio de planteles TecNM | Elemento h2
-  L39 | Texto Estado | Elemento label
-  L40 | Campo sgae-ex-estado | Elemento select | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:85 (Uso en JS)
-  L41 | Texto Nombre del plantel | Elemento label
-  L42 | Campo sgae-ex-buscar | Ej. Chetumal, Puebla, Cancún... | Elemento input; tipo: search | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:85 (Uso en JS)
-  L43 | Texto Región TecNM | Elemento label
-  L44 | Campo sgae-ex-region | Elemento select | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:85 (Uso en JS)
-  L46 | Control sgae-ex-aviso | Elemento div; clases: sgae-externos-estado | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:96 (Uso en JS); src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:102 (Uso en JS); src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:114 (Uso en JS)
-  L49 | Control sgae-ex-resultados | Elemento tbody | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:103 (Uso en JS); src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:115 (Uso en JS)
-  L52 | Plantilla vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:50 (Usa plantilla)
-  L52 | Texto Sedes externas para grupos y eventos | Elemento h2
-  L54 | Texto Destino ya registrado | Elemento label
-  L55 | Campo sgae-ex-destino | Elemento select | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:53 (Uso en JS)
-  L56 | Botón sgae-ex-crear-sede | + Crear sede externa para un evento | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:57 (Uso en JS)
-  L57 | Control sgae-ex-sedes | Elemento div; clases: hint | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:70 (Uso en JS); src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:83 (Uso en JS)
-  L59 | Plantilla vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:73 (Usa plantilla)
-  L61 | Botón Editar sede | Elemento button; clases: btn btn-line; tipo: button
-  L61 | Plantilla vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:76 (Usa plantilla)
-  L63 | Plantilla vistas/jefatura/lugares/lugares-externos#consultar-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:104 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/lugares/lugares-externos.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/plantillas/lugares/lugares-externos.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/lugares/lugares-externos.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de jefatura; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/pestanas/plantillas/lugares/lugares-externos.html.md -->
 
+<!-- [ENCABEZADO] Título «Directorio de planteles TecNM». -->
+<!-- [BOTÓN/ID] Campo sgae-ex-estado, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: sgae-ex-estado. | USO JS: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:85 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo sgae-ex-buscar, tipo search. Cuadro de búsqueda. maxlength=80. placeholder=Ej. Chetumal, Puebla, Cancún.... Identificador: sgae-ex-buscar. | USO JS: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:85 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo sgae-ex-region, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: sgae-ex-region. | USO JS: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:85 (coincidencia de identificador; revisar la función). -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Plantel o centro». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estado». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Región». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Acción». -->
 <!-- SGAE:plantilla vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-1 -->
   <div class="panel-head"><div><h2>Directorio de planteles TecNM</h2>
   <p class="hint">Relación institucional 2026 por región y estado: registros verificados en la fuente utilizada, sin inventar municipios. El TecNM reporta 254 instituciones en toda su red; este anexo identifica 225.</p></div></div>
@@ -49,6 +31,9 @@
    </tr></thead><tbody id="sgae-ex-resultados"></tbody></table></div>
   <p class="hint">«Registrar destino» abre el formulario y pide confirmar el municipio oficial antes de guardar; el directorio no inventa municipios.</p><!-- SGAE:fin vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-1 -->
 
+<!-- [ENCABEZADO] Título «Sedes externas para grupos y eventos». -->
+<!-- [BOTÓN/ID] Campo sgae-ex-destino, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: sgae-ex-destino. | USO JS: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:34 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «+ Crear sede externa para un evento». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sgae-ex-crear-sede. | USO JS: src/main/resources/static/vistas/jefatura/js/lugares/lugares-externos.js:42 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-2 --><div class="panel-head"><div><h2>Sedes externas para grupos y eventos</h2>
  <p class="hint">Los destinos del listado de abajo se guardan como instituciones o sitios. Para asignar un lugar a una actividad o evento se registra también su sede externa, sin borrar las existentes.</p></div></div>
  <div class="sgae-externos-filtros"><div class="field"><label for="sgae-ex-destino">Destino ya registrado</label>
@@ -58,25 +43,7 @@
 
 <!-- SGAE:plantilla vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-3 --><strong>{{sgae_0}} sede(s) externa(s) existente(s)</strong><div class="sgae-ex-lista-sedes"></div><!-- SGAE:fin vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-3 -->
 
+<!-- [BOTÓN/ID] Botón «Editar sede». type=button: no envía por sí solo el formulario; busca su evento en JS. -->
 <!-- SGAE:plantilla vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-4 --><span>{{sgae_0}} <small>— {{sgae_1}}, {{sgae_2}}</small></span><button class="btn btn-line" type="button">Editar sede</button><!-- SGAE:fin vistas/jefatura/lugares/lugares-externos#renderLugaresExternos-4 -->
 
 <!-- SGAE:plantilla vistas/jefatura/lugares/lugares-externos#consultar-1 --><tr><td colspan="4">No se encontraron planteles en este catálogo. Puedes registrar otro destino manualmente.</td></tr><!-- SGAE:fin vistas/jefatura/lugares/lugares-externos#consultar-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/lugares/lugares-externos.js.
-     {{sgae_0}}: n
-     {{sgae_1}}: n
--->
-<!-- SGAE:plantilla vistas/jefatura/lugares/lugares-externos#html-local-1 --><option value="{{sgae_0}}">Región {{sgae_1}}</option><!-- SGAE:fin vistas/jefatura/lugares/lugares-externos#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/lugares/lugares-externos.js.
-     {{sgae_0}}: escapeH(p.nombre)
-     {{sgae_1}}: escapeH(p.estado)
-     {{sgae_2}}: escapeH(p.region)
--->
-<!-- SGAE:plantilla vistas/jefatura/lugares/lugares-externos#html-local-2 --><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td></td><!-- SGAE:fin vistas/jefatura/lugares/lugares-externos#html-local-2 -->

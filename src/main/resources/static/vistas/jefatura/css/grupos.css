@@ -1,89 +1,64 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/jefatura/css/grupos.css
- * PARA QUÉ SIRVE: Apariencia de jefatura: grupos. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L35 | Selector .grupos-lista-filtros | display = flex; gap = 10px; align-items = center; flex-wrap = wrap; padding = 16px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:21 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/listado.html:23 (HTML)
- * L38 | Selector .grupos-lista-filtros input | flex = 1; min-width = 220px; max-width = 450px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:21 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/listado.html:23 (HTML)
- * L41 | Selector .grupos-lista-filtros select,.reporte-filtros select | padding = 9px; border = 1px solid #cbd5e1; border-radius = 7px; background = #fff; min-width = 180px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:21 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/listado.html:23 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:44 (HTML)
- * L44 | Selector .categoria-grupo | padding = 12px 16px; border-top = 1px solid #edf0f3 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html:16 (HTML)
- * L46 | Selector .categoria-grupo h2,.reporte-seccion h2 | font-size = 1.08rem; margin = 6px 0 14px; color = #1b396a | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html:16 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html:56 (HTML)
- * L49 | Selector .categoria-grupo[hidden],.categoria-grupo tr[hidden] | display = none | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html:16 (HTML)
- * L52 | Selector .grupos-tabla .hint | font-size = .75rem; margin = 3px 0 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html:18 (HTML); src/main/resources/static/vistas/jefatura/pestanas/grupos/fila.html:17 (HTML); src/main/resources/static/vistas/jefatura/pestanas/grupos/fila.html:18 (HTML)
- * L54 | Selector .grupos-tabla td | vertical-align = middle | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/categoria.html:18 (HTML)
- * L57 | Selector .grupos-progress | height = 7px; max-width = 130px; background = #e7ebf1; border-radius = 5px; overflow = hidden; margin-top = 5px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html:27 (HTML)
- * L60 | Selector .grupos-progress i | display = block; height = 100%; background = #1b396a | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html:27 (HTML)
- * L63 | Selector .grupos-acciones | min-width = 210px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/fila.html:21 (HTML)
- * L65 | Selector .grupos-acciones .btn | margin = 2px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/fila.html:21 (HTML); src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html:87 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/ajuste.html:46 (HTML)
- * L74 | Selector .sgae-jefatura #grupos-secciones .categoria-grupo > .table-scroll | Dentro de @media screen | position = relative; max-height = none; overflow-x = auto; overflow-y = hidden | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:187 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:190 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:190 (HTML)
- * L77 | Selector .sgae-jefatura #grupos-secciones .grupos-tabla > thead > tr > th | Dentro de @media screen | position = static | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:187 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:190 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:190 (HTML)
- * L80 | Selector .sgae-jefatura .grupos-acciones | Dentro de @media screen | min-width = 0 | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:187 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:190 (HTML); src/main/resources/static/vistas/jefatura/actividades/civicas.html:190 (HTML)
- * L84 | Selector #edit-sesion_conjunta | width = 18px; height = 18px; min-height = 0; accent-color = #1b396a; align-self = flex-start | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:88 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:88 (Campo)
- * L86 | Selector .grupos-tipo-seccion | margin = 12px 16px 24px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html:29 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html:28 (HTML)
- * L87 | Selector .grupos-tipo-seccion>h2 | font-size = 1.15rem; margin = 0 0 12px; padding = 10px 12px; background = #eef4fa; border-left = 4px solid #315a86; border-radius = 5px; color = #18364f | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html:29 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html:28 (HTML)
- * L88 | Selector .grupos-tipo-seccion[hidden] | display = none | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-lista.html:29 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html:28 (HTML)
- * L89 | Selector #edit-nombre_grupo[readonly] | background = #f1f5f9; color = #334155; cursor = default | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:270 (Uso en JS); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:72 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:72 (Campo)
- */
+/* [BÁSICO] Estilos de jefatura: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/css/grupos.css.md */
 
-/* SGAE V13.1 · listas y reportes */
 
-/* Selector: .grupos-lista-filtros | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .grupos-lista-filtros: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (10px). [BÁSICO] align-items = alineación (center). [BÁSICO] padding = espacio interior (16px). */
 .grupos-lista-filtros{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:16px}
 
-/* Selector: .grupos-lista-filtros input | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .grupos-lista-filtros input: indica qué elementos reciben estas reglas. [BÁSICO] flex = reparto de espacio (1). [BÁSICO] min-width = ancho mínimo (220px). [BÁSICO] max-width = ancho máximo (450px). */
 .grupos-lista-filtros input{flex:1;min-width:220px;max-width:450px}
 
-/* Selector: .grupos-lista-filtros select,.reporte-filtros select | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .grupos-lista-filtros select,.reporte-filtros select: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (9px). [BÁSICO] border = borde (1px solid #cbd5e1). [BÁSICO] border-radius = redondeo de esquinas (7px). [COLOR/FONDO] background = fondo (#fff). [BÁSICO] min-width = ancho mínimo (180px). */
 .grupos-lista-filtros select,.reporte-filtros select{padding:9px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;min-width:180px}
 
-/* Selector: .categoria-grupo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .categoria-grupo: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (12px 16px). */
 .categoria-grupo{padding:12px 16px;border-top:1px solid #edf0f3}
-/* Selector: .categoria-grupo h2,.reporte-seccion h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .categoria-grupo h2,.reporte-seccion h2: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (1.08rem). [BÁSICO] margin = espacio exterior (6px 0 14px). [COLOR/FONDO] color = color de la letra (#1b396a). */
 .categoria-grupo h2,.reporte-seccion h2{font-size:1.08rem;margin:6px 0 14px;color:#1b396a}
 
-/* Selector: .categoria-grupo[hidden],.categoria-grupo tr[hidden] | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .categoria-grupo[hidden],.categoria-grupo tr[hidden]: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (none!important). */
 .categoria-grupo[hidden],.categoria-grupo tr[hidden]{display:none!important}
 
-/* Selector: .grupos-tabla .hint | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .grupos-tabla .hint: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (.75rem). [BÁSICO] margin = espacio exterior (3px 0). */
 .grupos-tabla .hint{font-size:.75rem;margin:3px 0}
-/* Selector: .grupos-tabla td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .grupos-tabla td: indica qué elementos reciben estas reglas. */
 .grupos-tabla td{vertical-align:middle}
 
-/* Selector: .grupos-progress | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .grupos-progress: indica qué elementos reciben estas reglas. [BÁSICO] height = alto (7px). [BÁSICO] max-width = ancho máximo (130px). [COLOR/FONDO] background = fondo (#e7ebf1). [BÁSICO] border-radius = redondeo de esquinas (5px). [BÁSICO] overflow = cómo tratar contenido que sobresale (hidden). */
 .grupos-progress{height:7px;max-width:130px;background:#e7ebf1;border-radius:5px;overflow:hidden;margin-top:5px}
 
-/* Selector: .grupos-progress i | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .grupos-progress i: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] height = alto (100%). [COLOR/FONDO] background = fondo (#1b396a). */
 .grupos-progress i{display:block;height:100%;background:#1b396a}
 
-/* Selector: .grupos-acciones | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .grupos-acciones: indica qué elementos reciben estas reglas. [BÁSICO] min-width = ancho mínimo (210px). */
 .grupos-acciones{min-width:210px}
-/* Selector: .grupos-acciones .btn | Botón de acción; evento se asigna en JavaScript. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .grupos-acciones .btn: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (2px). */
 .grupos-acciones .btn{margin:2px}
 
 
 
-/* UI13.23 | Grupos y cupos: una sola barra vertical en el contenido.
- * Las categorías muestran todas sus filas, sin una caja de 68vh por categoría.
- * Conserva scroll horizontal local como último recurso; tablas-adaptables.js
- * sigue apilando los registros en pantallas estrechas. No ocultar filas. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. */
 @media screen {
+  /* [TABLA/ESTRUCTURA] Selector .sgae-jefatura #grupos-secciones .categoria-grupo > .table-scroll: indica qué elementos reciben estas reglas. */
   .sgae-jefatura #grupos-secciones .categoria-grupo > .table-scroll {
+    /* [BÁSICO] position = ubicación del elemento (relative). */
     position:relative; max-height:none; overflow-x:auto; overflow-y:hidden;
   }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-jefatura #grupos-secciones .grupos-tabla > thead > tr > th: indica qué elementos reciben estas reglas. */
   .sgae-jefatura #grupos-secciones .grupos-tabla > thead > tr > th {
+    /* [BÁSICO] position = ubicación del elemento (static). */
     position:static;
   }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-jefatura .grupos-acciones: indica qué elementos reciben estas reglas. [BÁSICO] min-width = ancho mínimo (0). */
   .sgae-jefatura .grupos-acciones { min-width:0; }
 }
 
-/* UI13.24: casilla compacta para autorizar sesiones conjuntas. */
+/* [TABLA/ESTRUCTURA] Selector #edit-sesion_conjunta: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (18px). [BÁSICO] height = alto (18px). */
 #edit-sesion_conjunta{width:18px;height:18px;min-height:0;accent-color:#1b396a;align-self:flex-start;}
-/* UI13.25: divisiones por tipo, sin añadir contenedores de desplazamiento. */
+/* [TABLA/ESTRUCTURA] Selector .grupos-tipo-seccion: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (12px 16px 24px). */
 .grupos-tipo-seccion{margin:12px 16px 24px}
+/* [TABLA/ESTRUCTURA] Selector .grupos-tipo-seccion>h2: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (1.15rem). [BÁSICO] margin = espacio exterior (0 0 12px). [BÁSICO] padding = espacio interior (10px 12px). [COLOR/FONDO] background = fondo (#eef4fa). [BÁSICO] border-radius = redondeo de esquinas (5px). [COLOR/FONDO] color = color de la letra (#18364f). */
 .grupos-tipo-seccion>h2{font-size:1.15rem;margin:0 0 12px;padding:10px 12px;background:#eef4fa;border-left:4px solid #315a86;border-radius:5px;color:#18364f}
+/* [TABLA/ESTRUCTURA] Selector .grupos-tipo-seccion[hidden]: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (none). */
 .grupos-tipo-seccion[hidden]{display:none}
+/* [TABLA/ESTRUCTURA] Selector #edit-nombre_grupo[readonly]: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#f1f5f9). [COLOR/FONDO] color = color de la letra (#334155). [BÁSICO] cursor = forma del puntero (default). */
 #edit-nombre_grupo[readonly]{background:#f1f5f9;color:#334155;cursor:default}

@@ -1,75 +1,36 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal administracion. Muestra 04 open relevo form.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L59 | Plantilla vistas/administracion/secciones/04-open-relevo-form#toggleUser-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:36 (Usa plantilla)
-  L60 | Campo f-motivo | Ej. regresa de suspensión | Elemento input | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:38 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:45 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:59 (Uso en JS)
-  L60 | Texto Motivo de la reactivación | Elemento label
-  L63 | Campo f-emp | Elemento select | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:38 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:46 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:60 (Uso en JS)
-  L63 | Plantilla vistas/administracion/secciones/04-open-relevo-form#toggleUser-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:36 (Usa plantilla)
-  L63 | Texto ¿Marcar también su registro de personal como Activo? | Elemento label
-  L65 | Plantilla vistas/administracion/secciones/04-open-relevo-form#toggleUser-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:43 (Usa plantilla)
-  L66 | Campo f-motivo | Elemento select; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:38 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:45 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:59 (Uso en JS)
-  L66 | Texto Motivo * | Elemento label
-  L67 | Campo f-detalle | Ej. oficio, fecha, quién lo solicitó | Elemento input | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:45 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:59 (Uso en JS)
-  L67 | Texto Detalle | Elemento label
-  L71 | Campo f-emp | Elemento select | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:38 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:46 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:60 (Uso en JS)
-  L71 | Plantilla vistas/administracion/secciones/04-open-relevo-form#toggleUser-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:43 (Usa plantilla)
-  L71 | Texto ¿Marcar también su registro de personal como Inactivo? | Elemento label
-  L73 | Plantilla vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:56 (Usa plantilla)
-  L75 | Campo f-usuario | nombre.apellido | Elemento input; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:60 (Uso en JS); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:62 (HTML)
-  L75 | Texto Usuario de quien llega * | Elemento label
-  L76 | Campo f-motivo | Elemento select; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:38 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:45 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:59 (Uso en JS)
-  L76 | Texto Motivo * | Elemento label
-  L77 | Campo f-correo | usuario@institucion.edu.mx | Elemento input; tipo: email; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:75 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:60 (Uso en JS)
-  L77 | Texto Correo electrónico personal * | Elemento label
-  L78 | Campo f-metodo | Elemento select; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:75 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:60 (Uso en JS)
-  L78 | Texto Método de recuperación * | Elemento label
-  L79 | Campo f-clave | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:32 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:101 (Uso en JS)
-  L79 | Texto Contraseña inicial * (mín. 10) | Elemento label
-  L80 | Campo f-clave2 | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:32 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:104 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:58 (Uso en JS)
-  L80 | Texto Confirmar * | Elemento label
-  L81 | Campo f-detalle | Ej. nombramiento, oficio o fecha de entrega del cargo | Elemento input | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:45 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:59 (Uso en JS)
-  L81 | Texto Detalle | Elemento label
-  L85 | Campo f-emp | Elemento select | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:38 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:46 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:60 (Uso en JS)
-  L85 | Plantilla vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:56 (Usa plantilla)
-  L85 | Texto ¿Marcar el registro de personal de quien sale como Inactivo? | Elemento label
-  L87 | Plantilla vistas/administracion/secciones/04-open-relevo-form#renderPermissions-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:114 (Usa plantilla)
-  L87 | Texto Seleccionar usuario | Elemento h2
-  L88 | Campo p-user | Elemento select | Buscar también: src/main/resources/static/vistas/administracion/js/admin.js:155 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:89 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:117 (Uso en JS)
-  L88 | Texto Cuenta | Elemento label
-  L90 | Botón p-reload | Actualizar | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:118 (Uso en JS)
-  L92 | Control p-editor | Elemento div | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:127 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:130 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:132 (Uso en JS)
-  L93 | Texto Roles del sistema | Elemento h2
-  L95 | Plantilla vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:142 (Usa plantilla)
-  L99 | Plantilla vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:142 (Usa plantilla)
-  L101 | Plantilla vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:147 (Usa plantilla)
-  L104 | Botón p-save | Guardar permisos individuales | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:154 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:159 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:161 (Uso en JS)
-  L104 | Plantilla vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:152 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/administracion/secciones/04-open-relevo-form.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de administracion; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html.md -->
 
+<!-- [BOTÓN/ID] Campo f-motivo, tipo text. Recibe texto u otro valor indicado por type. maxlength=150. placeholder=Ej. regresa de suspensión. Identificador: f-motivo. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:23 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#toggleUser-1 -->
             <div class="field full"><label for="f-motivo">Motivo de la reactivación</label><input id="f-motivo" maxlength="150" placeholder="Ej. regresa de suspensión"></div>
             {{sgae_0}}<!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#toggleUser-1 -->
 
+<!-- [BOTÓN/ID] Campo f-emp, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: f-emp. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:23 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#toggleUser-2 --><div class="field full"><label for="f-emp">¿Marcar también su registro de personal como Activo?</label><select id="f-emp"><option value="true">Sí</option><option value="false">No</option></select></div><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#toggleUser-2 -->
 
+<!-- [BOTÓN/ID] Campo f-motivo, tipo select. Lista desplegable; cada option tiene texto y valor interno. required. Identificador: f-motivo. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:23 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-detalle, tipo text. Recibe texto u otro valor indicado por type. maxlength=120. placeholder=Ej. oficio, fecha, quién lo solicitó. Identificador: f-detalle. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:35 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#toggleUser-3 -->
         <div class="field"><label for="f-motivo">Motivo *</label><select id="f-motivo" required><option value="">— Elegir —</option>{{sgae_0}}</select></div>
         <div class="field"><label for="f-detalle">Detalle</label><input id="f-detalle" maxlength="120" placeholder="Ej. oficio, fecha, quién lo solicitó"></div>
         {{sgae_1}}
         <div class="field full"><p class="warn">La persona no podrá entrar y, si tiene una sesión abierta, se cerrará en su siguiente acción. Su historial se conserva; la cuenta se puede reactivar.</p></div><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#toggleUser-3 -->
 
+<!-- [BOTÓN/ID] Campo f-emp, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: f-emp. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:23 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#toggleUser-4 --><div class="field full"><label for="f-emp">¿Marcar también su registro de personal como Inactivo?</label><select id="f-emp"><option value="true">Sí (recomendado si deja el puesto)</option><option value="false">No (solo suspensión del acceso)</option></select></div><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#toggleUser-4 -->
 
+<!-- [BOTÓN/ID] Campo f-usuario, tipo text. Recibe texto u otro valor indicado por type. required. maxlength=80. placeholder=nombre.apellido. Identificador: f-usuario. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:21 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-motivo, tipo select. Lista desplegable; cada option tiene texto y valor interno. required. Identificador: f-motivo. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:23 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-correo, tipo email. Comprueba el formato básico del correo. maxlength=254. required. placeholder=usuario@institucion.edu.mx. Identificador: f-correo. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:21 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-metodo, tipo select. Lista desplegable; cada option tiene texto y valor interno. required. Identificador: f-metodo. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:21 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-clave, tipo password. Oculta los caracteres visualmente. required. minlength=10. maxlength=128. Identificador: f-clave. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:19 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-clave2, tipo password. Oculta los caracteres visualmente. required. minlength=10. maxlength=128. Identificador: f-clave2. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:19 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-detalle, tipo text. Recibe texto u otro valor indicado por type. maxlength=120. placeholder=Ej. nombramiento, oficio o fecha de entrega del cargo. Identificador: f-detalle. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:35 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-1 -->
         <div class="field full"><p class="hint" style="margin:0">Sale: <strong>{{sgae_0}}</strong>{{sgae_1}}. Su cuenta se desactiva y se crea la cuenta personal de quien llega con el mismo rol. El historial de ambos queda separado en la bitácora.</p></div>
         <div class="field"><label for="f-usuario">Usuario de quien llega *</label><input id="f-usuario" required maxlength="80" autocomplete="off" placeholder="nombre.apellido"></div>
@@ -82,8 +43,17 @@
         {{sgae_3}}
         <div class="field full"><p class="warn">Después, el Jefe de Departamento debe registrar los datos de la nueva persona en "Docentes y empleados" y, si es docente, reasignarle sus grupos.</p></div><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-1 -->
 
+<!-- [BOTÓN/ID] Campo f-emp, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: f-emp. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:23 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-2 --><div class="field full"><label for="f-emp">¿Marcar el registro de personal de quien sale como Inactivo?</label><select id="f-emp"><option value="true">Sí</option><option value="false">No</option></select></div><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#openRelevoForm-2 -->
 
+<!-- [ENCABEZADO] Título «Seleccionar usuario». -->
+<!-- [BOTÓN/ID] Campo p-user, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: p-user. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:111 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Actualizar». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: p-reload. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:111 (coincidencia de identificador; revisar la función). -->
+<!-- [ENCABEZADO] Título «Roles del sistema». -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Rol». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Descripción». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Cuentas activas». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#renderPermissions-1 --><div class="panel"><div class="panel-head"><h2>Seleccionar usuario</h2></div>
        <div class="filters"><div><label for="p-user">Cuenta</label><select id="p-user"><option value="">— Elige una cuenta —</option>
        {{sgae_0}}</select></div>
@@ -92,75 +62,17 @@
        <div id="p-editor"><div class="empty">Selecciona una cuenta para modificar sus permisos.</div></div></div>
        <div class="panel"><div class="panel-head"><h2>Roles del sistema</h2></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Rol</th><th>Descripción</th><th>Cuentas activas</th></tr></thead><tbody><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#renderPermissions-1 -->
 
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Módulo». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-1 --><div class="panel-desc"><strong>{{sgae_0}}</strong> · {{sgae_1}}
       {{sgae_2}}</div>
       <div class="table-scroll"><table class="data-table matrix"><thead><tr><th>Módulo</th>{{sgae_3}}</tr></thead><tbody><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-1 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-2 --><span class="tag tmp">Tu propia cuenta: protegida contra cambios de permisos</span><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-2 -->
 
+<!-- [BOTÓN/ID] Campo select, tipo select. Lista desplegable; cada option tiene texto y valor interno. -->
 <!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-3 --><td><select class="p-estado" data-recurso="{{sgae_0}}" data-accion="{{sgae_1}}"
                 {{sgae_2}}>{{sgae_3}}</select></td><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-3 -->
 
+<!-- [BOTÓN/ID] Botón «Guardar permisos individuales». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: p-save. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:169 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-4 --><div class="form-actions"><button class="btn btn-primary" id="p-save">Guardar permisos individuales</button></div><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#loadUserPermissions-4 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/04-open-relevo-form.js.
-     {{sgae_0}}: esc(m)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#html-local-1 --><option>{{sgae_0}}</option><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/04-open-relevo-form.js.
-     {{sgae_0}}: esc(m)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#html-local-2 --><option>{{sgae_0}}</option><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/04-open-relevo-form.js.
-     {{sgae_0}}: u.id
-     {{sgae_1}}: esc(u.usuario)
-     {{sgae_2}}: esc(u.rol)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#html-local-3 --><option value="{{sgae_0}}">{{sgae_1}} · {{sgae_2}}</option><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: tr, td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/04-open-relevo-form.js.
-     {{sgae_0}}: esc(r.nombre)
-     {{sgae_1}}: esc(r.descripcion||'—')
-     {{sgae_2}}: r.cuentasActivas
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#html-local-4 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td></tr><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#html-local-4 -->
-
-<!-- BLOQUE html-local-5 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/04-open-relevo-form.js.
-     {{sgae_0}}: x
-     {{sgae_1}}: valor===x?'selected':''
-     {{sgae_2}}: x==='HEREDAR'?'Heredar':x==='PERMITIR'?'Permitir':'Denegar'
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#html-local-5 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#html-local-5 -->
-
-<!-- BLOQUE html-local-6 | Elementos: th.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/04-open-relevo-form.js.
-     {{sgae_0}}: esc(a)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#html-local-6 --><th>{{sgae_0}}</th><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#html-local-6 -->
-
-<!-- BLOQUE html-local-7 | Elementos: tr, td, strong.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/04-open-relevo-form.js.
-     {{sgae_0}}: esc(recurso)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/04-open-relevo-form#html-local-7 --><tr><td><strong>{{sgae_0}}</strong></td><!-- SGAE:fin vistas/administracion/secciones/04-open-relevo-form#html-local-7 -->

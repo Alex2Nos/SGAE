@@ -1,59 +1,60 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/compartido/js/anexos.js
- * PARA QUÉ SIRVE: Acciones de recursos compartidos: anexos. Los nombres, llamadas y controles se obtuvieron del archivo.
- * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L30–37 | Función cargar | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: rol | llamadas: cache.has, cache.set, (async()=>{ const r=await fetch('/vistas/'+rol+'/pestanas/anexos.html?v=ui13.38',{credentials:'same-origin',cache:'no-cache'}); if(!r.ok)return null; return new DOMParser().parseFromString(await r.text(),'text/html'); })().catch, (async()=>{ const r=await fetch('/vistas/'+rol+'/pestanas/anexos.html?v=ui13.38',{credentials:'same-origin',cache:'no-cache'}); if(!r.ok)return null; return new DOMParser().parseFromString(await r.text(),'text/html'); }), fetch, new DOMParser().parseFromString, r.text, cache.get | controles/rutas:
- * L41–57 | Función mostrar | Prepara o actualiza lo que se muestra en pantalla. | Entradas: origen, id | llamadas: document.getElementById('sgae-anexo')?.remove, document.getElementById, /^\/vistas\/([a-z]+)\/js\/navegacion\/menu\.js$/.exec, roles.has, cargar, [...doc.querySelectorAll('template[data-pestana]')].find, doc.querySelectorAll, document.importNode, contenido.textContent.trim, document.createElement, anexo.setAttribute, anexo.append | controles/rutas: sgae-anexo, template[data-pestana], page-body | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:142 (Uso en JS); src/main/resources/static/compartido/js/correo-seguridad.js:142 (Control); src/main/resources/static/compartido/js/paginas.js:96 (Control)
- * L43 | Control sgae-anexo | Localiza este elemento en el documento HTML. | Buscar también: tests/v20313-ui1317-edicion.test.cjs:51 (Uso en JS)
- * L48 | Control template[data-pestana] | Localiza este elemento en el documento HTML.
- * L52 | Control page-body | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:142 (Uso en JS); src/main/resources/static/compartido/js/correo-seguridad.js:142 (Control); src/main/resources/static/compartido/js/paginas.js:96 (Control)
- */
+// [BÁSICO] Código de compartido que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/compartido/js/anexos.js.md
 
-/* SGAE UI13.17 | Carga anexos HTML estáticos por pestaña.
- * Para agregar texto: vistas/<rol>/pestanas/anexos.html (template data-pestana).
- * Para cambiar diseño: vistas/<rol>/css/personalizacion.css.
- * Se monta como hermano de #page-body, por eso el render dinámico no lo borra.
- * No concede permisos, no llama APIs de negocio ni recibe HTML de estudiantes.
- */
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 (function(root){
+ // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
  'use strict';
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const roles=new Set(['jefatura','administracion','secretaria','alumno','docente']);
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const cache=new Map(); let revision=0;
- // GUÍA: Consulta o preparación de cargar. Revisar los criterios de selección y el resultado que usa la función llamadora.
- // Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
- // Entradas: rol.
+ // [BÁSICO] Función/método cargar: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
  async function cargar(rol){
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
   if(!cache.has(rol))cache.set(rol,(async()=>{
+   // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const r=await fetch('/vistas/'+rol+'/pestanas/anexos.html?v=ui13.38',{credentials:'same-origin',cache:'no-cache'});
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    if(!r.ok)return null;
+   // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    return new DOMParser().parseFromString(await r.text(),'text/html');
   })().catch(()=>null));
+  // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   return cache.get(rol);
  }
- // GUÍA: Prepara la presentación de mostrar. Los cambios visuales deben respetar identificadores y datos recibidos.
- // Es async: puede esperar operaciones mediante await. Busca elementos: sgae-anexo, template[data-pestana], page-body.
- // Entradas: origen, id.
+ // [BÁSICO] Función/método mostrar: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
  async function mostrar(origen,id){
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const actual=++revision;
+  // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
   document.getElementById('sgae-anexo')?.remove();
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const rol=/^\/vistas\/([a-z]+)\/js\/navegacion\/menu\.js$/.exec(origen||'')?.[1];
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(!roles.has(rol)||!id)return;
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const doc=await cargar(rol);
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(actual!==revision||!doc)return;
+  // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const plantilla=[...doc.querySelectorAll('template[data-pestana]')].find(t=>t.dataset.pestana===id);
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(!plantilla)return;
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const contenido=document.importNode(plantilla.content,true);
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(!contenido.children.length&&!contenido.textContent.trim())return;
+  // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones sigu…
   const host=document.getElementById('page-body'); if(!host)return;
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const anexo=document.createElement('section');anexo.id='sgae-anexo';anexo.dataset.pestana=id;
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   anexo.className='panel sgae-anexo';anexo.setAttribute('aria-label','Información adicional');
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   anexo.setAttribute('data-sgae-archivo','/vistas/'+rol+'/pestanas/anexos.html');
+  // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
   anexo.append(contenido);host.after(anexo);
  }
+ // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
  root.SGAEAnexos=Object.freeze({mostrar});
 })(window);

@@ -1,112 +1,75 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/jefatura/css/base-jefatura.css
- * PARA QUÉ SIRVE: Apariencia de jefatura: base jefatura. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L51 | Selector .gcard-grid | display = grid; grid-template-columns = repeat(auto-fill,minmax(300px,1fr)); gap = 16px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:71 (HTML)
- * L54 | Selector .gcard | background = #fff; border = 1px solid #e9eaec; border-radius = 12px; overflow = hidden | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:55 (HTML)
- * L57 | Selector .gcard-head | display = flex; justify-content = space-between; align-items = flex-start; padding = 16px 16px 10px; gap = 12px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:56 (HTML)
- * L60 | Selector .gcard-title | font-size = 1rem; font-weight = 600; color = #101828; line-height = 1.3 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:57 (HTML)
- * L63 | Selector .gcard-sub | font-size = .82rem; color = #667085; margin-top = 2px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:57 (HTML)
- * L66 | Selector .gcard-info | padding = 0 16px 10px; display = flex; flex-direction = column; gap = 5px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:60 (HTML)
- * L69 | Selector .cir | display = flex; gap = 8px; align-items = baseline; font-size = .85rem | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:60 (HTML)
- * L72 | Selector .cir span | color = #667085; min-width = 60px; flex-shrink = 0 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:60 (HTML)
- * L75 | Selector .cir strong | color = #344054; font-weight = 500 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:60 (HTML)
- * L78 | Selector .gcard-extra | padding = 10px 16px 0; border-top = 1px solid #f0f1f3
- * L81 | Selector .cxr | display = flex; gap = 8px; align-items = baseline; font-size = .82rem; padding = 3px 0
- * L84 | Selector .cxr span | color = #98a2b3; min-width = 90px; flex-shrink = 0
- * L87 | Selector .cxr strong | color = #667085; font-weight = 400
- * L90 | Selector .gcard-foot | display = flex; justify-content = space-between; align-items = center; padding = 10px 16px; background = #f9fafb; border-top = 1px solid #f0f1f3; flex-wrap = wrap; gap = 6px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:61 (HTML)
- * L95 | Selector #constancias-overlay .editor | width = min(980px,96vw); max-height = 90vh; overflow = auto | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:211 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:235 (Control); src/main/resources/static/vistas/jefatura/actividades.html:235 (HTML)
- * L98 | Selector .constancia-selector | display = flex; gap = 12px; flex-wrap = wrap; align-items = center; margin = 14px 0 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:78 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:114 (HTML)
- * L101 | Selector .constancia-selector select | max-width = 360px; min-width = 215px; padding = 9px; border = 1px solid #cbd5e1; border-radius = 8px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:78 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:114 (HTML)
- * L104 | Selector .constancia-actions | display = flex; gap = 8px; flex-wrap = wrap; margin-top = 12px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:84 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:100 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/constancias/06-render-constancias.html:119 (HTML)
- * L108 | Selector body:has(#constancias-overlay:not(.hidden))>*:not(#constancias-overlay) | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:202 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:235 (Control); src/main/resources/static/vistas/jefatura/actividades.html:235 (HTML)
- * L109 | Selector body:has(#constancias-overlay:not(.hidden)) #constancias-overlay | Dentro de @media print | position = static; display = block; background = white | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:202 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:235 (Control); src/main/resources/static/vistas/jefatura/actividades.html:235 (HTML)
- * L110 | Selector body:has(#constancias-overlay:not(.hidden)) #constancias-overlay .editor | Dentro de @media print | width = 100%; max-height = none; overflow = visible; box-shadow = none | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:202 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:211 (HTML); src/main/resources/static/vistas/jefatura/actividades.html:235 (Control)
- * L111 | Selector #close-constancias,.constancia-selector,.constancia-actions | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/jefatura/actividades.html:237 (Botón); src/main/resources/static/vistas/jefatura/actividades.html:237 (HTML); src/main/resources/static/vistas/jefatura/actividades/academicas.html:240 (Botón)
- */
-
-
-
-/* SGAE V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/jefatura/css/base-jefatura.css
- * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
- * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
- * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
- * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
- * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
- * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
- */
+/* [BÁSICO] Estilos de jefatura: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/css/base-jefatura.css.md */
 
 
 
 
-/* SGAE · Estilos específicos de Jefatura: grupos, reportes, actividades y constancias. */
 
-/* Selector: .gcard-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+
+
+
+/* [TABLA/ESTRUCTURA] Selector .gcard-grid: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (repeat(auto-fill,minmax(300px,1fr))). [BÁSICO] gap = espacio entre elementos (16px). */
 .gcard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 
-/* Selector: .gcard | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .gcard: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff). [BÁSICO] border = borde (1px solid #e9eaec). [BÁSICO] border-radius = redondeo de esquinas (12px). [BÁSICO] overflow = cómo tratar contenido que sobresale (hidden). */
 .gcard{background:#fff;border:1px solid #e9eaec;border-radius:12px;overflow:hidden}
 
-/* Selector: .gcard-head | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .gcard-head: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] justify-content = distribución (space-between). [BÁSICO] align-items = alineación (flex-start). [BÁSICO] padding = espacio interior (16px 16px 10px). [BÁSICO] gap = espacio entre elementos (12px). */
 .gcard-head{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 16px 10px;gap:12px}
 
-/* Selector: .gcard-title | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .gcard-title: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (1rem). [BÁSICO] font-weight = grosor de letra (600). [COLOR/FONDO] color = color de la letra (#101828). */
 .gcard-title{font-size:1rem;font-weight:600;color:#101828;line-height:1.3}
 
-/* Selector: .gcard-sub | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .gcard-sub: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (.82rem). [COLOR/FONDO] color = color de la letra (#667085). */
 .gcard-sub{font-size:.82rem;color:#667085;margin-top:2px}
 
-/* Selector: .gcard-info | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .gcard-info: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (0 16px 10px). [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (5px). */
 .gcard-info{padding:0 16px 10px;display:flex;flex-direction:column;gap:5px}
 
-/* Selector: .cir | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .cir: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (8px). [BÁSICO] align-items = alineación (baseline). [BÁSICO] font-size = tamaño de letra (.85rem). */
 .cir{display:flex;gap:8px;align-items:baseline;font-size:.85rem}
 
-/* Selector: .cir span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .cir span: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] min-width = ancho mínimo (60px). */
 .cir span{color:#667085;min-width:60px;flex-shrink:0}
 
-/* Selector: .cir strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .cir strong: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#344054). [BÁSICO] font-weight = grosor de letra (500). */
 .cir strong{color:#344054;font-weight:500}
 
-/* Selector: .gcard-extra | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .gcard-extra: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (10px 16px 0). */
 .gcard-extra{padding:10px 16px 0;border-top:1px solid #f0f1f3}
 
-/* Selector: .cxr | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .cxr: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (8px). [BÁSICO] align-items = alineación (baseline). [BÁSICO] font-size = tamaño de letra (.82rem). [BÁSICO] padding = espacio interior (3px 0). */
 .cxr{display:flex;gap:8px;align-items:baseline;font-size:.82rem;padding:3px 0}
 
-/* Selector: .cxr span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .cxr span: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#98a2b3). [BÁSICO] min-width = ancho mínimo (90px). */
 .cxr span{color:#98a2b3;min-width:90px;flex-shrink:0}
 
-/* Selector: .cxr strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .cxr strong: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] font-weight = grosor de letra (400). */
 .cxr strong{color:#667085;font-weight:400}
 
-/* Selector: .gcard-foot | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .gcard-foot: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] justify-content = distribución (space-between). [BÁSICO] align-items = alineación (center). [BÁSICO] padding = espacio interior (10px 16px). [COLOR/FONDO] background = fondo (#f9fafb). [BÁSICO] gap = espacio entre elementos (6px). */
 .gcard-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#f9fafb;border-top:1px solid #f0f1f3;flex-wrap:wrap;gap:6px}
 
-/* SGAE V11: consulta emergente de constancias */
 
-/* Selector: #constancias-overlay .editor | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector #constancias-overlay .editor: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (min(980px,96vw)). [BÁSICO] overflow = cómo tratar contenido que sobresale (auto). */
 #constancias-overlay .editor{width:min(980px,96vw);max-height:90vh;overflow:auto}
 
-/* Selector: .constancia-selector | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .constancia-selector: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (12px). [BÁSICO] align-items = alineación (center). [BÁSICO] margin = espacio exterior (14px 0). */
 .constancia-selector{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
 
-/* Selector: .constancia-selector select | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .constancia-selector select: indica qué elementos reciben estas reglas. [BÁSICO] max-width = ancho máximo (360px). [BÁSICO] min-width = ancho mínimo (215px). [BÁSICO] padding = espacio interior (9px). [BÁSICO] border = borde (1px solid #cbd5e1). [BÁSICO] border-radius = redondeo de esquinas (8px). */
 .constancia-selector select{max-width:360px;min-width:215px;padding:9px;border:1px solid #cbd5e1;border-radius:8px}
 
-/* Selector: .constancia-actions | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .constancia-actions: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (8px). */
 .constancia-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. */
 @media print {
+ /* [TABLA/ESTRUCTURA] Selector body:has(#constancias-overlay:not(.hidden))>*:not(#constancias-overlay): indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (none!important). */
  body:has(#constancias-overlay:not(.hidden))>*:not(#constancias-overlay){display:none!important}
+ /* [TABLA/ESTRUCTURA] Selector body:has(#constancias-overlay:not(.hidden)) #constancias-overlay: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (static!important). [BÁSICO] display = forma de organizar o mostrar elementos (block!important). [COLOR/FONDO] background = fondo (white!important). */
  body:has(#constancias-overlay:not(.hidden)) #constancias-overlay{position:static!important;display:block!important;background:white!important}
+ /* [TABLA/ESTRUCTURA] Selector body:has(#constancias-overlay:not(.hidden)) #constancias-overlay .editor: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (100%!important). [BÁSICO] overflow = cómo tratar contenido que sobresale (visible!important). */
  body:has(#constancias-overlay:not(.hidden)) #constancias-overlay .editor{width:100%!important;max-height:none!important;overflow:visible!important;box-shadow:none!important}
+ /* [TABLA/ESTRUCTURA] Selector #close-constancias,.constancia-selector,.constancia-actions: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (none!important). */
  #close-constancias,.constancia-selector,.constancia-actions{display:none!important}
 }

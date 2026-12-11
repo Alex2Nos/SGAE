@@ -1,120 +1,78 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js
- * PARA QUÉ SIRVE: Acciones de acceso: 06 render secretaria certificates table. Los nombres, llamadas y controles se obtuvieron del archivo.
- * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L48–54 | Función getMissingData | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: enr | llamadas: findStudent, missing.push, getAttendancePct | controles/rutas:
- * L70–78 | Función renderSecretariaCertificatesTable | Prepara o actualiza lo que se muestra en pantalla. | Entradas: | llamadas: document.getElementById, SGAEVistaHTML.render | controles/rutas: sec-certificates-tbody, vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaCertificatesTable-1, sec-kpi-certificates | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html:30 (Plantilla); src/main/resources/static/vistas/acceso/index.html:1258 (Control); src/main/resources/static/vistas/acceso/index.html:1258 (HTML)
- * L71 | Control sec-certificates-tbody | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:1302 (Control); src/main/resources/static/vistas/acceso/index.html:1302 (HTML)
- * L76 | Control sec-kpi-certificates | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:1258 (Control); src/main/resources/static/vistas/acceso/index.html:1258 (HTML)
- * L90–93 | Función renderSecretariaValidationTable | Prepara o actualiza lo que se muestra en pantalla. | Entradas: | llamadas: document.getElementById, SGAEVistaHTML.render | controles/rutas: sec-validation-tbody, vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaValidationTable-1 | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html:32 (Plantilla); src/main/resources/static/vistas/acceso/index.html:1367 (Control); src/main/resources/static/vistas/acceso/index.html:1367 (HTML)
- * L91 | Control sec-validation-tbody | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:1367 (Control); src/main/resources/static/vistas/acceso/index.html:1367 (HTML)
- * L101–127 | Función renderSecretariaStudentsTable | Prepara o actualiza lo que se muestra en pantalla. | Entradas: | llamadas: document.getElementById, SGAEVistaHTML.render, peticionSQL, alumnos.map(st => { // Contamos cuántas actividades tiene el estudiante const count = enrollmentsState.filter(e => e.nc === st.nc).length; return SGAEVistaHTML.render ("vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-1", [`${st.nc}`, `${escapeHTML(st.name)}`, `${escapeHTML(st.career || '—')}`, `${GENDERS[st.gender] || st.gender || '—'}`, `${escapeHTML(st.turno || 'Sin turno')}`, `${escapeHTML(st.periodo || 'Sin periodo')}`, `${st.estado === 'Baja' ? '(Baja)' : ''}`, `${count}`, `${(currentRole === 'departamento' || currentRole === 'secretaria') && st.idSql ? SGAEVistaHTML.render ("vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-2", [`${st.idSql}`, `${st.idSql}`]) : ''}`]); }).join, alumnos.map, enrollmentsState.filter, escapeHTML | controles/rutas: sec-students-tbody, vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-1, /api/estudiantes, , vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-1, vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-2, vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-2, vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-3 | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html:34 (Plantilla); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html:36 (Plantilla); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html:48 (Plantilla)
- * L102 | Control sec-students-tbody | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:1395 (HTML); src/main/resources/static/vistas/acceso/index.html:1395 (Control)
- * L109 | Ruta /api/estudiantes | Solicitud al servidor; mantenga los nombres y datos acordados.
- * L150–152 | Función viewCertificate | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: enrollmentId | llamadas: window.location.assign | controles/rutas:
- * L159–198 | Función handleCreateStudent | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: event | llamadas: event.preventDefault, event.currentTarget.reportValidity, requirePermission, document.getElementById('stu-nc').value.trim, document.getElementById, document.getElementById('stu-name').value.trim, document.getElementById('stu-paterno').value.trim, document.getElementById('stu-materno').value.trim, Number, peticionSQL, JSON.stringify, closeModal | controles/rutas: stu-nc, stu-name, stu-paterno, stu-materno, stu-career, stu-gender, stu-turno, stu-periodo | Buscar también: src/main/resources/static/vistas/acceso/index.html:2448 (Campo); src/main/resources/static/vistas/acceso/index.html:2448 (HTML); src/main/resources/static/vistas/acceso/index.html:2453 (HTML)
- * L166 | Control stu-nc | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2448 (HTML); src/main/resources/static/vistas/acceso/index.html:2448 (Campo); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:160 (Control)
- * L167 | Control stu-name | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2453 (Campo); src/main/resources/static/vistas/acceso/index.html:2453 (HTML); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:161 (Control)
- * L168 | Control stu-paterno | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2456 (HTML); src/main/resources/static/vistas/acceso/index.html:2456 (Campo); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:162 (Uso en JS)
- * L169 | Control stu-materno | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2458 (Campo); src/main/resources/static/vistas/acceso/index.html:2458 (HTML); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:163 (Uso en JS)
- * L170 | Control stu-career | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2462 (Campo); src/main/resources/static/vistas/acceso/index.html:2462 (HTML); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:123 (Control)
- * L171 | Control stu-gender | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2468 (HTML); src/main/resources/static/vistas/acceso/index.html:2468 (Campo); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:124 (Uso en JS)
- * L172 | Control stu-turno | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2473 (HTML); src/main/resources/static/vistas/acceso/index.html:2473 (Campo); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:102 (Uso en JS)
- * L173 | Control stu-periodo | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:2475 (HTML); src/main/resources/static/vistas/acceso/index.html:2475 (Campo); src/main/resources/static/vistas/acceso/js/secciones/03-cargar-catalogos-persona-sql.js:95 (Uso en JS)
- * L178 | Ruta /api/estudiantes | Solicitud al servidor; mantenga los nombres y datos acordados.
- * L178 | Ruta /api/estudiantes/${id} | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/alumnos/EstudianteController.java:61 (Ruta Java Put); src/main/java/sgae/modulos/alumnos/EstudianteController.java:75 (Ruta Java Delete)
- * L210–213 | Función exportHistoryExcel | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: requirePermission, window.location.assign | controles/rutas:
- * L219–222 | Función exportCertificatesExcel | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: requirePermission, window.location.assign | controles/rutas:
- */
+// [BÁSICO] Código de acceso que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/acceso/js/secciones/06-render-secretaria-certificates-table.js.md
 
 
 
 
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
 
 
-/**
- * Lista de datos faltantes de una inscripción (UC-08 p3).
- * @returns {string[]}
- */
 
-// GUÍA: Consulta o preparación de obtener faltantes datos. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Entradas: enr.
+// [BÁSICO] Función/método getMissingData: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function getMissingData(enr) {
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const missing = [];
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (!findStudent(enr.nc)) missing.push('alumno en padrón');
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (enr.finalGrade === null) missing.push('calificación final');
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (getAttendancePct(enr) === null) missing.push('asistencia');
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return missing;
 }
 
-/** Inscripciones que la Secretaria puede validar (ya cursando o concluidas). */
 
 
 
-/** Tabla de constancias (solo estudiantes acreditados). */
-/**
- * Renderiza la tabla de constancias de los estudiantes acreditados.
- * Consulta el backend para verificar quién ya tiene folio y quién está pendiente.
- *
- * @returns {Promise<void>} Promesa que se resuelve al dibujar la tabla.
- */
 
-// GUÍA: Prepara la presentación de secretaria constancias tabla. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
+// [BÁSICO] Función/método renderSecretariaCertificatesTable: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function renderSecretariaCertificatesTable() {
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const tbody = document.getElementById('sec-certificates-tbody');
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!tbody) return;
 
-    // N01: la interfaz antigua usa un almacén local, incompatible con folios históricos y el libro real.
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
     tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaCertificatesTable-1", []);
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const kpi=document.getElementById('sec-kpi-certificates');if(kpi)kpi.innerText='—';
 
 }
-/** Tabla de validación de calificaciones y asistencia. */
-/**
- * Renderiza la tabla de registros pendientes de validación.
- * Consume los datos del endpoint en Java y actualiza la interfaz gráfica
- * para reflejar el estado real de la base de datos.
- *
- * @returns {Promise<void>} Promesa que se resuelve cuando la tabla se ha dibujado.
- */
 
-// GUÍA: Prepara la presentación de secretaria validation tabla. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
+// [BÁSICO] Función/método renderSecretariaValidationTable: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function renderSecretariaValidationTable() {
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const tbody=document.getElementById('sec-validation-tbody');
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(tbody)tbody.innerHTML=SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaValidationTable-1", []);
 }
 
-/** Tabla del padrón de estudiantes. */
-/** Tabla del padrón de estudiantes. */
-/** Tabla del padrón de estudiantes. */
 
-// GUÍA: Prepara la presentación de secretaria students tabla. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
+// [BÁSICO] Función/método renderSecretariaStudentsTable: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function renderSecretariaStudentsTable() {
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const tbody = document.getElementById('sec-students-tbody');
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!tbody) return;
 
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
     tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-1", []);
 
+    // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     try {
-        // Consumimos el Endpoint POO (GET /api/estudiantes)
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const alumnos = await peticionSQL('/api/estudiantes');
 
-        // Sincronizamos el estado global (para que el resto del sistema sepa quiénes son)
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         studentsState = alumnos;
 
+        // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
         tbody.innerHTML = alumnos.length ? alumnos.map(st => {
-                // Contamos cuántas actividades tiene el estudiante
+                // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
                 const count = enrollmentsState.filter(e => e.nc === st.nc).length;
 
+                // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
                 return SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-1", [`${st.nc}`, `${escapeHTML(st.name)}`, `${escapeHTML(st.career || '—')}`, `${GENDERS[st.gender] || st.gender || '—'}`, `${escapeHTML(st.turno || 'Sin turno')}`, `${escapeHTML(st.periodo || 'Sin periodo')}`, `${st.estado === 'Baja' ? '(Baja)' : ''}`, `${count}`, `${(currentRole === 'departamento' || currentRole === 'secretaria') && st.idSql ?
                     SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#fragmento-2", [`${st.idSql}`, `${st.idSql}`])
                     : ''}`]);
@@ -122,108 +80,107 @@ async function renderSecretariaStudentsTable() {
             : SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-2", []);
 
     } catch (error) {
+        // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
         tbody.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/06-render-secretaria-certificates-table#renderSecretariaStudentsTable-3", [`${escapeHTML(error.message)}`]);
     }
 }
-/** Marca un registro como validado si sus datos están completos. */
-/** Marca un registro como validado en SQL Server. */
 
 
 
-/**
- * Genera la constancia de terminación (UC-08). Requiere estatus Acreditado,
- * información validada y datos completos; si falta algo, informa qué falta.
- */
-/**
- * Solicita al backend la generación de una constancia para una inscripción.
- *
- * @param {number} enrollmentId - ID de la inscripción a acreditar.
- * @returns {Promise<void>}
- */
 
 
-/** Muestra la constancia en un modal listo para imprimir. */
 
-// GUÍA: Auxiliar de view constancia: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Puede cambiar la dirección del navegador.
-// Entradas: enrollmentId.
+// [BÁSICO] Función/método viewCertificate: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function viewCertificate(enrollmentId) {
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     window.location.assign('/vistas/secretaria/index.html');
 }
 
-/** Da de alta un estudiante en el padrón (carga de datos). */
 
-// GUÍA: Auxiliar de procesar crear estudiante: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/estudiantes/${id}, /api/estudiantes.
-// Entradas: event.
+// [BÁSICO] Función/método handleCreateStudent: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function handleCreateStudent(event) {
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     event.preventDefault();
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(!event.currentTarget.reportValidity()) return;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!requirePermission('datos.cargar')) return;
 
-    // 1. Armamos el objeto
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const alumno = {
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
         nc: document.getElementById('stu-nc').value.trim(),
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
         name: document.getElementById('stu-name').value.trim(),
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
         paterno: document.getElementById('stu-paterno').value.trim(),
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
         materno: document.getElementById('stu-materno').value.trim(),
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
         career: document.getElementById('stu-career').value,
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
         gender: document.getElementById('stu-gender').value,
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
         turnoId: Number(document.getElementById('stu-turno').value) || null,
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
         periodoId: Number(document.getElementById('stu-periodo').value) || null
     };
 
+    // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     try {
-        const id = editingStudentId; // Variable global que definimos antes
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+        const id = editingStudentId;  
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const url = id ? `/api/estudiantes/${id}` : '/api/estudiantes';
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const method = id ? 'PUT' : 'POST';
 
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         await peticionSQL(url, {
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             method: method,
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             headers: {'Content-Type':'application/json'},
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             body: JSON.stringify(alumno)
         });
 
-        editingStudentId = null; // Limpiamos el ID
-        closeModal('modal-student'); // Cerramos ventana
-        event.target.reset(); // Limpiamos formulario
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+        editingStudentId = null;  
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+        closeModal('modal-student');  
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+        event.target.reset();  
 
-        // Refrescamos la tabla inmediatamente
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         await renderSecretariaStudentsTable();
 
+        // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
         notify(`✅ Estudiante ${method === 'PUT' ? 'actualizado' : 'registrado'} correctamente.`);
     } catch(e) {
+        // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
         notify('❌ Error al guardar: ' + e.message);
     }
 }
 
-/** Exporta todo el historial de actividades a Excel (UC-10). */
-/**
- * Exporta el historial completo de actividades a un archivo de Excel.
- * Consume los datos reales desde el backend en lugar de usar la memoria local.
- *
- * @returns {Promise<void>}
- */
 
-// GUÍA: Auxiliar de exportar historial excel: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Es async: puede esperar operaciones mediante await. Puede cambiar la dirección del navegador.
+// [BÁSICO] Función/método exportHistoryExcel: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function exportHistoryExcel() {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!requirePermission('historial.exportar')) return;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     window.location.assign('/vistas/secretaria/index.html');
 }
 
-/** Exporta las constancias generadas a Excel (UC-10). */
 
-// GUÍA: Auxiliar de exportar constancias excel: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Puede cambiar la dirección del navegador.
+// [BÁSICO] Función/método exportCertificatesExcel: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function exportCertificatesExcel() {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!requirePermission('historial.exportar')) return;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     window.location.assign('/vistas/secretaria/index.html');
 }
 
-/* ==========================================================================
-   9. VISTA ESTUDIANTE
-   ========================================================================== */
 
-/** Constancia seleccionada por el estudiante (si tiene más de una). */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let selectedStudentCertificateId = null;

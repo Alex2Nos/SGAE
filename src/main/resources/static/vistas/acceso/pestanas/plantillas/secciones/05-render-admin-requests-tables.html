@@ -1,37 +1,17 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal acceso. Muestra 05 render admin requests tables.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L32 | Botón { {sgae_1} } | Elemento button; clases: btn btn-success btn-sm; acción: onclick approveStudentRegistration('{ {sgae_0} }')
-  L32 | Plantilla vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js:69 (Usa plantilla)
-  L33 | Botón Rechazar | Elemento button; clases: btn btn-danger btn-sm; acción: onclick rejectStudentRegistration('{ {sgae_2} }') | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js:102 (Uso en JS); src/main/resources/static/compartido/js/iconos.js:106 (Uso en JS); src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:107 (Uso en JS)
-  L35 | Botón Cambiar grupo | Elemento button; clases: btn btn-secondary btn-sm; acción: onclick openChangeGroupForm('{ {sgae_0} }')
-  L35 | Plantilla vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js:72 (Usa plantilla)
-  L36 | Botón Baja | Elemento button; clases: btn btn-danger btn-sm; acción: onclick openDropForm('{ {sgae_1} }') | Buscar también: src/main/resources/static/vistas/acceso/js/datos.js:119 (Uso en JS); src/main/resources/static/vistas/acceso/js/datos.js:123 (Uso en JS); src/main/resources/static/vistas/acceso/js/datos.js:136 (Uso en JS)
-  L38 | Plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js:79 (Usa plantilla)
-  L48 | Plantilla vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminRequestsTables-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js:79 (Usa plantilla)
-  L50 | Plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js:86 (Usa plantilla)
-  L56 | Botón Cambiar grupo | Elemento button; clases: btn btn-secondary btn-sm; acción: onclick openChangeGroupForm('{ {sgae_0} }')
-  L56 | Plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js:86 (Usa plantilla)
-  L58 | Plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js:88 (Usa plantilla)
-  L68 | Plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js:199 (Usa plantilla)
-  L78 | Botón Registrar movimiento | Elemento button; clases: btn btn-secondary btn-sm; acción: onclick openMovementForm('{ {sgae_9} }')
-  L81 | Plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js:216 (Usa plantilla)
-  L89 | Botón Eliminar | Elemento button; clases: btn btn-danger btn-sm; acción: onclick deleteEvent('{ {sgae_8} }') | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html:22 (Botón); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/09-render-teacher-rubric.html:76 (Botón); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/09-render-teacher-rubric.html:90 (Botón)
-  L92 | Plantilla vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminEventsTable-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/05-render-admin-requests-tables.js:217 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/acceso/secciones/05-render-admin-requests-tables.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de acceso; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html.md -->
 
+<!-- [BOTÓN/ID] Botón «[dato automático]». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: approveStudentRegistration('[espacio sgae_0]'). -->
+<!-- [BOTÓN/ID] Botón «Rechazar». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: rejectStudentRegistration('[espacio sgae_2]'). -->
 <!-- SGAE:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-1 --><button onclick="approveStudentRegistration('{{sgae_0}}')" class="btn btn-success btn-sm">{{sgae_1}}</button>
                     <button onclick="rejectStudentRegistration('{{sgae_2}}')" class="btn btn-danger btn-sm">Rechazar</button><!-- SGAE:fin vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-1 -->
 
+<!-- [BOTÓN/ID] Botón «Cambiar grupo». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: openChangeGroupForm('[espacio sgae_0]'). -->
+<!-- [BOTÓN/ID] Botón «Baja». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: openDropForm('[espacio sgae_1]'). -->
 <!-- SGAE:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-2 --><button onclick="openChangeGroupForm('{{sgae_0}}')" class="btn btn-secondary btn-sm">Cambiar grupo</button>
                     <button onclick="openDropForm('{{sgae_1}}')" class="btn btn-danger btn-sm">Baja</button><!-- SGAE:fin vistas/acceso/secciones/05-render-admin-requests-tables#actionsFor-2 -->
 
@@ -47,12 +27,14 @@
 
 <!-- SGAE:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminRequestsTables-1 --><tr><td colspan="6" class="empty-state">Aún no hay inscripciones en el periodo.</td></tr><!-- SGAE:fin vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminRequestsTables-1 -->
 
+<!-- [BOTÓN/ID] Campo select, tipo select. Lista desplegable; cada option tiene texto y valor interno. [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. -->
 <!-- SGAE:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-2 --><select class="form-control" style="width: auto; padding: 0 0.5rem;" onchange="changeEnrollmentStatus('{{sgae_0}}', this.value); this.value='';">
                     <option value="">Cambiar estado...</option>
                     {{sgae_1}}
                </select>
                {{sgae_2}}<!-- SGAE:fin vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-2 -->
 
+<!-- [BOTÓN/ID] Botón «Cambiar grupo». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: openChangeGroupForm('[espacio sgae_0]'). -->
 <!-- SGAE:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-3 --><button onclick="openChangeGroupForm('{{sgae_0}}')" class="btn btn-secondary btn-sm">Cambiar grupo</button><!-- SGAE:fin vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-3 -->
 
 <!-- SGAE:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-4 -->
@@ -65,6 +47,7 @@
                 <td>{{sgae_8}}</td>
             </tr><!-- SGAE:fin vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-4 -->
 
+<!-- [BOTÓN/ID] Botón «Registrar movimiento». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: openMovementForm('[espacio sgae_9]'). -->
 <!-- SGAE:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-5 -->
         <tr>
             <td style="font-family: monospace;">{{sgae_0}}</td>
@@ -78,6 +61,7 @@
             <td><button onclick="openMovementForm('{{sgae_9}}')" class="btn btn-secondary btn-sm">Registrar movimiento</button></td>
         </tr><!-- SGAE:fin vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-5 -->
 
+<!-- [BOTÓN/ID] Botón «Eliminar». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: deleteEvent('[espacio sgae_8]'). -->
 <!-- SGAE:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-6 -->
             <tr>
                 <td><strong>{{sgae_0}}</strong></td>
@@ -90,20 +74,3 @@
             </tr><!-- SGAE:fin vistas/acceso/secciones/05-render-admin-requests-tables#fragmento-6 -->
 
 <!-- SGAE:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminEventsTable-1 --><tr><td colspan="7" class="empty-state">No hay eventos registrados.</td></tr><!-- SGAE:fin vistas/acceso/secciones/05-render-admin-requests-tables#renderAdminEventsTable-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/05-render-admin-requests-tables.js.
-     {{sgae_0}}: o
-     {{sgae_1}}: getStatusActionLabel(enr, o)
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#html-local-1 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/acceso/secciones/05-render-admin-requests-tables#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/05-render-admin-requests-tables.js.
-     {{sgae_0}}: enr.status === 'Baja' && enr.dropReason ? `Causa: ${escapeHTML(enr.dropReason)}` : 'Estado final'
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/05-render-admin-requests-tables#html-local-2 --><span class="muted">{{sgae_0}}</span><!-- SGAE:fin vistas/acceso/secciones/05-render-admin-requests-tables#html-local-2 -->

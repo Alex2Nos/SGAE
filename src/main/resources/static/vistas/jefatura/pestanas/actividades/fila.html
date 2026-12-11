@@ -1,17 +1,10 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra fila.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L15 | Recurso src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html | Plantilla declarada para cargar al abrir el portal.
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/actividades/fila.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
 
 
-<!-- UI13.16: columnas de cada actividad. Las acciones llegan desde JS según permisos. -->
 <tr data-sgae-archivo="/vistas/jefatura/pestanas/actividades/fila.html" data-sgae-css="/vistas/jefatura/css/actividades.css" data-actividad-id="{{id}}" data-buscar="{{buscar}}" data-estado="{{estado}}">
  <td><strong>{{nombre}}</strong>{{subtipo}}</td>
  <td><span class="actividad-estado" data-estado-publicacion="{{estado}}">{{estado}}</span></td>

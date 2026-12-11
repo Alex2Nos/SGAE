@@ -1,17 +1,10 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/compartido/js/paginas-rutas.js
- * PARA QUÉ SIRVE: Acciones de recursos compartidos: paginas rutas. Los nombres, llamadas y controles se obtuvieron del archivo.
- * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- */
-/* Generado por tools/generar-paginas.cjs. */
+// [BÁSICO] Código de compartido que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/compartido/js/paginas-rutas.js.md
 window.SGAERutasPaginas=Object.freeze({
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "jefatura": {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     "inicio": "inicio",
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     "ids": [
       "inicio",
       "reportes-vivo",
@@ -43,8 +36,11 @@ window.SGAERutasPaginas=Object.freeze({
       "reportes"
     ]
   },
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "administracion": {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     "inicio": "usuarios",
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     "ids": [
       "usuarios",
       "activacion",
@@ -56,8 +52,11 @@ window.SGAERutasPaginas=Object.freeze({
       "cuenta"
     ]
   },
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "alumno": {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     "inicio": "oferta",
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     "ids": [
       "oferta",
       "inscripciones",
@@ -70,8 +69,11 @@ window.SGAERutasPaginas=Object.freeze({
       "cuenta"
     ]
   },
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "docente": {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     "inicio": "alumnos",
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     "ids": [
       "alumnos",
       "rubrica",
@@ -82,8 +84,11 @@ window.SGAERutasPaginas=Object.freeze({
       "cuenta"
     ]
   },
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "secretaria": {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     "inicio": "creditos",
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     "ids": [
       "creditos",
       "constancias",
@@ -96,8 +101,11 @@ window.SGAERutasPaginas=Object.freeze({
       "cuenta"
     ]
   },
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   "acceso": {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     "inicio": "page-guest-events",
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     "ids": [
       "page-guest-events",
       "page-guest-catalog",

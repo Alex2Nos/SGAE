@@ -1,94 +1,49 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra 08 open form.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L64 | Campo edit-cupo_liberado | Elemento input; tipo: number
-  L64 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:93 (Usa plantilla)
-  L64 | Texto Cupos habilitados | Elemento label
-  L66 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:103 (Usa plantilla)
-  L68 | Campo edit-{ {sgae_0} } | Elemento select; campo: { {sgae_1} }
-  L68 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:129 (Usa plantilla)
-  L70 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:131 (Usa plantilla)
-  L72 | Campo edit-nombre_grupo | Elemento input; campo: nombre_grupo | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:270 (Uso en JS); tests/ui1325-nombres-tipo.test.cjs:30 (Uso en JS)
-  L72 | Control grupo-nombre-ayuda | Elemento p; clases: hint | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:270 (Uso en JS)
-  L72 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:134 (Usa plantilla)
-  L74 | Campo edit-{ {sgae_1} } | Elemento select; campo: { {sgae_0} }
-  L74 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:142 (Usa plantilla)
-  L76 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-7 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:144 (Usa plantilla)
-  L78 | Campo edit-{ {sgae_1} } | Elemento select; campo: { {sgae_0} }
-  L78 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-8 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:152 (Usa plantilla)
-  L80 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-9 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:154 (Usa plantilla)
-  L82 | Campo edit-{ {sgae_1} } | Elemento select; campo: { {sgae_0} }
-  L82 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-10 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:158 (Usa plantilla)
-  L84 | Campo edit-titulo | Elemento select; campo: titulo
-  L84 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-11 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:163 (Usa plantilla)
-  L86 | Campo edit-{ {sgae_1} } | Elemento input; campo: { {sgae_0} }; tipo: text
-  L86 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-12 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:166 (Usa plantilla)
-  L88 | Campo edit-sesion_conjunta | Elemento input; clases: sesion-conjunta-check; campo: sesion_conjunta; tipo: checkbox
-  L88 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-13 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:181 (Usa plantilla)
-  L90 | Campo edit-{ {sgae_1} } | Elemento input; campo: { {sgae_0} }; tipo: checkbox
-  L90 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-14 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:185 (Usa plantilla)
-  L92 | Campo edit-{ {sgae_0} } | Elemento select; campo: { {sgae_1} }; obligatorio
-  L92 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-15 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:189 (Usa plantilla)
-  L94 | Control dl-tipo-otro | Elemento datalist | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:212 (Uso en JS)
-  L94 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-16 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:213 (Usa plantilla)
-  L96 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-17 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:225 (Usa plantilla)
-  L98 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-18 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:227 (Usa plantilla)
-  L98 | Texto { {sgae_5} }{ {sgae_6} } | Elemento label
-  L100 | Control mapa-lugar-form | Elemento div; clases: field full campo-mapa | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:253 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:261 (Uso en JS); src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:212 (Uso en JS)
-  L100 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-19 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:229 (Usa plantilla)
-  L102 | Campo edit-{ {sgae_3} }_texto | Escribe el nombre | Elemento input
-  L102 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-20 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:231 (Usa plantilla)
-  L102 | Texto Especifica { {sgae_2} } * | Elemento label
-  L104 | Botón Campus ITCH | Elemento button; tipo: button
-  L104 | Botón Unidad Deportiva | Elemento button; tipo: button
-  L104 | Campo edit-map-point | Elemento select | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:258 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:259 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:261 (Uso en JS)
-  L104 | Campo edit-map-type | Elemento select | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:261 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:263 (Uso en JS); src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:208 (Uso en JS)
-  L104 | Control edit-map-buttons | Elemento div; clases: sgae-map-type-buttons | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:263 (Uso en JS); src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:210 (Uso en JS)
-  L104 | Control edit-map-type-label | Selecciona el espacio del campus | Elemento label
-  L104 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-21 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:239 (Usa plantilla)
-  L106 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-22 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:241 (Usa plantilla)
-  L108 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-23 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:242 (Usa plantilla)
-  L110 | Control mapa-lugar-form | Elemento div; clases: field full campo-mapa | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:253 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:261 (Uso en JS); src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:212 (Uso en JS)
-  L110 | Plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-24 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:259 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/catalogos-comunes/08-open-form.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de jefatura; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html.md -->
 
+<!-- [BOTÓN/ID] Campo edit-cupo_liberado, tipo number. Recibe números; min/max limitan el valor válido. min=0. max=[dato automático]. step=1. value=[dato automático]. Identificador: edit-cupo_liberado. -->
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-1 --><p class="hint full">Capacidad total: {{sgae_0}}. Deja vacío para habilitar toda la capacidad.</p><div class="field full"><label for="edit-cupo_liberado">Cupos habilitados</label><input type="number" id="edit-cupo_liberado" min="0" max="{{sgae_1}}" step="1" value="{{sgae_2}}"></div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-1 -->
 
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-2 --><p class="hint full">Solo semestre avanzado (2 a 12). Se genera contraseña temporal al guardar; entregar personalmente al estudiante.</p><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-2 -->
 
+<!-- [BOTÓN/ID] Campo edit-[espacio sgae_0], tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: edit-[espacio sgae_0]. -->
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-3 --><select id="edit-{{sgae_0}}" name="{{sgae_1}}" {{sgae_2}}><option value="">— Elegir —</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-3 -->
 
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-4 --><option value="{{sgae_0}}" selected>Registro anterior #{{sgae_1}} (revisar catálogo)</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-4 -->
 
+<!-- [BOTÓN/ID] Campo edit-nombre_grupo, tipo text. Recibe texto u otro valor indicado por type. readonly. value=[dato automático]. Identificador: edit-nombre_grupo. | USO JS: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:89 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-5 --><input id="edit-nombre_grupo" name="nombre_grupo" readonly value="{{sgae_0}}" aria-describedby="grupo-nombre-ayuda"><p id="grupo-nombre-ayuda" class="hint" aria-live="polite">Selecciona actividad, periodo y tipo.</p><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-5 -->
 
+<!-- [BOTÓN/ID] Campo edit-[espacio sgae_1], tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: edit-[espacio sgae_1]. -->
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-6 --><select name="{{sgae_0}}" id="edit-{{sgae_1}}" {{sgae_2}}><option value="">— Seleccionar carrera —</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-6 -->
 
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-7 --><option value="{{sgae_0}}" selected>{{sgae_1}} (carrera anterior)</option></select><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-7 -->
 
+<!-- [BOTÓN/ID] Campo edit-[espacio sgae_1], tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: edit-[espacio sgae_1]. -->
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-8 --><select name="{{sgae_0}}" id="edit-{{sgae_1}}" ><option value="">— No especificado —</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-8 -->
 
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-9 --><option value="{{sgae_0}}" selected>{{sgae_1}} (dato anterior por verificar)</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-9 -->
 
+<!-- [BOTÓN/ID] Campo edit-[espacio sgae_1], tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: edit-[espacio sgae_1]. -->
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-10 --><select name="{{sgae_0}}" id="edit-{{sgae_1}}" {{sgae_2}}><option value="">— Seleccionar —</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-10 -->
 
+<!-- [BOTÓN/ID] Campo edit-titulo, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: edit-titulo. | USO JS: src/main/resources/static/vistas/jefatura/js/inventario/03-render-inventario.js:163 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-11 --><select name="titulo" id="edit-titulo"><option value="">{{sgae_0}}</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-11 -->
 
+<!-- [BOTÓN/ID] Campo edit-[espacio sgae_1], tipo text. Recibe texto u otro valor indicado por type. readonly. value=[dato automático]. Identificador: edit-[espacio sgae_1]. -->
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-12 --><input type="text" name="{{sgae_0}}" id="edit-{{sgae_1}}" readonly value="{{sgae_2}}"><p class="hint">Se calcula con las fechas del evento. La cancelación es una acción explícita.</p><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-12 -->
 
+<!-- [BOTÓN/ID] Campo edit-sesion_conjunta, tipo checkbox. Marca o desmarca una condición; JS suele leer checked. Identificador: edit-sesion_conjunta. | USO JS: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:217 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-13 --><input type="checkbox" class="sesion-conjunta-check" id="edit-sesion_conjunta" name="sesion_conjunta" {{sgae_0}}><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-13 -->
 
+<!-- [BOTÓN/ID] Campo edit-[espacio sgae_1], tipo checkbox. Marca o desmarca una condición; JS suele leer checked. Identificador: edit-[espacio sgae_1]. -->
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-14 --><label class="sgae-switch"><input type="checkbox" name="{{sgae_0}}" id="edit-{{sgae_1}}" {{sgae_2}}><span class="sgae-switch-track" aria-hidden="true"></span><span class="sgae-switch-state" aria-hidden="true"></span></label><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-14 -->
 
+<!-- [BOTÓN/ID] Campo edit-[espacio sgae_0], tipo select. Lista desplegable; cada option tiene texto y valor interno. required. Identificador: edit-[espacio sgae_0]. -->
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-15 --><select id="edit-{{sgae_0}}" name="{{sgae_1}}" required><option value="">— Elegir —</option>{{sgae_2}}</select><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-15 -->
 
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-16 --><datalist id="dl-tipo-otro">{{sgae_0}}</datalist><p class="hint">Escribe un tipo nuevo o elige uno existente; tendrá su propia sección.</p><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-16 -->
@@ -99,134 +54,17 @@
 
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-19 --><div class="field full campo-mapa" id="mapa-lugar-form"></div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-19 -->
 
+<!-- [BOTÓN/ID] Campo edit-[espacio sgae_3]_texto, tipo text. Recibe texto u otro valor indicado por type. maxlength=60. placeholder=Escribe el nombre. Identificador: edit-[espacio sgae_3]_texto. -->
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-20 --><div class="field hidden" data-especifica="{{sgae_0}}"><label for="edit-{{sgae_1}}_texto">Especifica {{sgae_2}} *</label><input id="edit-{{sgae_3}}_texto" maxlength="60" placeholder="Escribe el nombre"><p class="hint">Se guarda y aparecerá en la lista para los siguientes registros.</p></div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-20 -->
 
-<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-21 --><div class="field full"><label id="edit-map-type-label">Selecciona el espacio del campus</label><div id="edit-map-buttons" class="sgae-map-type-buttons" role="group" aria-labelledby="edit-map-type-label"><button type="button" data-map-type="campus" aria-pressed="{{sgae_0}}">Campus ITCH</button><button type="button" data-map-type="unidad" aria-pressed="{{sgae_1}}">Unidad Deportiva</button></div><select hidden aria-hidden="true" tabindex="-1" style="display:none" id="edit-map-type"><option value="">— Selecciona un mapa —</option><option value="campus" {{sgae_2}}>Campus ITCH</option><option value="unidad" {{sgae_3}}>Unidad Deportiva</option></select><!-- UI13.12: selector técnico invisible; los botones del plano actualizan su valor. --><select hidden aria-hidden="true" tabindex="-1" style="display:none" id="edit-map-point" {{sgae_4}}>{{sgae_5}}</select><p class="hint">Elige el espacio donde se encuentra el lugar. Se mostrará el plano correspondiente para que selecciones un punto.</p></div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-21 -->
+<!-- [BOTÓN/ID] Botón «Campus ITCH». type=button: no envía por sí solo el formulario; busca su evento en JS. -->
+<!-- [BOTÓN/ID] Botón «Unidad Deportiva». type=button: no envía por sí solo el formulario; busca su evento en JS. -->
+<!-- [BOTÓN/ID] Campo edit-map-type, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: edit-map-type. [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. | USO JS: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:322 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo edit-map-point, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: edit-map-point. [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. | USO JS: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:318 (coincidencia de identificador; revisar la función). -->
+<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-21 --><div class="field full"><label id="edit-map-type-label">Selecciona el espacio del campus</label><div id="edit-map-buttons" class="sgae-map-type-buttons" role="group" aria-labelledby="edit-map-type-label"><button type="button" data-map-type="campus" aria-pressed="{{sgae_0}}">Campus ITCH</button><button type="button" data-map-type="unidad" aria-pressed="{{sgae_1}}">Unidad Deportiva</button></div><select hidden aria-hidden="true" tabindex="-1" style="display:none" id="edit-map-type"><option value="">— Selecciona un mapa —</option><option value="campus" {{sgae_2}}>Campus ITCH</option><option value="unidad" {{sgae_3}}>Unidad Deportiva</option></select><select hidden aria-hidden="true" tabindex="-1" style="display:none" id="edit-map-point" {{sgae_4}}>{{sgae_5}}</select><p class="hint">Elige el espacio donde se encuentra el lugar. Se mostrará el plano correspondiente para que selecciones un punto.</p></div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-21 -->
 
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-22 --><div class="field full"><p class="hint">Existencias iniciales es la cantidad física que tienes al registrar el artículo. El mínimo es únicamente una alerta para reponerlo; no aumenta el inventario. Luego utiliza Registrar movimiento para añadir o retirar piezas.</p></div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-22 -->
 
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-23 --><div class="field full"><p class="warn">Solo cantidades enteras (1, 2, 3...). Cada Entrada suma y cada Salida resta existencias. El movimiento queda registrado y no puede editarse ni eliminarse.</p></div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-23 -->
 
 <!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#openForm-24 --><div class="field full campo-mapa" id="mapa-lugar-form"></div><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#openForm-24 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/08-open-form.js.
-     {{sgae_0}}: x.id
-     {{sgae_1}}: String(x.id)===String(val)?'selected':''
-     {{sgae_2}}: escapeH(optionLabel(x,refMeta))
--->
-<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#html-local-1 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/08-open-form.js.
-     {{sgae_0}}: escapeH(x.codigo)
-     {{sgae_1}}: String(x.codigo)===String(val)?'selected':''
-     {{sgae_2}}: escapeH(x.nombre)
--->
-<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#html-local-2 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/08-open-form.js.
-     {{sgae_0}}: escapeH(x.codigo)
-     {{sgae_1}}: String(x.codigo)===actual?'selected':''
-     {{sgae_2}}: escapeH(x.nombre)
-     {{sgae_3}}: escapeH(x.codigo)
--->
-<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#html-local-3 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}} ({{sgae_3}})</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/08-open-form.js.
-     {{sgae_0}}: escapeH(x.codigo)
-     {{sgae_1}}: String(x.codigo)===String(val)?'selected':''
-     {{sgae_2}}: escapeH(x.nombre)
-     {{sgae_3}}: x.activo===false||x.activo===0?' (inactivo)':''
--->
-<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#html-local-4 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}}{{sgae_3}}</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#html-local-4 -->
-
-<!-- BLOQUE html-local-5 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/08-open-form.js.
-     {{sgae_0}}: escapeH(a)
-     {{sgae_1}}: a===val?'selected':''
-     {{sgae_2}}: escapeH(c)
-     {{sgae_3}}: escapeH(a)
--->
-<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#html-local-5 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}} ({{sgae_3}})</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#html-local-5 -->
-
-<!-- BLOQUE html-local-6 | Elementos: select, option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/08-open-form.js.
-     {{sgae_0}}: f.name
-     {{sgae_1}}: f.name
-     {{sgae_2}}: f.required||tipoLegado?'required':''
-     {{sgae_3}}: unidadLegada||tipoLegado?'selected':''
-     {{sgae_4}}: aviso
--->
-<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#html-local-6 --><select name="{{sgae_0}}" id="edit-{{sgae_1}}" {{sgae_2}}><option value="" {{sgae_3}}>{{sgae_4}}</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#html-local-6 -->
-
-<!-- BLOQUE html-local-7 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/08-open-form.js.
-     {{sgae_0}}: escapeH(x)
-     {{sgae_1}}: String(x)===String(val)?'selected':''
-     {{sgae_2}}: escapeH(x)
--->
-<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#html-local-7 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#html-local-7 -->
-
-<!-- BLOQUE html-local-8 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/08-open-form.js.
-     {{sgae_0}}: n
-     {{sgae_1}}: String(n)===String(val)?'selected':''
-     {{sgae_2}}: n
--->
-<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#html-local-8 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#html-local-8 -->
-
-<!-- BLOQUE html-local-9 | Elementos: textarea.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/08-open-form.js.
-     {{sgae_0}}: f.name
-     {{sgae_1}}: f.name
-     {{sgae_2}}: atributosCampo(f)
-     {{sgae_3}}: f.required?'required':''
-     {{sgae_4}}: escapeH(val)
--->
-<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#html-local-9 --><textarea name="{{sgae_0}}" id="edit-{{sgae_1}}" {{sgae_2}} {{sgae_3}}>{{sgae_4}}</textarea><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#html-local-9 -->
-
-<!-- BLOQUE html-local-10 | Elementos: input.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/08-open-form.js.
-     {{sgae_0}}: fechaPeriodo?'data-sgae-historico="true"':''
-     {{sgae_1}}: marcaPlazo
-     {{sgae_2}}: f.name
-     {{sgae_3}}: f.name
-     {{sgae_4}}: type
-     {{sgae_5}}: escapeH(value)
-     {{sgae_6}}: provisional?'disabled title="Se vincula mediante NoControl"':atributosCampo(f)
-     {{sgae_7}}: step?'step="'+step+'"':''
-     {{sgae_8}}: f.required?'required':''
-     {{sgae_9}}: type==='password'?'autocomplete="new-password" minlength="8"':''
--->
-<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#html-local-10 --><input {{sgae_0}} {{sgae_1}} id="edit-{{sgae_2}}" name="{{sgae_3}}" type="{{sgae_4}}" value="{{sgae_5}}" {{sgae_6}} {{sgae_7}} {{sgae_8}} {{sgae_9}}><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#html-local-10 -->
-
-<!-- BLOQUE html-local-11 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/catalogos-comunes/08-open-form.js.
-     {{sgae_0}}: escapeH(x)
--->
-<!-- SGAE:plantilla vistas/jefatura/catalogos-comunes/08-open-form#html-local-11 --><option value="{{sgae_0}}"><!-- SGAE:fin vistas/jefatura/catalogos-comunes/08-open-form#html-local-11 -->

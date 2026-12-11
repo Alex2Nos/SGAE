@@ -1,74 +1,19 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Muestra altas cuentas.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L70 | Plantilla compartido/altas-cuentas#ventana-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:202 (Usa plantilla)
-  L72 | Plantilla compartido/altas-cuentas#ventana-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:204 (Usa plantilla)
-  L72 | Texto Periodo único de inscripción y activación | Elemento h2
-  L74 | Control sgae-ventana-form | Elemento form; clases: sgae-altas-grid | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:213 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:213 (Uso en JS)
-  L75 | Campo sgae-ven-inicio | Elemento input; tipo: date; obligatorio | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:214 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:214 (Control)
-  L75 | Texto Fecha inicial | Elemento label
-  L76 | Campo sgae-ven-fin | Elemento input; tipo: date; obligatorio | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:214 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:214 (Control)
-  L76 | Texto Fecha final | Elemento label
-  L77 | Campo sgae-ven-habilitado | Elemento input; tipo: checkbox | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:217 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:217 (Control)
-  L77 | Texto Habilitar inscripción ordinaria en esas fechas | Elemento label; clases: sgae-altas-checkbox
-  L78 | Botón Guardar apertura o cierre | Elemento button; clases: btn btn-primary; tipo: submit
-  L80 | Botón sgae-credenciales-cierre | Generar contraseñas de inscritos | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:205 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:205 (Control)
-  L80 | Control sgae-credenciales-salida | Elemento div | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:207 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:207 (Uso en JS)
-  L83 | Plantilla compartido/altas-cuentas#padron-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:229 (Usa plantilla)
-  L83 | Texto Padrón institucional · inscripciones ordinarias | Elemento h2
-  L87 | Botón sgae-padron-plantilla | Plantilla padrón institucional | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:240 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:240 (Uso en JS)
-  L88 | Campo sgae-padron-archivo | Seleccionar padrón institucional CSV | Elemento input; tipo: file | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:231 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:231 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:234 (Control)
-  L89 | Botón sgae-padron-previa-btn | 1. Previsualizar padrón | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:242 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:242 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:261 (Control)
-  L90 | Botón sgae-padron-confirmar | 2. Autorizar padrón | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:241 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:241 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:243 (Control)
-  L91 | Botón sgae-padron-consultar | Consultar padrón y cuentas | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:238 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:238 (Control)
-  L91 | Botón sgae-padron-exportar | Exportar padrón completo CSV | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:239 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:239 (Uso en JS)
-  L92 | Control sgae-padron-cuentas | Elemento div | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:238 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:238 (Control)
-  L93 | Control sgae-padron-resultado | Elemento div; clases: sgae-altas-resultado | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:241 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:241 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:254 (Control)
-  L96 | Plantilla compartido/altas-cuentas#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:238 (Usa plantilla)
-  L98 | Plantilla compartido/altas-cuentas#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:254 (Usa plantilla)
-  L98 | Texto Vista previa SQL: { {sgae_0} } aspirantes (sin guardar) | Elemento h3
-  L103 | Plantilla compartido/altas-cuentas#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:254 (Usa plantilla)
-  L105 | Plantilla compartido/altas-cuentas#importar-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:275 (Usa plantilla)
-  L105 | Texto Alta masiva administrativa (contingencia) | Elemento h2
-  L109 | Botón sgae-plantilla | Descargar plantilla CSV | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:285 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:285 (Uso en JS)
-  L110 | Campo sgae-csv | Seleccionar CSV de estudiantes | Elemento input; tipo: file | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:281 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:281 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:284 (Uso en JS)
-  L111 | Botón sgae-previsualizar | 1. Validar archivo | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:287 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:287 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:305 (Control)
-  L112 | Botón sgae-aplicar | 2. Confirmar importación | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:286 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:286 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:288 (Control)
-  L113 | Control sgae-previa | Elemento div; clases: sgae-altas-resultado | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:286 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:286 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:297 (Control)
-  L116 | Control sgae-padron-importador | Elemento div | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:277 (Uso en JS)
-  L116 | Plantilla compartido/altas-cuentas#importar-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:276 (Usa plantilla)
-  L118 | Control sgae-oficial-importador | Elemento div | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:279 (Uso en JS)
-  L118 | Plantilla compartido/altas-cuentas#importar-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:278 (Usa plantilla)
-  L120 | Plantilla compartido/altas-cuentas#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:297 (Usa plantilla)
-  L120 | Texto Vista previa · { {sgae_0} } estudiantes (sin guardar) | Elemento h3
-  L125 | Plantilla compartido/altas-cuentas#fragmento-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:297 (Usa plantilla)
-  L127 | Plantilla compartido/altas-cuentas#fragmento-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:312 (Usa plantilla)
-  L127 | Texto Importación completada | Elemento h3
-  L131 | Plantilla compartido/altas-cuentas#noControl-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:325 (Usa plantilla)
-  L131 | Texto Transición de matrícula o usuario provisional a NoControl oficial | Elemento h2
-  L136 | Botón sgae-nc-plantilla | Descargar plantilla NoControl | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:331 (Uso en JS)
-  L137 | Campo sgae-nc-csv | Cargar relación oficial del alumno provisional a NoControl | Elemento input; tipo: file | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:327 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:327 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:330 (Control)
-  L138 | Botón sgae-nc-validar | 1. Verificar equivalencias | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:355 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:373 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:373 (Uso en JS)
-  L139 | Botón sgae-nc-cargar | 2. Guardar equivalencias | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:332 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:356 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:356 (Uso en JS)
-  L140 | Botón sgae-nc-aplicar | Aplicar NoControl (7 días después del cierre) | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:377 (Uso en JS)
-  L142 | Control sgae-nc-resultados | Elemento div; clases: sgae-altas-resultado | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:332 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:365 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:374 (Uso en JS)
-  L143 | Control sgae-nc-estado | Elemento div; clases: detail | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:339 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:344 (Uso en JS); src/main/resources/static/compartido/js/altas-cuentas.js:347 (Uso en JS)
-  L146 | Plantilla compartido/altas-cuentas#estado-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:351 (Usa plantilla)
-  L148 | Plantilla compartido/altas-cuentas#fragmento-7 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/altas-cuentas.js:365 (Usa plantilla)
-  L148 | Texto Equivalencias oficiales: { {sgae_0} } (sin guardar) | Elemento h3
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html
+GUIA: docs/aprende-desde-cero/secciones/compartido/pestanas/plantillas/altas-cuentas.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de compartido/altas-cuentas.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de compartido; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html.md -->
 
 <!-- SGAE:plantilla compartido/altas-cuentas#ventana-1 --><div class="panel"><div class="detail">Consultando apertura…</div></div><!-- SGAE:fin compartido/altas-cuentas#ventana-1 -->
 
+<!-- [ENCABEZADO] Título «Periodo único de inscripción y activación». -->
+<!-- [TABLA/ESTRUCTURA] Formulario que agrupa campos y el botón de envío. El evento submit puede ser controlado por JS. Identificador: sgae-ventana-form. [PRO] sgae-ventana-form: ventana(): onsubmit valida inicio y fin, solicita confirmación y PUT /api/altas/gestion/ventana.. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:135 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo sgae-ven-inicio, tipo date. Permite elegir una fecha. value=[dato automático]. required. Identificador: sgae-ven-inicio. [PRO] sgae-ven-inicio: valor inicial de v.fecha_inicio; se recoge con value al enviar.. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:137 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo sgae-ven-fin, tipo date. Permite elegir una fecha. value=[dato automático]. required. Identificador: sgae-ven-fin. [PRO] sgae-ven-fin: valor inicial de v.fecha_fin; se compara con inicio.. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:137 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo sgae-ven-habilitado, tipo checkbox. Marca o desmarca una condición; JS suele leer checked. Identificador: sgae-ven-habilitado. [PRO] sgae-ven-habilitado: v.habilitado determina checked; se manda al servidor.. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:143 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Guardar apertura o cierre». type=submit: envía el formulario al que pertenece. -->
+<!-- [BOTÓN/ID] Botón «Generar contraseñas de inscritos». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: sgae-credenciales-cierre. [PRO] sgae-credenciales-cierre: ventana(): POST /api/altas/gestion/credenciales-cierre; confirmación; botón desactivado mientras se ejecuta; muest… | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:121 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla compartido/altas-cuentas#ventana-2 --><div class="panel"><div class="panel-head"><h2>Periodo único de inscripción y activación</h2></div><div class="detail">
       <p class="ghost-note"><strong>Estado actual:</strong> {{sgae_0}}. Solo puede existir una ventana configurada a la vez.</p>
       <form id="sgae-ventana-form" class="sgae-altas-grid">
@@ -80,6 +25,13 @@
       <div><button class="btn btn-primary" id="sgae-credenciales-cierre" {{sgae_4}}>Generar contraseñas de inscritos</button></div><p class="hint">Entrega presencial. Se emiten hasta 25 por operación, no se regeneran cuentas existentes.</p><div id="sgae-credenciales-salida" aria-live="polite"></div>
     </div></div><!-- SGAE:fin compartido/altas-cuentas#ventana-2 -->
 
+<!-- [ENCABEZADO] Título «Padrón institucional · inscripciones ordinarias». -->
+<!-- [BOTÓN/ID] Botón «Plantilla padrón institucional». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sgae-padron-plantilla. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:169 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo sgae-padron-archivo, tipo file. Selecciona un archivo local. accept=.csv,text/csv,text/plain. Identificador: sgae-padron-archivo. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:159 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «1. Previsualizar padrón». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sgae-padron-previa-btn. [PRO] sgae-padron-previa-btn: padron(): lee CSV, valida tamaño y campos; POST /api/autoregistro/gestion/padron/previsualizar.. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:173 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «2. Autorizar padrón». type=button: no envía por sí solo el formulario; busca su evento en JS. Comienza deshabilitado. Identificador: sgae-padron-confirmar. [PRO] sgae-padron-confirmar: solo se habilita tras previsualización; revisar padron() para su envío.. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:171 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Consultar padrón y cuentas». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sgae-padron-consultar. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:165 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Exportar padrón completo CSV». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sgae-padron-exportar. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:167 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla compartido/altas-cuentas#padron-1 --><div class="panel"><div class="panel-head"><h2>Padrón institucional · inscripciones ordinarias</h2></div>
     <div class="detail">
       <p>Importa hasta 1,500 registros por lote. Usa CSV UTF-8 con Matricula o NoControl. Importa solamente datos contrastados con Admisiones/Servicios Escolares. Los aspirantes de primer semestre del periodo actual podrán inscribirse presencialmente sin contraseña durante la ventana autorizada. Después del cierre, Jefatura podrá emitir las credenciales de los inscritos.</p>
@@ -93,8 +45,21 @@
       <div class="sgae-altas-resultado" id="sgae-padron-resultado" role="status">Ningún archivo seleccionado.</div>
     </div></div><!-- SGAE:fin compartido/altas-cuentas#padron-1 -->
 
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Nombre». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Cuenta». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Situación académica». -->
 <!-- SGAE:plantilla compartido/altas-cuentas#fragmento-1 --><p>{{sgae_0}} registros de padrón · {{sgae_1}} cuentas activas.</p><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Nombre</th><th>Cuenta</th><th>Situación académica</th></tr></thead><tbody>{{sgae_2}}</tbody></table></div><!-- SGAE:fin compartido/altas-cuentas#fragmento-1 -->
 
+<!-- [ENCABEZADO] Título «Vista previa SQL: [dato automático] aspirantes (sin guardar)». -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Nombres y apellidos». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Correo autorizado». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Carrera». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Turno». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Semestre». -->
 <!-- SGAE:plantilla compartido/altas-cuentas#fragmento-2 --><h3>Vista previa SQL: {{sgae_0}} aspirantes (sin guardar)</h3>
           <div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>Nombres y apellidos</th><th>Correo autorizado</th><th>Carrera</th><th>Turno</th><th>Semestre</th></tr></thead><tbody>
           {{sgae_1}}
@@ -102,6 +67,11 @@
 
 <!-- SGAE:plantilla compartido/altas-cuentas#fragmento-3 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td><td>{{sgae_4}}</td><td>{{sgae_5}}</td></tr><!-- SGAE:fin compartido/altas-cuentas#fragmento-3 -->
 
+<!-- [ENCABEZADO] Título «Alta masiva administrativa (contingencia)». -->
+<!-- [BOTÓN/ID] Botón «Descargar plantilla CSV». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sgae-plantilla. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:240 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo sgae-csv, tipo file. Selecciona un archivo local. accept=.csv,text/csv,text/plain. Identificador: sgae-csv. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:236 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «1. Validar archivo». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sgae-previsualizar. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:244 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «2. Confirmar importación». type=button: no envía por sí solo el formulario; busca su evento en JS. Comienza deshabilitado. Identificador: sgae-aplicar. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:242 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla compartido/altas-cuentas#importar-1 --><div class="panel"><div class="panel-head"><h2>Alta masiva administrativa (contingencia)</h2></div>
     <div class="detail">
       <p>Guarda el archivo de Excel como <strong>CSV UTF-8</strong>. Campos requeridos: <strong>NoControl, Nombres</strong>. Para cambiar una matrícula existente, indica además <strong>MatriculaAnterior</strong>. Apellidos opcionales (NULL). Carrera, género, turno y periodo deben existir y estar activos en SQL Server; los nombres de turno pueden ser Matutino/Vespertino o M/V. Los registros existentes conservan su información anterior.</p>
@@ -117,6 +87,19 @@
 
 <!-- SGAE:plantilla compartido/altas-cuentas#importar-3 --><details style="margin-top:24px"><summary>Conciliación histórica de expedientes provisionales</summary><div id="sgae-oficial-importador"></div></details><!-- SGAE:fin compartido/altas-cuentas#importar-3 -->
 
+<!-- [ENCABEZADO] Título «Vista previa · [dato automático] estudiantes (sin guardar)». -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Fila». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «NoControl». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula anterior». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Nombre». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Carrera». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Género». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Turno». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Periodo». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Semestre». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Situación». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Acción». -->
 <!-- SGAE:plantilla compartido/altas-cuentas#fragmento-4 --><h3>Vista previa · {{sgae_0}} estudiantes (sin guardar)</h3>
           <div class="table-scroll"><table class="data-table"><thead><tr><th>Fila</th><th>NoControl</th><th>Matrícula anterior</th><th>Nombre</th><th>Carrera</th><th>Género</th><th>Turno</th><th>Periodo</th><th>Semestre</th><th>Situación</th><th>Acción</th></tr></thead><tbody>
           {{sgae_1}}
@@ -124,10 +107,17 @@
 
 <!-- SGAE:plantilla compartido/altas-cuentas#fragmento-5 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td><td>{{sgae_4}}</td><td>{{sgae_5}}</td><td>{{sgae_6}}</td><td>{{sgae_7}}</td><td>{{sgae_8}}</td><td>{{sgae_9}}</td><td>{{sgae_10}}</td></tr><!-- SGAE:fin compartido/altas-cuentas#fragmento-5 -->
 
+<!-- [ENCABEZADO] Título «Importación completada». -->
 <!-- SGAE:plantilla compartido/altas-cuentas#fragmento-6 --><h3>Importación completada</h3><p>{{sgae_0}} estudiantes nuevos · {{sgae_1}} matrículas actualizadas · {{sgae_2}} registros existentes.</p>
           <p class="ghost-note"><strong>Se descargó automáticamente el comprobante con códigos de activación.</strong> Protégelo y entrégalo personalmente mediante un canal institucional seguro. No lo subas a carpetas públicas.</p>
           <p>Los códigos no se vuelven a mostrar por consulta y se regeneran si Jefatura reimporta una cuenta pendiente.</p><!-- SGAE:fin compartido/altas-cuentas#fragmento-6 -->
 
+<!-- [ENCABEZADO] Título «Transición de matrícula o usuario provisional a NoControl oficial». -->
+<!-- [BOTÓN/ID] Botón «Descargar plantilla NoControl». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sgae-nc-plantilla. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:313 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo sgae-nc-csv, tipo file. Selecciona un archivo local. accept=.csv,text/csv,text/plain. Identificador: sgae-nc-csv. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:309 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «1. Verificar equivalencias». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sgae-nc-validar. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:350 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «2. Guardar equivalencias». type=button: no envía por sí solo el formulario; busca su evento en JS. Comienza deshabilitado. Identificador: sgae-nc-cargar. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:315 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Aplicar NoControl (7 días después del cierre)». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sgae-nc-aplicar. | USO JS: src/main/resources/static/compartido/js/altas-cuentas.js:390 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla compartido/altas-cuentas#noControl-1 --><div class="panel"><div class="panel-head"><h2>Transición de matrícula o usuario provisional a NoControl oficial</h2></div>
       <div class="detail">
         <p>La conciliación conserva expedientes provisionales históricos. <strong>La inscripción ordinaria requiere NoControl oficial y expediente activo.</strong> Al cerrar el periodo, SGAE cambia el acceso a su <strong>NoControl</strong>, solamente si se cargó la equivalencia oficial de Servicios Escolares. Se conservan contraseña, expediente y constancias.</p>
@@ -143,53 +133,15 @@
         <div id="sgae-nc-estado" class="detail" style="margin-top:14px"></div>
       </div></div><!-- SGAE:fin compartido/altas-cuentas#noControl-1 -->
 
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «NoControl». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estado». -->
 <!-- SGAE:plantilla compartido/altas-cuentas#estado-1 --><p class="ghost-note">Revisa estos casos con Servicios Escolares y el expediente original. Para reintentar, corrige la causa y carga nuevamente la misma equivalencia:</p><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula</th><th>NoControl</th><th>Estado</th></tr></thead><tbody>{{sgae_0}}</tbody></table></div><!-- SGAE:fin compartido/altas-cuentas#estado-1 -->
 
+<!-- [ENCABEZADO] Título «Equivalencias oficiales: [dato automático] (sin guardar)». -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula o usuario provisional». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «NoControl oficial». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Comprobación». -->
 <!-- SGAE:plantilla compartido/altas-cuentas#fragmento-7 --><h3>Equivalencias oficiales: {{sgae_0}} (sin guardar)</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>Matrícula o usuario provisional</th><th>NoControl oficial</th><th>Comprobación</th></tr></thead><tbody>{{sgae_1}}</tbody></table></div><!-- SGAE:fin compartido/altas-cuentas#fragmento-7 -->
-
-<!-- BLOQUE html-local-1 | Elementos: tr, td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: compartido/js/altas-cuentas.js.
-     {{sgae_0}}: E(x.matricula)
-     {{sgae_1}}: E([x.nombres,x.apellido_paterno,x.apellido_materno].filter(Boolean).join(' '))
-     {{sgae_2}}: E(x.estado_cuenta)
-     {{sgae_3}}: E(x.situacion_registro||'Sin expediente activado')
--->
-<!-- SGAE:plantilla compartido/altas-cuentas#html-local-1 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td></tr><!-- SGAE:fin compartido/altas-cuentas#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: p, ul.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: compartido/js/altas-cuentas.js.
-     {{sgae_0}}: E(err.message)
-     {{sgae_1}}: (err.errores||[]).map(x=>`<li>${E(x)}</li>`).join('')
--->
-<!-- SGAE:plantilla compartido/altas-cuentas#html-local-2 --><p>{{sgae_0}}</p><ul>{{sgae_1}}</ul><!-- SGAE:fin compartido/altas-cuentas#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: li.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: compartido/js/altas-cuentas.js.
-     {{sgae_0}}: E(x)
--->
-<!-- SGAE:plantilla compartido/altas-cuentas#html-local-3 --><li>{{sgae_0}}</li><!-- SGAE:fin compartido/altas-cuentas#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: tr, td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: compartido/js/altas-cuentas.js.
-     {{sgae_0}}: E(x.matricula)
-     {{sgae_1}}: E(x.noControl)
--->
-<!-- SGAE:plantilla compartido/altas-cuentas#html-local-4 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>Revisión manual</td></tr><!-- SGAE:fin compartido/altas-cuentas#html-local-4 -->
-
-<!-- BLOQUE html-local-5 | Elementos: tr, td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: compartido/js/altas-cuentas.js.
-     {{sgae_0}}: E(x.matricula)
-     {{sgae_1}}: E(x.noControl)
-     {{sgae_2}}: E(x.estado)
--->
-<!-- SGAE:plantilla compartido/altas-cuentas#html-local-5 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td></tr><!-- SGAE:fin compartido/altas-cuentas#html-local-5 -->

@@ -1,130 +1,51 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/acceso/js/app.js
- * PARA QUÉ SIRVE: Acciones de acceso: app. Los nombres, llamadas y controles se obtuvieron del archivo.
- * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L319–321 | Función hasPermission | Comprueba una condición que otras funciones utilizan. | Entradas: permission | llamadas: (ROLE_PERMISSIONS[currentRole] || []).includes | controles/rutas:
- * L331–335 | Función requirePermission | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: permission | llamadas: hasPermission, notify | controles/rutas:
- * L341–344 | Función getAllowedPages | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: role | llamadas: (ROLE_MENUS[role] || []).flatMap(group => group.items.map(item => item.page)) .filter, (ROLE_MENUS[role] || []).flatMap, group.items.map, ['page-dept-inventory','page-teacher-inventory'].includes | controles/rutas:
- * L361–365 | Función escapeHTML | Comprueba una condición que otras funciones utilizan. | Entradas: value | llamadas: String(value ?? '').replace, String | controles/rutas:
- * L375–380 | Función toISODate | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: date | llamadas: date.getFullYear, String(date.getMonth() + 1).padStart, String, date.getMonth, String(date.getDate()).padStart, date.getDate | controles/rutas:
- */
+// [BÁSICO] Código de acceso que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/acceso/js/app.js.md
 
 
 
 
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
 
-/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE app.js
- * Archivo: src/main/resources/static/vistas/acceso/js/app.js
- * HTML: src/main/resources/static/vistas/acceso/index.html
- * Controller: src/main/java/sgae/modulos/actividades/ActividadController.java
- * Controller: src/main/java/sgae/modulos/autenticacion/AuthController.java
- * Controller: src/main/java/sgae/modulos/autenticacion/AutorregistroController.java
- * Controller: src/main/java/sgae/modulos/catalogos/CatalogoController.java
- * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
- * CSS: /vistas/acceso/css/style.css
- * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
- */
 
-/**
- * SGAE - app.js | Vista autenticacion.
- * Depende de: DOM + fetch/API SGAE.
- * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
- */
-/* SGAE V8 | app.js
- * Vista(s): index.html
- * Relacionado con: AuthController / CatalogoController / EstudianteController / ActividadController
- * Recorrido y líneas de inicio-fin: comentarios junto al código relacionado
- */
-/**
- * @file js/app.js
- * @description Lógica del Sistema de Gestión de Actividades Extraescolares (SGAE).
- *
- * Flujo general:
- *   Inicio de sesión → se identifica al usuario → se arma el menú de su rol →
- *   solo puede abrir las páginas y ejecutar las acciones que su rol permite.
- *
- * Organización del archivo:
- *   1. Configuración → js/config.js
- *   2. Roles (5 actores), permisos y menús
- *   3. Utilidades (fechas, escape de HTML, IDs, Excel, avisos)
- *   4. Datos de prueba → js/datos.js
- *   5. Sesión: inicio de sesión, invitado, cierre de sesión y navegación
- *   6. Módulo de Eventos (futuros, presentes, pasados)
- *   7. Vista Jefe de Departamento
- *   8. Vista Secretaria
- *   9. Vista Estudiante
- *  10. Vista Docente
- *  11. Vista Invitado
- *  12. Constancias (plantilla imprimible)
- *  13. Modales
- *  14. Reportes en tablas (ver 23.9)
- *  15. Validación de formularios
- *  16. Registro de usuarios (alumnos) y recuperación de contraseña
- *  17. Mi cuenta: consulta, modificación y cancelación
- *  18. Administración de usuarios (registro, consulta, modificación, cancelación)
- *  19. Catálogo: tarjetas por actividad, logo y galería de eventos
- *  20. Cómo llegar (mapa)
- *  21. Contacto y redes sociales (pie de página)
- *  22. Roles y permisos (cada usuario ve su rol resaltado)
- *  23. Ajustes de la reunión con el cliente: reglas de inscripción, confirmación,
- *      cambio de grupo, bajas con causa, calendario, impresión e inventario
- *  24. Diseño responsivo (menú desplegable y tablas en tarjetas)
- *  25. Supervisión del Jefe de Departamento, bitácora y respaldo
- *
- * IMPORTANTE V20.11: parte del código de este archivo es una interfaz heredada
- * de consulta/demostración, cuyos arreglos en memoria NO son persistencia real.
- * Los portales por rol usan endpoints Java/Spring y la base configurada (SGCC_BD por defecto). El autorregistro
- * público está deshabilitado hasta contar con validación institucional.
- * No confundir estado en memoria con una cuenta creada en SQL Server.
- *
- * Las referencias a casos de uso (UC-01 ... UC-12) se mantienen en comentarios
- * para conservar la trazabilidad con el documento de Requisitos Funcionales.
- */
 
-/* ==========================================================================
-   2. ROLES, PERMISOS Y MENÚS
-   - PERMISSION_CATALOG: nombre legible de cada permiso (para que cada
-     usuario vea su rol y lo que puede hacer).
-   El sistema tiene 5 roles (Tabla de Definición de los actores):
-   Estudiante, Docente, Jefe de Departamento, Secretaria y Administrador.
-   Además existe el acceso PÚBLICO "invitado": no es un rol ni tiene cuenta,
-   solo permite consultar información pública.
-   - ROLE_PERMISSIONS: qué acciones puede ejecutar cada rol.
-   - ROLE_MENUS: qué páginas ve cada rol en su menú.
-   Todas las acciones llaman a requirePermission() y navigate() rechaza
-   cualquier página que no esté en el menú del rol.
-   ========================================================================== */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const ROLE_ORDER = ['administrador', 'departamento', 'secretaria', 'maestro', 'alumno'];
 
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const ROLE_LABELS = {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     administrador: 'Administrador del Sistema',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     departamento: 'Jefe de Departamento',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     secretaria: 'Secretaria',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     maestro: 'Docente',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     alumno: 'Estudiante',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     invitado: 'Invitado'
 };
 
-/** Descripción de cada actor (Tabla de Definición de los actores). */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const ROLE_DESCRIPTIONS = {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     administrador: 'Soporte técnico: cuentas, seguridad, bitácora y respaldos. No consulta información académica.',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     departamento: 'Cliente del sistema. Tiene todos los permisos funcionales y supervisa todo el proceso.',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     secretaria: 'Constancias, padrón, validación, listas y reportes para imprimir.',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     maestro: 'Imprime listas, captura asistencia y calificaciones con su rúbrica.',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     alumno: 'Se inscribe a una actividad por semestre y consulta su avance y constancia.'
 };
 
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const ROLE_PERMISSIONS = {
-    // ACT-05: encargado técnico. Configuración, mantenimiento, seguridad y soporte.
-    // No trabaja con la información académica.
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     administrador: ['usuarios.gestionar', 'bitacora.consultar', 'sistema.respaldo', 'cuenta.propia', 'permisos.consultar'],
-    // ACT-03: cliente del sistema. Todos los permisos funcionales y supervisión.
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     departamento: [
         'actividades.gestionar', 'calendario.gestionar', 'inscripciones.validar', 'eventos.gestionar',
         'asistencia.registrar', 'calificaciones.registrar', 'rubrica.gestionar', 'calificaciones.autorizar', 'listas.descargar',
@@ -132,19 +53,20 @@ const ROLE_PERMISSIONS = {
         'inventario.gestionar', 'reportes.generar', 'bitacora.consultar', 'usuarios.gestionar',
         'cuenta.propia', 'permisos.consultar'
     ],
-    // ACT-04: constancias, carga y validación de datos; visualiza e imprime
+    // [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comprobaciones.
     secretaria: ['constancias.generar', 'datos.cargar', 'datos.validar', 'historial.exportar', 'listas.descargar', 'reportes.generar', 'cuenta.propia', 'permisos.consultar'],
-    // ACT-02: listas, asistencia y calificaciones de SUS grupos
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     maestro: ['asistencia.registrar', 'calificaciones.registrar', 'rubrica.gestionar', 'inventario.consultarDisciplina', 'listas.descargar', 'cuenta.propia', 'permisos.consultar'],
-    // ACT-01: inscripción y consulta de su propia información
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     alumno: ['actividades.consultar', 'inscripcion.registrar', 'progreso.consultar', 'constancia.consultar', 'eventos.consultar', 'cuenta.propia', 'permisos.consultar'],
-    // Acceso público sin cuenta (no es un rol): solo consulta
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     invitado: ['catalogo.consultar', 'eventos.consultar']
 };
 
-/** Nombre legible de cada permiso, agrupado por módulo. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const PERMISSION_CATALOG = [
     {
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         module: 'Cuentas de usuario', items: [
             { key: 'usuarios.gestionar', label: 'Registrar, consultar, modificar y cancelar usuarios' },
             { key: 'bitacora.consultar', label: 'Consultar la bitácora (quién hizo qué y cuándo)' },
@@ -154,6 +76,7 @@ const PERMISSION_CATALOG = [
         ]
     },
     {
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         module: 'Actividades e inscripciones', items: [
             { key: 'actividades.gestionar', label: 'Crear y eliminar actividades y grupos' },
             { key: 'inscripciones.validar', label: 'Cambiar estados, grupos y bajas; aceptar estudiantes en selectivos' },
@@ -163,6 +86,7 @@ const PERMISSION_CATALOG = [
         ]
     },
     {
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         module: 'Seguimiento del estudiante', items: [
             { key: 'asistencia.registrar', label: 'Capturar el % de asistencia (tomado de la lista impresa)' },
             { key: 'rubrica.gestionar', label: 'Definir su propia rúbrica de evaluación' },
@@ -173,6 +97,7 @@ const PERMISSION_CATALOG = [
         ]
     },
     {
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         module: 'Constancias y datos', items: [
             { key: 'datos.cargar', label: 'Cargar estudiantes al padrón' },
             { key: 'datos.validar', label: 'Validar calificaciones y asistencia' },
@@ -182,6 +107,7 @@ const PERMISSION_CATALOG = [
         ]
     },
     {
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         module: 'Inventario, eventos y reportes', items: [
             { key: 'inventario.gestionar', label: 'Administrar el inventario completo' },
             { key: 'inventario.consultarDisciplina', label: 'Ver solo el material de su disciplina' },
@@ -192,10 +118,12 @@ const PERMISSION_CATALOG = [
     }
 ];
 
-/** Grupos de menú comunes. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const HELP_MENU = { title: 'Ayuda', items: [{ page: 'page-permissions', label: 'Roles y permisos' }] };
 
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const ACCOUNT_MENU = {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     title: 'Mi cuenta', items: [
         { page: 'page-account-info', label: 'Mis datos' },
         { page: 'page-account-edit', label: 'Editar mis datos' },
@@ -203,10 +131,12 @@ const ACCOUNT_MENU = {
     ]
 };
 
-/** Menú lateral de cada rol. La primera página es la de inicio. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const ROLE_MENUS = {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     administrador: [
         {
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             title: 'Sistema', items: [
                 { page: 'page-admin-users', label: 'Usuarios y accesos' },
                 { page: 'page-log', label: 'Bitácora' },
@@ -215,9 +145,10 @@ const ROLE_MENUS = {
         },
         ACCOUNT_MENU, HELP_MENU
     ],
-    // El Jefe de Departamento ve todo el sistema (es el cliente)
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     departamento: [
         {
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             title: 'Supervisión', items: [
                 { page: 'page-dept-home', label: 'Inicio' },
                 { page: 'page-dept-reports', label: 'Reportes' },
@@ -225,6 +156,7 @@ const ROLE_MENUS = {
             ]
         },
         {
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             title: 'Oferta', items: [
                 { page: 'page-dept-activities', label: 'Actividades' },
                 { page: 'page-dept-catalogos', label: 'Periodos y turnos' },
@@ -233,6 +165,7 @@ const ROLE_MENUS = {
             ]
         },
         {
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             title: 'Estudiantes', items: [
                 { page: 'page-dept-requests', label: 'Inscripciones' },
                 { page: 'page-sec-lists', label: 'Listas de estudiantes' },
@@ -240,6 +173,7 @@ const ROLE_MENUS = {
             ]
         },
         {
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             title: 'Grupos y calificaciones', items: [
                 { page: 'page-teacher-attendance', label: 'Estudiantes por grupo' },
                 { page: 'page-teacher-rubric', label: 'Rúbricas' },
@@ -248,6 +182,7 @@ const ROLE_MENUS = {
             ]
         },
         {
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             title: 'Constancias', items: [
                 { page: 'page-sec-validation', label: 'Validación' },
                 { page: 'page-sec-certificates', label: 'Constancias' },
@@ -257,8 +192,10 @@ const ROLE_MENUS = {
         { title: 'Usuarios', items: [{ page: 'page-admin-users', label: 'Usuarios' }] },
         ACCOUNT_MENU, HELP_MENU
     ],
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     secretaria: [
         {
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             title: 'Secretaría', items: [
                 { page: 'page-sec-certificates', label: 'Constancias' },
                 { page: 'page-sec-lists', label: 'Listas de estudiantes' },
@@ -270,8 +207,10 @@ const ROLE_MENUS = {
         },
         ACCOUNT_MENU, HELP_MENU
     ],
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     maestro: [
         {
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             title: 'Mi grupo', items: [
                 { page: 'page-teacher-attendance', label: 'Mis estudiantes' },
                 { page: 'page-teacher-rubric', label: 'Mi rúbrica' },
@@ -282,8 +221,10 @@ const ROLE_MENUS = {
         },
         ACCOUNT_MENU, HELP_MENU
     ],
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     alumno: [
         {
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             title: 'Actividades', items: [
                 { page: 'page-student-offer', label: 'Oferta de actividades' },
                 { page: 'page-student-events', label: 'Eventos' },
@@ -294,8 +235,10 @@ const ROLE_MENUS = {
         },
         ACCOUNT_MENU, HELP_MENU
     ],
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     invitado: [
         {
+            // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
             title: 'Consulta', items: [
                 { page: 'page-guest-events', label: 'Eventos' },
                 { page: 'page-guest-catalog', label: 'Catálogo de actividades' },
@@ -305,76 +248,59 @@ const ROLE_MENUS = {
     ]
 };
 
-/** Rol activo (se asigna al iniciar sesión). */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let currentRole = 'invitado';
 
-/**
- * Indica si el rol activo tiene un permiso.
- * @param {string} permission - Clave del permiso (ej. 'constancias.generar')
- * @returns {boolean}
- */
 
-// GUÍA: Comprobación de comprobar si tiene permiso. Revisar qué condición permite o impide continuar antes de modificarla.
-// Entradas: permission.
+// [BÁSICO] Función/método hasPermission: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function hasPermission(permission) {
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return (ROLE_PERMISSIONS[currentRole] || []).includes(permission);
 }
 
-/**
- * Verifica un permiso y, si no se tiene, avisa al usuario y detiene la acción.
- * @param {string} permission - Clave del permiso requerido
- * @returns {boolean} true si la acción puede continuar
- */
 
-// GUÍA: Auxiliar de require permiso: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Entradas: permission.
+// [BÁSICO] Función/método requirePermission: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function requirePermission(permission) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (hasPermission(permission)) return true;
+    // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comprobaciones.
     notify(`⛔ Acceso restringido. El rol "${ROLE_LABELS[currentRole]}" no tiene permiso para esta acción.`);
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return false;
 }
 
-/** @returns {string[]} Páginas que puede abrir el rol activo. */
 
-// GUÍA: Consulta o preparación de obtener permitido pages. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Entradas: role.
+// [BÁSICO] Función/método getAllowedPages: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function getAllowedPages(role) {
+    // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return (ROLE_MENUS[role] || []).flatMap(group => group.items.map(item => item.page))
         .filter(page => currentUser?.inventarioHabilitado===true || !['page-dept-inventory','page-teacher-inventory'].includes(page));
 }
 
-/* ==========================================================================
-   3. UTILIDADES
-   ========================================================================== */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const MONTHS_SHORT = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const MONTHS_LONG = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
-/**
- * Escapa texto antes de insertarlo con innerHTML (evita inyección de HTML
- * con datos capturados en formularios).
- * @param {*} value
- * @returns {string}
- */
 
-// GUÍA: Escapa caracteres especiales para que el texto se represente sin confundirse con marcado.
-// Entradas: value.
+// [BÁSICO] Función/método escapeHTML: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function escapeHTML(value) {
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[ch]));
 }
 
-/**
- * Convierte un Date a 'AAAA-MM-DD' usando la hora local (no UTC).
- * @param {Date} date
- * @returns {string}
- */
 
-// GUÍA: Auxiliar de to iso fecha: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Entradas: date.
+// [BÁSICO] Función/método toISODate: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function toISODate(date) {
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const y = date.getFullYear();
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const m = String(date.getMonth() + 1).padStart(2, '0');
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const d = String(date.getDate()).padStart(2, '0');
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return `${y}-${m}-${d}`;
 }

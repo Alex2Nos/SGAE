@@ -1,35 +1,15 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal acceso. Muestra 13 handle user form submit.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L29 | Plantilla vistas/acceso/secciones/13-handle-user-form-submit#buildGroupTypeBadge-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:250 (Usa plantilla)
-  L31 | Plantilla vistas/acceso/secciones/13-handle-user-form-submit#buildActivityLogo-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:275 (Usa plantilla)
-  L33 | Plantilla vistas/acceso/secciones/13-handle-user-form-submit#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:301 (Usa plantilla)
-  L35 | Texto { {sgae_1} } | Elemento h2
-  L40 | Botón { {sgae_1} } | Elemento button; clases: btn btn-secondary btn-sm
-  L40 | Plantilla vistas/acceso/secciones/13-handle-user-form-submit#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:329 (Usa plantilla)
-  L42 | Botón Inscribirme | Elemento button; clases: btn btn-primary btn-sm; acción: onclick enrollInActivity('{ {sgae_0} }')
-  L42 | Plantilla vistas/acceso/secciones/13-handle-user-form-submit#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:330 (Usa plantilla)
-  L44 | Plantilla vistas/acceso/secciones/13-handle-user-form-submit#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:337 (Usa plantilla)
-  L53 | Plantilla vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:346 (Usa plantilla)
-  L55 | Plantilla vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:348 (Usa plantilla)
-  L62 | Texto { {sgae_7} } | Elemento h3; clases: activity-title
-  L71 | Botón Galería de eventos{ {sgae_13} }{ {sgae_14} } | Elemento button; clases: btn btn-secondary btn-sm btn-block; acción: onclick openGallery('{ {sgae_12} }')
-  L76 | Plantilla vistas/acceso/secciones/13-handle-user-form-submit#constante-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:425 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/acceso/secciones/13-handle-user-form-submit.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de acceso; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html.md -->
 
 <!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#buildGroupTypeBadge-1 --><span class="badge badge-success" title="Equipo representativo: requiere admisión">Selectivo</span><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#buildGroupTypeBadge-1 -->
 
 <!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#buildActivityLogo-1 --><div class="activity-logo is-empty {{sgae_0}}" title="Logo de {{sgae_1}}">{{sgae_2}}{{sgae_3}}</div><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#buildActivityLogo-1 -->
 
+<!-- [ENCABEZADO] Título «[dato automático]». -->
 <!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#fragmento-1 -->
             <div class="catalog-section-title" data-section="{{sgae_0}}">
                 <h2>{{sgae_1}}</h2>
@@ -37,8 +17,10 @@
             </div>
             {{sgae_3}}<!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#fragmento-1 -->
 
+<!-- [BOTÓN/ID] Botón «[dato automático]». type=submit (por defecto en formulario): envía el formulario al que pertenece. Comienza deshabilitado. -->
 <!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#fragmento-2 --><button disabled class="btn btn-secondary btn-sm" title="{{sgae_0}}">{{sgae_1}}</button><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#fragmento-2 -->
 
+<!-- [BOTÓN/ID] Botón «Inscribirme». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: enrollInActivity('[espacio sgae_0]'). -->
 <!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#fragmento-3 --><button onclick="enrollInActivity('{{sgae_0}}')" class="btn btn-primary btn-sm">Inscribirme</button><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#fragmento-3 -->
 
 <!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#fragmento-4 -->
@@ -52,6 +34,8 @@
 
 <!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-1 --><div class="activity-cover is-empty"><span>Imagen de {{sgae_0}}</span>{{sgae_1}}</div><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-1 -->
 
+<!-- [ENCABEZADO] Título «[dato automático]». -->
+<!-- [BOTÓN/ID] Botón «Galería de eventos[dato automático][dato automático]». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: openGallery('[espacio sgae_12]'). -->
 <!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-2 -->
         <article class="activity-card" data-search="{{sgae_0}}" data-category="{{sgae_1}}" data-selectivo="{{sgae_2}}">
             {{sgae_3}}
@@ -74,72 +58,3 @@
         </article><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#buildActivityFamilyCard-2 -->
 
 <!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#constante-1 --><div class="card empty-state filter-empty hidden" style="grid-column: 1 / -1;">Ninguna actividad coincide con la búsqueda.</div><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#constante-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/13-handle-user-form-submit.js.
-     {{sgae_0}}: u.status === 'Activo' ? 'badge-success' : 'badge-danger'
-     {{sgae_1}}: u.status
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#html-local-1 --><span class="badge {{sgae_0}}">{{sgae_1}}</span><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: dt, dd.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/13-handle-user-form-submit.js.
-     {{sgae_0}}: l
-     {{sgae_1}}: v
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#html-local-2 --><dt>{{sgae_0}}</dt><dd>{{sgae_1}}</dd><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: img.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/13-handle-user-form-submit.js.
-     {{sgae_0}}: escapeHTML(media.logo)
-     {{sgae_1}}: escapeHTML(name)
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#html-local-3 --><img src="{{sgae_0}}" alt="Logo de {{sgae_1}}" onerror="this.remove()"><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: button.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/13-handle-user-form-submit.js.
-     {{sgae_0}}: existing.status === 'Pendiente' ? 'En revisión' : 'Inscrito'
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#html-local-4 --><button disabled class="btn btn-success btn-sm">{{sgae_0}}</button><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#html-local-4 -->
-
-<!-- BLOQUE html-local-5 | Elementos: div.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/13-handle-user-form-submit.js.
-     {{sgae_0}}: button
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#html-local-5 --><div class="group-row-side">{{sgae_0}}</div><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#html-local-5 -->
-
-<!-- BLOQUE html-local-6 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/13-handle-user-form-submit.js.
-     {{sgae_0}}: act.taken >= act.capacity ? 'is-full' : ''
-     {{sgae_1}}: Math.max(act.capacity - act.taken, 0)
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#html-local-6 --> · <span class="group-seats {{sgae_0}}">{{sgae_1}} lugares</span><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#html-local-6 -->
-
-<!-- BLOQUE html-local-7 | Elementos: span, strong.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/13-handle-user-form-submit.js.
-     {{sgae_0}}: formatDate(periodCalendar.enrollmentEnd < family.groups[0].closeDate ? periodCalendar.enrollmentEnd : family.groups[0].closeDate)
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#html-local-7 --><span>Inscripciones hasta: <strong>{{sgae_0}}</strong></span><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#html-local-7 -->
-
-<!-- BLOQUE html-local-8 | Elementos: img.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/13-handle-user-form-submit.js.
-     {{sgae_0}}: escapeHTML(media.cover)
-     {{sgae_1}}: escapeHTML(family.name)
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/13-handle-user-form-submit#html-local-8 --><img src="{{sgae_0}}" alt="{{sgae_1}}" onerror="this.remove()"><!-- SGAE:fin vistas/acceso/secciones/13-handle-user-form-submit#html-local-8 -->

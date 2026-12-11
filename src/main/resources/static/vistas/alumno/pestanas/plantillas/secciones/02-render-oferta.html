@@ -1,51 +1,9 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal alumno. Muestra 02 render oferta.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L50 | Plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:50 (Usa plantilla)
-  L52 | Plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:51 (Usa plantilla)
-  L54 | Plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:51 (Usa plantilla)
-  L56 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:71 (Usa plantilla)
-  L58 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:75 (Usa plantilla)
-  L60 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:77 (Usa plantilla)
-  L62 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:79 (Usa plantilla)
-  L64 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:85 (Usa plantilla)
-  L66 | Botón Inscribirse | Elemento button; clases: btn btn-small
-  L66 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:89 (Usa plantilla)
-  L68 | Botón Inscribirse | Elemento button; clases: btn btn-primary btn-small; acción: onclick inscribirse({ {sgae_0} },{ {sgae_1} })
-  L68 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-7 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:91 (Usa plantilla)
-  L70 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-8 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:95 (Usa plantilla)
-  L72 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-9 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:96 (Usa plantilla)
-  L74 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-10 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:98 (Usa plantilla)
-  L87 | Plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:106 (Usa plantilla)
-  L87 | Texto Hola, { {sgae_0} } | Elemento h1
-  L89 | Campo buscar-oferta | Buscar actividad, docente o lugar | Elemento input | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:109 (Uso en JS); src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:109 (Control); src/main/resources/static/compartido/js/validacion-campos.js:121 (Uso en JS)
-  L89 | Campo categoria-oferta | Elemento select | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:110 (Control); src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:110 (Uso en JS); tests/v20303-regresiones.test.cjs:24 (Uso en JS)
-  L89 | Plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:107 (Usa plantilla)
-  L91 | Plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:108 (Usa plantilla)
-  L93 | Texto Actividades publicadas | Elemento h1
-  L97 | Plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-7 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:108 (Usa plantilla)
-  L99 | Plantilla vistas/alumno/secciones/02-render-oferta#renderInscripciones-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:157 (Usa plantilla)
-  L101 | Texto Mis actividades | Elemento h1
-  L102 | Botón Ver actividades | Elemento button; clases: btn btn-primary btn-small; acción: onclick showSection('oferta')
-  L104 | Botón Consultar procedimiento de baja | Elemento button; clases: btn btn-small; acción: onclick abrirBaja({ {sgae_0} },{ {sgae_1} })
-  L104 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-11 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:171 (Usa plantilla)
-  L106 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-12 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:173 (Usa plantilla)
-  L116 | Botón Ver mapa de la Unidad Deportiva | Elemento button; clases: btn btn-line btn-small; acción: onclick SGAEMapa.abrir({ {sgae_0} }); tipo: button
-  L116 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-13 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:173 (Usa plantilla)
-  L118 | Plantilla vistas/alumno/secciones/02-render-oferta#fragmento-14 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:173 (Usa plantilla)
-  L120 | Plantilla vistas/alumno/secciones/02-render-oferta#renderInscripciones-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:176 (Usa plantilla)
-  L122 | Texto Mis actividades | Elemento h1
-  L123 | Botón + Inscribirme | Elemento button; clases: btn btn-primary; acción: onclick showSection('oferta')
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/alumno/secciones/02-render-oferta.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de alumno; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html.md -->
 
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-1 --><div class="ghost-note" style="margin-bottom:16px"><strong>Ya tienes una inscripción activa este periodo.</strong> Solo se permite una actividad (extraescolar o selectivo) por periodo. Si necesitas cambiarla, acude a la oficina de Extraescolares: las bajas y cambios los registra el Departamento.</div><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#renderOferta-1 -->
 
@@ -63,8 +21,10 @@
 
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-5 --><span class="tag">Expediente en revisión por asistencia</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#fragmento-5 -->
 
+<!-- [BOTÓN/ID] Botón «Inscribirse». type=submit (por defecto en formulario): envía el formulario al que pertenece. Comienza deshabilitado. [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. -->
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-6 --><button class="btn btn-small" disabled title="Ya tienes una inscripción activa este periodo" style="opacity:.5;cursor:not-allowed">Inscribirse</button><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#fragmento-6 -->
 
+<!-- [BOTÓN/ID] Botón «Inscribirse». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: inscribirse([espacio sgae_0],[espacio sgae_1]). -->
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-7 --><button class="btn btn-primary btn-small" onclick="inscribirse({{sgae_0}},{{sgae_1}})">Inscribirse</button><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#fragmento-7 -->
 
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-8 --><span class="tag" style="background:#fff3cd;color:#7c5900;font-size:.75rem">Selectivo</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#fragmento-8 -->
@@ -84,10 +44,14 @@
           <div class="act-footer">{{sgae_9}}{{sgae_10}}</div>
         </div><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#fragmento-10 -->
 
+<!-- [ENCABEZADO] Título «Hola, [dato automático]». -->
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-4 --><div class="student-welcome"><div><h1>Hola, {{sgae_0}}</h1><p>Matrícula: {{sgae_1}} · {{sgae_2}}</p><p>Semestre: {{sgae_3}} · Turno: {{sgae_4}} · Ingreso: {{sgae_5}}</p></div><div class="student-progress"><span>Créditos validados · de 2</span><strong>{{sgae_6}}</strong></div></div><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#renderOferta-4 -->
 
+<!-- [BOTÓN/ID] Campo buscar-oferta, tipo text. Recibe texto u otro valor indicado por type. placeholder=Buscar actividad, docente o lugar. value=[dato automático]. Identificador: buscar-oferta. | USO JS: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:122 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo categoria-oferta, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: categoria-oferta. | USO JS: src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:124 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-5 --><div class="student-filterbar"><input id="buscar-oferta" placeholder="Buscar actividad, docente o lugar" value="{{sgae_0}}"><select id="categoria-oferta"><option value="Todas">Todas las categorías</option>{{sgae_1}}</select></div><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#renderOferta-5 -->
 
+<!-- [ENCABEZADO] Título «Actividades publicadas». -->
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-6 -->{{sgae_0}}
       <div class="page-head"><div><div class="eyebrow">Oferta del periodo</div>
       <h1>Actividades publicadas</h1><p style="color:#667085">{{sgae_1}} resultado(s). La inscripción está disponible solo en el periodo vigente y antes del cierre.</p></div></div>
@@ -96,11 +60,14 @@
 
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#renderOferta-7 --><div class="empty">No hay actividades que coincidan con los filtros.</div><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#renderOferta-7 -->
 
+<!-- [ENCABEZADO] Título «Mis actividades». -->
+<!-- [BOTÓN/ID] Botón «Ver actividades». type=submit (por defecto en formulario): envía el formulario al que pertenece. [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. [LÓGICA] Tiene acción onclick: showSection('oferta'). -->
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#renderInscripciones-1 -->
           <div class="page-head"><div><div class="eyebrow">Mis inscripciones</div>
           <h1>Mis actividades</h1><p style="color:#667085">Tu historial de inscripciones a actividades extraescolares</p></div></div>
           <div class="empty" style="margin-top:40px">No tienes inscripciones registradas. <button class="btn btn-primary btn-small" style="margin-left:12px" onclick="showSection('oferta')">Ver actividades</button></div><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#renderInscripciones-1 -->
 
+<!-- [BOTÓN/ID] Botón «Consultar procedimiento de baja». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: abrirBaja([espacio sgae_0],[espacio sgae_1]). -->
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-11 --><button class="btn btn-small" onclick="abrirBaja({{sgae_0}},{{sgae_1}})">Consultar procedimiento de baja</button><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#fragmento-11 -->
 
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-12 --><tr>
@@ -113,10 +80,21 @@
           <td class="action-cell">{{sgae_11}}</td>
         </tr><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#fragmento-12 -->
 
+<!-- [BOTÓN/ID] Botón «Ver mapa de la Unidad Deportiva». type=button: no envía por sí solo el formulario; busca su evento en JS. [LÓGICA] Tiene acción onclick: SGAEMapa.abrir([espacio sgae_0]). -->
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-13 --><div><button type="button" class="btn btn-line btn-small" onclick="SGAEMapa.abrir({{sgae_0}})">Ver mapa de la Unidad Deportiva</button></div><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#fragmento-13 -->
 
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#fragmento-14 --><div style="margin-top:6px;padding:7px;border-left:3px solid #a77827;background:#fff5e4"><strong>{{sgae_0}} · {{sgae_1}}</strong><br><small>{{sgae_2}} {{sgae_3}}</small></div><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#fragmento-14 -->
 
+<!-- [ENCABEZADO] Título «Mis actividades». -->
+<!-- [BOTÓN/ID] Botón «+ Inscribirme». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: showSection('oferta'). -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Actividad». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Grupo». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Horario». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Periodo». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estatus». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Fecha». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Acciones». -->
 <!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#renderInscripciones-2 -->
       <div class="page-head"><div><div class="eyebrow">Mis inscripciones</div>
       <h1>Mis actividades</h1><p style="color:#667085">{{sgae_0}} registro{{sgae_1}} en total</p></div>
@@ -125,169 +103,3 @@
         <thead><tr><th>Actividad</th><th>Grupo</th><th>Horario</th><th>Periodo</th><th>Estatus</th><th>Fecha</th><th><span class="sr-only">Acciones</span></th></tr></thead>
         <tbody>{{sgae_2}}</tbody>
       </table></div>{{sgae_3}}</div><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#renderInscripciones-2 -->
-
-<!-- BLOQUE html-local-1 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: disponibles <= 3 ? ' low' : ''
-     {{sgae_1}}: disponibles
-     {{sgae_2}}: disponibles !== 1 ? 'es' : ''
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-1 --><span class="capacity-badge{{sgae_0}}">{{sgae_1}} lugar{{sgae_2}}</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-2 --><span class="capacity-badge full">Sin cupo</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: ['inscrito','activo','acreditado'].includes(estado.toLowerCase())?' activa':''
-     {{sgae_1}}: escHtml(etiqueta)
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-3 --><span class="status-chip{{sgae_0}}">{{sgae_1}}</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-4 --><span class="tag">Tipo de actividad en revisión</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-4 -->
-
-<!-- BLOQUE html-local-5 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-5 --><span class="tag">Elegibilidad por comprobar</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-5 -->
-
-<!-- BLOQUE html-local-6 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-6 --><span class="tag">Inscripción cerrada</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-6 -->
-
-<!-- BLOQUE html-local-7 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-7 --><span class="tag">Límite de créditos alcanzado</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-7 -->
-
-<!-- BLOQUE html-local-8 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-8 --><span class="tag">Tipo desconocido</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-8 -->
-
-<!-- BLOQUE html-local-9 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: escHtml(a.group)
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-9 --> <span class="tag" style="font-weight:400">{{sgae_0}}</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-9 -->
-
-<!-- BLOQUE html-local-10 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: escHtml(a.period)
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-10 --><span>🗓️ {{sgae_0}}</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-10 -->
-
-<!-- BLOQUE html-local-11 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: escHtml(a.discipline)
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-11 --><span>🎯 {{sgae_0}}</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-11 -->
-
-<!-- BLOQUE html-local-12 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: escHtml(a.teacher)
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-12 --><span>👤 {{sgae_0}}</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-12 -->
-
-<!-- BLOQUE html-local-13 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: escHtml(a.schedule)
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-13 --><span>🕐 {{sgae_0}}</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-13 -->
-
-<!-- BLOQUE html-local-14 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: escHtml(a.turno)
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-14 --><span>🌅 {{sgae_0}}</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-14 -->
-
-<!-- BLOQUE html-local-15 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: escHtml(a.location)
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-15 --><span>📍 {{sgae_0}}</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-15 -->
-
-<!-- BLOQUE html-local-16 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: escHtml(c)
-     {{sgae_1}}: filtroCategoria===c?'selected':''
-     {{sgae_2}}: escHtml(c)
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-16 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-16 -->
-
-<!-- BLOQUE html-local-17 | Elementos: div, small.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: escHtml(i.tipoGrupo)
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-17 --><div><small>{{sgae_0}}</small></div><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-17 -->
-
-<!-- BLOQUE html-local-18 | Elementos: div, small.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: escHtml(i.docente||'Por definir')
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-18 --><div><small>Docente: {{sgae_0}}</small></div><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-18 -->
-
-<!-- BLOQUE html-local-19 | Elementos: div, small.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: escHtml(i.lugar)
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-19 --><div><small>Lugar: {{sgae_0}}</small></div><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-19 -->
-
-<!-- BLOQUE html-local-20 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/secciones/02-render-oferta.js.
-     {{sgae_0}}: estadoClass
-     {{sgae_1}}: escHtml(estado)
--->
-<!-- SGAE:plantilla vistas/alumno/secciones/02-render-oferta#html-local-20 --><span class="status-chip {{sgae_0}}">{{sgae_1}}</span><!-- SGAE:fin vistas/alumno/secciones/02-render-oferta#html-local-20 -->

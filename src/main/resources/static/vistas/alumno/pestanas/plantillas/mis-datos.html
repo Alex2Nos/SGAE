@@ -1,36 +1,22 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal alumno. Muestra mis datos.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L32 | Plantilla vistas/alumno/mis-datos#renderMisDatos-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/mis-datos.js:57 (Usa plantilla)
-  L34 | Plantilla vistas/alumno/mis-datos#renderMisDatos-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/mis-datos.js:69 (Usa plantilla)
-  L34 | Texto Mis datos | Elemento h1
-  L36 | Texto Información académica · solo lectura | Elemento h2
-  L39 | Texto Teléfono de contacto | Elemento h2
-  L42 | Control mis-datos-solicitar | Elemento form; clases: sgae-datos-form | Buscar también: src/main/resources/static/vistas/alumno/js/mis-datos.js:71 (Uso en JS); src/main/resources/static/vistas/alumno/js/mis-datos.js:71 (Control)
-  L43 | Texto Nuevo teléfono (+código país y número) | Elemento label
-  L44 | Campo mis-datos-telefono | +529831901086 | Elemento input; tipo: tel; obligatorio | Buscar también: src/main/resources/static/vistas/alumno/js/mis-datos.js:74 (Uso en JS); src/main/resources/static/vistas/alumno/js/mis-datos.js:74 (Control)
-  L45 | Texto Contraseña actual | Elemento label
-  L46 | Campo mis-datos-contrasena | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/alumno/js/mis-datos.js:75 (Control); src/main/resources/static/vistas/alumno/js/mis-datos.js:75 (Uso en JS)
-  L47 | Botón Enviar código por SMS | Elemento button; clases: btn btn-primary; tipo: submit
-  L48 | Control mis-datos-confirmar | Elemento form; clases: sgae-datos-form | Buscar también: src/main/resources/static/vistas/alumno/js/mis-datos.js:79 (Uso en JS); src/main/resources/static/vistas/alumno/js/mis-datos.js:79 (Control); src/main/resources/static/vistas/alumno/js/mis-datos.js:83 (Control)
-  L49 | Campo mis-datos-codigo | Elemento input; obligatorio | Buscar también: src/main/resources/static/vistas/alumno/js/mis-datos.js:82 (Uso en JS); src/main/resources/static/vistas/alumno/js/mis-datos.js:82 (Control); src/main/resources/static/compartido/js/validacion-campos.js:94 (Uso en JS)
-  L49 | Texto Código SMS (6 dígitos) | Elemento label
-  L50 | Botón Confirmar nuevo teléfono | Elemento button; clases: btn btn-line; tipo: submit
-  L51 | Control mis-datos-telefono-mensaje | Elemento p | Buscar también: src/main/resources/static/vistas/alumno/js/mis-datos.js:70 (Control); src/main/resources/static/vistas/alumno/js/mis-datos.js:70 (Uso en JS)
-  L52 | Control mis-datos-correo | Elemento section | Buscar también: src/main/resources/static/vistas/alumno/js/mis-datos.js:86 (Control); src/main/resources/static/vistas/alumno/js/mis-datos.js:86 (Uso en JS)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/alumno/pestanas/plantillas/mis-datos.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/alumno/mis-datos.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de alumno; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html.md -->
 
 <!-- SGAE:plantilla vistas/alumno/mis-datos#renderMisDatos-1 --><section class="panel" style="padding:20px">Consultando tu expediente…</section><!-- SGAE:fin vistas/alumno/mis-datos#renderMisDatos-1 -->
 
+<!-- [ENCABEZADO] Título «Mis datos». -->
+<!-- [ENCABEZADO] Título «Información académica · solo lectura». -->
+<!-- [ENCABEZADO] Título «Teléfono de contacto». -->
+<!-- [TABLA/ESTRUCTURA] Formulario que agrupa campos y el botón de envío. El evento submit puede ser controlado por JS. Identificador: mis-datos-solicitar. | USO JS: src/main/resources/static/vistas/alumno/js/mis-datos.js:48 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo mis-datos-telefono, tipo tel. Recibe texto u otro valor indicado por type. value=[dato automático]. placeholder=+529831901086. maxlength=16. required. Identificador: mis-datos-telefono. | USO JS: src/main/resources/static/vistas/alumno/js/mis-datos.js:54 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo mis-datos-contrasena, tipo password. Oculta los caracteres visualmente. required. Identificador: mis-datos-contrasena. | USO JS: src/main/resources/static/vistas/alumno/js/mis-datos.js:56 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Enviar código por SMS». type=submit: envía el formulario al que pertenece. -->
+<!-- [TABLA/ESTRUCTURA] Formulario que agrupa campos y el botón de envío. El evento submit puede ser controlado por JS. Identificador: mis-datos-confirmar. [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. | USO JS: src/main/resources/static/vistas/alumno/js/mis-datos.js:62 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo mis-datos-codigo, tipo text. Recibe texto u otro valor indicado por type. pattern=[0-9]{6}. maxlength=6. required. Identificador: mis-datos-codigo. | USO JS: src/main/resources/static/vistas/alumno/js/mis-datos.js:68 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Confirmar nuevo teléfono». type=submit: envía el formulario al que pertenece. -->
 <!-- SGAE:plantilla vistas/alumno/mis-datos#renderMisDatos-2 --><div class="page-head"><div><div class="eyebrow">ESTUDIANTE</div><h1>Mis datos</h1>
      <p>Consulta tu expediente. Solo puedes solicitar cambios de correo y teléfono.</p></div></div>
      <section class="panel" style="padding:20px"><h2>Información académica · solo lectura</h2>
@@ -50,20 +36,3 @@
        <button class="btn btn-line" type="submit">Confirmar nuevo teléfono</button></form>
       <p id="mis-datos-telefono-mensaje" role="status" aria-live="polite"></p>
      </section><section id="mis-datos-correo" style="margin-top:15px"></section><!-- SGAE:fin vistas/alumno/mis-datos#renderMisDatos-2 -->
-
-<!-- BLOQUE html-local-1 | Elementos: div, small, strong.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/mis-datos.js.
-     {{sgae_0}}: esc(titulo)
-     {{sgae_1}}: esc(vacio(valor))
--->
-<!-- SGAE:plantilla vistas/alumno/mis-datos#html-local-1 --><div><small>{{sgae_0}}</small><strong>{{sgae_1}}</strong></div><!-- SGAE:fin vistas/alumno/mis-datos#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: p.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/mis-datos.js.
-     {{sgae_0}}: d.telefonoEnvio==='Aceptado'?'El proveedor aceptó una solicitud reciente; confirma el código si lo recibiste.':'Hay una solicitud reciente de entrega no confirm
--->
-<!-- SGAE:plantilla vistas/alumno/mis-datos#html-local-2 --><p class="notice">{{sgae_0}}</p><!-- SGAE:fin vistas/alumno/mis-datos#html-local-2 -->

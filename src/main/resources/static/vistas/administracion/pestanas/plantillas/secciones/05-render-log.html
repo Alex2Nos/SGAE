@@ -1,100 +1,89 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal administracion. Muestra 05 render log.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L51 | Botón export-log | Exportar CSV | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:48 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:57 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:65 (Uso en JS)
-  L51 | Plantilla vistas/administracion/secciones/05-render-log#renderLog-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:44 (Usa plantilla)
-  L53 | Plantilla vistas/administracion/secciones/05-render-log#loadLog-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:67 (Usa plantilla)
-  L55 | Plantilla vistas/administracion/secciones/05-render-log#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:68 (Usa plantilla)
-  L57 | Plantilla vistas/administracion/secciones/05-render-log#loadLog-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:69 (Usa plantilla)
-  L59 | Botón refresh-status | Actualizar | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:121 (Uso en JS)
-  L59 | Plantilla vistas/administracion/secciones/05-render-log#renderStatus-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:97 (Usa plantilla)
-  L61 | Plantilla vistas/administracion/secciones/05-render-log#renderStatus-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:99 (Usa plantilla)
-  L63 | Plantilla vistas/administracion/secciones/05-render-log#renderStatus-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:103 (Usa plantilla)
-  L63 | Texto Actualización de la base pendiente | Elemento h2
-  L66 | Plantilla vistas/administracion/secciones/05-render-log#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:103 (Usa plantilla)
-  L68 | Botón Actualizar base de datos | Elemento button; clases: btn btn-primary; tipo: button
-  L70 | Plantilla vistas/administracion/secciones/05-render-log#renderStatus-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:105 (Usa plantilla)
-  L70 | Texto Actualizaciones de la base | Elemento h2
-  L72 | Plantilla vistas/administracion/secciones/05-render-log#renderStatus-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:108 (Usa plantilla)
-  L72 | Texto Migraciones que requieren revisión | Elemento h2
-  L75 | Plantilla vistas/administracion/secciones/05-render-log#renderStatus-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:110 (Usa plantilla)
-  L75 | Texto SQL Server | Elemento h2
-  L79 | Plantilla vistas/administracion/secciones/05-render-log#renderStatus-7 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:112 (Usa plantilla)
-  L79 | Texto Aplicación | Elemento h2
-  L83 | Plantilla vistas/administracion/secciones/05-render-log#renderStatus-8 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:115 (Usa plantilla)
-  L83 | Texto Diagnóstico de la estructura | Elemento h2
-  L86 | Plantilla vistas/administracion/secciones/05-render-log#renderStatus-9 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:116 (Usa plantilla)
-  L88 | Plantilla vistas/administracion/secciones/05-render-log#renderStatus-10 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:117 (Usa plantilla)
-  L88 | Texto Cuentas por rol | Elemento h2
-  L90 | Botón do-backup | Generar respaldo ahora | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:158 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:159 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:160 (Uso en JS)
-  L90 | Plantilla vistas/administracion/secciones/05-render-log#renderBackups-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:149 (Usa plantilla)
-  L92 | Plantilla vistas/administracion/secciones/05-render-log#renderBackups-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:150 (Usa plantilla)
-  L92 | Texto Carpeta de respaldos del servidor | Elemento h2
-  L94 | Plantilla vistas/administracion/secciones/05-render-log#renderBackups-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:151 (Usa plantilla)
-  L94 | Texto Historial | Elemento h2
-  L96 | Plantilla vistas/administracion/secciones/05-render-log#renderBackups-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:152 (Usa plantilla)
-  L98 | Plantilla vistas/administracion/secciones/05-render-log#renderBackups-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:153 (Usa plantilla)
-  L100 | Plantilla vistas/administracion/secciones/05-render-log#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:154 (Usa plantilla)
-  L102 | Plantilla vistas/administracion/secciones/05-render-log#renderBackups-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:155 (Usa plantilla)
-  L104 | Plantilla vistas/administracion/secciones/05-render-log#renderBackups-7 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:156 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/administracion/secciones/05-render-log.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de administracion; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html.md -->
 
+<!-- [BOTÓN/ID] Botón «Exportar CSV». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: export-log. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:25 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderLog-1 --><button class="btn btn-line" id="export-log">Exportar CSV</button><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderLog-1 -->
 
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Fecha». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Usuario». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Rol». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Acción». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Tabla». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Registro». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Detalle». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «IP». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#loadLog-1 --><table class="data-table"><thead><tr><th>Fecha</th><th>Usuario</th><th>Rol</th><th>Acción</th><th>Tabla</th><th>Registro</th><th>Detalle</th><th>IP</th></tr></thead><tbody><!-- SGAE:fin vistas/administracion/secciones/05-render-log#loadLog-1 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#fragmento-1 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td><span class="tag">{{sgae_3}}</span></td><td>{{sgae_4}}</td><td>{{sgae_5}}</td><td title="{{sgae_6}}">{{sgae_7}}</td><td class="mono">{{sgae_8}}</td></tr><!-- SGAE:fin vistas/administracion/secciones/05-render-log#fragmento-1 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#loadLog-2 --><div class="empty">No hay movimientos con esos filtros.</div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#loadLog-2 -->
 
+<!-- [BOTÓN/ID] Botón «Actualizar». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: refresh-status. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:119 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderStatus-1 --><button class="btn btn-line" id="refresh-status">Actualizar</button><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderStatus-1 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderStatus-2 --><div class="notice error">No hay conexión con SQL Server: {{sgae_0}}</div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderStatus-2 -->
 
+<!-- [ENCABEZADO] Título «Actualización de la base pendiente». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderStatus-3 --><div class="panel actualizacion-pendiente"><div class="panel-head"><h2>Actualización de la base pendiente</h2><span class="status-bad">● Pendiente</span></div>
           {{sgae_0}}</div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderStatus-3 -->
 
+<!-- [BOTÓN/ID] Botón «Actualizar base de datos». type=button: no envía por sí solo el formulario; busca su evento en JS. -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#fragmento-2 --><div class="panel-desc"><strong>{{sgae_0}}:</strong> {{sgae_1}}<br>
           No borra datos y se puede aplicar una sola vez. Haz un respaldo antes si es el servidor real.</div>
           <div class="form-actions" style="border:0;padding-top:0"><button class="btn btn-primary" type="button" data-actualizar="{{sgae_2}}">Actualizar base de datos</button></div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#fragmento-2 -->
 
+<!-- [ENCABEZADO] Título «Actualizaciones de la base». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderStatus-4 --><div class="panel"><div class="panel-head"><h2>Actualizaciones de la base</h2><span class="status-ok">● Al día</span></div></div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderStatus-4 -->
 
+<!-- [ENCABEZADO] Título «Migraciones que requieren revisión». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderStatus-5 --><div class="panel actualizacion-pendiente"><div class="panel-head"><h2>Migraciones que requieren revisión</h2><span class="status-bad">● Pendiente</span></div>
           {{sgae_0}}</div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderStatus-5 -->
 
+<!-- [ENCABEZADO] Título «SQL Server». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderStatus-6 --><div class="panel"><div class="panel-head"><h2>SQL Server</h2></div><dl class="kv">
         <dt>Base</dt><dd>{{sgae_0}}</dd><dt>Servidor / instancia</dt><dd>{{sgae_1}}</dd>
         <dt>Versión</dt><dd>{{sgae_2}}</dd><dt>Edición</dt><dd>{{sgae_3}}</dd></dl></div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderStatus-6 -->
 
+<!-- [ENCABEZADO] Título «Aplicación». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderStatus-7 --><div class="panel"><div class="panel-head"><h2>Aplicación</h2></div><dl class="kv">
         <dt>Spring Boot</dt><dd>{{sgae_0}}</dd><dt>Java</dt><dd>{{sgae_1}}</dd>
         <dt>Tiempo en ejecución</dt><dd>{{sgae_2}}</dd><dt>Hora del servidor</dt><dd>{{sgae_3}}</dd></dl></div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderStatus-7 -->
 
+<!-- [ENCABEZADO] Título «Diagnóstico de la estructura». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderStatus-8 --><div class="panel"><div class="panel-head"><h2>Diagnóstico de la estructura</h2>{{sgae_0}}</div>
             <div class="panel-desc">{{sgae_1}}</div></div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderStatus-8 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderStatus-9 -->Faltan elementos que esta versión necesita. Ejecuta los scripts de migración de la carpeta <span class="mono">database</span>:<br><strong>{{sgae_0}}</strong><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderStatus-9 -->
 
+<!-- [ENCABEZADO] Título «Cuentas por rol». -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Rol». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Activas». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Inactivas». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderStatus-10 --><div class="panel"><div class="panel-head"><h2>Cuentas por rol</h2></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Rol</th><th>Activas</th><th>Inactivas</th></tr></thead><tbody><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderStatus-10 -->
 
+<!-- [BOTÓN/ID] Botón «Generar respaldo ahora». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: do-backup. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/05-render-log.js:159 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderBackups-1 --><button class="btn btn-primary" id="do-backup">Generar respaldo ahora</button><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderBackups-1 -->
 
+<!-- [ENCABEZADO] Título «Carpeta de respaldos del servidor». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderBackups-2 --><div class="panel"><div class="panel-head"><h2>Carpeta de respaldos del servidor</h2></div><div class="panel-desc mono">{{sgae_0}}</div></div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderBackups-2 -->
 
+<!-- [ENCABEZADO] Título «Historial». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderBackups-3 --><div class="panel"><div class="panel-head"><h2>Historial</h2></div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderBackups-3 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderBackups-4 --><div class="empty">La cuenta de la app no tiene permiso para consultar msdb.</div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderBackups-4 -->
 
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Fecha». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Tipo». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Tamaño (MB)». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Solo copia». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Archivo». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderBackups-5 --><div class="table-scroll"><table class="data-table"><thead><tr><th>Fecha</th><th>Tipo</th><th>Tamaño (MB)</th><th>Solo copia</th><th>Archivo</th></tr></thead><tbody><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderBackups-5 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#fragmento-3 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td><td class="mono" title="{{sgae_4}}">{{sgae_5}}</td></tr><!-- SGAE:fin vistas/administracion/secciones/05-render-log#fragmento-3 -->
@@ -102,66 +91,3 @@
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderBackups-6 --><div class="empty">Todavía no hay respaldos registrados de esta base.</div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderBackups-6 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#renderBackups-7 --><div class="ghost-note"><strong>Recomendación:</strong> genera un respaldo antes de instalar una versión nueva o ejecutar scripts de migración, y copia los archivos .bak fuera del servidor periódicamente.</div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#renderBackups-7 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/05-render-log.js.
-     {{sgae_0}}: esc(a)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#html-local-1 --><option>{{sgae_0}}</option><!-- SGAE:fin vistas/administracion/secciones/05-render-log#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/05-render-log.js.
-     {{sgae_0}}: esc(t)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#html-local-2 --><option>{{sgae_0}}</option><!-- SGAE:fin vistas/administracion/secciones/05-render-log#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: div.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/05-render-log.js.
-     {{sgae_0}}: esc(e.message)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#html-local-3 --><div class="notice error">{{sgae_0}}</div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: div, span, strong.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/05-render-log.js.
-     {{sgae_0}}: esc(label)
-     {{sgae_1}}: esc(value)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#html-local-4 --><div class="metric"><span>{{sgae_0}}</span><strong>{{sgae_1}}</strong></div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#html-local-4 -->
-
-<!-- BLOQUE html-local-5 | Elementos: div.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/05-render-log.js.
-     {{sgae_0}}: metric('Base de datos', ok ? 'Conectada' : 'Sin conexión')
-     {{sgae_1}}: metric('Tablas', bd.tablas ?? '—')
-     {{sgae_2}}: metric('Tamaño (MB)', bd.tamanoMB ?? '—')
-     {{sgae_3}}: metric('Último respaldo', fecha(s.ultimoRespaldo))
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#html-local-5 --><div class="cards">{{sgae_0}}{{sgae_1}}{{sgae_2}}{{sgae_3}}</div><!-- SGAE:fin vistas/administracion/secciones/05-render-log#html-local-5 -->
-
-<!-- BLOQUE html-local-6 | Elementos: p, strong.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/05-render-log.js.
-     {{sgae_0}}: esc(x.titulo)
-     {{sgae_1}}: esc(x.detalle)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#html-local-6 --><p class="panel-desc"><strong>{{sgae_0}}:</strong> {{sgae_1}}</p><!-- SGAE:fin vistas/administracion/secciones/05-render-log#html-local-6 -->
-
-<!-- BLOQUE html-local-7 | Elementos: tr, td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/05-render-log.js.
-     {{sgae_0}}: esc(c.rol)
-     {{sgae_1}}: esc(c.activas ?? 0)
-     {{sgae_2}}: esc(c.inactivas ?? 0)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/05-render-log#html-local-7 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td></tr><!-- SGAE:fin vistas/administracion/secciones/05-render-log#html-local-7 -->

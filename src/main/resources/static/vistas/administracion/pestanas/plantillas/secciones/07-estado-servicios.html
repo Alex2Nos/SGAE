@@ -1,42 +1,23 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/07-estado-servicios.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal administracion. Muestra 07 estado servicios.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L24 | Botón servicios-actualizar | Actualizar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js:26 (Uso en JS)
-  L24 | Botón servicios-probar | Comprobar conexiones | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js:26 (Uso en JS)
-  L24 | Plantilla vistas/administracion/secciones/07-estado-servicios#renderServicios-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js:24 (Usa plantilla)
-  L26 | Control servicios-resultado | Elemento div; clases: panel | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js:26 (Uso en JS)
-  L26 | Plantilla vistas/administracion/secciones/07-estado-servicios#renderServicios-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js:25 (Usa plantilla)
-  L28 | Plantilla vistas/administracion/secciones/07-estado-servicios#renderServicios-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js:31 (Usa plantilla)
-  L28 | Texto Disponibilidad | Elemento h2
-  L30 | Plantilla vistas/administracion/secciones/07-estado-servicios#renderServicios-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js:33 (Usa plantilla)
-  L32 | Plantilla vistas/administracion/secciones/07-estado-servicios#renderServicios-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js:35 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/07-estado-servicios.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/administracion/pestanas/plantillas/secciones/07-estado-servicios.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/administracion/secciones/07-estado-servicios.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de administracion; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/07-estado-servicios.html.md -->
 
+<!-- [BOTÓN/ID] Botón «Actualizar». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: servicios-actualizar. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js:14 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Comprobar conexiones». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: servicios-probar. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/07-estado-servicios.js:14 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/07-estado-servicios#renderServicios-1 --><button class="btn btn-line" id="servicios-actualizar" type="button">Actualizar</button> <button class="btn btn-primary" id="servicios-probar" type="button">Comprobar conexiones</button><!-- SGAE:fin vistas/administracion/secciones/07-estado-servicios#renderServicios-1 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/07-estado-servicios#renderServicios-2 --><div id="servicios-resultado" class="panel" aria-live="polite"><p class="panel-desc">Comprobando…</p></div><!-- SGAE:fin vistas/administracion/secciones/07-estado-servicios#renderServicios-2 -->
 
+<!-- [ENCABEZADO] Título «Disponibilidad». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/07-estado-servicios#renderServicios-3 --><div class="panel-head"><h2>Disponibilidad</h2></div><p class="panel-desc"><!-- SGAE:fin vistas/administracion/secciones/07-estado-servicios#renderServicios-3 -->
 
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Servicio». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estatus». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Qué comprobar». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/07-estado-servicios#renderServicios-4 --></p><div class="table-scroll"><table class="data-table"><thead><tr><th>Servicio</th><th>Estatus</th><th>Qué comprobar</th></tr></thead><tbody><!-- SGAE:fin vistas/administracion/secciones/07-estado-servicios#renderServicios-4 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/07-estado-servicios#renderServicios-5 --></tbody></table></div><p class="panel-desc">Conexión correcta no garantiza que el proveedor entregue los códigos. Verifica un registro real de prueba antes de abrir inscripciones.</p><!-- SGAE:fin vistas/administracion/secciones/07-estado-servicios#renderServicios-5 -->
-
-<!-- BLOQUE html-local-1 | Elementos: tr, td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/07-estado-servicios.js.
-     {{sgae_0}}: esc(f.servicio)
-     {{sgae_1}}: esc(f.estado)
-     {{sgae_2}}: esc(f.detalle)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/07-estado-servicios#html-local-1 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td></tr><!-- SGAE:fin vistas/administracion/secciones/07-estado-servicios#html-local-1 -->

@@ -1,20 +1,9 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/docente/pestanas/plantillas/maestro.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal docente. Muestra maestro.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L19 | Plantilla vistas/docente/maestro#pintar-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/maestro.js:116 (Usa plantilla)
-  L21 | Plantilla vistas/docente/maestro#pintar-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/maestro.js:118 (Usa plantilla)
-  L23 | Plantilla vistas/docente/maestro#pintar-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/maestro.js:119 (Usa plantilla)
-  L25 | Plantilla vistas/docente/maestro#iniciar-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/maestro.js:150 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/docente/pestanas/plantillas/maestro.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/docente/pestanas/plantillas/maestro.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/docente/maestro.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de docente; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/docente/pestanas/plantillas/maestro.html.md -->
 
 <!-- SGAE:plantilla vistas/docente/maestro#pintar-1 --><div class="loading">Consultando el grupo y sus registros…</div><!-- SGAE:fin vistas/docente/maestro#pintar-1 -->
 
@@ -22,52 +11,4 @@
 
 <!-- SGAE:plantilla vistas/docente/maestro#pintar-3 --><div class="empty">Aún no tienes grupos asignados. Solicita a Jefatura vincular tu cuenta de empleado con un grupo activo.</div><!-- SGAE:fin vistas/docente/maestro#pintar-3 -->
 
-<!-- SGAE:plantilla vistas/docente/maestro#iniciar-1 --><div class="empty">Verifica que Spring Boot y la base de datos institucional estén disponibles.</div><!-- SGAE:fin vistas/docente/maestro#iniciar-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: details, summary, strong.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/docente/js/maestro.js.
-     {{sgae_0}}: abierto?'open':''
-     {{sgae_1}}: lista.length
-     {{sgae_2}}: avisos.length
-     {{sgae_3}}: lista.length?'<h4>Próximas sesiones modificadas</h4>':''
-     {{sgae_4}}: lista.map(({g,a})=>`<p>${esc(g.nombre_actividad)} / ${esc(g.nombre_grupo)} · ${esc(a.fecha)} · ${esc(a.tipo==='SUSPENDIDA'?'Suspendida':a.inicio+'–'+a.fin)} · $
-     {{sgae_5}}: avisos.length?'<h4>Notificaciones recibidas</h4>':''
-     {{sgae_6}}: avisos.map(({a})=>`<p>${esc(a.mensaje)} <small>${esc(a.fecha_creacion)}</small></p>`).join('')
--->
-<!-- SGAE:plantilla vistas/docente/maestro#html-local-1 --><details {{sgae_0}}><summary><strong>Avisos de programación · {{sgae_1}} ajuste(s) próximo(s) · {{sgae_2}} aviso(s) recientes</strong></summary>
- {{sgae_3}}{{sgae_4}}
- {{sgae_5}}{{sgae_6}}</details><!-- SGAE:fin vistas/docente/maestro#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: p.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/docente/js/maestro.js.
-     {{sgae_0}}: esc(g.nombre_actividad)
-     {{sgae_1}}: esc(g.nombre_grupo)
-     {{sgae_2}}: esc(a.fecha)
-     {{sgae_3}}: esc(a.tipo==='SUSPENDIDA'?'Suspendida':a.inicio+'–'+a.fin)
-     {{sgae_4}}: esc(a.nombre_lugar||'')
-     {{sgae_5}}: esc(a.motivo||'')
--->
-<!-- SGAE:plantilla vistas/docente/maestro#html-local-2 --><p>{{sgae_0}} / {{sgae_1}} · {{sgae_2}} · {{sgae_3}} · {{sgae_4}} · {{sgae_5}}</p><!-- SGAE:fin vistas/docente/maestro#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: p, small.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/docente/js/maestro.js.
-     {{sgae_0}}: esc(a.mensaje)
-     {{sgae_1}}: esc(a.fecha_creacion)
--->
-<!-- SGAE:plantilla vistas/docente/maestro#html-local-3 --><p>{{sgae_0}} <small>{{sgae_1}}</small></p><!-- SGAE:fin vistas/docente/maestro#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/docente/js/maestro.js.
-     {{sgae_0}}: Number(g.id_grupo)
-     {{sgae_1}}: esc(g.nombre_actividad)
-     {{sgae_2}}: esc(g.nombre_grupo)
--->
-<!-- SGAE:plantilla vistas/docente/maestro#html-local-4 --><option value="{{sgae_0}}">{{sgae_1}} — {{sgae_2}}</option><!-- SGAE:fin vistas/docente/maestro#html-local-4 -->
+<!-- SGAE:plantilla vistas/docente/maestro#iniciar-1 --><div class="empty">Verifica que Spring Boot y SGCC_DB estén disponibles.</div><!-- SGAE:fin vistas/docente/maestro#iniciar-1 -->

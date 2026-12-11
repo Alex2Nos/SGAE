@@ -1,20 +1,11 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/compartido/pestanas/plantillas/prefijos-telefonicos.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Muestra prefijos telefonicos.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L18 | Plantilla compartido/prefijos-telefonicos#renderControl-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/compartido/js/prefijos-telefonicos.js:101 (Usa plantilla)
-  L20–22 | Campo edit-telefono-prefijo | +52 | Elemento input; tipo: tel | Buscar también: src/main/resources/static/compartido/js/prefijos-telefonicos.js:110 (Control); src/main/resources/static/compartido/js/prefijos-telefonicos.js:110 (Uso en JS); tests/prefijos-telefonicos.test.cjs:39 (Uso en JS)
-  L25 | Control edit-telefono-sugerencias | Elemento div; clases: sgae-phone-suggestions | Buscar también: src/main/resources/static/compartido/js/prefijos-telefonicos.js:112 (Uso en JS); src/main/resources/static/compartido/js/prefijos-telefonicos.js:112 (Control); tests/prefijos-telefonicos.test.cjs:40 (Uso en JS)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/compartido/pestanas/plantillas/prefijos-telefonicos.html
+GUIA: docs/aprende-desde-cero/secciones/compartido/pestanas/plantillas/prefijos-telefonicos.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de compartido/prefijos-telefonicos.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de compartido; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/compartido/pestanas/plantillas/prefijos-telefonicos.html.md -->
 
+<!-- [BOTÓN/ID] Campo edit-telefono-prefijo, tipo tel. Recibe texto u otro valor indicado por type. placeholder=+52. maxlength=5. value=+52. Identificador: edit-telefono-prefijo. | USO JS: src/main/resources/static/compartido/js/prefijos-telefonicos.js:95 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla compartido/prefijos-telefonicos#renderControl-1 --><div class="sgae-phone-picker" data-sgae-phone-picker>
    <div class="sgae-phone-row">
     <input id="edit-telefono-prefijo" type="tel" inputmode="numeric" autocomplete="off"
@@ -24,14 +15,3 @@
    </div>
    <div id="edit-telefono-sugerencias" class="sgae-phone-suggestions" role="listbox" hidden></div>
   </div><!-- SGAE:fin compartido/prefijos-telefonicos#renderControl-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: compartido/js/prefijos-telefonicos.js.
-     {{sgae_0}}: p.iso
-     {{sgae_1}}: p.prefijo?'':'disabled'
-     {{sgae_2}}: p.nombre
-     {{sgae_3}}: p.prefijo||'sin prefijo propio'
--->
-<!-- SGAE:plantilla compartido/prefijos-telefonicos#html-local-1 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}} · {{sgae_3}}</option><!-- SGAE:fin compartido/prefijos-telefonicos#html-local-1 -->

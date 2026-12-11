@@ -1,45 +1,25 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal administracion. Muestra 02 render users.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L35 | Botón export-users | Exportar CSV | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:45 (Uso en JS)
-  L35 | Botón new-user | + Nueva cuenta | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:44 (Uso en JS)
-  L35 | Plantilla vistas/administracion/secciones/02-render-users#renderUsers-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:42 (Usa plantilla)
-  L37 | Plantilla vistas/administracion/secciones/02-render-users#renderUsers-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:43 (Usa plantilla)
-  L37 | Texto Cuentas del sistema | Elemento h2
-  L38 | Campo filter-role | Elemento select; clases: btn | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:46 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:54 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:89 (Uso en JS)
-  L39 | Campo filter-state | Elemento select; clases: btn | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:46 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:54 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:89 (Uso en JS)
-  L40 | Campo filter-text | Buscar usuario o nombre… | Elemento input; tipo: search | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:46 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:47 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:54 (Uso en JS)
-  L40 | Control users-count | Elemento span; clases: search-counter | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:63 (Uso en JS)
-  L41 | Control users-table | Elemento div; clases: table-scroll | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:64 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:77 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:84 (Uso en JS)
-  L43 | Botón { {sgae_5} } { {sgae_6} } | Elemento button; clases: icon-btn { {sgae_0} }; tipo: button
-  L43 | Plantilla vistas/administracion/secciones/02-render-users#icono-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:71 (Usa plantilla)
-  L45 | Plantilla vistas/administracion/secciones/02-render-users#drawUsers-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:72 (Usa plantilla)
-  L47 | Plantilla vistas/administracion/secciones/02-render-users#drawUsers-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:73 (Usa plantilla)
-  L49 | Plantilla vistas/administracion/secciones/02-render-users#drawUsers-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:74 (Usa plantilla)
-  L51 | Plantilla vistas/administracion/secciones/02-render-users#drawUsers-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:75 (Usa plantilla)
-  L53 | Plantilla vistas/administracion/secciones/02-render-users#drawUsers-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:76 (Usa plantilla)
-  L55 | Plantilla vistas/administracion/secciones/02-render-users#drawUsers-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:77 (Usa plantilla)
-  L57 | Plantilla vistas/administracion/secciones/02-render-users#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:81 (Usa plantilla)
-  L68 | Plantilla vistas/administracion/secciones/02-render-users#drawUsers-7 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:83 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/administracion/secciones/02-render-users.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de administracion; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html.md -->
 
+<!-- [BOTÓN/ID] Botón «+ Nueva cuenta». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: new-user. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:22 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Exportar CSV». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: export-users. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:24 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/02-render-users#renderUsers-1 --><button class="btn btn-primary" id="new-user">+ Nueva cuenta</button><button class="btn btn-line" id="export-users">Exportar CSV</button><!-- SGAE:fin vistas/administracion/secciones/02-render-users#renderUsers-1 -->
 
+<!-- [ENCABEZADO] Título «Cuentas del sistema». -->
+<!-- [BOTÓN/ID] Campo filter-role, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: filter-role. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:26 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo filter-state, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: filter-state. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:26 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo filter-text, tipo search. Cuadro de búsqueda. placeholder=Buscar usuario o nombre…. Identificador: filter-text. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/02-render-users.js:26 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/02-render-users#renderUsers-2 --><div class="panel"><div class="panel-head"><h2>Cuentas del sistema</h2><div class="tool-row">
             <select id="filter-role" class="btn"><option value="">Todos los roles</option>{{sgae_0}}</select>
             <select id="filter-state" class="btn"><option value="">Activas e inactivas</option><option value="1">Solo activas</option><option value="0">Solo inactivas</option></select>
             <input type="search" id="filter-text" placeholder="Buscar usuario o nombre…"><span class="search-counter" id="users-count"></span></div></div>
          <div class="table-scroll" id="users-table"></div></div><!-- SGAE:fin vistas/administracion/secciones/02-render-users#renderUsers-2 -->
 
+<!-- [BOTÓN/ID] Botón «[dato automático] [dato automático]». type=button: no envía por sí solo el formulario; busca su evento en JS. -->
 <!-- SGAE:plantilla vistas/administracion/secciones/02-render-users#icono-1 --><button type="button" class="icon-btn {{sgae_0}}" data-act="{{sgae_1}}" data-id="{{sgae_2}}" title="{{sgae_3}}" aria-label="{{sgae_4}}">{{sgae_5}}<span class="sr-only">{{sgae_6}}</span></button><!-- SGAE:fin vistas/administracion/secciones/02-render-users#icono-1 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/02-render-users#drawUsers-1 --><span class="icon-btn" style="visibility:hidden" aria-hidden="true"></span><!-- SGAE:fin vistas/administracion/secciones/02-render-users#drawUsers-1 -->
@@ -52,6 +32,12 @@
 
 <!-- SGAE:plantilla vistas/administracion/secciones/02-render-users#drawUsers-5 --><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><!-- SGAE:fin vistas/administracion/secciones/02-render-users#drawUsers-5 -->
 
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Usuario». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Rol». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estatus». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Último acceso». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Acciones». -->
 <!-- SGAE:plantilla vistas/administracion/secciones/02-render-users#drawUsers-6 --><table class="data-table tabla-compacta tabla-cuentas"><thead><tr><th>Usuario</th><th>Rol</th><th>Estatus</th><th>Último acceso</th><th><span class="sr-only">Acciones</span></th></tr></thead><tbody><!-- SGAE:fin vistas/administracion/secciones/02-render-users#drawUsers-6 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/02-render-users#fragmento-1 --><tr>
@@ -66,29 +52,3 @@
             </div></td></tr><!-- SGAE:fin vistas/administracion/secciones/02-render-users#fragmento-1 -->
 
 <!-- SGAE:plantilla vistas/administracion/secciones/02-render-users#drawUsers-7 --><p class="hint icon-leyenda"><span>{{sgae_0}} Cambiar rol</span><span>{{sgae_1}} Restablecer contraseña</span><span>{{sgae_2}} Desactivar</span></p><!-- SGAE:fin vistas/administracion/secciones/02-render-users#drawUsers-7 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/02-render-users.js.
-     {{sgae_0}}: esc(r.nombre)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/02-render-users#html-local-1 --><option>{{sgae_0}}</option><!-- SGAE:fin vistas/administracion/secciones/02-render-users#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: div.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/02-render-users.js.
-     {{sgae_0}}: esc(u.nombre)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/02-render-users#html-local-2 --><div class="sub">{{sgae_0}}</div><!-- SGAE:fin vistas/administracion/secciones/02-render-users#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/02-render-users.js.
-     {{sgae_0}}: r.id
-     {{sgae_1}}: Number(r.id) === Number(selected) ? 'selected' : ''
-     {{sgae_2}}: esc(r.nombre)
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/02-render-users#html-local-3 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin vistas/administracion/secciones/02-render-users#html-local-3 -->

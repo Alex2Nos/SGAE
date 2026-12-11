@@ -1,29 +1,10 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/docente/css/estilos-locales.css
- * PARA QUÉ SIRVE: Apariencia de docente: estilos locales. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L29 | Selector body | visibility = hidden
- */
+/* [BÁSICO] Estilos de docente: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/docente/css/estilos-locales.css.md */
 
 
 
-/* SGAE V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/docente/css/estilos-locales.css
- * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
- * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
- * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
- * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
- * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
- * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
- */
 
 
 
-/* SGAE | Estilos que estaban embebidos en la vista docente; se mantienen separados del HTML. */
 
-/* Selector: body | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector body: indica qué elementos reciben estas reglas. [BÁSICO] visibility = visibilidad (hidden). */
 body{visibility:hidden}

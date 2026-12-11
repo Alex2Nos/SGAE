@@ -1,213 +1,184 @@
-/*
- * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
- * PARA QUÉ SIRVE: Acciones de secretaria: secretaria. Los nombres, llamadas y controles se obtuvieron del archivo.
- * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secretaria.html
- * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
- * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
- * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
- * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
- * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
- * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
- * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
- * Funciones del módulo (buscar por nombre):
- *   secEscape, secDate, secToday, secRowError, secPage, secTable
- *   secStatus, secTurno, secGenero, secLeyendas, secApi, secNotice
- *   secBody, secLoading, secChange, creditos, cuenta, secInit
- * Algunos identificadores que vinculan las acciones con el HTML:
- *   notice, page-body, identity
- */
-
-/* SGAE V20.30.6 | Hallazgos: E10, F01 | Ver docs/42_CORRECCIONES_V20_30_6.md antes de editar. */
+// [BÁSICO] Código de secretaria que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/secretaria/js/secretaria.js.md
 
 
 
+
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
-/* SGAE V20.17 | Referencia de mantenimiento
- * JavaScript: src/main/resources/static/vistas/secretaria/js/secretaria.js
- * Vista(s): secretaria
- * HTML: src/main/resources/static/vistas/secretaria/index.html
- * CSS: /compartido/css/panel.css y /vistas/<rol>/css/ cuando aplica
- * Controllers: AuthController.java, RecuperacionController.java, SecretariaController.java
- */
-/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE secretaria.js
- * Archivo: src/main/resources/static/vistas/secretaria/js/secretaria.js
- * HTML: src/main/resources/static/vistas/secretaria/index.html
- * Controller: src/main/java/sgae/modulos/alumnos/EstudianteController.java
- * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
- * Controller: src/main/java/sgae/modulos/secretaria/SecretariaController.java
- * CSS: /compartido/css/panel.css
- * CSS: /vistas/secretaria/css/estilos-locales.css
- * CSS: /vistas/secretaria/css/secretaria.css
- * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
- */
 
-/**
- * SGAE - secretaria.js | Vista secretaria.
- * Depende de: DOM + fetch/API SGAE.
- * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
- */
-/* SGAE V12 — Secretaría: constancias, listas, validación, padrón y exportación.
- * Contrato de API basado en el controlador de VistaSecretaria(2).zip (V5),
- * integrado a la página independiente de Secretaría V17. El ZIP de referencia
- * NO incluye secretaria.html ni JavaScript; no sustituir por un controlador V5 inseguro.
- * Referencias: comentarios junto al código relacionado, comentarios junto al código relacionado
- * No utiliza el controlador sin autenticación de la versión V5.
- */
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
-const SEC_TABS = window.SGAESecretariaMenu.ids; // Fuente única: js/navegacion/menu.js
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+const SEC_TABS = window.SGAESecretariaMenu.ids;  
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let secRole = null;
-let secMe = null; // respuesta de /api/auth/me (para "Mi cuenta")
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+let secMe = null;  
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let secCurrent = 'constancias';
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let secVersion = 0;
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let secCertificates = [];
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let secGroups = [];
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let secStudents = [];
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let secSelections = new Set();
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let secEditingId = null;
 
 
-// GUÍA: Escapa caracteres especiales para que el texto se represente sin confundirse con marcado.
-// Entradas: v.
+// [BÁSICO] Función/método secEscape: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function secEscape(v) {
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;')
         .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
-// GUÍA: Auxiliar de Secretaría fecha: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Entradas: v.
+// [BÁSICO] Función/método secDate: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function secDate(v) {
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const match = String(v ?? '').match(/^(\d{4}-\d{2}-\d{2})(?:[T\s].*)?$/);
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     return match ? match[1] : (v == null ? '—' : String(v));
 }
 
-// GUÍA: Auxiliar de Secretaría today: revisar la transformación de entradas y el resultado utilizado por el módulo.
+// [BÁSICO] Función/método secToday: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor llamado secToday; se reutiliz…
 function secToday() { const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Cancun',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()); return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-'); }
 
-// GUÍA: Auxiliar de Secretaría fila error: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Entradas: e.
-function secRowError(e) { return SGAEVistaHTML.render("vistas/secretaria/secretaria#html-local-1", [`${secEscape(e.message)}`]); }
+// [BÁSICO] Función/método secRowError: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+function secRowError(e) { return `<div class="notice error" role="alert">${secEscape(e.message)}</div>`; }
 
-// GUÍA: Auxiliar de Secretaría página: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
-// Entradas: title, description, actions = ''.
+// [BÁSICO] Función/método secPage: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function secPage(title, description, actions = '') {
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return SGAEVistaHTML.render("vistas/secretaria/secretaria#secPage-1", [`${secEscape(title)}`, `${secEscape(description)}`, `${actions}`]);
 }
 
-/* SGAE V20.24 | PUNTO EXACTO PARA EDITAR: TABLA COMPARTIDA de Secretaría: crea <th>/<td> desde columnas recibidas; cambia la etiqueta en el renderizador de cada pestaña, no necesariamente aquí. */
-// GUÍA: Auxiliar de Secretaría tabla: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
-// Entradas: headers, rows, message = 'Sin registros para mostrar'.
+// [BÁSICO] Función/método secTable: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function secTable(headers, rows, message = 'Sin registros para mostrar') {
-    return SGAEVistaHTML.render("vistas/secretaria/secretaria#secTable-1", [`${headers.map(x => SGAEVistaHTML.render("vistas/secretaria/secretaria#html-local-2", [`${x}`])).join('')}`, `${rows || SGAEVistaHTML.render("vistas/secretaria/secretaria#html-local-3", [`${headers.length}`, `${secEscape(message)}`])}`]);
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sig…
+    return SGAEVistaHTML.render("vistas/secretaria/secretaria#secTable-1", [`${headers.map(x => `<th>${x}</th>`).join('')}`, `${rows || `<tr><td colspan="${headers.length}" class="sec-empty">${secEscape(message)}</td></tr>`}`]);
 }
-/* V20.7 · Estatus con color (Inscrito/Activo azul, Acreditado verde, Cancelada/Baja rojo) y siglas. */
 
-// GUÍA: Auxiliar de Secretaría estado: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Llama a: estatus.
-// Entradas: v.
+// [BÁSICO] Función/método secStatus: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function secStatus(v) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(window.SGAEIconos)return SGAEIconos.estatus(v);
-    return SGAEVistaHTML.render("vistas/secretaria/secretaria#html-local-4", [`${secEscape(v??'—')}`]);
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+    return `<span style="font-weight:600">${secEscape(v??'—')}</span>`;
 }
 
-// GUÍA: Auxiliar de Secretaría turno: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Llama a: sigla, siglaTurno.
-// Entradas: v.
+// [BÁSICO] Función/método secTurno: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
 function secTurno(v){return window.SGAEIconos&&v?SGAEIconos.sigla(SGAEIconos.siglaTurno(v),v):secEscape(v||'—');}
 
-// GUÍA: Auxiliar de Secretaría genero: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Llama a: siglaGenero, sigla.
-// Entradas: v.
+// [BÁSICO] Función/método secGenero: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function secGenero(v){
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(!v)return '<span style="color:#98a2b3">—</span>';
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const s=window.SGAEIconos?SGAEIconos.siglaGenero(v):v;
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return window.SGAEIconos?SGAEIconos.sigla(s,{M:'Masculino',F:'Femenino',NB:'No binario',OTRO:'Otra identidad de género'}[s]||(s!==v?v:'')):secEscape(v);
 }
-/** Leyendas bajo la tabla: qué significa cada sigla y cada color. */
 
-// GUÍA: Auxiliar de Secretaría leyendas: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Llama a: leyendaSiglas, siglaTurno, siglaGenero, leyendaEstatus.
-// Entradas: {turnos=[],generos=[]}={}.
+// [BÁSICO] Función/método secLeyendas: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function secLeyendas({turnos=[],generos=[]}={}){
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(!window.SGAEIconos)return '';
+    // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return SGAEIconos.leyendaSiglas('Turno',turnos.filter(Boolean).map(t=>[SGAEIconos.siglaTurno(t),t]))+
         SGAEIconos.leyendaSiglas('Género',generos.filter(Boolean).map(g=>{const s=SGAEIconos.siglaGenero(g);return [s,{M:'Masculino',F:'Femenino',NB:'No binario',OTRO:'Otra identidad de género'}[s]];}))+
         SGAEIconos.leyendaEstatus();
 }
 
-// GUÍA: Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores.
-// Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
-// Entradas: path, options={}.
+// [BÁSICO] Función/método secApi: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function secApi(path, options={}) {
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const headers= {'Accept':'application/json', ...(options.body ? {'Content-Type':'application/json'} : {}),...(options.headers || {})};
+    // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const response = await fetch('/api'+path, {credentials:'same-origin',cache:'no-store',...options,headers});
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     if (response.status===401) { window.location.replace('/'); throw Error('La sesión ha caducado.'); }
+    // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const data = await response.json().catch(()=>null);
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     if (!response.ok) throw Error((data?.mensaje || data?.error || `Error HTTP ${response.status}`) + ` (${path})`);
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return data;
 }
 
-// GUÍA: Auxiliar de Secretaría aviso: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Busca elementos: notice.
-// Entradas: message, error=false.
+// [BÁSICO] Función/método secNotice: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function secNotice(message, error=false) {
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const div=document.getElementById('notice');
+    // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     div.textContent=message;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     div.className=`notice${error?' error':''}`;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (!message) div.classList.add('hidden');
 }
 
-// GUÍA: Auxiliar de Secretaría cuerpo: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Actualiza el marcado del navegador. Busca elementos: page-body.
-// Entradas: html, version.
+// [BÁSICO] Función/método secBody: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de text…
 function secBody(html, version) { if(version===secVersion) document.getElementById('page-body').innerHTML=html; }
 
-// GUÍA: Auxiliar de Secretaría loading: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Actualiza el marcado del navegador. Busca elementos: page-body.
-function secLoading(){document.getElementById('page-body').innerHTML='<div class="loading">Cargando datos de la base institucional…</div>';}
+// [BÁSICO] Función/método secLoading: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de t…
+function secLoading(){document.getElementById('page-body').innerHTML='<div class="loading">Cargando datos desde SGCC_DB…</div>';}
 
-/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: secChange()
- * ARCHIVO REAL: src/main/resources/static/vistas/secretaria/js/secretaria.js
- * MENÚ: secretaria -> «Mi cuenta» (clave cuenta). plantilla compartida: /compartido/js/mi-cuenta.js: SGAEMiCuenta.render.
- * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
- * Columnas: buscar <th>, .map, columnas/campos; si son genéricas, consultar el catálogo Java/función de tabla común.
- * Botones y ventanas: buscar addEventListener, onclick, button, modal, openForm y funciones invocadas aquí.
- * NO CAMBIAR para renombrar: IDs DOM, claves del menú, nombres JSON/SQL ni rutas /api/.
- */
 
-/* UI13.20 | SECRETARÍA: selecciona la pestaña por clave, consulta datos y dibuja con secBody(). El HTML fijo es index.html; Constancias tiene plantilla pestanas/constancias/listado.html. Otros recuadros se construyen en los renderizadores de secciones. */
-// GUÍA: Auxiliar de Secretaría change: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Llama a: seleccionar, cerrar, render. Busca elementos: page-body.
-// Entradas: tab.
+// [BÁSICO] Función/método secChange: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function secChange(tab) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!SEC_TABS.includes(tab)) return;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(window.SGAEPaginas?.cambio('secretaria',tab))return;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     secCurrent=tab; secVersion++;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     secSelections.clear();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     window.SGAESecretariaMenu.seleccionar(tab);
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     window.SGAESecretariaMenu.cerrar();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     secNotice(''); secLoading();
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const version=secVersion;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const actions={creditos:version=>SGAECreditosGestion.render(document.getElementById('page-body'),false,secApi,()=>secVersion===version),constancias:secRenderConstancias,validaciones:secRenderValidaciones,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         listas:secRenderListas,padron:secRenderPadron,'sin-inscripcion':secRenderSinInscripcion,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         actividades:secRenderActividades,exportar:secRenderExportar,
                  
+// [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
 cuenta:()=>window.SGAEMiCuenta.render(document.getElementById('page-body'),secMe)};
+    // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     Promise.resolve(actions[tab](version)).catch(e=>secBody(secRowError(e),version));
 }
 
-// GUÍA: Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí.
-// Es async: puede esperar operaciones mediante await. Puede cambiar la dirección del navegador.
+// [BÁSICO] Función/método secInit: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function secInit() {
+    // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     try {
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const me=await secApi('/auth/me');
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         if(me.role!=='secretaria') {window.location.replace('/');return;}
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         secRole=me.role; secMe=me;
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
         document.getElementById('identity').textContent=`${me.username} · Secretaría`;
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         document.body.style.visibility='visible';
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const pagina=window.SGAEPaginas?.inicio('secretaria',me.requiereCambioContrasena?'cuenta':null);if(window.SGAEPaginas&&!pagina)return;
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         secChange(pagina||(me.requiereCambioContrasena?'cuenta':'creditos'));
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         window.SGAEMiCuenta?.avisar(me,()=>secChange('cuenta'));
     } catch(e) {document.body.style.visibility='visible';secNotice(e.message,true);}
 }

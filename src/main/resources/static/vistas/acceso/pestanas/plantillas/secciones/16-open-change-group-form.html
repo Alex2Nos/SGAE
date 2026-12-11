@@ -1,29 +1,9 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/16-open-change-group-form.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal acceso. Muestra 16 open change group form.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L28 | Plantilla vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js:71 (Usa plantilla)
-  L41 | Plantilla vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js:71 (Usa plantilla)
-  L43 | Plantilla vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js:114 (Usa plantilla)
-  L45 | Plantilla vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js:116 (Usa plantilla)
-  L48 | Texto { {sgae_0} } | Elemento h3
-  L59 | Plantilla vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js:149 (Usa plantilla)
-  L61 | Plantilla vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js:152 (Usa plantilla)
-  L64 | Texto { {sgae_0} } | Elemento h3
-  L75 | Plantilla vistas/acceso/secciones/16-open-change-group-form#printEnrollmentReceipt-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js:172 (Usa plantilla)
-  L87 | Plantilla vistas/acceso/secciones/16-open-change-group-form#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js:206 (Usa plantilla)
-  L88 | Texto { {sgae_3} } Grupo { {sgae_4} } · { {sgae_5} }/{ {sgae_6} } lugares{ {sgae_7} } | Elemento label; clases: option-item { {sgae_0} }
-  L89 | Campo new-group | Elemento input; campo: new-group; tipo: radio | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js:223 (Uso en JS)
-  L96 | Plantilla vistas/acceso/secciones/16-open-change-group-form#openChangeGroupForm-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/16-open-change-group-form.js:207 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/16-open-change-group-form.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/acceso/pestanas/plantillas/secciones/16-open-change-group-form.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/acceso/secciones/16-open-change-group-form.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de acceso; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/16-open-change-group-form.html.md -->
 
 <!-- SGAE:plantilla vistas/acceso/secciones/16-open-change-group-form#enrollInActivity-1 -->
         <div class="confirm-box">
@@ -42,6 +22,7 @@
 
 <!-- SGAE:plantilla vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-1 --><p class="muted">La confirmación se enviará a <strong>{{sgae_0}}</strong>.</p><!-- SGAE:fin vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-1 -->
 
+<!-- [ENCABEZADO] Título «[dato automático]». -->
 <!-- SGAE:plantilla vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-2 -->
                 <div class="done-header">
                     <div class="done-icon" aria-hidden="true">✓</div>
@@ -58,6 +39,7 @@
 
 <!-- SGAE:plantilla vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-3 --><p class="muted">La confirmación se enviará a <strong>{{sgae_0}}</strong>.</p><!-- SGAE:fin vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-3 -->
 
+<!-- [ENCABEZADO] Título «[dato automático]». -->
 <!-- SGAE:plantilla vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-4 -->
         <div class="done-header">
             <div class="done-icon" aria-hidden="true">✓</div>
@@ -72,6 +54,15 @@
         <p class="muted">Folio de inscripción: <strong>{{sgae_6}}</strong></p>
         {{sgae_7}}<!-- SGAE:fin vistas/acceso/secciones/16-open-change-group-form#confirmEnrollment-4 -->
 
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estudiante». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Actividad». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Grupo». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Día y horario». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Periodo». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Fecha». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Folio». -->
 <!-- SGAE:plantilla vistas/acceso/secciones/16-open-change-group-form#printEnrollmentReceipt-1 -->
         <div class="print-page print-doc">
             {{sgae_0}}
@@ -84,6 +75,7 @@
             <p style="margin-top: 1.5rem;">Estado: <strong>{{sgae_9}}</strong></p>
         </div><!-- SGAE:fin vistas/acceso/secciones/16-open-change-group-form#printEnrollmentReceipt-1 -->
 
+<!-- [BOTÓN/ID] Campo new-group, tipo radio. Selecciona una opción del grupo con el mismo name. value=[dato automático]. Identificador: new-group. -->
 <!-- SGAE:plantilla vistas/acceso/secciones/16-open-change-group-form#fragmento-1 -->
             <label class="option-item {{sgae_0}}">
                 <input type="radio" name="new-group" value="{{sgae_1}}" {{sgae_2}}>
@@ -94,11 +86,3 @@
             </label><!-- SGAE:fin vistas/acceso/secciones/16-open-change-group-form#fragmento-1 -->
 
 <!-- SGAE:plantilla vistas/acceso/secciones/16-open-change-group-form#openChangeGroupForm-1 --><div class="empty-state">Esta actividad no tiene otros grupos.</div><!-- SGAE:fin vistas/acceso/secciones/16-open-change-group-form#openChangeGroupForm-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/16-open-change-group-form.js.
-     {{sgae_0}}: r
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/16-open-change-group-form#html-local-1 --><option>{{sgae_0}}</option><!-- SGAE:fin vistas/acceso/secciones/16-open-change-group-form#html-local-1 -->

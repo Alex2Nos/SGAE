@@ -1,26 +1,15 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/activacion-excepcional/css/activacion.css
- * PARA QUÉ SIRVE: Apariencia de activacion-excepcional: activacion. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L21 | Selector body | background = #eef2f8; color = #18263e; font-family = system-ui,sans-serif; margin = 0
- * L22 | Selector main | max-width = 510px; margin = 6vh auto; padding = 24px; background = #fff; border-radius = 15px; box-shadow = 0 8px 25px #122b4b18
- * L23 | Selector label | display = block; font-weight = 600; margin = 14px 0 5px
- * L24 | Selector input | display = block; width = 100%; box-sizing = border-box; padding = 11px; border = 1px solid #bcc9dc; border-radius = 7px
- * L25 | Selector button | margin-top = 18px; background = #1d4178; color = #fff; border = 0; border-radius = 7px; padding = 12px 20px; cursor = pointer
- * L26 | Selector #mensaje | padding-top = 12px; line-height = 1.5 | Buscar también: src/main/resources/static/vistas/activacion-excepcional/index.html:52 (Control); src/main/resources/static/vistas/activacion-excepcional/index.html:52 (HTML); src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:27 (Control)
- * L26 | Selector button:disabled | opacity = .6
- */
+/* [BÁSICO] Estilos de activacion-excepcional: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/activacion-excepcional/css/activacion.css.md */
 
-/* UI13.16 | Apariencia de la activación excepcional. */
 
+ /* [TABLA/ESTRUCTURA] Selector body: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#eef2f8). [COLOR/FONDO] color = color de la letra (#18263e). [BÁSICO] margin = espacio exterior (0). */
  body{background:#eef2f8;color:#18263e;font-family:system-ui,sans-serif;margin:0}
+ /* [TABLA/ESTRUCTURA] Selector main: indica qué elementos reciben estas reglas. [BÁSICO] max-width = ancho máximo (510px). [BÁSICO] margin = espacio exterior (6vh auto). [BÁSICO] padding = espacio interior (24px). [COLOR/FONDO] background = fondo (#fff). [BÁSICO] border-radius = redondeo de esquinas (15px). */
  main{max-width:510px;margin:6vh auto;padding:24px;background:#fff;border-radius:15px;box-shadow:0 8px 25px #122b4b18}
+ /* [TABLA/ESTRUCTURA] Selector label: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] font-weight = grosor de letra (600). [BÁSICO] margin = espacio exterior (14px 0 5px). */
  label{display:block;font-weight:600;margin:14px 0 5px}
+ /* [TABLA/ESTRUCTURA] Selector input: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] width = ancho (100%). [BÁSICO] padding = espacio interior (11px). [BÁSICO] border = borde (1px solid #bcc9dc). [BÁSICO] border-radius = redondeo de esquinas (7px). */
  input{display:block;width:100%;box-sizing:border-box;padding:11px;border:1px solid #bcc9dc;border-radius:7px}
+ /* [TABLA/ESTRUCTURA] Selector button: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#1d4178). [COLOR/FONDO] color = color de la letra (#fff). [BÁSICO] border = borde (0). [BÁSICO] border-radius = redondeo de esquinas (7px). [BÁSICO] padding = espacio interior (12px 20px). [BÁSICO] cursor = forma del puntero (pointer). */
  button{margin-top:18px;background:#1d4178;color:#fff;border:0;border-radius:7px;padding:12px 20px;cursor:pointer}
+ /* [TABLA/ESTRUCTURA] Selector button:disabled: indica qué elementos reciben estas reglas. [BÁSICO] opacity = transparencia (.6). */
  button:disabled{opacity:.6} #mensaje{padding-top:12px;line-height:1.5}

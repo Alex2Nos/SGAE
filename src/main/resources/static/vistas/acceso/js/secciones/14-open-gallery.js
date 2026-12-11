@@ -1,368 +1,387 @@
-/*
- * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
- * PARA QUÉ SIRVE: Acciones de acceso: 14 open gallery. Los nombres, llamadas y controles se obtuvieron del archivo.
- * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/14-open-gallery.html
- * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
- * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
- * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
- * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
- * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
- * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
- * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
- * Funciones del módulo (buscar por nombre):
- *   openGallery, openEventGallery, openGalleryView, openMediaForm, previewMediaLogo, handleMediaSubmit
- *   removeMediaLogo, clearMediaPhotos, resolvePlace, getMapActivities, getCurrentMap, switchMap
- *   getVisibleMapItems, renderMapPage, renderMapCanvas, selectMapActivity, handleMapCalibrationClick
- * Algunos identificadores que vinculan las acciones con el HTML:
- *   gallery-title, gallery-grid, gallery-note, gallery-album
- *   media-form, media-title, media-logo-preview, media-album
- *   media-photo-count, media-clear-photos, media-logo, media-cover
- *   media-photos, map-institution, map-address, map-directions
- *   map-tabs, map-places-title, map-places, map-frame
- *   map-canvas
- */
+// [BÁSICO] Código de acceso que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/acceso/js/secciones/14-open-gallery.js.md
 
 
 
 
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
 
 
-/* ---------- Galería de eventos ---------- */
 
-/**
- * Abre la galería de una actividad: fotos de eventos y/o enlace a un álbum.
- * Si aún no hay fotos se muestran espacios reservados.
- * @param {string} name - Nombre de la actividad
- */
 
-// GUÍA: Control de acceso a la interfaz o flujo: abrir gallery. Conservar el contexto y los identificadores utilizados.
-// Entradas: name.
+// [BÁSICO] Función/método openGallery: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function openGallery(name) {
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     openGalleryView(`Galería · ${name}`, getActivityMedia(name),
         'Aún no hay fotos de eventos de esta actividad. El Departamento las publicará próximamente.');
 }
 
-/** Galería de un evento que ya ocurrió (requisito 43). */
 
-// GUÍA: Control de acceso a la interfaz o flujo: abrir evento gallery. Conservar el contexto y los identificadores utilizados.
-// Entradas: eventId.
+// [BÁSICO] Función/método openEventGallery: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function openEventGallery(eventId) {
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const ev = eventsState.find(e => e.id === eventId);
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!ev) return;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     openGalleryView(`Galería · ${ev.title}`, { photos: ev.photos || [], albumUrl: ev.albumUrl || '' },
         'Aún no hay fotos de este evento.');
 }
 
-/**
- * Muestra fotos (o espacios reservados) y el enlace al álbum si existe.
- * @param {string} title
- * @param {{photos: object[], albumUrl: string}} media
- * @param {string} emptyText
- */
 
-// GUÍA: Control de acceso a la interfaz o flujo: abrir gallery view. Conservar el contexto y los identificadores utilizados.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
-// Entradas: title, media, emptyText.
+// [BÁSICO] Función/método openGalleryView: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function openGalleryView(title, media, emptyText) {
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('gallery-title').textContent = title;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
     document.getElementById('gallery-grid').innerHTML = media.photos.length
-        ? media.photos.map(p => SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-1", [`${escapeHTML(p.src)}`, `${escapeHTML(p.caption || title)}`, `${p.caption ? SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#html-local-1", [`${escapeHTML(p.caption)}`]) : ''}`])).join('')
+        ? media.photos.map(p => SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-1", [`${escapeHTML(p.src)}`, `${escapeHTML(p.caption || title)}`, `${p.caption ? `<figcaption>${escapeHTML(p.caption)}</figcaption>` : ''}`])).join('')
         : [1, 2, 3].map(() => '<div class="gallery-item is-empty">Foto de evento</div>').join('');
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('gallery-note').textContent = media.photos.length ? '' : emptyText;
 
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const album = document.getElementById('gallery-album');
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     album.classList.toggle('hidden', !media.albumUrl);
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (media.albumUrl) album.href = media.albumUrl;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     openModal('modal-gallery');
 }
 
-/* ---------- Departamento: administrar logo y galería ---------- */
 
-/** Actividad cuyo logo y galería se están editando. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let mediaEditingName = null;
 
-/**
- * Abre el formulario de logo y galería de una actividad.
- * NOTA: las imágenes elegidas aquí solo duran mientras la página está abierta.
- * Con la base de datos real se suben al servidor y se guarda su ruta.
- */
 
-// GUÍA: Control de acceso a la interfaz o flujo: abrir media formulario. Conservar el contexto y los identificadores utilizados.
-// Actualiza el marcado del navegador. Busca elementos: media-form, media-title, media-logo-preview, media-album, media-photo-count, media-clear-photos.
-// Entradas: activityId.
+// [BÁSICO] Función/método openMediaForm: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function openMediaForm(activityId) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!requirePermission('actividades.gestionar')) return;
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const act = findActivity(activityId);
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!act) return;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     mediaEditingName = act.name;
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const media = getActivityMedia(act.name);
 
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
     document.getElementById('media-form').reset();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     clearFormErrors('media-form');
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('media-title').textContent = `Logo y galería · ${act.name}`;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
     document.getElementById('media-logo-preview').innerHTML = buildActivityLogo(act.name, 'lg');
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
     document.getElementById('media-album').value = media.albumUrl;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('media-photo-count').textContent = media.photos.length
         ? `${media.photos.length} fotos publicadas.`
         : 'Sin fotos publicadas.';
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
     document.getElementById('media-clear-photos').classList.toggle('hidden', !media.photos.length);
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     openModal('modal-media');
 }
 
-/** Vista previa del logo elegido antes de guardar. */
 
-// GUÍA: Auxiliar de preview media logo: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
-// Entradas: input.
+// [BÁSICO] Función/método previewMediaLogo: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function previewMediaLogo(input) {
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const file = input.files[0];
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!file) return;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
     document.getElementById('media-logo-preview').innerHTML =
         SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#previewMediaLogo-1", [`${URL.createObjectURL(file)}`]);
 }
 
-/** Guarda logo, fotos nuevas y enlace del álbum. */
 
-// GUÍA: Auxiliar de procesar media enviar: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Busca elementos: media-album, media-logo, media-cover, media-photos.
-// Entradas: event.
+// [BÁSICO] Función/método handleMediaSubmit: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function handleMediaSubmit(event) {
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     event.preventDefault();
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!requirePermission('actividades.gestionar')) return;
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const media = getActivityMedia(mediaEditingName);
 
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const album = document.getElementById('media-album').value.trim();
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!setFieldError('media-album', !album || /^https?:\/\/\S+$/i.test(album) ? '' : 'Escribe un enlace completo que empiece con https://')) return;
 
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const logoFile = document.getElementById('media-logo').files[0];
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (logoFile) media.logo = URL.createObjectURL(logoFile);
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const coverFile = document.getElementById('media-cover').files[0];
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (coverFile) media.cover = URL.createObjectURL(coverFile);
 
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
     [...document.getElementById('media-photos').files].forEach(file => {
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         media.photos.push({ src: URL.createObjectURL(file), caption: file.name.replace(/\.[^.]+$/, '') });
     });
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     media.albumUrl = album;
 
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     closeModal('modal-media');
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderAll();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     logEvent('Imágenes de actividad', mediaEditingName);
+    // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     notify('✅ Logo y galería actualizados.');
 }
 
-/** Quita el logo (vuelve al espacio reservado). */
 
-// GUÍA: Auxiliar de retirar media logo: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Actualiza el marcado del navegador. Busca elementos: media-logo, media-logo-preview.
+// [BÁSICO] Función/método removeMediaLogo: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function removeMediaLogo() {
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     getActivityMedia(mediaEditingName).logo = null;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
     document.getElementById('media-logo').value = '';
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
     document.getElementById('media-logo-preview').innerHTML = buildActivityLogo(mediaEditingName, 'lg');
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderAll();
 }
 
-/** Quita todas las fotos de la galería. */
 
-// GUÍA: Auxiliar de limpiar media photos: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Busca elementos: media-photo-count, media-clear-photos.
+// [BÁSICO] Función/método clearMediaPhotos: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function clearMediaPhotos() {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!confirm('¿Quitar todas las fotos de esta actividad?')) return;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     getActivityMedia(mediaEditingName).photos = [];
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('media-photo-count').textContent = 'Sin fotos publicadas.';
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
     document.getElementById('media-clear-photos').classList.add('hidden');
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderAll();
 }
 
-/* ==========================================================================
-   20. CÓMO LLEGAR (MAPA) — Estudiante e Invitado
-   El mapa es la imagen del campus; encima se dibujan:
-   - un pin por EDIFICIO (con su letra), solo de los edificios donde hay
-     actividades,
-   - la línea de la ruta desde la entrada principal hasta el edificio.
-   Al elegir un lugar de la lista se resalta su edificio y se traza la ruta.
-   ========================================================================== */
 
-/** Mapa visible (pestaña): 'campus' o 'unidad'. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let currentMapKey = MAP_CONFIG.defaultMap || 'campus';
-/** Actividad seleccionada en la lista (nombre). */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let selectedMapActivity = null;
 
-/**
- * Ubica un lugar del horario: { map, building }.
- * Primero busca el nombre exacto en MAP_CONFIG.places; si no está, usa las
- * palabras clave de PLACE_RULES. Sin coincidencia → plantel, sin edificio.
- */
 
-// GUÍA: Auxiliar de resolve place: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Entradas: location.
+// [BÁSICO] Función/método resolvePlace: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function resolvePlace(location) {
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return resolvePlaceForMap(location);
 }
 
-/**
- * Una entrada POR ACTIVIDAD (sin juntar actividades que comparten salón).
- * @returns {Array<{name: string, location: string, map: string, building: string|null}>}
- */
 
-// GUÍA: Consulta o preparación de obtener mapa actividades. Revisar los criterios de selección y el resultado que usa la función llamadora.
+// [BÁSICO] Función/método getMapActivities: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function getMapActivities() {
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const seen = new Map();
-    // UI13.5: cada disciplina puede tener varios grupos y destinos; no ocultar otra sede.
+    // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
     activitiesState.forEach(act => {
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         if (!act || !act.name || ['Inactivo','Cancelado','Sin grupo','Planeacion','Planeación'].includes(act.status)) return;
-        // UI13.31: el catálogo puede contener actividades sin grupo abierto. No son destinos.
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         if (!act.location || /^por confirmar$/i.test(String(act.location).trim())) return;
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const place = resolvePlace(act.location);
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         if (!place.building && place.map !== 'unidad') return;
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const key = JSON.stringify([act.name, act.location || '', act.type || '', act.period || '']);
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
         if (!seen.has(key)) seen.set(key, { key, name:act.name, location:act.location, map:place.map, building:place.building, groups:[], type:act.type, period:act.period });
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const entry = seen.get(key);
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
         if (act.group && !entry.groups.includes(act.group)) entry.groups.push(act.group);
     });
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     return [...seen.values()].sort((a,b)=>a.name.localeCompare(b.name,'es') || String(a.location||'').localeCompare(String(b.location||''),'es'));
 }
 
-/** @returns {object} configuración del mapa visible */
 
-// GUÍA: Consulta o preparación de obtener actual mapa. Revisar los criterios de selección y el resultado que usa la función llamadora.
+// [BÁSICO] Función/método getCurrentMap: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function getCurrentMap() {
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return MAP_CONFIG.maps[currentMapKey] || MAP_CONFIG.maps[Object.keys(MAP_CONFIG.maps)[0]];
 }
 
-/** Cambia de pestaña (Plantel / Unidad Deportiva). */
 
-// GUÍA: Auxiliar de cambiar mapa: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Entradas: mapKey.
+// [BÁSICO] Función/método switchMap: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function switchMap(mapKey) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(!MAP_CONFIG.maps[mapKey])return;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(window.SGAEPaginas?.abrir('acceso','page-map',mapKey==='campus'?'campus':'unidad-deportiva'))return;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!MAP_CONFIG.maps[mapKey] || mapKey === currentMapKey) return;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     currentMapKey = mapKey;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     selectedMapActivity = null;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderMapPage();
 }
 
-// UI13.34: el mapa público muestra exclusivamente destinos de la oferta consultada.
-// Las nueve referencias del plano siguen disponibles en el selector administrativo.
-// GUÍA: Selecciona los elementos visibles de la sede actual a partir de las actividades del mapa. No agrega un directorio de instalaciones por defecto.
+// [BÁSICO] Función/método getVisibleMapItems: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function getVisibleMapItems() {
+    // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return getMapActivities().filter(a => a.map === currentMapKey);
 }
-/** Dibuja la sección completa: datos del Instituto, pestañas, lista y mapa. */
 
-// GUÍA: Prepara la presentación de mapa página. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// [BÁSICO] Función/método renderMapPage: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function renderMapPage() {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const p=window.SGAEPaginas?.sub('acceso');if(p?.action==='mapa')currentMapKey=p.id==='campus'?'campus':Object.keys(MAP_CONFIG.maps).find(k=>k!=='campus')||'campus';
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('map-institution').textContent = MAP_CONFIG.institution;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('map-address').textContent = getCurrentMap().address || MAP_CONFIG.address;
 
-    // El botón de Google Maps solo aparece si se configuró el enlace
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const directions = document.getElementById('map-directions');
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     directions.classList.toggle('hidden', !MAP_CONFIG.directionsUrl);
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (MAP_CONFIG.directionsUrl) directions.href = MAP_CONFIG.directionsUrl;
 
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const all = getMapActivities();
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const visible = getVisibleMapItems();
 
-    // Pestañas: solo los mapas que existen, con el número de actividades de cada uno
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const tabs = document.getElementById('map-tabs');
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (tabs) {
+        // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
         tabs.innerHTML = Object.entries(MAP_CONFIG.maps).map(([key, m]) => {
+            // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
             const count = all.filter(a => a.map === key).length;
+            // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
             return SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-2", [`${key === currentMapKey ? 'active' : ''}`, `${key}`, `${escapeHTML(m.label)}`, `${m.beta ? ' <span class="map-beta">beta</span>' : ''}`, `${count}`]);
         }).join('');
     }
 
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const listTitle = document.getElementById('map-places-title');
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const activityCount = visible.length;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (!visible.some(a => a.key === selectedMapActivity)) selectedMapActivity = null;
+    // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (listTitle) listTitle.textContent = `Actividades · ${getCurrentMap().label} (${activityCount})`;
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const emptyActivities = SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#renderMapPage-1", []);
 
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un eleme…
     document.getElementById('map-places').innerHTML = (activityCount ? '' : emptyActivities) + visible.map((a, i) => SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-3", [`${a.key === selectedMapActivity ? 'active' : ''}`, `${i}`, `${escapeHTML(a.location || '')}`, `${a.building && !getCurrentMap().buildings[a.building]?.pending ? '' : 'is-pending'}`, `${a.building ? escapeHTML(getCurrentMap().buildings[a.building]?.name || a.building) : 'Pendiente de ubicar'}`, `${escapeHTML(getCurrentMap().buildings[a.building]?.directoryCode?.slice(-2) || a.building || '?')}`, `${escapeHTML(a.name)}`, `${escapeHTML([a.location || 'Sin lugar', a.groups?.length ? 'Grupo(s) '+a.groups.join(', ') : '', a.type, a.period].filter(Boolean).join(' · '))}`])).join('');
 
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderMapCanvas(visible);
 }
 
-/**
- * Dibuja la imagen del mapa visible con sus pines y la ruta.
- * @param {Array} activities - actividades del mapa visible
- */
 
-// GUÍA: Prepara la presentación de mapa canvas. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
-// Entradas: activities.
+// [BÁSICO] Función/método renderMapCanvas: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function renderMapCanvas(activities) {
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const frame = document.getElementById('map-frame');
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const map = getCurrentMap();
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const selected = activities.find(a => a.key === selectedMapActivity) || null;
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const selectedBuilding = selected ? selected.building : null;
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const target = selectedBuilding ? map.buildings[selectedBuilding] : null;
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const entrance = map.entrance;
 
-    // Ruta: entrada → puntos intermedios → edificio
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     let routeSVG = '';
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (target && !target.pending) {
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const points = [[entrance.x, entrance.y], ...(target.route || []), (target.routeEnd || [target.x, target.y])]
             .map(([x, y]) => `${x},${y}`).join(' ');
-        routeSVG = SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#html-local-2", [`${points}`, `${points}`]);
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+        routeSVG = `
+            <polyline class="map-route-casing" points="${points}" vector-effect="non-scaling-stroke"/>
+            <polyline class="map-route" points="${points}" vector-effect="non-scaling-stroke"/>`;
     }
 
-    // Un pin por edificio que tenga actividades en este mapa
+    // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const buildings = [...new Set(activities.map(a => a.building).filter(b => b && map.buildings[b] && !map.buildings[b].pending))];
+    // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const pins = buildings.map(code => {
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const b = map.buildings[code];
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const firstIndex = activities.findIndex(a => a.building === code);
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const state = !selectedBuilding ? '' : (code === selectedBuilding ? 'is-selected' : 'is-dimmed');
+        // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         return SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#fragmento-4", [`${state}`, `${b.x}`, `${b.y}`, `${firstIndex}`, `${escapeHTML(b.name)}`, `${escapeHTML(b.directoryCode?.slice(-2) || code)}`]);
     }).join('');
 
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     let caption = activities.length ? 'Elige una actividad de la lista o un punto del mapa para ver cómo llegar.' : 'Plano de referencia. No hay destinos de actividades publicados en esta sede.';
-    if (selected && target?.pending) caption = SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#html-local-3", [`${escapeHTML(target.directoryCode+' · '+target.name)}`]);
-    else if (selected && target) caption = SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#html-local-4", [`${escapeHTML(selected.name+' · '+target.name)}`]);
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
+    if (selected && target?.pending) caption = `<strong>${escapeHTML(target.directoryCode+' · '+target.name)}:</strong> ubicación pendiente de confirmar. Consulta al Departamento antes de desplazarte; no se genera una ruta.`;
+    else if (selected && target) caption = `<strong>Ruta a:</strong> ${escapeHTML(selected.name+' · '+target.name)}`;
     else if (selected) caption = SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#renderMapCanvas-1", [`${escapeHTML(selected.name)}`]);
-    if (map.routeNote) caption += SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#html-local-5", [`${escapeHTML(map.routeNote)}`]);
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
+    if (map.routeNote) caption += ` <br><small>${escapeHTML(map.routeNote)}</small>`;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (map.beta) caption += ' <span class="map-beta">Mapa beta ilustrativo</span>';
 
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
     frame.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#renderMapCanvas-2", [`${currentMapKey==='unidad' ? SGAEVistaHTML.render("vistas/acceso/secciones/14-open-gallery#renderMapCanvas-3", [`${controlesZoomUnidad()}`]) : ''}`, `${currentMapKey==='unidad' ? 'ud-numbered-map' : ''}`, `${escapeHTML(map.image)}`, `${escapeHTML(map.label)}`, `${routeSVG}`, `${entrance.x}`, `${entrance.y}`, `${escapeHTML(entrance.label)}`, `${pins}`, `${currentMapKey==='unidad' ? '</div></div>' : ''}`, `${caption}`]);
 }
 
-/**
- * Selecciona una actividad del mapa visible (o la deselecciona).
- * @param {number} index - Posición en la lista del mapa visible
- * @param {boolean} [fromList] - true si se eligió desde la lista: en celular
- *   se desplaza la pantalla hasta el mapa para ver la ruta.
- */
 
-// GUÍA: Consulta o preparación de seleccionar mapa actividad. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Busca elementos: map-frame.
-// Entradas: index, fromList.
+// [BÁSICO] Función/método selectMapActivity: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function selectMapActivity(index, fromList) {
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const visible = getVisibleMapItems();
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const activity = visible[index];
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     selectedMapActivity = activity && activity.key !== selectedMapActivity ? activity.key : null;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderMapPage();
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (fromList && selectedMapActivity && window.innerWidth <= 860) {
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
         document.getElementById('map-frame').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 }
-/* Compatibilidad con llamadas anteriores */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const selectMapPlace = selectMapActivity;
 
-/**
- * Modo calibración: al hacer clic en el mapa muestra las coordenadas en %
- * para copiarlas a MAP_CONFIG.maps[...].buildings. Solo funciona con calibration: true.
- */
 
-// GUÍA: Auxiliar de procesar mapa calibration click: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Busca elementos: map-canvas.
-// Entradas: event.
+// [BÁSICO] Función/método handleMapCalibrationClick: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function handleMapCalibrationClick(event) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!MAP_CONFIG.calibration) return;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const rect = document.getElementById('map-canvas').getBoundingClientRect();
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const x = ((event.clientX - rect.left) / rect.width * 100).toFixed(1);
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const y = ((event.clientY - rect.top) / rect.height * 100).toFixed(1);
+    // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     notify(`Coordenadas del punto: x: ${x}, y: ${y}`);
 }

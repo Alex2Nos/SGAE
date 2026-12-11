@@ -1,277 +1,298 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js
- * PARA QUÉ SIRVE: Acciones de jefatura: grupos horarios. Los nombres, llamadas y controles se obtuvieron del archivo.
- * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L77–78 | Función normalizarDia | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: s | llamadas: String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase, String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim, String(s).normalize('NFD').replace, String(s).normalize, String | controles/rutas:
- * L82 | Función hora | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: text | llamadas: /^([01]\d|2[0-3]):[0-5]\d$/.test | controles/rutas:
- * L86 | Función escape | Comprueba una condición que otras funciones utilizan. | Entradas: s | llamadas: String(s ?? '').replace, String | controles/rutas:
- * L94–112 | Función interpretar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: texto | llamadas: String(texto??'').trim, String, txt.split, bloque.match, m[2].padStart, m[3].padStart, hora, m[1].split, normalizarDia, encontrados.has, encontrados.set | controles/rutas:
- * L116–127 | Función opcionesLegadas | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: original | llamadas: String(original??'').trim().match, String(original??'').trim, String, DIAS.findIndex, normalizarDia, m[3].padStart, m[4].padStart, hora, indices.map(i=>DIAS[i][1]).join, indices.map, indices.map(i=>`${DIAS[i][0]} ${inicio}-${fin}`).join, Array.from | controles/rutas:
- * L124 | Función crear | Recibe o prepara una operación de registro; revise las llamadas y el resultado. | Entradas: indices | llamadas: indices.map(i=>DIAS[i][1]).join, indices.map, indices.map(i=>`${DIAS[i][0]} ${inicio}-${fin}`).join | controles/rutas:
- * L132–134 | Función html | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: inputId, original | llamadas: SGAEVistaHTML.render, escape, DIAS.map(([clave,nombre])=>SGAEVistaHTML.render ("vistas/jefatura/grupos/grupos-horarios#fragmento-1", [`${clave}`, `${clave}`, `${nombre}`, `${clave}`, `${nombre}`, `${clave}`, `${nombre}`])).join, DIAS.map | controles/rutas: vistas/jefatura/grupos/grupos-horarios#html-1, , vistas/jefatura/grupos/grupos-horarios#fragmento-1 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html:24 (Plantilla); src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html:34 (Plantilla)
- * L139–158 | Función cargar | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: raiz, original | llamadas: raiz.matches, raiz.querySelector, String, interpretar, editor.querySelector, m?.get, inhabilitarFin, actualizarAviso | controles/rutas: [data-horario-editor], [data-horario-activo="${dia}"], [data-horario-inicio="${dia}"], [data-horario-fin="${dia}"], [name="horario_texto"]
- * L140 | Control [data-horario-editor] | Localiza este elemento en el documento HTML.
- * L155 | Control [name= | Localiza este elemento en el documento HTML.
- * L163–166 | Función inhabilitarFin | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: desde, hasta | llamadas: hora | controles/rutas:
- * L170–178 | Función totalHoras | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: editor | llamadas: editor.querySelector, hora, b.slice, a.slice | controles/rutas: [data-horario-activo="${dia}"], [data-horario-inicio="${dia}"], [data-horario-fin="${dia}"]
- * L183–202 | Función actualizarAviso | Interviene en una modificación; revise qué datos recibe y a dónde los envía. | Entradas: editor, legado | llamadas: editor.querySelector, opcionesLegadas, document.createElement, boton.addEventListener, cargar, actualizarAviso, aviso.append, DIAS.filter, totalHoras | controles/rutas: .horario-leyenda, click, [data-horario-activo="${d}"]
- * L184 | Control .horario-leyenda | Localiza este elemento en el documento HTML.
- * L207–232 | Función montar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: raiz | llamadas: raiz.matches, raiz.querySelector, cargar, e.target.matches, editor.querySelector, inhabilitarFin, actualizarAviso, editor.addEventListener | controles/rutas: [data-horario-editor], [data-horario-activo="${dia}"], [data-horario-inicio="${dia}"], [data-horario-fin="${dia}"], change, input | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:22 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/listado.html:24 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/05-render-resource.html:68 (HTML)
- * L208 | Control [data-horario-editor] | Localiza este elemento en el documento HTML.
- * L217–227 | Función actualizar | Interviene en una modificación; revise qué datos recibe y a dónde los envía. | Entradas: e | llamadas: e.target.matches, editor.querySelector, inhabilitarFin, actualizarAviso | controles/rutas: [data-horario-activo="${dia}"], [data-horario-inicio="${dia}"], [data-horario-fin="${dia}"]
- * L237–270 | Función valor | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: raiz, {obligatorio=false} | llamadas: raiz.matches, raiz.querySelector, Error, editor.querySelector, hora, desde.focus, hasta.focus, Number, hasta.value.slice, desde.value.slice, partes.push, partes.join | controles/rutas: [data-horario-editor], [data-horario-activo="${dia}"], [data-horario-inicio="${dia}"], [data-horario-fin="${dia}"]
- * L238 | Control [data-horario-editor] | Localiza este elemento en el documento HTML.
- * L275 | Control [data-horario-editor] | Localiza este elemento en el documento HTML.
- * L275 | Control [data-horario-fin] | Localiza este elemento en el documento HTML.
- * L275 | Control [data-horario-inicio] | Localiza este elemento en el documento HTML.
- * L275 | Función tipoGrupo | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: raiz, tipo | llamadas: raiz.matches, raiz.querySelector, String, editor.querySelectorAll('[data-horario-inicio]').forEach, editor.querySelectorAll, editor.querySelectorAll('[data-horario-fin]').forEach | controles/rutas: [data-horario-editor], [data-horario-inicio], [data-horario-fin]
- */
+// [BÁSICO] Código de jefatura que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js.md
 
 
 
-/* SGAE V20.17 | Referencia de mantenimiento
- * JavaScript: src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js
- * Vista(s): jefatura
- * HTML: src/main/resources/static/vistas/jefatura/index.html
- * CSS: /compartido/css/panel.css y /vistas/<rol>/css/ cuando aplica
- * Controllers: AltaMasivaController.java, ConstanciaHistoricaController.java, InventarioPrestamosController.java, JefeDepartamentoController.java, NoControlController.java, OfertaGestionController.java (y catálogo backend)
- */
-/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE grupos-horarios.js
- * Archivo: src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js
- * HTML: src/main/resources/static/vistas/jefatura/index.html
- * Controller: src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java
- * Controller: src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java
- * Controller: src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java
- * Controller: src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java
- * Controller: src/main/java/sgae/modulos/matriculas/NoControlController.java
- * Controller: src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java
- * CSS: /compartido/css/panel.css
- * CSS: /vistas/jefatura/css/vistas.css
- * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
- */
 
-/**
- * SGAE - grupos-horarios.js | Vista jefatura.
- * Depende de: DOM + fetch/API SGAE.
- * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
- */
-/* SGAE · Jefatura: único editor de horario para grupos y actividades.
- * Persistencia: dbo.grupo.horario_texto, sin nueva tabla ni migración.
- * Horarios antiguos ilegibles se preservan hasta modificación explícita.
- * Cada día seleccionado dispone de inicio y fin independientes.
- */
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 window.HorarioGrupo = (() => {
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const DIAS = [
    ['Lun','Lunes'],['Mar','Martes'],['Mié','Miércoles'],['Jue','Jueves'],
    ['Vie','Viernes'],['Sáb','Sábado'],['Dom','Domingo']
  ];
- // GUÍA: Auxiliar de normalizar dia: revisar la transformación de entradas y el resultado utilizado por el módulo.
- // Entradas: s.
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const   
+// [BÁSICO] Instrucción variabledeclaration: realiza el paso que aparece en esta línea dentro del bloque.
 normalizarDia = s => ({lun:'Lun',lunes:'Lun',mar:'Mar',martes:'Mar',mie:'Mié',miercoles:'Mié',jue:'Jue',jueves:'Jue',vie:'Vie',viernes:'Vie',sab:'Sáb',sabado:'Sáb',dom:'Dom',domingo:'Dom'})[
    String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase()];
- // GUÍA: Auxiliar de hora: revisar la transformación de entradas y el resultado utilizado por el módulo.
- // Entradas: text.
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const   
+// [BÁSICO] Instrucción variabledeclaration: realiza el paso que aparece en esta línea dentro del bloque.
 hora = text => /^([01]\d|2[0-3]):[0-5]\d$/.test(text);
- // Horarios institucionales con precisión de 1 minuto; la BD guarda HH:mm.
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const PRIMERA='07:00', ULTIMA='22:00';
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const   
+// [BÁSICO] Prepara un valor llamado escape; se reutiliza en las instrucciones siguientes.
 escape = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
- /** Acepta el nuevo formato y formas legadas sin ambigüedad ("Lun y Mié").
-  * "Lun-Mie" se deja para cotejo manual: puede ser un rango o solo dos días.
-  */
   
-// GUÍA: Convierte el texto de horario en días e intervalos estructurados; devuelve un resultado nulo si no puede interpretarlo de forma válida.
-// Entradas: texto.
+// [BÁSICO] Función/método interpretar: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function interpretar(texto){
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const txt=String(texto??'').trim();
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    if(!txt)return new Map();
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const bloques=txt.split(/\s*;\s*/);
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const encontrados=new Map();
+   // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    for(const bloque of bloques){
+     // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const m=bloque.match(/^(.+?)\s+(\d{1,2}:\d{2})\s*[-–—]\s*(\d{1,2}:\d{2})$/);
+     // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
      if(!m)return null;
+     // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const inicio=m[2].padStart(5,'0'),fin=m[3].padStart(5,'0');
+     // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
      if(!hora(inicio)||!hora(fin)||inicio>=fin)return null;
+     // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const nombres=m[1].split(/\s+(?:y|Y)\s+|\s*,\s*/);
+     // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      for(const d of nombres){
+       // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
        const dia=normalizarDia(d);
+       // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
        if(!dia||encontrados.has(dia))return null;
+       // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
        encontrados.set(dia,{inicio,fin});
      }
    }
+   // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    return encontrados;
  }
- // UI3: propone dos interpretaciones, sin seleccionar ni guardar ninguna por defecto.
- // GUÍA: Propone interpretaciones de un rango antiguo de días sin elegir ni guardar automáticamente ninguna.
- // Entradas: original.
+ // [BÁSICO] Función/método opcionesLegadas: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
  function opcionesLegadas(original){
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const m=String(original??'').trim().match(/^([\p{L}]+)\s*[-–—]\s*([\p{L}]+)\s+(\d{1,2}:\d{2})\s*[-–—]\s*(\d{1,2}:\d{2})$/u);
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    if(!m)return [];
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const a=DIAS.findIndex(([d])=>d===normalizarDia(m[1])),b=DIAS.findIndex(([d])=>d===normalizarDia(m[2]));
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const inicio=m[3].padStart(5,'0'),fin=m[4].padStart(5,'0');
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    if(a<0||b<a||!hora(inicio)||!hora(fin)||inicio>=fin)return [];
-   // GUÍA: Operación de crear. Revisar sus entradas y las comprobaciones que preceden a la operación.
-   // Entradas: indices.
+   // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const crear=indices=>({label:indices.map(i=>DIAS[i][1]).join(', '),horario:indices.map(i=>`${DIAS[i][0]} ${inicio}-${fin}`).join('; ')});
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const extremos=a===b?[a]:[a,b],rango=Array.from({length:b-a+1},(_,i)=>a+i);
+   // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    return b-a>1?[crear(extremos),crear(rango)]:[crear(rango)];
  }
   
-// GUÍA: Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML.
-// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
-// Entradas: inputId='edit-horario_texto', original=''.
+// [BÁSICO] Función/método html: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function html(inputId='edit-horario_texto',original=''){
+   // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sig…
    return SGAEVistaHTML.render("vistas/jefatura/grupos/grupos-horarios#html-1", [`${escape(original)}`, `${escape(inputId)}`, `${escape(original)}`, `${DIAS.map(([clave,nombre])=>SGAEVistaHTML.render("vistas/jefatura/grupos/grupos-horarios#fragmento-1", [`${clave}`, `${clave}`, `${nombre}`, `${clave}`, `${nombre}`, `${clave}`, `${nombre}`])).join('')}`]);
  }
   
-// GUÍA: Consulta o preparación de cargar. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Busca elementos: [data-horario-editor], [name=.
-// Entradas: raiz, original.
+// [BÁSICO] Función/método cargar: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function cargar(raiz,original){
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const editor=raiz.matches?.('[data-horario-editor]')?raiz:raiz.querySelector('[data-horario-editor]');
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    if(!editor)return;
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    editor.dataset.horarioOriginal=String(original??'');
+   // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
    editor.dataset.horarioEditado='false';
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const m=interpretar(original);
+   // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    for(const [dia] of DIAS){
+     // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes. [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comprobaciones.
      const check=editor.querySelector(`[data-horario-activo="${dia}"]`);
+     // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const desde=editor.querySelector(`[data-horario-inicio="${dia}"]`);
+     // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const hasta=editor.querySelector(`[data-horario-fin="${dia}"]`);
+     // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const datos=m?.get(dia);
+     // [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comprobaciones.
      check.checked=!!datos;
+     // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
      desde.value=datos?.inicio||'';hasta.value=datos?.fin||'';
+     // [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comprobaciones.
      desde.disabled=hasta.disabled=!check.checked;
+     // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
      inhabilitarFin(desde,hasta);
    }
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const hidden=editor.querySelector('[name="horario_texto"]');
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    hidden.value=String(original??'');
+   // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
    actualizarAviso(editor,m===null);
  }
- /** La hora final debe superar al inicio. En inputs time no existen options que deshabilitar. */
   
-// GUÍA: Ajusta las restricciones de la hora final tomando como referencia la hora inicial.
-// Entradas: desde, hasta.
+// [BÁSICO] Función/método inhabilitarFin: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function inhabilitarFin(desde,hasta){
+   // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
    hasta.min=hora(desde.value)?desde.value:'07:01';
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
    if(hasta.value&&hora(desde.value)&&hasta.value<=desde.value)hasta.value='';
  }
   
-// GUÍA: Auxiliar de total horas: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Entradas: editor.
+// [BÁSICO] Función/método totalHoras: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function totalHoras(editor){
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    let min=0;
+   // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    for(const [dia] of DIAS){
+     // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
      if(!editor.querySelector(`[data-horario-activo="${dia}"]`).checked)continue;
+     // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const a=editor.querySelector(`[data-horario-inicio="${dia}"]`).value,b=editor.querySelector(`[data-horario-fin="${dia}"]`).value;
+     // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
      if(hora(a)&&hora(b)&&a<b)min+=(+b.slice(0,2)*60+ +b.slice(3))-(+a.slice(0,2)*60+ +a.slice(3));
    }
+   // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    return min/60;
  }
   
-// GUÍA: Operación de actualizar aviso. Revisar sus entradas y las comprobaciones que preceden a la operación.
-// Conecta eventos del navegador con acciones. Busca elementos: .horario-leyenda.
-// Entradas: editor, legado=false.
+// [BÁSICO] Función/método actualizarAviso: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function actualizarAviso(editor,legado=false){
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const aviso=editor.querySelector('.horario-leyenda');
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const old=editor.dataset.horarioOriginal||'';
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
    if(legado){
+     // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
      aviso.className='horario-leyenda horario-legado';
+     // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
      aviso.textContent=`Horario anterior: ${old}. Confirma los días exactos antes de cambiar horario, lugar o docente.`;
+     // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      for(const opcion of opcionesLegadas(old)){
+       // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
        const boton=document.createElement('button');boton.type='button';boton.className='btn';boton.textContent=opcion.label;
+       // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
        boton.addEventListener('click',()=>{
-         // Cargar controles con la elección; conservar el original hasta que el usuario guarde.
+         // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
          cargar(editor,opcion.horario);editor.dataset.horarioOriginal=old;editor.dataset.horarioEditado='true';actualizarAviso(editor);
        });aviso.append(' ',boton);
      }
    }else{
+     // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
      aviso.className='horario-leyenda';
+     // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const dias=DIAS.filter(([d])=>editor.querySelector(`[data-horario-activo="${d}"]`).checked).length;
+     // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const horas=totalHoras(editor);
+     // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
      aviso.textContent=dias?`${dias} día(s) de clase · ${horas} hora(s) a la semana.`:'Sin días seleccionados; puedes guardarlo sin horario para asignarlo después.';
    }
  }
   
-// GUÍA: Auxiliar de montar: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Conecta eventos del navegador con acciones. Busca elementos: [data-horario-editor], [data-horario-activo],[data-horario-inicio],[data-horario-fin].
-// Entradas: raiz.
+// [BÁSICO] Función/método montar: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function montar(raiz){
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const editor=raiz.matches?.('[data-horario-editor]')?raiz:raiz.querySelector('[data-horario-editor]');
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    if(!editor)return null;
+   // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
    cargar(editor,editor.dataset.horarioOriginal||'');
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    if(editor.dataset.horarioVinculado==='1')return editor;
+   // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
    editor.dataset.horarioVinculado='1';
-   // GUÍA: Operación de actualizar. Revisar sus entradas y las comprobaciones que preceden a la operación.
-   // Busca elementos: [data-horario-activo],[data-horario-inicio],[data-horario-fin].
-   // Entradas: e.
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const     
+// [BÁSICO] Instrucción variabledeclaration: realiza el paso que aparece en esta línea dentro del bloque.
 actualizar=(e)=>{
+     // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
      if(!e.target.matches('[data-horario-activo],[data-horario-inicio],[data-horario-fin]'))return;
+     // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
      editor.dataset.horarioEditado='true';
+     // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      for(const [dia] of DIAS){
+       // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
        const activo=editor.querySelector(`[data-horario-activo="${dia}"]`).checked;
+       // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
        const desde=editor.querySelector(`[data-horario-inicio="${dia}"]`),hasta=editor.querySelector(`[data-horario-fin="${dia}"]`);
+       // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
        desde.disabled=hasta.disabled=!activo;
+       // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
        inhabilitarFin(desde,hasta);
      }
+     // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
      actualizarAviso(editor);
    };
+   // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
    editor.addEventListener('change',actualizar);
-   // También responde al ajuste directo de minutos antes de perder el foco.
+   // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
    editor.addEventListener('input',actualizar);
+   // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    return editor;
  }
   
-// GUÍA: Auxiliar de valor: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Busca elementos: [data-horario-editor].
-// Entradas: raiz, {obligatorio=false}={}.
+// [BÁSICO] Función/método valor: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function valor(raiz,{obligatorio=false}={}){
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const editor=raiz.matches?.('[data-horario-editor]')?raiz:raiz.querySelector('[data-horario-editor]');
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
    if(!editor)throw Error('No está disponible el editor de horarios.');
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
    if(editor.dataset.horarioEditado!=='true'){
+     // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const old=editor.dataset.horarioOriginal||'';
+     // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
      if(obligatorio&&!old)throw Error('Selecciona al menos un día de clase.');
+     // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
      return old;
    }
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const partes=[];
+   // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    for(const [dia,nombre] of DIAS){
+     // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
      if(!editor.querySelector(`[data-horario-activo="${dia}"]`).checked)continue;
+     // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const desde=editor.querySelector(`[data-horario-inicio="${dia}"]`);
+     // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const hasta=editor.querySelector(`[data-horario-fin="${dia}"]`);
+     // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
      if(!hora(desde.value)||!hora(hasta.value)){
+       // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
        desde.focus();throw Error(`Selecciona ambas horas para ${nombre}.`);
      }
+     // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
      if(desde.value>=hasta.value){
+       // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
        hasta.focus();throw Error(`La hora final de ${nombre} debe ser posterior a la inicial.`);
      }
+     // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const limite=editor.dataset.selectivo==='true'?'23:00':ULTIMA;
+     // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
      if(desde.value<PRIMERA||hasta.value>limite){
+       // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
        desde.focus();throw Error(`El horario de ${nombre} debe estar entre 07:00 y ${limite}.`);
      }
+     // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const duracion=(Number(hasta.value.slice(0,2))*60+Number(hasta.value.slice(3)))-(Number(desde.value.slice(0,2))*60+Number(desde.value.slice(3)));
+     // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
      if(duracion>8*60){
+       // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
        hasta.focus();throw Error(`El horario de ${nombre} no puede durar más de 8 horas.`);
      }
+     // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
      partes.push(`${dia} ${desde.value}-${hasta.value}`);
    }
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
    if(obligatorio&&!partes.length)throw Error('Selecciona al menos un día de clase.');
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const texto=partes.join('; ');
-   if(texto.length>150)throw Error('El horario excede los 150 caracteres permitidos por la base de datos.');
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
+   if(texto.length>150)throw Error('El horario excede los 150 caracteres permitidos por SGCC_DB.');
+   // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    return texto;
  }
- // UI5: el límite se ajusta al tipo de grupo, no se elimina la validación.
- // GUÍA: Auxiliar de tipo grupo: revisar la transformación de entradas y el resultado utilizado por el módulo.
- // Busca elementos: [data-horario-editor], [data-horario-inicio], [data-horario-fin].
- // Entradas: raiz, tipo.
+ // [BÁSICO] Función/método tipoGrupo: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Recorre, transforma o filtra una cole…
  function tipoGrupo(raiz,tipo){const editor=raiz.matches?.('[data-horario-editor]')?raiz:raiz.querySelector('[data-horario-editor]');if(!editor)return;const selectivo=tipo==='Selectivo';editor.dataset.selectivo=String(selectivo);editor.querySelectorAll('[data-horario-inicio]').forEach(x=>x.max=selectivo?'22:59':'21:59');editor.querySelectorAll('[data-horario-fin]').forEach(x=>x.max=selectivo?'23:00':'22:00');}
+ // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
  return {html,interpretar,montar,cargar,valor,opcionesLegadas,tipoGrupo};
 })();

@@ -1,111 +1,67 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/alumno/css/portal.css
- * PARA QUÉ SIRVE: Apariencia de alumno: portal. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L55 | Selector .student-welcome | display = flex; align-items = center; justify-content = space-between; gap = 16px; background = #1c3b6e; color = #fff; border-radius = 11px; padding = 22px 26px; margin-bottom = 24px; flex-wrap = wrap | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:38 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:87 (HTML); src/main/resources/static/vistas/acceso/index.html:1433 (Control)
- * L58 | Selector .student-welcome h1 | margin = 0 0 6px; font-size = 24px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:38 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:87 (HTML); src/main/resources/static/vistas/acceso/index.html:1433 (Control)
- * L60 | Selector .student-welcome p | margin = 0; font-size = 12px; color = #dce8f8 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:38 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:87 (HTML); src/main/resources/static/vistas/acceso/index.html:1433 (Control)
- * L63 | Selector .student-progress | border = 1px solid #85a2c7; border-radius = 8px; padding = 13px 17px; text-align = center | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:87 (HTML)
- * L65 | Selector .student-progress span | display = block; font-size = 11px; color = #e1edff | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:87 (HTML)
- * L67 | Selector .student-progress strong | font-size = 22px; display = block; margin-top = 5px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:87 (HTML)
- * L70 | Selector .student-filterbar | display = flex; gap = 12px; align-items = center; flex-wrap = wrap; margin-bottom = 18px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:89 (HTML)
- * L73 | Selector .student-filterbar input,.student-filterbar select | padding = 10px 13px; border-radius = 6px; border = 1px solid #cbd5e1; background = #fff | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:89 (HTML)
- * L75 | Selector .student-filterbar input | flex = 2; min-width = 200px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:89 (HTML)
- * L77 | Selector .student-filterbar select | flex = 1; min-width = 160px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:89 (HTML)
- * L80 | Selector .event-tabs | display = flex; gap = 7px; margin-bottom = 14px; flex-wrap = wrap | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:58 (HTML)
- * L82 | Selector .event-tabs button | background = #fff; border = 1px solid #d1d5db; padding = 9px 13px; border-radius = 7px; font-weight = 650 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:58 (HTML)
- * L84 | Selector .event-tabs button.active | background = #1c3b6e; color = #fff; border-color = #1c3b6e | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:58 (HTML)
- * L87 | Selector .event-card | padding = 18px; background = white; border = 1px solid #e2e8f0; border-radius = 9px; margin-bottom = 12px; display = flex; justify-content = space-between; gap = 16px; flex-wrap = wrap | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:61 (HTML)
- * L90 | Selector .event-card h3 | margin = 0 0 6px; font-size = 16px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:61 (HTML)
- * L92 | Selector .event-card p | margin = 4px 0; font-size = 12px; color = #667085 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:61 (HTML)
- * L95 | Selector .certificate-sheet | max-width = 810px; margin = 20px auto; background = white; border = 1px solid #d4dce5; padding = 44px 48px; text-align = center; line-height = 1.95 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:56 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:55 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html:103 (HTML)
- * L98 | Selector .certificate-sheet h2 | font-size = 24px; color = #1c3b6e | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:56 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:55 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html:103 (HTML)
- * L100 | Selector .certificate-sheet .cert-stamp | display = block; background = #fff1f2; border = 2px dashed #d62839; color = #a82030; font-weight = 800; padding = 9px; margin = 20px -15px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:56 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:55 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html:103 (HTML)
- * L103 | Selector .certificate-sheet .cert-folio | font-family = Consolas,monospace; font-weight = 700 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:56 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:55 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html:103 (HTML)
- * L105 | Selector .certificate-sheet .cert-signature | margin-top = 64px; border-top = 1px solid #64748b; display = inline-block; padding-top = 6px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:56 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:55 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html:103 (HTML)
- * L108 | Selector .certificate-sheet .cert-note | font-size = 12px; color = #6b7280 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:56 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:55 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html:103 (HTML)
- * L111 | Selector #page-body:has(#hoja-constancia) > :not(#certificado-contenido) | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/alumno/js/alumno.js:176 (Control); src/main/resources/static/vistas/alumno/js/alumno.js:176 (Uso en JS); src/main/resources/static/vistas/alumno/js/alumno.js:247 (Uso en JS)
- * L111 | Selector .certificate-sheet | Dentro de @media print | margin = 0; max-width = none; border = 0; min-height = 95vh; box-shadow = none | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:56 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:55 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/10-open-task-grading.html:103 (HTML)
- * L111 | Selector .page-content | Dentro de @media print | padding = 0 | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:134 (HTML); src/main/resources/static/vistas/alumno/constancias.html:134 (HTML); src/main/resources/static/vistas/alumno/constancias/consultar.html:137 (HTML)
- * L111 | Selector .real-footer | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:142 (HTML); src/main/resources/static/vistas/alumno/constancias.html:142 (HTML); src/main/resources/static/vistas/alumno/constancias/consultar.html:145 (HTML)
- * L111 | Selector .student-welcome,.student-filterbar,.no-print,.event-tabs,.notice,.sidebar,.topbar | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:38 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:56 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:55 (HTML)
- */
-
-
-
-/* SGAE V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/alumno/css/portal.css
- * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
- * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
- * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
- * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
- * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
- * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
- */
+/* [BÁSICO] Estilos de alumno: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/alumno/css/portal.css.md */
 
 
 
 
 
-/* Selector: .student-welcome | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+
+
+
+/* [TABLA/ESTRUCTURA] Selector .student-welcome: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (center). [BÁSICO] justify-content = distribución (space-between). [BÁSICO] gap = espacio entre elementos (16px). [COLOR/FONDO] background = fondo (#1c3b6e). [COLOR/FONDO] color = color de la letra (#fff). [BÁS… */
 .student-welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#1c3b6e;color:#fff;border-radius:11px;padding:22px 26px;margin-bottom:24px;flex-wrap:wrap}
 
-/* Selector: .student-welcome h1 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .student-welcome h1: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0 0 6px). [BÁSICO] font-size = tamaño de letra (24px). */
 .student-welcome h1{margin:0 0 6px;font-size:24px}
-/* Selector: .student-welcome p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .student-welcome p: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0). [BÁSICO] font-size = tamaño de letra (12px). [COLOR/FONDO] color = color de la letra (#dce8f8). */
 .student-welcome p{margin:0;font-size:12px;color:#dce8f8}
 
-/* Selector: .student-progress | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .student-progress: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (1px solid #85a2c7). [BÁSICO] border-radius = redondeo de esquinas (8px). [BÁSICO] padding = espacio interior (13px 17px). [BÁSICO] text-align = alineación de texto (center). */
 .student-progress{border:1px solid #85a2c7;border-radius:8px;padding:13px 17px;text-align:center}
-/* Selector: .student-progress span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .student-progress span: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] font-size = tamaño de letra (11px). [COLOR/FONDO] color = color de la letra (#e1edff). */
 .student-progress span{display:block;font-size:11px;color:#e1edff}
-/* Selector: .student-progress strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .student-progress strong: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (22px). [BÁSICO] display = forma de organizar o mostrar elementos (block). */
 .student-progress strong{font-size:22px;display:block;margin-top:5px}
 
-/* Selector: .student-filterbar | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .student-filterbar: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (12px). [BÁSICO] align-items = alineación (center). */
 .student-filterbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
 
-/* Selector: .student-filterbar input,.student-filterbar select | Campos de captura; las reglas finales se validan también en Java. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .student-filterbar input,.student-filterbar select: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (10px 13px). [BÁSICO] border-radius = redondeo de esquinas (6px). [BÁSICO] border = borde (1px solid #cbd5e1). [COLOR/FONDO] background = fondo (#fff). */
 .student-filterbar input,.student-filterbar select{padding:10px 13px;border-radius:6px;border:1px solid #cbd5e1;background:#fff}
-/* Selector: .student-filterbar input | Campos de captura; las reglas finales se validan también en Java. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .student-filterbar input: indica qué elementos reciben estas reglas. [BÁSICO] flex = reparto de espacio (2). [BÁSICO] min-width = ancho mínimo (200px). */
 .student-filterbar input{flex:2;min-width:200px}
-/* Selector: .student-filterbar select | Campos de captura; las reglas finales se validan también en Java. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .student-filterbar select: indica qué elementos reciben estas reglas. [BÁSICO] flex = reparto de espacio (1). [BÁSICO] min-width = ancho mínimo (160px). */
 .student-filterbar select{flex:1;min-width:160px}
 
-/* Selector: .event-tabs | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .event-tabs: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (7px). */
 .event-tabs{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
-/* Selector: .event-tabs button | Botón de acción; evento se asigna en JavaScript. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .event-tabs button: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff). [BÁSICO] border = borde (1px solid #d1d5db). [BÁSICO] padding = espacio interior (9px 13px). [BÁSICO] border-radius = redondeo de esquinas (7px). [BÁSICO] font-weight = grosor de letra (650). */
 .event-tabs button{background:#fff;border:1px solid #d1d5db;padding:9px 13px;border-radius:7px;font-weight:650}
-/* Selector: .event-tabs button.active | Botón de acción; evento se asigna en JavaScript. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .event-tabs button.active: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#1c3b6e). [COLOR/FONDO] color = color de la letra (#fff). */
 .event-tabs button.active{background:#1c3b6e;color:#fff;border-color:#1c3b6e}
 
-/* Selector: .event-card | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .event-card: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (18px). [COLOR/FONDO] background = fondo (white). [BÁSICO] border = borde (1px solid #e2e8f0). [BÁSICO] border-radius = redondeo de esquinas (9px). [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] justify-content = distribución (space-between). [BÁSICO]… */
 .event-card{padding:18px;background:white;border:1px solid #e2e8f0;border-radius:9px;margin-bottom:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-/* Selector: .event-card h3 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .event-card h3: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0 0 6px). [BÁSICO] font-size = tamaño de letra (16px). */
 .event-card h3{margin:0 0 6px;font-size:16px}
-/* Selector: .event-card p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .event-card p: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (4px 0). [BÁSICO] font-size = tamaño de letra (12px). [COLOR/FONDO] color = color de la letra (#667085). */
 .event-card p{margin:4px 0;font-size:12px;color:#667085}
 
-/* Selector: .certificate-sheet | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .certificate-sheet: indica qué elementos reciben estas reglas. [BÁSICO] max-width = ancho máximo (810px). [BÁSICO] margin = espacio exterior (20px auto). [COLOR/FONDO] background = fondo (white). [BÁSICO] border = borde (1px solid #d4dce5). [BÁSICO] padding = espacio interior (44px 48px). [BÁSICO] text-align = alineación de texto (center). */
 .certificate-sheet{max-width:810px;margin:20px auto;background:white;border:1px solid #d4dce5;padding:44px 48px;text-align:center;line-height:1.95}
 
-/* Selector: .certificate-sheet h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .certificate-sheet h2: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (24px). [COLOR/FONDO] color = color de la letra (#1c3b6e). */
 .certificate-sheet h2{font-size:24px;color:#1c3b6e}
-/* Selector: .certificate-sheet .cert-stamp | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .certificate-sheet .cert-stamp: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [COLOR/FONDO] background = fondo (#fff1f2). [BÁSICO] border = borde (2px dashed #d62839). [COLOR/FONDO] color = color de la letra (#a82030). [BÁSICO] font-weight = grosor de letra (800). [BÁSICO] padding = espacio interior (9px).… */
 .certificate-sheet .cert-stamp{display:block;background:#fff1f2;border:2px dashed #d62839;color:#a82030;font-weight:800;padding:9px;margin:20px -15px}
 
-/* Selector: .certificate-sheet .cert-folio | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .certificate-sheet .cert-folio: indica qué elementos reciben estas reglas. [BÁSICO] font-weight = grosor de letra (700). */
 .certificate-sheet .cert-folio{font-family:Consolas,monospace;font-weight:700}
-/* Selector: .certificate-sheet .cert-signature | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .certificate-sheet .cert-signature: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (inline-block). */
 .certificate-sheet .cert-signature{margin-top:64px;border-top:1px solid #64748b;display:inline-block;padding-top:6px}
 
-/* Selector: .certificate-sheet .cert-note | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .certificate-sheet .cert-note: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (12px). [COLOR/FONDO] color = color de la letra (#6b7280). */
 .certificate-sheet .cert-note{font-size:12px;color:#6b7280}
 
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] display = forma de organizar o mostrar elementos (none!important). [BÁSICO] display = forma de organizar o mostrar elementos (none!important). [BÁSICO] margin = espacio exterior (0). [BÁSICO] max-width = ancho máximo (none). [BÁSICO] border = borde (0). [BÁSICO] padding = espacio interior (0). [BÁSIC… */
 @media print{#page-body:has(#hoja-constancia) > :not(#certificado-contenido){display:none!important} .student-welcome,.student-filterbar,.no-print,.event-tabs,.notice,.sidebar,.topbar{display:none!important}.certificate-sheet{margin:0;max-width:none;border:0;min-height:95vh;box-shadow:none}.page-content{padding:0}.real-footer{display:none}}

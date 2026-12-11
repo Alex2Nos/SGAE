@@ -1,34 +1,11 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/activacion-excepcional/index.html
-  PARA QUÉ SIRVE: Página de entrada del navegador. Portal activacion-excepcional. SGAE · Activación excepcional; Muestra index.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L35 | Control referrer | Elemento meta; campo: referrer
-  L35 | Control viewport | Elemento meta; campo: viewport | Buscar también: src/main/resources/static/vistas/acceso/index.html:658 (Control); src/main/resources/static/vistas/acceso/page-guest-catalog.html:408 (Control); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:408 (Control)
-  L36 | Texto SGAE · Activación excepcional | Elemento title
-  L37 | Recurso src/main/resources/static/compartido/css/panel.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/panel.css:262 (Archivo cargado)
-  L38 | Recurso src/main/resources/static/compartido/css/responsivo.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/responsivo.css:93 (Archivo cargado)
-  L38 | Recurso src/main/resources/static/vistas/activacion-excepcional/css/activacion.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/activacion-excepcional/css/activacion.css:18 (Archivo cargado)
-  L40 | Texto Activa tu cuenta | Elemento h1
-  L42 | Control activacion | Elemento form | Buscar también: src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:27 (Control); src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:27 (Uso en JS); src/main/resources/static/compartido/js/paginas-rutas.js:50 (Uso en JS)
-  L43 | Texto Código recibido por correo | Elemento label
-  L44 | Campo correo | Elemento input; campo: correo; obligatorio | Buscar también: src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:36 (Uso en JS); src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:36 (Control); src/main/resources/static/compartido/js/altas-cuentas.js:132 (Uso en JS)
-  L45 | Texto Código recibido por SMS | Elemento label
-  L46 | Campo sms | Elemento input; campo: sms; obligatorio | Buscar también: src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:36 (Uso en JS); src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:36 (Control)
-  L47 | Texto Nueva contraseña | Elemento label
-  L48 | Campo clave | Elemento input; campo: clave; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:31 (Uso en JS); src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:31 (Control); src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:32 (Control)
-  L49 | Texto Confirmar contraseña | Elemento label
-  L50 | Campo clave2 | Elemento input; campo: clave2; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:32 (Control); src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:32 (Uso en JS)
-  L51 | Botón Activar cuenta | Elemento button; tipo: submit
-  L52 | Control mensaje | Elemento p | Buscar también: src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:27 (Control); src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:27 (Uso en JS)
-  L52 | Texto Volver a iniciar sesión | Elemento a
-  L53 | Recurso src/main/resources/static/vistas/activacion-excepcional/js/activacion.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:21 (Archivo cargado)
--->
 <!doctype html>
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/activacion-excepcional/index.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/activacion-excepcional/index.html.html
+Inspeccionar: SGAECodigo.donde($0).
+-->
+
+<!-- [BÁSICO] Pantalla «SGAE · Activación excepcional» del portal activacion-excepcional. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/activacion-excepcional/index.html.md -->
 
 
 
@@ -37,17 +14,32 @@
 <link rel="stylesheet" href="/compartido/css/panel.css">
 <link rel="stylesheet" href="/vistas/activacion-excepcional/css/activacion.css?v=ui13.38"><link rel="stylesheet" href="/compartido/css/responsivo.css?v=ui13.38">
 </head><body class="sgae-cuenta-simple">
+<!-- [TABLA/ESTRUCTURA] main: contenido principal. -->
+<!-- [TEXTO VISIBLE] p: «SGAE · TecNM Campus Chetumal». -->
+<!-- [ENCABEZADO] Título «Activa tu cuenta». -->
 <main><p>SGAE · TecNM Campus Chetumal</p><h1>Activa tu cuenta</h1>
+<!-- [TEXTO VISIBLE] p: «Si el Departamento registró una inscripción excepcional, confirma los dos códigos recibidos y crea tu contras…». -->
+<!-- [TEXTO VISIBLE] strong: «dos códigos». -->
 <p>Si el Departamento registró una inscripción excepcional, confirma los <strong>dos códigos</strong> recibidos y crea tu contraseña. Tu identidad académica se valida por separado.</p>
+<!-- [TABLA/ESTRUCTURA] Formulario que agrupa campos y el botón de envío. El evento submit puede ser controlado por JS. Identificador: activacion. | USO JS: src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:9 (coincidencia de identificador; revisar la función). -->
 <form id="activacion" autocomplete="off">
+<!-- [TEXTO VISIBLE] label: «Código recibido por correo». -->
 <label for="correo">Código recibido por correo</label>
+<!-- [BOTÓN/ID] Campo correo, tipo text. Recibe texto u otro valor indicado por type. pattern=[0-9]{6}. maxlength=6. required. Identificador: correo. | USO JS: src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:25 (coincidencia de identificador; revisar la función). -->
 <input id="correo" name="correo" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+<!-- [TEXTO VISIBLE] label: «Código recibido por SMS». -->
 <label for="sms">Código recibido por SMS</label>
+<!-- [BOTÓN/ID] Campo sms, tipo text. Recibe texto u otro valor indicado por type. pattern=[0-9]{6}. maxlength=6. required. Identificador: sms. | USO JS: src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:25 (coincidencia de identificador; revisar la función). -->
 <input id="sms" name="sms" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+<!-- [TEXTO VISIBLE] label: «Nueva contraseña». -->
 <label for="clave">Nueva contraseña</label>
+<!-- [BOTÓN/ID] Campo clave, tipo password. Oculta los caracteres visualmente. minlength=10. maxlength=128. required. Identificador: clave. | USO JS: src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:15 (coincidencia de identificador; revisar la función). -->
 <input id="clave" name="clave" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+<!-- [TEXTO VISIBLE] label: «Confirmar contraseña». -->
 <label for="clave2">Confirmar contraseña</label>
+<!-- [BOTÓN/ID] Campo clave2, tipo password. Oculta los caracteres visualmente. minlength=10. maxlength=128. required. Identificador: clave2. | USO JS: src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:17 (coincidencia de identificador; revisar la función). -->
 <input id="clave2" name="clave2" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+<!-- [BOTÓN/ID] Botón «Activar cuenta». type=submit: envía el formulario al que pertenece. -->
 <button type="submit">Activar cuenta</button>
 </form><p id="mensaje" role="status" aria-live="polite"></p><p><a href="/">Volver a iniciar sesión</a></p></main>
 <script src="/vistas/activacion-excepcional/js/activacion.js?v=ui13.38"></script></body></html>

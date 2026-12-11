@@ -1,27 +1,11 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/18-render-report-tables.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal acceso. Muestra 18 render report tables.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L25 | Plantilla vistas/acceso/secciones/18-render-report-tables#buildReportTableHTML-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/18-render-report-tables.js:157 (Usa plantilla)
-  L32 | Plantilla vistas/acceso/secciones/18-render-report-tables#renderReportTables-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/18-render-report-tables.js:181 (Usa plantilla)
-  L34 | Plantilla vistas/acceso/secciones/18-render-report-tables#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/18-render-report-tables.js:210 (Usa plantilla)
-  L45 | Plantilla vistas/acceso/secciones/18-render-report-tables#renderReportTables-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/18-render-report-tables.js:213 (Usa plantilla)
-  L56 | Plantilla vistas/acceso/secciones/18-render-report-tables#renderReportTables-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/18-render-report-tables.js:215 (Usa plantilla)
-  L60 | Texto Estudiantes inscritos por actividad | Elemento h2; clases: card-title
-  L64 | Botón Exportar a Excel | Elemento button; clases: btn btn-secondary btn-sm; acción: onclick exportReporteGenero()
-  L88 | Plantilla vistas/acceso/secciones/18-render-report-tables#renderReportTables-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/18-render-report-tables.js:215 (Usa plantilla)
-  L90 | Plantilla vistas/acceso/secciones/18-render-report-tables#renderReportTables-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/18-render-report-tables.js:218 (Usa plantilla)
-  L92 | Plantilla vistas/acceso/secciones/18-render-report-tables#buildReportPrintHTML-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/18-render-report-tables.js:333 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/18-render-report-tables.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/acceso/pestanas/plantillas/secciones/18-render-report-tables.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/acceso/secciones/18-render-report-tables.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de acceso; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/18-render-report-tables.html.md -->
 
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
 <!-- SGAE:plantilla vistas/acceso/secciones/18-render-report-tables#buildReportTableHTML-1 -->
         <table class="{{sgae_0}}">
             <thead><tr>{{sgae_1}}</tr></thead>
@@ -53,6 +37,16 @@
                 <td class="text-center">{{sgae_5}}</td>
             </tr><!-- SGAE:fin vistas/acceso/secciones/18-render-report-tables#renderReportTables-2 -->
 
+<!-- [ENCABEZADO] Título «Estudiantes inscritos por actividad». -->
+<!-- [BOTÓN/ID] Botón «Exportar a Excel». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: exportReporteGenero(). -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Actividad». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Mujeres». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Hombres». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «No binarios». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Otros». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Sin dato». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Total inscritos». -->
 <!-- SGAE:plantilla vistas/acceso/secciones/18-render-report-tables#renderReportTables-3 -->
             <div class="card">
                 <div class="report-card-head">
@@ -95,64 +89,3 @@
             <p>Fecha de emisión: {{sgae_1}}</p>
             {{sgae_2}}
         </div><!-- SGAE:fin vistas/acceso/secciones/18-render-report-tables#buildReportPrintHTML-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: tr, td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/18-render-report-tables.js.
-     {{sgae_0}}: cols
-     {{sgae_1}}: table.empty || 'Sin datos en el periodo.'
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/18-render-report-tables#html-local-1 --><tr><td colspan="{{sgae_0}}" class="empty-state">{{sgae_1}}</td></tr><!-- SGAE:fin vistas/acceso/secciones/18-render-report-tables#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: tr, td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/18-render-report-tables.js.
-     {{sgae_0}}: rowClass.section
-     {{sgae_1}}: cols
-     {{sgae_2}}: escapeHTML(sec.title)
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/18-render-report-tables#html-local-2 --><tr class="{{sgae_0}}"><td colspan="{{sgae_1}}">{{sgae_2}}</td></tr><!-- SGAE:fin vistas/acceso/secciones/18-render-report-tables#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: tr.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/18-render-report-tables.js.
-     {{sgae_0}}: r.map(v => reportCell(v)).join('')
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/18-render-report-tables#html-local-3 --><tr>{{sgae_0}}</tr><!-- SGAE:fin vistas/acceso/secciones/18-render-report-tables#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: tr.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/18-render-report-tables.js.
-     {{sgae_0}}: rowClass.subtotal
-     {{sgae_1}}: sec.subtotal.map(v => reportCell(v)).join('')
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/18-render-report-tables#html-local-4 --><tr class="{{sgae_0}}">{{sgae_1}}</tr><!-- SGAE:fin vistas/acceso/secciones/18-render-report-tables#html-local-4 -->
-
-<!-- BLOQUE html-local-5 | Elementos: tr.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/18-render-report-tables.js.
-     {{sgae_0}}: rowClass.total
-     {{sgae_1}}: table.total.map(v => reportCell(v)).join('')
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/18-render-report-tables#html-local-5 --><tr class="{{sgae_0}}">{{sgae_1}}</tr><!-- SGAE:fin vistas/acceso/secciones/18-render-report-tables#html-local-5 -->
-
-<!-- BLOQUE html-local-6 | Elementos: p.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/18-render-report-tables.js.
-     {{sgae_0}}: escapeHTML(table.note)
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/18-render-report-tables#html-local-6 --><p class="muted" style="margin-top: 0.5rem;">{{sgae_0}}</p><!-- SGAE:fin vistas/acceso/secciones/18-render-report-tables#html-local-6 -->
-
-<!-- BLOQUE html-local-7 | Elementos: h3.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/18-render-report-tables.js.
-     {{sgae_0}}: escapeHTML(r.title)
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/18-render-report-tables#html-local-7 --><h3>{{sgae_0}}</h3><!-- SGAE:fin vistas/acceso/secciones/18-render-report-tables#html-local-7 -->

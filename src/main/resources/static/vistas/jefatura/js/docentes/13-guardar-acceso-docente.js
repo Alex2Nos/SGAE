@@ -1,41 +1,37 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js
- * PARA QUÉ SIRVE: Acciones de jefatura: 13 guardar acceso docente. Los nombres, llamadas y controles se obtuvieron del archivo.
- * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L24–30 | Función abrirAccesoDocente | Abre el apartado, formulario o ventana indicado por su nombre. | Entradas: persona | llamadas: Number, el, SGAEVistaHTML.render, escapeH, el('edit-overlay').classList.remove | controles/rutas: vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/13-guardar-acceso-docente.html:22 (Plantilla)
- * L34–42 | Función guardarAccesoDocente | Recibe o prepara una operación de registro; revise las llamadas y el resultado. | Entradas: | llamadas: Number.isInteger, el('doc-login').value.trim, el, el('doc-correo').value.trim, api, JSON.stringify, closeForm, navigate, notify | controles/rutas: /api/jefe/docentes/${id}/acceso
- * L38 | Ruta /api/jefe/docentes/${id}/acceso | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java:436 (Ruta Java Post)
- */
+// [BÁSICO] Código de jefatura que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js.md
 
 
 
 
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
 
 
-// GUÍA: Control de acceso a la interfaz o flujo: abrir acceso docente. Conservar el contexto y los identificadores utilizados.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
-// Entradas: persona.
+// [BÁSICO] Función/método abrirAccesoDocente: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function abrirAccesoDocente(persona){
+ // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
  state.editing=Number(persona.id_empleado);state.formResource='acceso-docente';state.formMeta=null;
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
  el('editor-title').textContent=`Habilitar acceso · ${persona.nombres} ${persona.primerApellido||''}`;
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
  el('form-message').className='error hidden';
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
  el('edit-fields').innerHTML=SGAEVistaHTML.render("vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1", [`${escapeH(persona.correo||'')}`]);
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
  el('edit-overlay').classList.remove('hidden');
 }
 
-// GUÍA: Operación de guardar acceso docente. Revisar sus entradas y las comprobaciones que preceden a la operación.
-// Es async: puede esperar operaciones mediante await. Segmentos o rutas API: /api/jefe/docentes/${id}/acceso.
+// [BÁSICO] Función/método guardarAccesoDocente: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function guardarAccesoDocente(){
+ // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const id=state.editing;if(!Number.isInteger(id))return;
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes. [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comprobaciones.
  const body={usuario_login:el('doc-login').value.trim(),correo:el('doc-correo').value.trim(),contrasena:el('doc-pass').value};
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
  state.busy=true;el('submit-editor').disabled=true;
+ // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
  try{await api(`/api/jefe/docentes/${id}/acceso`,{method:'POST',body:JSON.stringify(body)});
+  // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
   closeForm();state.refCache={};await navigate('docentes');notify('Acceso Docente habilitado. Se envió la verificación al correo. Entrega la contraseña temporal por un medio seguro.');}
  catch(e){el('form-message').textContent=e.message;el('form-message').className='error';}
  finally{state.busy=false;el('submit-editor').disabled=false;}

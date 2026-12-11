@@ -1,827 +1,584 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/compartido/css/panel.css
- * PARA QUÉ SIRVE: Apariencia de recursos compartidos: panel. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L284 | Selector :root | font-family = Inter,Segoe UI,Arial,sans-serif; color = #1d2939; background = #f4f6f9; font-size = 14px
- * L286 | Selector * | box-sizing = border-box
- * L288 | Selector body | margin = 0
- * L290 | Selector button,input,select,textarea | font = inherit
- * L292 | Selector button | cursor = pointer
- * L294 | Selector a | color = inherit
- * L296 | Selector .hidden | display = none | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:55 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:41 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html:76 (HTML)
- * L298 | Selector .layout | display = grid; grid-template-columns = 260px minmax(0,1fr); min-height = 100vh | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:114 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:117 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:117 (HTML)
- * L300 | Selector .sidebar | background = #fff; border-right = 1px solid #e4e7ec; position = sticky; top = 0; height = 100vh; display = flex; flex-direction = column | Buscar también: src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:638 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:638 (HTML)
- * L302 | Selector .brand | display = flex; align-items = center; gap = 12px; padding = 23px 16px 18px; border-bottom = 1px solid #edf0f4 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:116 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:119 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:119 (HTML)
- * L304 | Selector .brand-emblem | background = #1d3d70; color = #fff; border-radius = 9px; font-weight = 800; padding = 12px 7px; font-size = 11px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:116 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:119 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:119 (HTML)
- * L306 | Selector .brand strong | display = block; font-size = 13px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:116 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:119 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:119 (HTML)
- * L308 | Selector .brand small | display = block; color = #667085; font-size = 11px; margin-top = 4px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:116 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:119 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:119 (HTML)
- * L310 | Selector .navigation | overflow = auto; flex = 1; padding = 8px 10px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:119 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:122 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:122 (HTML)
- * L312 | Selector .nav-group | margin = 15px 10px 7px; font-size = 10px; letter-spacing = 1px; text-transform = uppercase; font-weight = 800; color = #667085
- * L320 | Selector .nav-link | border = 0; background = transparent; display = block; width = 100%; text-align = left; color = #344054; padding = 10px 12px; border-radius = 7px; font-weight = 550; font-size = 13px
- * L322 | Selector .nav-link:hover | background = #eff3fa
- * L324 | Selector .nav-link.selected | color = #173a70; background = #e8eff9; font-weight = 750
- * L326 | Selector .sidebar-bottom | padding = 14px 16px; border-top = 1px solid #eaecf0; display = grid; gap = 8px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:120 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:123 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:123 (HTML)
- * L328 | Selector .sidebar-bottom small | overflow-wrap = anywhere; color = #667085 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:120 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:123 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:123 (HTML)
- * L330 | Selector .main | min-width = 0 | Buscar también: src/main/resources/static/compartido/js/trazabilidad-codigo.js:147 (Control); src/main/resources/static/compartido/js/trazabilidad-codigo.js:147 (Uso en JS); tools/generar-localizador-mantenimiento.cjs:80 (Uso en JS)
- * L332 | Selector .topbar | height = 66px; background = #1c3b6e; color = #fff; display = flex; align-items = center; padding = 12px 32px; justify-content = space-between; gap = 12px | Buscar también: src/main/resources/static/vistas/acceso/index.html:858 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:608 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:608 (HTML)
- * L334 | Selector .topbar strong | font-size = 15px; display = block | Buscar también: src/main/resources/static/vistas/acceso/index.html:858 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:608 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:608 (HTML)
- * L336 | Selector .topbar span | font-size = 11px; color = #d3e1f3; display = block; margin-top = 4px | Buscar también: src/main/resources/static/vistas/acceso/index.html:858 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:608 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:608 (HTML)
- * L338 | Selector .topbar>div | text-align = right; margin-left = auto; min-width = 0 | Buscar también: src/main/resources/static/vistas/acceso/index.html:858 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:608 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:608 (HTML)
- * L340 | Selector .topbar .menu-btn | color = #fff; border-color = #ffffffb3; background = transparent | Buscar también: src/main/resources/static/vistas/acceso/index.html:858 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:608 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:608 (HTML)
- * L342 | Selector .topbar .menu-btn:hover | background = #ffffff1f; filter = none | Buscar también: src/main/resources/static/vistas/acceso/index.html:858 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:608 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:608 (HTML)
- * L344 | Selector .topbar .menu-btn:focus-visible | outline = 2px solid #fff; outline-offset = 2px | Buscar también: src/main/resources/static/vistas/acceso/index.html:858 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:608 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:608 (HTML)
- * L346 | Selector .page-content | max-width = 1550px; padding = 30px 32px; margin = auto | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:129 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:132 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:132 (HTML)
- * L348 | Selector .page-head | display = flex; align-items = flex-start; justify-content = space-between; gap = 16px; margin-bottom = 22px; flex-wrap = wrap | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:33 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/admin.html:30 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:37 (HTML)
- * L350 | Selector .page-head h1 | font-size = 26px; letter-spacing = -.5px; margin = 5px 0 6px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:33 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/admin.html:30 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:37 (HTML)
- * L352 | Selector .page-head p | color = #667085; margin = 0 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:33 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/admin.html:30 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:37 (HTML)
- * L354 | Selector .eyebrow | font-size = 11px; text-transform = uppercase; letter-spacing = .8px; color = #24528d; font-weight = 700 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:33 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/admin.html:30 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:37 (HTML)
- * L356 | Selector .head-actions | display = flex; gap = 8px; flex-wrap = wrap | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/admin.html:30 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/admin.html:32 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:123 (HTML)
- * L358 | Selector .btn | border = 1px solid #d0d5dd; border-radius = 7px; padding = 9px 14px; font-weight = 650; font-size = 12px; background = #fff; color = #1d2939 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:78 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:80 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML)
- * L360 | Selector .btn:hover | filter = brightness(.95) | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:78 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:80 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML)
- * L362 | Selector .btn-primary | background = #1c3b6e; border-color = #1c3b6e; color = white | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:78 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:80 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:89 (HTML)
- * L364 | Selector .btn-line | background = transparent | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:91 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:109 (HTML)
- * L366 | Selector .btn-danger | color = #a62f34; border-color = #ffd1d5 | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html:22 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/03-cargar-catalogos-persona-sql.html:26 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/04-render-topbar.html:79 (HTML)
- * L368 | Selector .btn-small | padding = 6px 10px; font-size = 11px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:43 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:69 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:47 (HTML)
- * L370 | Selector .panel | background = #fff; border = 1px solid #e4e7ec; border-radius = 10px; margin-bottom = 16px; overflow = hidden | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:70 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:72 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:83 (HTML)
- * L372 | Selector .panel-head | padding = 16px 18px; border-bottom = 1px solid #eef0f3; display = flex; align-items = center; justify-content = space-between; gap = 12px; flex-wrap = wrap | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:72 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:83 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:105 (HTML)
- * L374 | Selector .panel-head h2 | margin = 0; font-size = 15px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:72 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:83 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:105 (HTML)
- * L376 | Selector .panel-desc | padding = 12px 18px; color = #667085; font-size = 12px | Buscar también: src/main/resources/static/vistas/administracion/pestanas/bitacora/listado.html:36 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:91 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:95 (HTML)
- * L378 | Selector .table-scroll | overflow = auto; max-height = 68vh | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L386 | Selector .data-table | border-collapse = collapse; width = 100%; white-space = nowrap; text-align = left | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L388 | Selector .data-table th | background = #f8fafc; color = #5d6676; padding = 12px 14px; border-bottom = 1px solid #e5e7eb; font-size = 11px; position = sticky; top = 0; z-index = 1 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L390 | Selector .data-table td | border-bottom = 1px solid #f0f1f3; padding = 12px 14px; max-width = 320px; overflow = hidden; text-overflow = ellipsis; font-size = 12px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L392 | Selector .data-table tr:hover td | background = #fafcff | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L394 | Selector .data-table .action-cell | white-space = nowrap | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L396 | Selector .empty | padding = 32px; color = #667085; text-align = center | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:92 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:57 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:96 (HTML)
- * L398 | Selector .tool-row | display = flex; align-items = center; gap = 10px; flex-wrap = wrap | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:91 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:109 (HTML)
- * L400 | Selector .tool-row input,.field input,.field select,.field textarea | border = 1px solid #d0d5dd; border-radius = 6px; padding = 10px; background = #fff; color = #1d2939; min-width = 0 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:91 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:109 (HTML)
- * L402 | Selector .tool-row input | min-width = 220px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:91 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:109 (HTML)
- * L404 | Selector .muted | color = #667085; font-size = 12px | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/05-render-admin-requests-tables.html:42 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/07-render-student-view.html:35 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html:36 (HTML)
- * L406 | Selector .notice | padding = 13px 16px; border = 1px solid #c8ddf3; background = #eff6ff; border-radius = 8px; margin = 14px 0; color = #1c3b6e | Buscar también: src/main/resources/static/compartido/js/mi-cuenta.js:96 (Uso en JS); src/main/resources/static/compartido/js/mi-cuenta.js:110 (Uso en JS); src/main/resources/static/compartido/js/mi-cuenta.js:110 (Control)
- * L408 | Selector .notice.error | border-color = #fecaca; background = #fff4f4; color = #912018 | Buscar también: src/main/resources/static/compartido/js/mi-cuenta.js:96 (Uso en JS); src/main/resources/static/compartido/js/mi-cuenta.js:110 (Control); src/main/resources/static/compartido/js/mi-cuenta.js:110 (Uso en JS)
- * L410 | Selector .loading | padding = 50px; text-align = center; color = #667085 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:136 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:139 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:139 (HTML)
- * L412 | Selector .cards | display = grid; grid-template-columns = repeat(auto-fit,minmax(170px,1fr)); gap = 14px; margin = 0 0 24px
- * L414 | Selector .metric | background = #fff; border = 1px solid #e4e7ec; border-radius = 10px; padding = 20px
- * L416 | Selector .metric span | display = block; color = #667085; font-size = 12px
- * L418 | Selector .metric strong | font-size = 30px; display = block; margin-top = 9px; color = #1c3b6e
- * L420 | Selector .real-footer | margin = 30px 0; color = #98a2b3; border-top = 1px solid #e5e7eb; padding-top = 16px; font-size = 11px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:137 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:140 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:140 (HTML)
- * L422 | Selector .modal-mask | position = fixed; inset = 0; background = #11182799; z-index = 20; display = grid; place-items = center; padding = 20px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:142 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:145 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:145 (HTML)
- * L424 | Selector .editor | background = white; border-radius = 12px; width = min(760px,100%); max-height = 90vh; overflow-y = auto; box-shadow = 0 20px 60px #0002 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:142 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:145 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:145 (HTML)
- * L426 | Selector .editor-head | display = flex; align-items = center; justify-content = space-between; padding = 18px 24px; border-bottom = 1px solid #eaecf0 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:143 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:146 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:146 (HTML)
- * L428 | Selector .editor-head h2 | margin = 0; font-size = 19px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:143 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:146 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:146 (HTML)
- * L430 | Selector .form-grid | padding = 22px 24px; display = grid; grid-template-columns = repeat(2,minmax(0,1fr)); gap = 15px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:44 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:51 (HTML); src/main/resources/static/vistas/acceso/index.html:785 (HTML)
- * L432 | Selector .field label | display = block; font-size = 12px; font-weight = 700; margin-bottom = 7px; color = #344054 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:45 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:47 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:49 (HTML)
- * L434 | Selector .field input,.field select,.field textarea | display = block; width = 100% | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:45 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:47 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:49 (HTML)
- * L436 | Selector .field textarea | min-height = 78px; resize = vertical | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:45 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:47 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:49 (HTML)
- * L438 | Selector .field.full | grid-column = 1/-1 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:45 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:47 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:49 (HTML)
- * L440 | Selector .form-actions | padding = 17px 24px; border-top = 1px solid #eaecf0; display = flex; justify-content = flex-end; gap = 9px | Buscar también: src/main/resources/static/vistas/acceso/index.html:812 (HTML); src/main/resources/static/vistas/acceso/index.html:836 (HTML); src/main/resources/static/vistas/acceso/index.html:846 (HTML)
- * L442 | Selector .error | color = #b42318; background = #fff1f1; padding = 12px 24px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:55 (HTML); src/main/resources/static/vistas/administracion/activacion.html:148 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:151 (HTML)
- * L444 | Selector .detail | line-height = 1.7; padding = 16px 20px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:70 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:72 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:84 (HTML)
- * L446 | Selector .detail dt | font-weight = 700; margin-top = 10px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:70 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:72 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:84 (HTML)
- * L448 | Selector .detail dd | margin = 3px 0 6px; color = #667085 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:70 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:72 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:84 (HTML)
- * L450 | Selector .hint | font-size = 12px; color = #667085; margin = 12px 0 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:79 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:80 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:101 (HTML)
- * L452 | Selector .inline-field | display = flex; flex-wrap = wrap; gap = 10px; align-items = center | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html:48 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html:61 (HTML)
- * L454 | Selector .inline-field input | padding = 10px; border = 1px solid #d0d5dd; border-radius = 6px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html:48 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/exportacion-y-cuenta/11-render-export.html:61 (HTML)
- * L456 | Selector .tag | border-radius = 30px; padding = 5px 9px; background = #edf3fc; color = #21466e; font-size = 11px | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:99 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:55 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:56 (HTML)
- * L458 | Selector .menu-btn | display = inline-block | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:126 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:129 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:129 (HTML)
- * L460 | Selector .ghost-note | padding = 18px; background = #fff; border-left = 3px solid #1c3b6e; margin-bottom = 15px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:73 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:86 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:108 (HTML)
- * L462 | Selector .search-counter | color = #667085; font-size = 11px | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:40 (HTML); src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html:32 (HTML); src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:25 (HTML)
- * L464 | Selector .warn | color = #92400e; background = #fffbeb; border = 1px solid #fde68a; border-radius = 6px; padding = 13px | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:69 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:83 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:108 (HTML)
- * L466 | Selector .mono | font-family = ui-monospace,Consolas,monospace | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:69 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:55 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:86 (HTML)
- * L468 | Selector .sidebar-hidden>.sidebar | display = none | Buscar también: src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:638 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:638 (HTML)
- * L470 | Selector .sidebar-hidden | grid-template-columns = minmax(0,1fr)
- * L472 | Selector .form-grid | Dentro de @media (max-width:900px) | grid-template-columns = 1fr | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:44 (HTML); src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:51 (HTML); src/main/resources/static/vistas/acceso/index.html:785 (HTML)
- * L472 | Selector .layout | Dentro de @media (max-width:900px) | grid-template-columns = 1fr | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:114 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:117 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:117 (HTML)
- * L472 | Selector .layout::after | Dentro de @media (max-width:900px) | content = ""; display = none; position = fixed; inset = 0; z-index = 7; background = #0004 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:114 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:117 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:117 (HTML)
- * L472 | Selector .layout:has(.sidebar.show)::after | Dentro de @media (max-width:900px) | display = block | Buscar también: src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:638 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:638 (HTML)
- * L472 | Selector .page-content | Dentro de @media (max-width:900px) | padding = 22px 14px | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:129 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:132 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:132 (HTML)
- * L472 | Selector .sidebar | Dentro de @media (max-width:900px) | position = fixed; z-index = 8; left = 0; top = 0; width = 260px; transform = translateX(-110%); transition = transform .2s; box-shadow = 4px 0 12px #0001 | Buscar también: src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:638 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:638 (HTML)
- * L472 | Selector .sidebar.show | Dentro de @media (max-width:900px) | transform = translateX(0) | Buscar también: src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:638 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:638 (HTML)
- * L472 | Selector .topbar | Dentro de @media (max-width:900px) | padding = 14px | Buscar también: src/main/resources/static/vistas/acceso/index.html:858 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:608 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:608 (HTML)
- * L474 | Selector .data-table th | Dentro de @media print | position = static | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L474 | Selector .layout | Dentro de @media print | display = block | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:114 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:117 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:117 (HTML)
- * L474 | Selector .page-content | Dentro de @media print | padding = 0 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:129 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:132 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:132 (HTML)
- * L474 | Selector .panel | Dentro de @media print | border = none | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:70 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:72 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:83 (HTML)
- * L474 | Selector .sidebar,.topbar,.head-actions,.tool-row,.action-cell,.real-footer | Dentro de @media print | display = none | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:91 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:109 (HTML)
- * L474 | Selector .table-scroll | Dentro de @media print | max-height = none; overflow = visible | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L476 | Selector .student-search | position = relative | Buscar también: src/main/resources/static/compartido/js/validacion-campos.js:121 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:1449 (HTML); src/main/resources/static/vistas/acceso/index.html:1449 (Campo)
- * L478 | Selector .search-dropdown | position = absolute; top = calc(100% + 2px); left = 0; right = 0; background = #fff; border = 1px solid #d0d5dd; border-radius = 6px; box-shadow = 0 4px 16px #00000018; z-index = 30; max-height = 220px; overflow = auto | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html:51 (HTML)
- * L480 | Selector .search-dropdown-item | padding = 10px 12px; cursor = pointer; border-bottom = 1px solid #f0f1f3; font-size = 12px; line-height = 1.5 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html:65 (HTML)
- * L482 | Selector .search-dropdown-item:last-child | border-bottom = none | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html:65 (HTML)
- * L484 | Selector .search-dropdown-item:hover,.search-dropdown-item:focus | background = #eff3fa | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html:65 (HTML)
- * L486 | Selector .search-dropdown-empty | padding = 14px 12px; color = #667085; font-size = 12px; text-align = center | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html:67 (HTML)
- * L488 | Selector .student-preview | background = #eff6ff; border = 1px solid #c8ddf3; border-radius = 8px; padding = 12px 14px; margin-top = 8px | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:72 (Uso en JS); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:72 (Control); src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html:54 (Control)
- * L490 | Selector .student-preview .ctrl-num | font-size = 11px; font-weight = 800; color = #21466e; text-transform = uppercase; letter-spacing = .5px | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:72 (Control); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:72 (Uso en JS); src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html:54 (HTML)
- * L492 | Selector .student-preview .full-name | font-weight = 700; font-size = 14px; color = #1d2939; margin = 3px 0 | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:72 (Control); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:72 (Uso en JS); src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html:54 (HTML)
- * L494 | Selector .student-preview .meta-row | font-size = 11px; color = #667085; display = flex; gap = 12px; flex-wrap = wrap; margin-top = 3px | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:72 (Control); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:72 (Uso en JS); src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html:54 (HTML)
- * L496 | Selector .form-section-title | font-size = 10px; text-transform = uppercase; letter-spacing = .8px; color = #24528d; font-weight = 800; margin = 14px 0 10px; display = flex; align-items = center; gap = 8px; padding-top = 12px; border-top = 1px solid #eef0f3; grid-column = 1/-1 | Buscar también: src/main/resources/static/vistas/acceso/index.html:784 (HTML); src/main/resources/static/vistas/acceso/index.html:796 (HTML); src/main/resources/static/vistas/acceso/index.html:839 (HTML)
- * L498 | Selector .form-section-title::after | content = ""; flex = 1; height = 1px; background = #eef0f3 | Buscar también: src/main/resources/static/vistas/acceso/index.html:784 (HTML); src/main/resources/static/vistas/acceso/index.html:796 (HTML); src/main/resources/static/vistas/acceso/index.html:839 (HTML)
- * L500 | Selector .form-section-title:first-child | border-top = none; padding-top = 0; margin-top = 0 | Buscar también: src/main/resources/static/vistas/acceso/index.html:784 (HTML); src/main/resources/static/vistas/acceso/index.html:796 (HTML); src/main/resources/static/vistas/acceso/index.html:839 (HTML)
- * L504 | Selector .tabla-compacta td | white-space = normal; vertical-align = middle; max-width = none | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:55 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:69 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:73 (HTML)
- * L507 | Selector .tabla-compacta td .sub | font-size = 11px; color = #667085; margin-top = 3px; line-height = 1.35 | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:55 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:69 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:73 (HTML)
- * L510 | Selector .tabla-compacta .sub-inline | font-size = 11px; color = #667085 | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:55 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:62 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:69 (HTML)
- * L513 | Selector .tabla-compacta th.num,.tabla-compacta td.num | text-align = right; font-variant-numeric = tabular-nums | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:55 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:62 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:69 (HTML)
- * L516 | Selector .chip | display = inline-block; border-radius = 999px; padding = 2px 9px; font-size = 11px; font-weight = 700; line-height = 1.6; white-space = nowrap | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html:56 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html:66 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html:78 (HTML)
- * L519 | Selector .chip-ok | background = #e7f6ee; color = #17663f
- * L521 | Selector .chip-info | background = #e8eff9; color = #1c3b6e
- * L524 | Selector .chip-aviso | background = #fff4e0; color = #8a4b0b
- * L526 | Selector .chip-alerta | background = #fdecec; color = #a62f34
- * L528 | Selector .chip-gris | background = #eef0f3; color = #556070
- * L531 | Selector .inventario-seccion | margin-bottom = 16px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/inventario/03-render-inventario.html:43 (HTML)
- * L535 | Selector .icon-btn | display = inline-grid; place-items = center; width = 32px; height = 32px; padding = 0; border = 1px solid #d0d5dd; border-radius = 7px; background = #fff; color = #344054; cursor = pointer | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:22 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:43 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:45 (HTML)
- * L538 | Selector .icon-btn:hover | background = #eff3fa; color = #1c3b6e | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:22 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:43 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:45 (HTML)
- * L540 | Selector .icon-btn:focus-visible | outline = 2px solid #1c3b6e; outline-offset = 2px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:22 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:43 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:45 (HTML)
- * L543 | Selector .icon-btn.peligro:hover | background = #fdecec; color = #a62f34; border-color = #f3c2c4 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:22 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:43 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:45 (HTML)
- * L545 | Selector .icon-btn.activar:hover | background = #e7f6ee; color = #17663f | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:22 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:43 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:45 (HTML)
- * L548 | Selector .icon-btn svg | width = 16px; height = 16px; fill = none; stroke = currentColor; stroke-width = 2; stroke-linecap = round; stroke-linejoin = round | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:22 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:43 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:45 (HTML)
- * L551 | Selector .icon-row | display = flex; gap = 6px; align-items = center | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:62 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:34 (HTML); src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html:19 (HTML)
- * L554 | Selector .sr-only | position = absolute; width = 1px; height = 1px; padding = 0; margin = -1px; overflow = hidden; clip = rect(0,0,0,0); white-space = nowrap; border = 0 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:22 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:43 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:55 (HTML)
- * L561 | Selector .sgae-dialogo-listas | border = 0; border-radius = 12px; padding = 0; width = min(760px,calc(100vw - 32px)); max-height = 90vh; box-shadow = 0 20px 60px #0003 | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:78 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:78 (Control); src/main/resources/static/compartido/js/impresion-listas.js:81 (Uso en JS)
- * L564 | Selector .sgae-dialogo-listas::backdrop | background = #11182799 | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:78 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:78 (Control); src/main/resources/static/compartido/js/impresion-listas.js:81 (Uso en JS)
- * L567 | Selector .sgae-dialogo-listas form | display = grid; gap = 12px; padding = 18px 22px 20px | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:78 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:78 (Control); src/main/resources/static/compartido/js/impresion-listas.js:81 (Uso en JS)
- * L570 | Selector .sdl-head | display = flex; justify-content = space-between; align-items = center; gap = 10px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:43 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:69 (HTML)
- * L572 | Selector .sdl-head h2 | margin = 0; font-size = 18px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:43 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:69 (HTML)
- * L575 | Selector .sdl-filtros | display = grid; grid-template-columns = 1fr 1fr 2fr; gap = 10px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:45 (HTML)
- * L577 | Selector .sdl-filtros label | display = grid; gap = 4px; font-size = 12px; font-weight = 700; color = #344054 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:45 (HTML)
- * L580 | Selector .sdl-filtros select,.sdl-filtros input | border = 1px solid #d0d5dd; border-radius = 6px; padding = 8px; font = inherit; font-weight = 400 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:45 (HTML)
- * L583 | Selector .sdl-grupos | max-height = 42vh; overflow = auto; display = grid; gap = 10px; border = 1px solid #e4e7ec; border-radius = 8px; padding = 10px | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:107 (Uso en JS); src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:50 (Control); src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:50 (HTML)
- * L586 | Selector .sdl-seccion | border = 0; margin = 0; padding = 0; display = grid; gap = 4px | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:91 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:102 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:103 (Uso en JS)
- * L588 | Selector .sdl-seccion legend | font-weight = 700; color = #1c3b6e; padding = 0; margin-bottom = 4px | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:91 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:102 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:103 (Uso en JS)
- * L591 | Selector .sdl-grupo | display = flex; gap = 8px; align-items = flex-start; padding = 6px 8px; border-radius = 6px; cursor = pointer | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:64 (HTML)
- * L593 | Selector .sdl-grupo:hover | background = #f4f7fb | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:64 (HTML)
- * L596 | Selector .sdl-grupo small | display = block; color = #667085; font-size = 11px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:64 (HTML)
- * L599 | Selector .sdl-opciones | display = flex; flex-wrap = wrap; gap = 6px 18px; font-size = 13px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:51 (HTML)
- * L602 | Selector .sdl-acciones | display = flex; justify-content = flex-end; align-items = center; gap = 8px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:56 (HTML)
- * L604 | Selector .sdl-acciones .hint | margin-right = auto | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:79 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:80 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:101 (HTML)
- * L607 | Selector .sdl-filtros | Dentro de @media (max-width:640px) | grid-template-columns = 1fr | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:45 (HTML)
- * L610 | Selector #sgae-impresion | display = none | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:164 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:164 (Control); src/main/resources/static/compartido/js/impresion-listas.js:166 (Uso en JS)
- * L614 | Selector body.sgae-imprimiendo>*:not(#sgae-impresion) | Dentro de @media print | display = none | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:164 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:164 (Control); src/main/resources/static/compartido/js/impresion-listas.js:166 (Uso en JS)
- * L615 | Selector body.sgae-imprimiendo #sgae-impresion | Dentro de @media print | display = block; font-size = 11px; color = #000 | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:164 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:164 (Control); src/main/resources/static/compartido/js/impresion-listas.js:166 (Uso en JS)
- * L616 | Selector #sgae-impresion header h1 | Dentro de @media print | font-size = 18px; margin = 0 | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:164 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:164 (Control); src/main/resources/static/compartido/js/impresion-listas.js:166 (Uso en JS)
- * L616 | Selector #sgae-impresion header p | Dentro de @media print | margin = 2px 0 12px; color = #444 | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:164 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:164 (Control); src/main/resources/static/compartido/js/impresion-listas.js:166 (Uso en JS)
- * L617 | Selector #sgae-impresion .lista-impresion-grupo>p | Dentro de @media print | margin = 0 0 6px; color = #444 | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:164 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:164 (Control); src/main/resources/static/compartido/js/impresion-listas.js:166 (Uso en JS)
- * L617 | Selector #sgae-impresion h2 | Dentro de @media print | font-size = 13px; margin = 14px 0 2px | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:164 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:164 (Control); src/main/resources/static/compartido/js/impresion-listas.js:166 (Uso en JS)
- * L618 | Selector #sgae-impresion table | Dentro de @media print | width = 100%; border-collapse = collapse | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:164 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:164 (Control); src/main/resources/static/compartido/js/impresion-listas.js:166 (Uso en JS)
- * L619 | Selector #sgae-impresion th,#sgae-impresion td | Dentro de @media print | border = 1px solid #999; padding = 4px 6px; text-align = left | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:164 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:164 (Control); src/main/resources/static/compartido/js/impresion-listas.js:166 (Uso en JS)
- * L620 | Selector #sgae-impresion th.firma | Dentro de @media print | width = 28% | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:164 (Uso en JS); src/main/resources/static/compartido/js/impresion-listas.js:164 (Control); src/main/resources/static/compartido/js/impresion-listas.js:166 (Uso en JS)
- * L624 | Selector .tabla-cuentas td:last-child | width = 1% | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:55 (HTML)
- * L627 | Selector .icon-leyenda | display = flex; flex-wrap = wrap; gap = 6px 18px; margin = 10px 14px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:24 (HTML); src/main/resources/static/compartido/pestanas/plantillas/iconos.html:26 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:68 (HTML)
- * L629 | Selector .icon-leyenda span | display = inline-flex; align-items = center; gap = 5px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:24 (HTML); src/main/resources/static/compartido/pestanas/plantillas/iconos.html:26 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:68 (HTML)
- * L632 | Selector .icon-leyenda svg | width = 14px; height = 14px; fill = none; stroke = currentColor; stroke-width = 2; stroke-linecap = round; stroke-linejoin = round | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:24 (HTML); src/main/resources/static/compartido/pestanas/plantillas/iconos.html:26 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:68 (HTML)
- * L636 | Selector .icon-btn.primario | background = #1c3b6e; border-color = #1c3b6e; color = #fff | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:22 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:43 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:45 (HTML)
- * L638 | Selector .icon-btn.primario:hover | background = #163059; color = #fff | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:22 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:43 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:45 (HTML)
- * L641 | Selector .icon-row | flex-wrap = nowrap | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:62 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:34 (HTML); src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html:19 (HTML)
- * L644 | Selector .reset-opciones | border = 0; padding = 0; margin = 0; display = grid; gap = 8px
- * L646 | Selector .reset-opciones legend | font-weight = 700; font-size = 12px; color = #344054; margin-bottom = 6px
- * L649 | Selector .reset-opciones label | display = flex; gap = 10px; align-items = flex-start; border = 1px solid #d0d5dd; border-radius = 8px; padding = 10px 12px; cursor = pointer
- * L652 | Selector .reset-opciones label:has(input:checked) | border-color = #1c3b6e; background = #f2f6fc
- * L654 | Selector .reset-opciones small | display = block; color = #667085; margin-top = 2px
- * L657 | Selector .reset-opciones input[type=radio] | display = inline-block; width = auto; flex = none; margin = 3px 0 0; accent-color = #1c3b6e
- * L660 | Selector .reset-opciones label span | flex = 1; text-align = left; font-weight = 400
- * L664 | Selector .estatus | display = inline-block; border-radius = 999px; padding = 2px 10px; font-size = 11px; font-weight = 700; line-height = 1.6; white-space = nowrap | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:24 (HTML)
- * L667 | Selector .estatus-azul | background = #e3edfb; color = #1d4f9a | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:24 (HTML)
- * L669 | Selector .estatus-verde | background = #e2f5ea; color = #17663f | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:24 (HTML)
- * L671 | Selector .estatus-rojo | background = #fde8e8; color = #b42318 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:24 (HTML)
- * L674 | Selector .estatus-ambar | background = #fff2db; color = #8a4b0b | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:24 (HTML)
- * L676 | Selector .estatus-gris | background = #eef0f3; color = #556070 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:24 (HTML)
- * L679 | Selector .leyenda-estatus | gap = 6px 8px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:24 (HTML)
- * L682 | Selector abbr.sigla | text-decoration = none; border-bottom = 1px dotted #98a2b3; cursor = help; font-weight = 600
- * L685 | Selector .leyenda-siglas | gap = 4px 14px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:26 (HTML)
- * L687 | Selector .leyenda-siglas strong | color = #344054 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:26 (HTML)
- * L690 | Selector .mapa-insignia | display = inline-grid; place-items = center; min-width = 28px; height = 28px; padding = 0 6px; border-radius = 50%; background = #1c3b6e; color = #fff; font-weight = 800; font-size = 12px; border = 2px solid #fff; box-shadow = 0 1px 4px #0003 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:39 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:54 (HTML)
- * L693 | Selector .mapa-insignia.sin | background = #eef0f3; color = #98a2b3; box-shadow = none | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:39 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:54 (HTML)
- * L696 | Selector .sgae-mapa | margin-top = 6px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:45 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:52 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:56 (HTML)
- * L699 | Selector .sgae-mapa-lienzo | position = relative; border-radius = 8px; overflow = hidden; background = #eef3fa | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:52 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:58 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L702 | Selector .sgae-mapa-lienzo img | display = block; width = 100%; height = auto; user-select = none | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:52 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:58 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L705 | Selector .sgae-mapa-lienzo.sin-imagen | aspect-ratio = 4/3; border = 2px dashed #cbd5e1 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:52 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:58 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L708 | Selector .sgae-mapa-lienzo svg | position = absolute; inset = 0; width = 100%; height = 100%; pointer-events = none | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:52 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:58 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L711 | Selector .sgae-ruta-borde | fill = none; stroke = #fff; stroke-width = 9; stroke-linecap = round; stroke-linejoin = round | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:71 (HTML)
- * L714 | Selector .sgae-ruta | fill = none; stroke = #1c3b6e; stroke-width = 5; stroke-linecap = round; stroke-linejoin = round; stroke-dasharray = 2 12; animation = sgae-ruta 1.2s linear infinite | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:71 (HTML)
- * L717 | Selector to | Dentro de @keyframes sgae-ruta | stroke-dashoffset = -14
- * L720 | Selector .sgae-ruta | Dentro de @media (prefers-reduced-motion:reduce) | animation = none | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:71 (HTML)
- * L723 | Selector .sgae-pin | position = absolute; width = 36px; height = 36px; border-radius = 50% 50% 50% 0; background = #1c3b6e; border = 3px solid #fff; transform = translate(-50%,-100%) rotate(-45deg); box-shadow = 0 2px 6px #0004; display = grid; place-items = center | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:50 (HTML)
- * L726 | Selector .sgae-pin span | transform = rotate(45deg); color = #fff; font-weight = 800; font-size = 13px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:50 (HTML)
- * L729 | Selector .sgae-entrada | position = absolute; transform = translate(-50%,-50%); background = #111; color = #fff; font-size = 11px; font-weight = 700; padding = 3px 8px; border-radius = 999px; white-space = nowrap | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:61 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:71 (HTML)
- * L732 | Selector .sgae-mapa-pie | font-size = 12px; margin = 8px 2px 0; color = #344054 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:64 (HTML)
- * L735 | Selector .mapa-vacio | margin = 6px 0 0 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:43 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:54 (HTML)
- * L738 | Selector .sgae-mapa-dialogo | border = 0; border-radius = 12px; padding = 18px 22px; width = min(760px,calc(100vw - 32px)); box-shadow = 0 20px 60px #0003 | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:161 (Control); src/main/resources/static/compartido/js/mapa-lugar.js:161 (Uso en JS); src/main/resources/static/compartido/js/mapa-lugar.js:163 (Uso en JS)
- * L741 | Selector .sgae-mapa-dialogo::backdrop | background = #11182799 | Buscar también: src/main/resources/static/compartido/js/mapa-lugar.js:161 (Control); src/main/resources/static/compartido/js/mapa-lugar.js:161 (Uso en JS); src/main/resources/static/compartido/js/mapa-lugar.js:163 (Uso en JS)
- * L744 | Selector .campo-mapa | grid-column = 1/-1 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html:54 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:100 (HTML); src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:110 (HTML)
- * L749 | Selector :focus-visible | outline = 3px solid #225ca5; outline-offset = 3px
- * L751 | Selector *, *::before, *::after | Dentro de @media (prefers-reduced-motion: reduce) | animation-duration = .01ms; animation-iteration-count = 1; scroll-behavior = auto; transition-duration = .01ms
- * L757 | Selector .ud-map-shell | min-width = 0; width = 100% | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:52 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:67 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L758 | Selector .ud-map-zoom | display = flex; align-items = center; justify-content = flex-end; gap = 8px; font-size = .8rem; color = #52616c; margin = 0 0 8px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/config.html:18 (HTML)
- * L759 | Selector .ud-map-zoom select | width = auto; padding = 5px 8px; border = 1px solid #cbd5e1; border-radius = 6px; background = white; color = #1b3868 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/config.html:18 (HTML)
- * L760 | Selector .ud-map-viewport | width = 100%; overflow = auto; border-radius = 8px; overscroll-behavior = contain | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:52 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:67 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L761 | Selector .ud-map-viewport.ud-ampliado | max-height = min(70vh,720px) | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:52 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:67 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L762 | Selector .ud-map-viewport>.map-canvas,.ud-map-viewport>.sgae-mapa-lienzo | max-width = none; min-width = 0 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:52 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:58 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:67 (HTML)
- * L765 | Selector .ud-selector-grid | display = grid; grid-template-columns = minmax(0,2fr) minmax(0,1fr); gap = 12px; align-items = start | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L766 | Selector .ud-selector-list | display = grid; gap = 4px; min-width = 0 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L767 | Selector .ud-selector-item | background = #fff; color = #173956; border = 1px solid #cdd8e2; border-radius = 6px; padding = 7px 8px; text-align = left; font-size = 12px; cursor = pointer; overflow-wrap = anywhere | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:75 (HTML)
- * L768 | Selector .ud-selector-pin | position = absolute; z-index = 2; transform = translate(-50%,-50%); display = grid; place-items = center; width = 25px; height = 25px; padding = 0; border = 2px solid white; border-radius = 50%; background = #194b80; color = #fff; font-size = 10px; font-weight = 800; cursor = pointer; box-shadow = 0 1px 4px #0004 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:73 (HTML)
- * L769 | Selector .ud-selector-pin[aria-pressed=true] | background = #a65318; outline = 2px solid #a65318; z-index = 3 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:73 (HTML)
- * L770 | Selector .ud-selector-item[aria-pressed=true] | background = #e4eff9; border-color = #194b80; font-weight = 700 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:75 (HTML)
- * L771 | Selector .ud-selector-pin:focus-visible,.ud-selector-item:focus-visible | outline = 3px solid #a65318; outline-offset = 2px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:73 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:75 (HTML)
- * L772 | Selector .ud-selector-grid | Dentro de @media (max-width:680px) | grid-template-columns = 1fr | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L772 | Selector .ud-selector-list | Dentro de @media (max-width:680px) | grid-template-columns = repeat(2,minmax(0,1fr)) | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L775 | Selector .campus-selector .ud-selector-list | max-height = clamp(220px,45vh,480px); overflow-y = auto; align-content = start; padding = 2px 4px 2px 2px; overscroll-behavior = contain | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L776 | Selector .campus-selector .ud-selector-pin | width = 22px; height = 22px; font-size = 9px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:73 (HTML)
- * L777 | Selector .ud-selector-actions | display = flex; flex-wrap = wrap; justify-content = flex-end; gap = 6px; margin-top = 8px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L778 | Selector .ud-selector-extra | background = white; color = #173956; border = 1px solid #cdd8e2; border-radius = 6px; padding = 6px 10px; font-size = 12px; cursor = pointer | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:77 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L779 | Selector .ud-selector-extra[aria-pressed=true] | background = #e4eff9; border-color = #194b80 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:77 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L780 | Selector .ud-selector-extra:focus-visible | outline = 2px solid #a65318; outline-offset = 2px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:77 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mapa-lugar.html:79 (HTML)
- * L783 | Selector .sgae-map-type-buttons | display = grid; grid-template-columns = repeat(2,minmax(0,1fr)); gap = 8px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:104 (HTML)
- * L784 | Selector .sgae-map-type-buttons button | min-height = 44px; padding = 10px 8px; background = #fff; border = 1.5px solid #1c3b6e; border-radius = 7px; color = #1c3b6e; font-size = 14px; font-weight = 700; cursor = pointer; text-align = center; line-height = 1.25; white-space = normal | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:104 (HTML)
- * L785 | Selector .sgae-map-type-buttons button[aria-pressed="true"] | background = #1c3b6e; color = #fff | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:104 (HTML)
- * L786 | Selector .sgae-map-type-buttons button:hover:not([aria-pressed="true"]):not(:disabled) | background = #edf3fa | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:104 (HTML)
- * L787 | Selector .sgae-map-type-buttons button:focus-visible | outline = 3px solid #a65318; outline-offset = 2px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:104 (HTML)
- * L788 | Selector .sgae-map-type-buttons button:disabled | opacity = .55; cursor = default | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/plantillas/catalogos-comunes/08-open-form.html:104 (HTML)
- * L790 | Selector #edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)) | width = min(860px,100%) | Buscar también: src/main/resources/static/compartido/js/paginas.js:100 (Control); src/main/resources/static/compartido/js/paginas.js:100 (Uso en JS); tests/v20313-ui1313-botones.test.cjs:14 (Uso en JS)
- * L791 | Selector #edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)) .editor-head | position = sticky; top = 0; background = #fff; z-index = 5; border-radius = 12px 12px 0 0 | Buscar también: src/main/resources/static/compartido/js/paginas.js:100 (Control); src/main/resources/static/compartido/js/paginas.js:100 (Uso en JS); tests/v20313-ui1313-botones.test.cjs:14 (Uso en JS)
- * L792 | Selector #edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)) .form-actions | position = sticky; bottom = 0; background = #fff; z-index = 5; border-radius = 0 0 12px 12px | Buscar también: src/main/resources/static/compartido/js/paginas.js:100 (Control); src/main/resources/static/compartido/js/paginas.js:100 (Uso en JS); tests/v20313-ui1313-botones.test.cjs:14 (Uso en JS)
- * L799 | Selector body.sgae-portal | Dentro de @media screen | margin = 0; overflow = hidden | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML); src/main/resources/static/vistas/administracion/activacion/sin-control.html:115 (HTML)
- * L800 | Selector .sgae-portal #app.layout | Dentro de @media screen | height = 100vh; height = 100dvh; min-height = 0; grid-template-rows = minmax(0,1fr) | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js:76 (Uso en JS)
- * L804 | Selector .sgae-portal #app > .sidebar | Dentro de @media screen | height = 100%; min-height = 0 | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS)
- * L805 | Selector .sgae-portal #app > .sidebar > .navigation | Dentro de @media screen | min-height = 0; overscroll-behavior = contain | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS)
- * L806 | Selector .sgae-portal #app > .sidebar > :is(.brand,.sidebar-bottom) | Dentro de @media screen | flex-shrink = 0 | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS)
- * L807 | Selector .sgae-portal #app > .main | Dentro de @media screen | position = relative; min-height = 0; min-width = 0; overflow = auto; overscroll-behavior = contain; display = flex; flex-direction = column | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/compartido/js/trazabilidad-codigo.js:147 (Control); src/main/resources/static/compartido/js/trazabilidad-codigo.js:147 (Uso en JS)
- * L812 | Selector .sgae-portal .main > .topbar | Dentro de @media screen | flex = 0 0 auto | Buscar también: src/main/resources/static/compartido/js/trazabilidad-codigo.js:147 (Control); src/main/resources/static/compartido/js/trazabilidad-codigo.js:147 (Uso en JS); tools/generar-localizador-mantenimiento.cjs:80 (Uso en JS)
- * L813 | Selector .sgae-portal .main > .page-content | Dentro de @media screen | display = flex; flex-direction = column; flex = 1 0 auto; width = 100%; min-width = 0; margin = 0 auto; padding-bottom = 20px | Buscar también: src/main/resources/static/compartido/js/trazabilidad-codigo.js:147 (Control); src/main/resources/static/compartido/js/trazabilidad-codigo.js:147 (Uso en JS); tools/generar-localizador-mantenimiento.cjs:80 (Uso en JS)
- * L817 | Selector .sgae-portal #page-body | Dentro de @media screen | flex = 1 0 auto; min-width = 0 | Buscar también: src/main/resources/static/compartido/js/anexos.js:52 (Control); src/main/resources/static/compartido/js/anexos.js:52 (Uso en JS); src/main/resources/static/compartido/js/correo-seguridad.js:142 (Uso en JS)
- * L818 | Selector .sgae-portal .real-footer | Dentro de @media screen | margin = 18px 0 0 | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion.html:137 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML)
- * L819 | Selector .sgae-portal .modal-mask .editor | Dentro de @media screen | overscroll-behavior = contain | Buscar también: src/main/resources/static/vistas/administracion/activacion.html:112 (HTML); src/main/resources/static/vistas/administracion/activacion.html:142 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:115 (HTML)
- * L820 | Selector .sgae-portal .modal-mask:not(.hidden) | Dentro de @media screen | overflow = auto; overscroll-behavior = contain | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:55 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:41 (HTML); src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/13-handle-user-form-submit.html:76 (HTML)
- * L822 | Selector .sgae-portal #app > .sidebar | Dentro de @media (max-width:900px) | height = 100vh; height = 100dvh | Buscar también: src/main/resources/static/compartido/js/navegacion.js:38 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:888 (HTML); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:255 (Uso en JS)
- * L827 | Selector a.nav-link | text-decoration = none; box-sizing = border-box
- */
-
-
-/* SGAE V20.24 | ESTILOS COMPARTIDOS: ¡afectan a Administración, Jefatura, Secretaría, Docente y Alumno!
- * Para editar título, columna o texto cambia JS/Java, NO CSS.
- * Para editar color, tamaño o espaciado usa Inspeccionar -> Styles y busca el selector que lo controla.
- * Ejemplos de selectores a buscar aquí: .sidebar, .nav-link, .panel, .data-table, .btn, .modal.
- * Al editar un selector común prueba todos los roles; para un cambio exclusivo añade una regla al CSS local del portal.
- */
-/* SGAE V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/compartido/css/panel.css
- * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
- * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
- * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
- * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
- * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
- * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
- */
+/* [BÁSICO] Estilos de compartido: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/compartido/css/panel.css.md */
 
 
 
 
 
-/* Selector: :root | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+
+
+/* [TABLA/ESTRUCTURA] Selector :root: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#1d2939). [COLOR/FONDO] background = fondo (#f4f6f9). [BÁSICO] font-size = tamaño de letra (14px). */
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#1d2939;background:#f4f6f9;font-size:14px}
-/* Selector: * | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector *: indica qué elementos reciben estas reglas. */
 *{box-sizing:border-box}
-/* Selector: body | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector body: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0). */
 body{margin:0}
-/* Selector: button,input,select,textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector button,input,select,textarea: indica qué elementos reciben estas reglas. */
 button,input,select,textarea{font:inherit}
-/* Selector: button | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector button: indica qué elementos reciben estas reglas. [BÁSICO] cursor = forma del puntero (pointer). */
 button{cursor:pointer}
-/* Selector: a | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector a: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (inherit). */
 a{color:inherit}
-/* Selector: .hidden | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .hidden: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (none!important). */
 .hidden{display:none!important}
-/* Selector: .layout | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .layout: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (260px minmax(0,1fr)). */
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
-/* Selector: .sidebar | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sidebar: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff). [BÁSICO] position = ubicación del elemento (sticky). [BÁSICO] height = alto (100vh). [BÁSICO] display = forma de organizar o mostrar elementos (flex). */
 .sidebar{background:#fff;border-right:1px solid #e4e7ec;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
-/* Selector: .brand | Cabecera y marca del portal. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .brand: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (center). [BÁSICO] gap = espacio entre elementos (12px). [BÁSICO] padding = espacio interior (23px 16px 18px). */
 .brand{display:flex;align-items:center;gap:12px;padding:23px 16px 18px;border-bottom:1px solid #edf0f4}
-/* Selector: .brand-emblem | Cabecera y marca del portal. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .brand-emblem: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#1d3d70). [COLOR/FONDO] color = color de la letra (#fff). [BÁSICO] border-radius = redondeo de esquinas (9px). [BÁSICO] font-weight = grosor de letra (800). [BÁSICO] padding = espacio interior (12px 7px). [BÁSICO] font-size = tamaño de letra (11px). */
 .brand-emblem{background:#1d3d70;color:#fff;border-radius:9px;font-weight:800;padding:12px 7px;font-size:11px}
-/* Selector: .brand strong | Cabecera y marca del portal. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .brand strong: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] font-size = tamaño de letra (13px). */
 .brand strong{display:block;font-size:13px}
-/* Selector: .brand small | Cabecera y marca del portal. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .brand small: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] font-size = tamaño de letra (11px). */
 .brand small{display:block;color:#667085;font-size:11px;margin-top:4px}
-/* Selector: .navigation | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .navigation: indica qué elementos reciben estas reglas. [BÁSICO] overflow = cómo tratar contenido que sobresale (auto). [BÁSICO] flex = reparto de espacio (1). [BÁSICO] padding = espacio interior (8px 10px). */
 .navigation{overflow:auto;flex:1;padding:8px 10px}
-/* Selector: .nav-group | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .nav-group: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (15px 10px 7px). [BÁSICO] font-size = tamaño de letra (10px). [BÁSICO] font-weight = grosor de letra (800). [COLOR/FONDO] color = color de la letra (#667085). */
 .nav-group{margin:15px 10px 7px;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:800;color:#667085}
-/* SGAE V20.19 | MENU LATERAL / DEVTOOLS
- * .nav-link, .nav-link.selected y .nav-group se aplican a botones que crea
- * /compartido/js/navegacion.js leyendo GRUPOS de /vistas/<rol>/js/navegacion/menu.js.
- * Para mover un segmento: editar nombre/orden en menu.js, NO estos selectores.
- * Para cambiar colores, fuente y márgenes del menú, editar las reglas siguientes.
- */
-/* Selector: .nav-link | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .nav-link: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (0). [COLOR/FONDO] background = fondo (transparent). [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] width = ancho (100%). [BÁSICO] text-align = alineación de texto (left). [COLOR/FONDO] color = color de la letra (#344054). [BÁSICO] padding = espacio interior (10px… */
 .nav-link{border:0;background:transparent;display:block;width:100%;text-align:left;color:#344054;padding:10px 12px;border-radius:7px;font-weight:550;font-size:13px}
-/* Selector: .nav-link:hover | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .nav-link:hover: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#eff3fa). */
 .nav-link:hover{background:#eff3fa}
-/* Selector: .nav-link.selected | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .nav-link.selected: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#173a70). [COLOR/FONDO] background = fondo (#e8eff9). [BÁSICO] font-weight = grosor de letra (750). */
 .nav-link.selected{color:#173a70;background:#e8eff9;font-weight:750}
-/* Selector: .sidebar-bottom | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sidebar-bottom: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (14px 16px). [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] gap = espacio entre elementos (8px). */
 .sidebar-bottom{padding:14px 16px;border-top:1px solid #eaecf0;display:grid;gap:8px}
-/* Selector: .sidebar-bottom small | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sidebar-bottom small: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#667085). */
 .sidebar-bottom small{overflow-wrap:anywhere;color:#667085}
-/* Selector: .main | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .main: indica qué elementos reciben estas reglas. [BÁSICO] min-width = ancho mínimo (0). */
 .main{min-width:0}
-/* Selector: .topbar | Cabecera y marca del portal. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .topbar: indica qué elementos reciben estas reglas. [BÁSICO] height = alto (66px). [COLOR/FONDO] background = fondo (#1c3b6e). [COLOR/FONDO] color = color de la letra (#fff). [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (center). [BÁSICO] padding = espacio interior (12px 32px). [BÁSICO] justify-content = distribuci… */
 .topbar{height:66px;background:#1c3b6e;color:#fff;display:flex;align-items:center;padding:12px 32px;justify-content:space-between;gap:12px}
-/* Selector: .topbar strong | Cabecera y marca del portal. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .topbar strong: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (15px). [BÁSICO] display = forma de organizar o mostrar elementos (block). */
 .topbar strong{font-size:15px;display:block}
-/* Selector: .topbar span | Cabecera y marca del portal. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .topbar span: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (11px). [COLOR/FONDO] color = color de la letra (#d3e1f3). [BÁSICO] display = forma de organizar o mostrar elementos (block). */
 .topbar span{font-size:11px;color:#d3e1f3;display:block;margin-top:4px}
-/* Selector: .topbar>div | Cabecera y marca del portal. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .topbar>div: indica qué elementos reciben estas reglas. [BÁSICO] text-align = alineación de texto (right). [BÁSICO] min-width = ancho mínimo (0). */
 .topbar>div{text-align:right;margin-left:auto;min-width:0}
-/* Selector: .topbar .menu-btn | Cabecera y marca del portal. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .topbar .menu-btn: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#fff). [COLOR/FONDO] background = fondo (transparent). */
 .topbar .menu-btn{color:#fff;border-color:#ffffffb3;background:transparent}
-/* Selector: .topbar .menu-btn:hover | Cabecera y marca del portal. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .topbar .menu-btn:hover: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#ffffff1f). */
 .topbar .menu-btn:hover{background:#ffffff1f;filter:none}
-/* Selector: .topbar .menu-btn:focus-visible | Cabecera y marca del portal. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .topbar .menu-btn:focus-visible: indica qué elementos reciben estas reglas. */
 .topbar .menu-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-/* Selector: .page-content | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .page-content: indica qué elementos reciben estas reglas. [BÁSICO] max-width = ancho máximo (1550px). [BÁSICO] padding = espacio interior (30px 32px). [BÁSICO] margin = espacio exterior (auto). */
 .page-content{max-width:1550px;padding:30px 32px;margin:auto}
-/* Selector: .page-head | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .page-head: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (flex-start). [BÁSICO] justify-content = distribución (space-between). [BÁSICO] gap = espacio entre elementos (16px). */
 .page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
-/* Selector: .page-head h1 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .page-head h1: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (26px). [BÁSICO] margin = espacio exterior (5px 0 6px). */
 .page-head h1{font-size:26px;letter-spacing:-.5px;margin:5px 0 6px}
-/* Selector: .page-head p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .page-head p: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] margin = espacio exterior (0). */
 .page-head p{color:#667085;margin:0}
-/* Selector: .eyebrow | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .eyebrow: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (11px). [COLOR/FONDO] color = color de la letra (#24528d). [BÁSICO] font-weight = grosor de letra (700). */
 .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#24528d;font-weight:700}
-/* Selector: .head-actions | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .head-actions: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (8px). */
 .head-actions{display:flex;gap:8px;flex-wrap:wrap}
-/* Selector: .btn | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .btn: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] border-radius = redondeo de esquinas (7px). [BÁSICO] padding = espacio interior (9px 14px). [BÁSICO] font-weight = grosor de letra (650). [BÁSICO] font-size = tamaño de letra (12px). [COLOR/FONDO] background = fondo (#fff). [COLOR/FONDO] color = color de la letra (#1d… */
 .btn{border:1px solid #d0d5dd;border-radius:7px;padding:9px 14px;font-weight:650;font-size:12px;background:#fff;color:#1d2939}
-/* Selector: .btn:hover | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .btn:hover: indica qué elementos reciben estas reglas. */
 .btn:hover{filter:brightness(.95)}
-/* Selector: .btn-primary | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .btn-primary: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#1c3b6e). [COLOR/FONDO] color = color de la letra (white). */
 .btn-primary{background:#1c3b6e;border-color:#1c3b6e;color:white}
-/* Selector: .btn-line | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .btn-line: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (transparent). */
 .btn-line{background:transparent}
-/* Selector: .btn-danger | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .btn-danger: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#a62f34). */
 .btn-danger{color:#a62f34;border-color:#ffd1d5}
-/* Selector: .btn-small | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .btn-small: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (6px 10px). [BÁSICO] font-size = tamaño de letra (11px). */
 .btn-small{padding:6px 10px;font-size:11px}
-/* Selector: .panel | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .panel: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff). [BÁSICO] border = borde (1px solid #e4e7ec). [BÁSICO] border-radius = redondeo de esquinas (10px). [BÁSICO] overflow = cómo tratar contenido que sobresale (hidden). */
 .panel{background:#fff;border:1px solid #e4e7ec;border-radius:10px;margin-bottom:16px;overflow:hidden}
-/* Selector: .panel-head | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .panel-head: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (16px 18px). [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (center). [BÁSICO] justify-content = distribución (space-between). [BÁSICO] gap = espacio entre elementos (12px). */
 .panel-head{padding:16px 18px;border-bottom:1px solid #eef0f3;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-/* Selector: .panel-head h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .panel-head h2: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0). [BÁSICO] font-size = tamaño de letra (15px). */
 .panel-head h2{margin:0;font-size:15px}
-/* Selector: .panel-desc | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .panel-desc: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (12px 18px). [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] font-size = tamaño de letra (12px). */
 .panel-desc{padding:12px 18px;color:#667085;font-size:12px}
-/* Selector: .table-scroll | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .table-scroll: indica qué elementos reciben estas reglas. [BÁSICO] overflow = cómo tratar contenido que sobresale (auto). */
 .table-scroll{overflow:auto;max-height:68vh}
-/* SGAE V20.19 | TABLAS GENERADAS: título/columnas NO están en index.html.
- * Jefatura: 05-render-resource.js: columns()/HIDDEN_COLUMNS/ETIQUETAS,
- * y 07-cerrar-constancias.js: tableHTML(). Etiquetas originales en
- * JefeDepartamentoCatalogo.java: spec("reportes",...) y otros spec(...).
- * Cambios visuales (alineación/anchos/bordes): editar aquí .data-table*.
- */
-/* Selector: .data-table | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .data-table: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (100%). [BÁSICO] text-align = alineación de texto (left). */
 .data-table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}
-/* Selector: .data-table th | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .data-table th: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#f8fafc). [COLOR/FONDO] color = color de la letra (#5d6676). [BÁSICO] padding = espacio interior (12px 14px). [BÁSICO] font-size = tamaño de letra (11px). [BÁSICO] position = ubicación del elemento (sticky). [BÁSICO] z-index = orden de superposición (1). */
 .data-table th{background:#f8fafc;color:#5d6676;padding:12px 14px;border-bottom:1px solid #e5e7eb;font-size:11px;position:sticky;top:0;z-index:1}
-/* Selector: .data-table td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .data-table td: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (12px 14px). [BÁSICO] max-width = ancho máximo (320px). [BÁSICO] overflow = cómo tratar contenido que sobresale (hidden). [BÁSICO] font-size = tamaño de letra (12px). */
 .data-table td{border-bottom:1px solid #f0f1f3;padding:12px 14px;max-width:320px;overflow:hidden;text-overflow:ellipsis;font-size:12px}
-/* Selector: .data-table tr:hover td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .data-table tr:hover td: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fafcff). */
 .data-table tr:hover td{background:#fafcff}
-/* Selector: .data-table .action-cell | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .data-table .action-cell: indica qué elementos reciben estas reglas. */
 .data-table .action-cell{white-space:nowrap}
-/* Selector: .empty | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .empty: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (32px). [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] text-align = alineación de texto (center). */
 .empty{padding:32px;color:#667085;text-align:center}
-/* Selector: .tool-row | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .tool-row: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (center). [BÁSICO] gap = espacio entre elementos (10px). */
 .tool-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-/* Selector: .tool-row input,.field input,.field select,.field textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .tool-row input,.field input,.field select,.field textarea: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] border-radius = redondeo de esquinas (6px). [BÁSICO] padding = espacio interior (10px). [COLOR/FONDO] background = fondo (#fff). [COLOR/FONDO] color = color de la letra (#1d2939). [BÁSICO] min-width = ancho mínimo … */
 .tool-row input,.field input,.field select,.field textarea{border:1px solid #d0d5dd;border-radius:6px;padding:10px;background:#fff;color:#1d2939;min-width:0}
-/* Selector: .tool-row input | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .tool-row input: indica qué elementos reciben estas reglas. [BÁSICO] min-width = ancho mínimo (220px). */
 .tool-row input{min-width:220px}
-/* Selector: .muted | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .muted: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] font-size = tamaño de letra (12px). */
 .muted{color:#667085;font-size:12px}
-/* Selector: .notice | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .notice: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (13px 16px). [BÁSICO] border = borde (1px solid #c8ddf3). [COLOR/FONDO] background = fondo (#eff6ff). [BÁSICO] border-radius = redondeo de esquinas (8px). [BÁSICO] margin = espacio exterior (14px 0). [COLOR/FONDO] color = color de la letra (#1c3b6e). */
 .notice{padding:13px 16px;border:1px solid #c8ddf3;background:#eff6ff;border-radius:8px;margin:14px 0;color:#1c3b6e}
-/* Selector: .notice.error | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .notice.error: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff4f4). [COLOR/FONDO] color = color de la letra (#912018). */
 .notice.error{border-color:#fecaca;background:#fff4f4;color:#912018}
-/* Selector: .loading | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .loading: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (50px). [BÁSICO] text-align = alineación de texto (center). [COLOR/FONDO] color = color de la letra (#667085). */
 .loading{padding:50px;text-align:center;color:#667085}
-/* Selector: .cards | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .cards: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (repeat(auto-fit,minmax(170px,1fr))). [BÁSICO] gap = espacio entre elementos (14px). [BÁSICO] margin = espacio exterior (0 0 24px). */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 24px}
-/* Selector: .metric | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .metric: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff). [BÁSICO] border = borde (1px solid #e4e7ec). [BÁSICO] border-radius = redondeo de esquinas (10px). [BÁSICO] padding = espacio interior (20px). */
 .metric{background:#fff;border:1px solid #e4e7ec;border-radius:10px;padding:20px}
-/* Selector: .metric span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .metric span: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] font-size = tamaño de letra (12px). */
 .metric span{display:block;color:#667085;font-size:12px}
-/* Selector: .metric strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .metric strong: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (30px). [BÁSICO] display = forma de organizar o mostrar elementos (block). [COLOR/FONDO] color = color de la letra (#1c3b6e). */
 .metric strong{font-size:30px;display:block;margin-top:9px;color:#1c3b6e}
-/* Selector: .real-footer | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .real-footer: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (30px 0). [COLOR/FONDO] color = color de la letra (#98a2b3). [BÁSICO] font-size = tamaño de letra (11px). */
 .real-footer{margin:30px 0;color:#98a2b3;border-top:1px solid #e5e7eb;padding-top:16px;font-size:11px}
-/* Selector: .modal-mask | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .modal-mask: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (fixed). [COLOR/FONDO] background = fondo (#11182799). [BÁSICO] z-index = orden de superposición (20). [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] padding = espacio interior (20px). */
 .modal-mask{position:fixed;inset:0;background:#11182799;z-index:20;display:grid;place-items:center;padding:20px}
-/* Selector: .editor | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .editor: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (white). [BÁSICO] border-radius = redondeo de esquinas (12px). [BÁSICO] width = ancho (min(760px,100%)). */
 .editor{background:white;border-radius:12px;width:min(760px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px #0002}
-/* Selector: .editor-head | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .editor-head: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (center). [BÁSICO] justify-content = distribución (space-between). [BÁSICO] padding = espacio interior (18px 24px). */
 .editor-head{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid #eaecf0}
-/* Selector: .editor-head h2 | Modal o formulario; depende de los IDs y clases creados desde JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .editor-head h2: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0). [BÁSICO] font-size = tamaño de letra (19px). */
 .editor-head h2{margin:0;font-size:19px}
-/* Selector: .form-grid | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .form-grid: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (22px 24px). [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (repeat(2,minmax(0,1fr))). [BÁSICO] gap = espacio entre elementos (15px). */
 .form-grid{padding:22px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-/* Selector: .field label | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .field label: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] font-size = tamaño de letra (12px). [BÁSICO] font-weight = grosor de letra (700). [COLOR/FONDO] color = color de la letra (#344054). */
 .field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#344054}
-/* Selector: .field input,.field select,.field textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .field input,.field select,.field textarea: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] width = ancho (100%). */
 .field input,.field select,.field textarea{display:block;width:100%}
-/* Selector: .field textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .field textarea: indica qué elementos reciben estas reglas. */
 .field textarea{min-height:78px;resize:vertical}
-/* Selector: .field.full | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .field.full: indica qué elementos reciben estas reglas. */
 .field.full{grid-column:1/-1}
-/* Selector: .form-actions | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .form-actions: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (17px 24px). [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] justify-content = distribución (flex-end). [BÁSICO] gap = espacio entre elementos (9px). */
 .form-actions{padding:17px 24px;border-top:1px solid #eaecf0;display:flex;justify-content:flex-end;gap:9px}
-/* Selector: .error | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .error: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#b42318). [COLOR/FONDO] background = fondo (#fff1f1). [BÁSICO] padding = espacio interior (12px 24px). */
 .error{color:#b42318;background:#fff1f1;padding:12px 24px}
-/* Selector: .detail | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .detail: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (16px 20px). */
 .detail{line-height:1.7;padding:16px 20px}
-/* Selector: .detail dt | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .detail dt: indica qué elementos reciben estas reglas. [BÁSICO] font-weight = grosor de letra (700). */
 .detail dt{font-weight:700;margin-top:10px}
-/* Selector: .detail dd | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .detail dd: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (3px 0 6px). [COLOR/FONDO] color = color de la letra (#667085). */
 .detail dd{margin:3px 0 6px;color:#667085}
-/* Selector: .hint | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .hint: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (12px). [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] margin = espacio exterior (12px 0). */
 .hint{font-size:12px;color:#667085;margin:12px 0}
-/* Selector: .inline-field | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .inline-field: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (10px). [BÁSICO] align-items = alineación (center). */
 .inline-field{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-/* Selector: .inline-field input | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .inline-field input: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (10px). [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] border-radius = redondeo de esquinas (6px). */
 .inline-field input{padding:10px;border:1px solid #d0d5dd;border-radius:6px}
-/* Selector: .tag | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .tag: indica qué elementos reciben estas reglas. [BÁSICO] border-radius = redondeo de esquinas (30px). [BÁSICO] padding = espacio interior (5px 9px). [COLOR/FONDO] background = fondo (#edf3fc). [COLOR/FONDO] color = color de la letra (#21466e). [BÁSICO] font-size = tamaño de letra (11px). */
 .tag{border-radius:30px;padding:5px 9px;background:#edf3fc;color:#21466e;font-size:11px}
-/* Selector: .menu-btn | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .menu-btn: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (inline-block). */
 .menu-btn{display:inline-block}
-/* Selector: .ghost-note | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .ghost-note: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (18px). [COLOR/FONDO] background = fondo (#fff). */
 .ghost-note{padding:18px;background:#fff;border-left:3px solid #1c3b6e;margin-bottom:15px}
-/* Selector: .search-counter | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .search-counter: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] font-size = tamaño de letra (11px). */
 .search-counter{color:#667085;font-size:11px}
-/* Selector: .warn | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .warn: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#92400e). [COLOR/FONDO] background = fondo (#fffbeb). [BÁSICO] border = borde (1px solid #fde68a). [BÁSICO] border-radius = redondeo de esquinas (6px). [BÁSICO] padding = espacio interior (13px). */
 .warn{color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:13px}
-/* Selector: .mono | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .mono: indica qué elementos reciben estas reglas. */
 .mono{font-family:ui-monospace,Consolas,monospace}
-/* Selector: .sidebar-hidden>.sidebar | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sidebar-hidden>.sidebar: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (none). */
 .sidebar-hidden>.sidebar{display:none}
-/* Selector: .sidebar-hidden | Navegación lateral; depende de menu.js y compartido/js/navegacion.js. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sidebar-hidden: indica qué elementos reciben estas reglas. [BÁSICO] grid-template-columns = columnas de cuadrícula (minmax(0,1fr)). */
 .sidebar-hidden{grid-template-columns:minmax(0,1fr)}
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] max-width = ancho máximo (900px)). [BÁSICO] grid-template-columns = columnas de cuadrícula (1fr). [BÁSICO] position = ubicación del elemento (fixed). [BÁSICO] z-index = orden de superposición (8). [BÁSICO] width = ancho (260px). [BÁSICO] display = forma de organizar o mostrar elementos (none). [BÁSIC… */
 @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:8;left:0;top:0;width:260px;transform:translateX(-110%);transition:transform .2s;box-shadow:4px 0 12px #0001}.sidebar.show{transform:translateX(0)}.layout::after{content:"";display:none;position:fixed;inset:0;z-index:7;background:#0004}.layout:has(.sidebar.show)::after{display:block}.topbar{padding:14px}.page-content{padding:22px 14px}.form-grid{grid-template-columns:1fr}}
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] display = forma de organizar o mostrar elementos (none!important). [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] padding = espacio interior (0). [BÁSICO] border = borde (none). [BÁSICO] overflow = cómo tratar contenido que sobresale (visible). [BÁSICO] position = ubicaci… */
 @media print{.sidebar,.topbar,.head-actions,.tool-row,.action-cell,.real-footer{display:none!important}.layout{display:block}.page-content{padding:0}.panel{border:none}.table-scroll{max-height:none;overflow:visible}.data-table th{position:static}}
-/* Selector: .student-search | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .student-search: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (relative). */
 .student-search{position:relative}
-/* Selector: .search-dropdown | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .search-dropdown: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (absolute). [COLOR/FONDO] background = fondo (#fff). [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] border-radius = redondeo de esquinas (6px). [BÁSICO] z-index = orden de superposición (30). [BÁSICO] overflow = cómo tratar contenido que sobresale (auto). */
 .search-dropdown{position:absolute;top:calc(100% + 2px);left:0;right:0;background:#fff;border:1px solid #d0d5dd;border-radius:6px;box-shadow:0 4px 16px #00000018;z-index:30;max-height:220px;overflow:auto}
-/* Selector: .search-dropdown-item | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .search-dropdown-item: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (10px 12px). [BÁSICO] cursor = forma del puntero (pointer). [BÁSICO] font-size = tamaño de letra (12px). */
 .search-dropdown-item{padding:10px 12px;cursor:pointer;border-bottom:1px solid #f0f1f3;font-size:12px;line-height:1.5}
-/* Selector: .search-dropdown-item:last-child | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .search-dropdown-item:last-child: indica qué elementos reciben estas reglas. */
 .search-dropdown-item:last-child{border-bottom:none}
-/* Selector: .search-dropdown-item:hover,.search-dropdown-item:focus | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .search-dropdown-item:hover,.search-dropdown-item:focus: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#eff3fa). */
 .search-dropdown-item:hover,.search-dropdown-item:focus{background:#eff3fa}
-/* Selector: .search-dropdown-empty | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .search-dropdown-empty: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (14px 12px). [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] font-size = tamaño de letra (12px). [BÁSICO] text-align = alineación de texto (center). */
 .search-dropdown-empty{padding:14px 12px;color:#667085;font-size:12px;text-align:center}
-/* Selector: .student-preview | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .student-preview: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#eff6ff). [BÁSICO] border = borde (1px solid #c8ddf3). [BÁSICO] border-radius = redondeo de esquinas (8px). [BÁSICO] padding = espacio interior (12px 14px). */
 .student-preview{background:#eff6ff;border:1px solid #c8ddf3;border-radius:8px;padding:12px 14px;margin-top:8px}
-/* Selector: .student-preview .ctrl-num | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .student-preview .ctrl-num: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (11px). [BÁSICO] font-weight = grosor de letra (800). [COLOR/FONDO] color = color de la letra (#21466e). */
 .student-preview .ctrl-num{font-size:11px;font-weight:800;color:#21466e;text-transform:uppercase;letter-spacing:.5px}
-/* Selector: .student-preview .full-name | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .student-preview .full-name: indica qué elementos reciben estas reglas. [BÁSICO] font-weight = grosor de letra (700). [BÁSICO] font-size = tamaño de letra (14px). [COLOR/FONDO] color = color de la letra (#1d2939). [BÁSICO] margin = espacio exterior (3px 0). */
 .student-preview .full-name{font-weight:700;font-size:14px;color:#1d2939;margin:3px 0}
-/* Selector: .student-preview .meta-row | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .student-preview .meta-row: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (11px). [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (12px). */
 .student-preview .meta-row{font-size:11px;color:#667085;display:flex;gap:12px;flex-wrap:wrap;margin-top:3px}
-/* Selector: .form-section-title | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .form-section-title: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (10px). [COLOR/FONDO] color = color de la letra (#24528d). [BÁSICO] font-weight = grosor de letra (800). [BÁSICO] margin = espacio exterior (14px 0 10px). [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (center). [BÁSI… */
 .form-section-title{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#24528d;font-weight:800;margin:14px 0 10px;display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px solid #eef0f3;grid-column:1/-1}
-/* Selector: .form-section-title::after | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .form-section-title::after: indica qué elementos reciben estas reglas. [BÁSICO] flex = reparto de espacio (1). [BÁSICO] height = alto (1px). [COLOR/FONDO] background = fondo (#eef0f3). */
 .form-section-title::after{content:"";flex:1;height:1px;background:#eef0f3}
-/* Selector: .form-section-title:first-child | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .form-section-title:first-child: indica qué elementos reciben estas reglas. */
 .form-section-title:first-child{border-top:none;padding-top:0;margin-top:0}
-/* V20.5 · Tablas compactas: menos columnas, el detalle va en una segunda línea gris. */
 
-/* Selector: .tabla-compacta td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .tabla-compacta td: indica qué elementos reciben estas reglas. [BÁSICO] max-width = ancho máximo (none). */
 .tabla-compacta td{white-space:normal;vertical-align:middle;max-width:none}
 
-/* Selector: .tabla-compacta td .sub | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .tabla-compacta td .sub: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (11px). [COLOR/FONDO] color = color de la letra (#667085). */
 .tabla-compacta td .sub{font-size:11px;color:#667085;margin-top:3px;line-height:1.35}
 
-/* Selector: .tabla-compacta .sub-inline | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .tabla-compacta .sub-inline: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (11px). [COLOR/FONDO] color = color de la letra (#667085). */
 .tabla-compacta .sub-inline{font-size:11px;color:#667085}
 
-/* Selector: .tabla-compacta th.num,.tabla-compacta td.num | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .tabla-compacta th.num,.tabla-compacta td.num: indica qué elementos reciben estas reglas. [BÁSICO] text-align = alineación de texto (right). */
 .tabla-compacta th.num,.tabla-compacta td.num{text-align:right;font-variant-numeric:tabular-nums}
 
-/* Selector: .chip | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .chip: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (inline-block). [BÁSICO] border-radius = redondeo de esquinas (999px). [BÁSICO] padding = espacio interior (2px 9px). [BÁSICO] font-size = tamaño de letra (11px). [BÁSICO] font-weight = grosor de letra (700). */
 .chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;line-height:1.6;white-space:nowrap}
 
-/* Selector: .chip-ok | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .chip-ok: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#e7f6ee). [COLOR/FONDO] color = color de la letra (#17663f). */
 .chip-ok{background:#e7f6ee;color:#17663f}
-/* Selector: .chip-info | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .chip-info: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#e8eff9). [COLOR/FONDO] color = color de la letra (#1c3b6e). */
 .chip-info{background:#e8eff9;color:#1c3b6e}
 
-/* Selector: .chip-aviso | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .chip-aviso: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff4e0). [COLOR/FONDO] color = color de la letra (#8a4b0b). */
 .chip-aviso{background:#fff4e0;color:#8a4b0b}
-/* Selector: .chip-alerta | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .chip-alerta: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fdecec). [COLOR/FONDO] color = color de la letra (#a62f34). */
 .chip-alerta{background:#fdecec;color:#a62f34}
-/* Selector: .chip-gris | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .chip-gris: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#eef0f3). [COLOR/FONDO] color = color de la letra (#556070). */
 .chip-gris{background:#eef0f3;color:#556070}
 
-/* Selector: .inventario-seccion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .inventario-seccion: indica qué elementos reciben estas reglas. */
 .inventario-seccion{margin-bottom:16px}
-/* Botones de solo icono (Cuentas y accesos): el texto queda para lectores de pantalla y en el globo. */
 
-/* Selector: .icon-btn | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-btn: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (inline-grid). [BÁSICO] width = ancho (32px). [BÁSICO] height = alto (32px). [BÁSICO] padding = espacio interior (0). [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] border-radius = redondeo de esquinas (7px). [COLOR/FONDO] background = fondo (#fff). [C… */
 .icon-btn{display:inline-grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid #d0d5dd;border-radius:7px;background:#fff;color:#344054;cursor:pointer}
 
-/* Selector: .icon-btn:hover | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-btn:hover: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#eff3fa). [COLOR/FONDO] color = color de la letra (#1c3b6e). */
 .icon-btn:hover{background:#eff3fa;color:#1c3b6e}
-/* Selector: .icon-btn:focus-visible | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-btn:focus-visible: indica qué elementos reciben estas reglas. */
 .icon-btn:focus-visible{outline:2px solid #1c3b6e;outline-offset:2px}
 
-/* Selector: .icon-btn.peligro:hover | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-btn.peligro:hover: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fdecec). [COLOR/FONDO] color = color de la letra (#a62f34). */
 .icon-btn.peligro:hover{background:#fdecec;color:#a62f34;border-color:#f3c2c4}
-/* Selector: .icon-btn.activar:hover | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-btn.activar:hover: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#e7f6ee). [COLOR/FONDO] color = color de la letra (#17663f). */
 .icon-btn.activar:hover{background:#e7f6ee;color:#17663f}
 
-/* Selector: .icon-btn svg | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-btn svg: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (16px). [BÁSICO] height = alto (16px). */
 .icon-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* Selector: .icon-row | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-row: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (6px). [BÁSICO] align-items = alineación (center). */
 .icon-row{display:flex;gap:6px;align-items:center}
 
-/* Selector: .sr-only | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sr-only: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (absolute). [BÁSICO] width = ancho (1px). [BÁSICO] height = alto (1px). [BÁSICO] padding = espacio interior (0). [BÁSICO] margin = espacio exterior (-1px). [BÁSICO] overflow = cómo tratar contenido que sobresale (hidden). [BÁSICO] border = borde (0). */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] margin = espacio exterior (1.2cm). */
 @media print{@page{size:letter portrait;margin:1.2cm}}
-/* V20.5 · Imprimir listas por sección (compartido/impresion-listas.js) */
 
-/* Selector: .sgae-dialogo-listas | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-dialogo-listas: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (0). [BÁSICO] border-radius = redondeo de esquinas (12px). [BÁSICO] padding = espacio interior (0). [BÁSICO] width = ancho (min(760px,calc(100vw - 32px))). */
 .sgae-dialogo-listas{border:0;border-radius:12px;padding:0;width:min(760px,calc(100vw - 32px));max-height:90vh;box-shadow:0 20px 60px #0003}
 
-/* Selector: .sgae-dialogo-listas::backdrop | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-dialogo-listas::backdrop: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#11182799). */
 .sgae-dialogo-listas::backdrop{background:#11182799}
 
-/* Selector: .sgae-dialogo-listas form | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-dialogo-listas form: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] gap = espacio entre elementos (12px). [BÁSICO] padding = espacio interior (18px 22px 20px). */
 .sgae-dialogo-listas form{display:grid;gap:12px;padding:18px 22px 20px}
 
-/* Selector: .sdl-head | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-head: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] justify-content = distribución (space-between). [BÁSICO] align-items = alineación (center). [BÁSICO] gap = espacio entre elementos (10px). */
 .sdl-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-/* Selector: .sdl-head h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-head h2: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0). [BÁSICO] font-size = tamaño de letra (18px). */
 .sdl-head h2{margin:0;font-size:18px}
 
-/* Selector: .sdl-filtros | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-filtros: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (1fr 1fr 2fr). [BÁSICO] gap = espacio entre elementos (10px). */
 .sdl-filtros{display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px}
-/* Selector: .sdl-filtros label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-filtros label: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] gap = espacio entre elementos (4px). [BÁSICO] font-size = tamaño de letra (12px). [BÁSICO] font-weight = grosor de letra (700). [COLOR/FONDO] color = color de la letra (#344054). */
 .sdl-filtros label{display:grid;gap:4px;font-size:12px;font-weight:700;color:#344054}
 
-/* Selector: .sdl-filtros select,.sdl-filtros input | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-filtros select,.sdl-filtros input: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] border-radius = redondeo de esquinas (6px). [BÁSICO] padding = espacio interior (8px). [BÁSICO] font-weight = grosor de letra (400). */
 .sdl-filtros select,.sdl-filtros input{border:1px solid #d0d5dd;border-radius:6px;padding:8px;font:inherit;font-weight:400}
 
-/* Selector: .sdl-grupos | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-grupos: indica qué elementos reciben estas reglas. [BÁSICO] overflow = cómo tratar contenido que sobresale (auto). [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] gap = espacio entre elementos (10px). [BÁSICO] border = borde (1px solid #e4e7ec). [BÁSICO] border-radius = redondeo de esquinas (8px). [BÁSICO] padding = espacio interior (10p… */
 .sdl-grupos{max-height:42vh;overflow:auto;display:grid;gap:10px;border:1px solid #e4e7ec;border-radius:8px;padding:10px}
 
-/* Selector: .sdl-seccion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-seccion: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (0). [BÁSICO] margin = espacio exterior (0). [BÁSICO] padding = espacio interior (0). [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] gap = espacio entre elementos (4px). */
 .sdl-seccion{border:0;margin:0;padding:0;display:grid;gap:4px}
-/* Selector: .sdl-seccion legend | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-seccion legend: indica qué elementos reciben estas reglas. [BÁSICO] font-weight = grosor de letra (700). [COLOR/FONDO] color = color de la letra (#1c3b6e). [BÁSICO] padding = espacio interior (0). */
 .sdl-seccion legend{font-weight:700;color:#1c3b6e;padding:0;margin-bottom:4px}
 
-/* Selector: .sdl-grupo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-grupo: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (8px). [BÁSICO] align-items = alineación (flex-start). [BÁSICO] padding = espacio interior (6px 8px). [BÁSICO] border-radius = redondeo de esquinas (6px). [BÁSICO] cursor = forma del puntero (pointer). */
 .sdl-grupo{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:6px;cursor:pointer}
-/* Selector: .sdl-grupo:hover | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-grupo:hover: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#f4f7fb). */
 .sdl-grupo:hover{background:#f4f7fb}
 
-/* Selector: .sdl-grupo small | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-grupo small: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] font-size = tamaño de letra (11px). */
 .sdl-grupo small{display:block;color:#667085;font-size:11px}
 
-/* Selector: .sdl-opciones | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-opciones: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (6px 18px). [BÁSICO] font-size = tamaño de letra (13px). */
 .sdl-opciones{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
 
-/* Selector: .sdl-acciones | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-acciones: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] justify-content = distribución (flex-end). [BÁSICO] align-items = alineación (center). [BÁSICO] gap = espacio entre elementos (8px). */
 .sdl-acciones{display:flex;justify-content:flex-end;align-items:center;gap:8px}
-/* Selector: .sdl-acciones .hint | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sdl-acciones .hint: indica qué elementos reciben estas reglas. */
 .sdl-acciones .hint{margin-right:auto}
 
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] max-width = ancho máximo (640px)). [BÁSICO] grid-template-columns = columnas de cuadrícula (1fr). */
 @media(max-width:640px){.sdl-filtros{grid-template-columns:1fr}}
 
-/* Selector: #sgae-impresion | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector #sgae-impresion: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (none). */
 #sgae-impresion{display:none}
 
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. */
 @media print{
+ /* [TABLA/ESTRUCTURA] Selector body.sgae-imprimiendo>*:not(#sgae-impresion): indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (none!important). */
  body.sgae-imprimiendo>*:not(#sgae-impresion){display:none!important}
+ /* [TABLA/ESTRUCTURA] Selector body.sgae-imprimiendo #sgae-impresion: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] font-size = tamaño de letra (11px). [COLOR/FONDO] color = color de la letra (#000). */
  body.sgae-imprimiendo #sgae-impresion{display:block;font-size:11px;color:#000}
+ /* [TABLA/ESTRUCTURA] Selector #sgae-impresion header h1: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (18px). [BÁSICO] margin = espacio exterior (0). [BÁSICO] margin = espacio exterior (2px 0 12px). [COLOR/FONDO] color = color de la letra (#444). */
  #sgae-impresion header h1{font-size:18px;margin:0}#sgae-impresion header p{margin:2px 0 12px;color:#444}
+ /* [TABLA/ESTRUCTURA] Selector #sgae-impresion h2: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (13px). [BÁSICO] margin = espacio exterior (14px 0 2px). [BÁSICO] margin = espacio exterior (0 0 6px). [COLOR/FONDO] color = color de la letra (#444). */
  #sgae-impresion h2{font-size:13px;margin:14px 0 2px}#sgae-impresion .lista-impresion-grupo>p{margin:0 0 6px;color:#444}
+ /* [TABLA/ESTRUCTURA] Selector #sgae-impresion table: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (100%). */
  #sgae-impresion table{width:100%;border-collapse:collapse}
+ /* [TABLA/ESTRUCTURA] Selector #sgae-impresion th,#sgae-impresion td: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (1px solid #999). [BÁSICO] padding = espacio interior (4px 6px). [BÁSICO] text-align = alineación de texto (left). */
  #sgae-impresion th,#sgae-impresion td{border:1px solid #999;padding:4px 6px;text-align:left}
+ /* [TABLA/ESTRUCTURA] Selector #sgae-impresion th.firma: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (28%). */
  #sgae-impresion th.firma{width:28%}
 }
 
-/* Selector: .tabla-cuentas td:last-child | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .tabla-cuentas td:last-child: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (1%). */
 .tabla-cuentas td:last-child{width:1%}
 
-/* Selector: .icon-leyenda | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-leyenda: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (6px 18px). [BÁSICO] margin = espacio exterior (10px 14px). */
 .icon-leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 14px}
-/* Selector: .icon-leyenda span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-leyenda span: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (inline-flex). [BÁSICO] align-items = alineación (center). [BÁSICO] gap = espacio entre elementos (5px). */
 .icon-leyenda span{display:inline-flex;align-items:center;gap:5px}
 
-/* Selector: .icon-leyenda svg | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-leyenda svg: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (14px). [BÁSICO] height = alto (14px). */
 .icon-leyenda svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-/* V20.6 · Iconos en todas las tablas */
 
-/* Selector: .icon-btn.primario | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-btn.primario: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#1c3b6e). [COLOR/FONDO] color = color de la letra (#fff). */
 .icon-btn.primario{background:#1c3b6e;border-color:#1c3b6e;color:#fff}
-/* Selector: .icon-btn.primario:hover | Botón de acción; evento se asigna en JavaScript. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-btn.primario:hover: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#163059). [COLOR/FONDO] color = color de la letra (#fff). */
 .icon-btn.primario:hover{background:#163059;color:#fff}
 
-/* Selector: .icon-row | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .icon-row: indica qué elementos reciben estas reglas. */
 .icon-row{flex-wrap:nowrap}
 
-/* Selector: .reset-opciones | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .reset-opciones: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (0). [BÁSICO] padding = espacio interior (0). [BÁSICO] margin = espacio exterior (0). [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] gap = espacio entre elementos (8px). */
 .reset-opciones{border:0;padding:0;margin:0;display:grid;gap:8px}
-/* Selector: .reset-opciones legend | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .reset-opciones legend: indica qué elementos reciben estas reglas. [BÁSICO] font-weight = grosor de letra (700). [BÁSICO] font-size = tamaño de letra (12px). [COLOR/FONDO] color = color de la letra (#344054). */
 .reset-opciones legend{font-weight:700;font-size:12px;color:#344054;margin-bottom:6px}
 
-/* Selector: .reset-opciones label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .reset-opciones label: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (10px). [BÁSICO] align-items = alineación (flex-start). [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] border-radius = redondeo de esquinas (8px). [BÁSICO] padding = espacio interior (10px 12px… */
 .reset-opciones label{display:flex;gap:10px;align-items:flex-start;border:1px solid #d0d5dd;border-radius:8px;padding:10px 12px;cursor:pointer}
 
-/* Selector: .reset-opciones label:has(input:checked) | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .reset-opciones label:has(input:checked): indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#f2f6fc). */
 .reset-opciones label:has(input:checked){border-color:#1c3b6e;background:#f2f6fc}
-/* Selector: .reset-opciones small | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .reset-opciones small: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [COLOR/FONDO] color = color de la letra (#667085). */
 .reset-opciones small{display:block;color:#667085;margin-top:2px}
 
-/* Selector: .reset-opciones input[type=radio] | Campos de captura; las reglas finales se validan también en Java. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .reset-opciones input[type=radio]: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (inline-block). [BÁSICO] width = ancho (auto). [BÁSICO] flex = reparto de espacio (none). [BÁSICO] margin = espacio exterior (3px 0 0). */
 .reset-opciones input[type=radio]{display:inline-block;width:auto;flex:none;margin:3px 0 0;accent-color:#1c3b6e}
 
-/* Selector: .reset-opciones label span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .reset-opciones label span: indica qué elementos reciben estas reglas. [BÁSICO] flex = reparto de espacio (1). [BÁSICO] text-align = alineación de texto (left). [BÁSICO] font-weight = grosor de letra (400). */
 .reset-opciones label span{flex:1;text-align:left;font-weight:400}
-/* V20.7 · Estatus con color, siglas y mapa del lugar */
 
-/* Selector: .estatus | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .estatus: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (inline-block). [BÁSICO] border-radius = redondeo de esquinas (999px). [BÁSICO] padding = espacio interior (2px 10px). [BÁSICO] font-size = tamaño de letra (11px). [BÁSICO] font-weight = grosor de letra (700). */
 .estatus{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;line-height:1.6;white-space:nowrap}
 
-/* Selector: .estatus-azul | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .estatus-azul: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#e3edfb). [COLOR/FONDO] color = color de la letra (#1d4f9a). */
 .estatus-azul{background:#e3edfb;color:#1d4f9a}
-/* Selector: .estatus-verde | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .estatus-verde: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#e2f5ea). [COLOR/FONDO] color = color de la letra (#17663f). */
 .estatus-verde{background:#e2f5ea;color:#17663f}
-/* Selector: .estatus-rojo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .estatus-rojo: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fde8e8). [COLOR/FONDO] color = color de la letra (#b42318). */
 .estatus-rojo{background:#fde8e8;color:#b42318}
 
-/* Selector: .estatus-ambar | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .estatus-ambar: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff2db). [COLOR/FONDO] color = color de la letra (#8a4b0b). */
 .estatus-ambar{background:#fff2db;color:#8a4b0b}
-/* Selector: .estatus-gris | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .estatus-gris: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#eef0f3). [COLOR/FONDO] color = color de la letra (#556070). */
 .estatus-gris{background:#eef0f3;color:#556070}
 
-/* Selector: .leyenda-estatus | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .leyenda-estatus: indica qué elementos reciben estas reglas. [BÁSICO] gap = espacio entre elementos (6px 8px). */
 .leyenda-estatus{gap:6px 8px}
 
-/* Selector: abbr.sigla | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector abbr.sigla: indica qué elementos reciben estas reglas. [BÁSICO] cursor = forma del puntero (help). [BÁSICO] font-weight = grosor de letra (600). */
 abbr.sigla{text-decoration:none;border-bottom:1px dotted #98a2b3;cursor:help;font-weight:600}
 
-/* Selector: .leyenda-siglas | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .leyenda-siglas: indica qué elementos reciben estas reglas. [BÁSICO] gap = espacio entre elementos (4px 14px). */
 .leyenda-siglas{gap:4px 14px}
-/* Selector: .leyenda-siglas strong | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .leyenda-siglas strong: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#344054). */
 .leyenda-siglas strong{color:#344054}
 
-/* Selector: .mapa-insignia | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .mapa-insignia: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (inline-grid). [BÁSICO] min-width = ancho mínimo (28px). [BÁSICO] height = alto (28px). [BÁSICO] padding = espacio interior (0 6px). [BÁSICO] border-radius = redondeo de esquinas (50%). [COLOR/FONDO] background = fondo (#1c3b6e). [COLOR/FONDO] color = co… */
 .mapa-insignia{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:50%;background:#1c3b6e;color:#fff;font-weight:800;font-size:12px;border:2px solid #fff;box-shadow:0 1px 4px #0003}
 
-/* Selector: .mapa-insignia.sin | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .mapa-insignia.sin: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#eef0f3). [COLOR/FONDO] color = color de la letra (#98a2b3). */
 .mapa-insignia.sin{background:#eef0f3;color:#98a2b3;box-shadow:none}
 
-/* Selector: .sgae-mapa | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-mapa: indica qué elementos reciben estas reglas. */
 .sgae-mapa{margin-top:6px}
 
-/* Selector: .sgae-mapa-lienzo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-mapa-lienzo: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (relative). [BÁSICO] border-radius = redondeo de esquinas (8px). [BÁSICO] overflow = cómo tratar contenido que sobresale (hidden). [COLOR/FONDO] background = fondo (#eef3fa). */
 .sgae-mapa-lienzo{position:relative;border-radius:8px;overflow:hidden;background:#eef3fa}
 
-/* Selector: .sgae-mapa-lienzo img | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-mapa-lienzo img: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] width = ancho (100%). [BÁSICO] height = alto (auto). */
 .sgae-mapa-lienzo img{display:block;width:100%;height:auto;user-select:none}
 
-/* Selector: .sgae-mapa-lienzo.sin-imagen | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-mapa-lienzo.sin-imagen: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (2px dashed #cbd5e1). */
 .sgae-mapa-lienzo.sin-imagen{aspect-ratio:4/3;border:2px dashed #cbd5e1}
 
-/* Selector: .sgae-mapa-lienzo svg | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-mapa-lienzo svg: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (absolute). [BÁSICO] width = ancho (100%). [BÁSICO] height = alto (100%). */
 .sgae-mapa-lienzo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-/* Selector: .sgae-ruta-borde | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-ruta-borde: indica qué elementos reciben estas reglas. */
 .sgae-ruta-borde{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 
-/* Selector: .sgae-ruta | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-ruta: indica qué elementos reciben estas reglas. */
 .sgae-ruta{fill:none;stroke:#1c3b6e;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 12;animation:sgae-ruta 1.2s linear infinite}
 
-/* Bloque @keyframes: Animación; cambios deben respetar preferencia de movimiento. Respetar cascada y precedencia. */
+/* [TABLA/ESTRUCTURA] Selector @keyframes sgae-ruta: indica qué elementos reciben estas reglas. */
 @keyframes sgae-ruta{to{stroke-dashoffset:-14}}
 
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. */
 @media (prefers-reduced-motion:reduce){.sgae-ruta{animation:none}}
 
-/* Selector: .sgae-pin | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-pin: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (absolute). [BÁSICO] width = ancho (36px). [BÁSICO] height = alto (36px). [BÁSICO] border-radius = redondeo de esquinas (50% 50% 50% 0). [COLOR/FONDO] background = fondo (#1c3b6e). [BÁSICO] border = borde (3px solid #fff). [BÁSICO] display = forma de organizar o mostrar ele… */
 .sgae-pin{position:absolute;width:36px;height:36px;border-radius:50% 50% 50% 0;background:#1c3b6e;border:3px solid #fff;transform:translate(-50%,-100%) rotate(-45deg);box-shadow:0 2px 6px #0004;display:grid;place-items:center}
 
-/* Selector: .sgae-pin span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-pin span: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#fff). [BÁSICO] font-weight = grosor de letra (800). [BÁSICO] font-size = tamaño de letra (13px). */
 .sgae-pin span{transform:rotate(45deg);color:#fff;font-weight:800;font-size:13px}
 
-/* Selector: .sgae-entrada | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-entrada: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (absolute). [COLOR/FONDO] background = fondo (#111). [COLOR/FONDO] color = color de la letra (#fff). [BÁSICO] font-size = tamaño de letra (11px). [BÁSICO] font-weight = grosor de letra (700). [BÁSICO] padding = espacio interior (3px 8px). [BÁSICO] border-radius = redond… */
 .sgae-entrada{position:absolute;transform:translate(-50%,-50%);background:#111;color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
 
-/* Selector: .sgae-mapa-pie | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-mapa-pie: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (12px). [BÁSICO] margin = espacio exterior (8px 2px 0). [COLOR/FONDO] color = color de la letra (#344054). */
 .sgae-mapa-pie{font-size:12px;margin:8px 2px 0;color:#344054}
 
-/* Selector: .mapa-vacio | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .mapa-vacio: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (6px 0 0). */
 .mapa-vacio{margin:6px 0 0}
 
-/* Selector: .sgae-mapa-dialogo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-mapa-dialogo: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (0). [BÁSICO] border-radius = redondeo de esquinas (12px). [BÁSICO] padding = espacio interior (18px 22px). [BÁSICO] width = ancho (min(760px,calc(100vw - 32px))). */
 .sgae-mapa-dialogo{border:0;border-radius:12px;padding:18px 22px;width:min(760px,calc(100vw - 32px));box-shadow:0 20px 60px #0003}
 
-/* Selector: .sgae-mapa-dialogo::backdrop | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-mapa-dialogo::backdrop: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#11182799). */
 .sgae-mapa-dialogo::backdrop{background:#11182799}
 
-/* Selector: .campo-mapa | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: compartido. */
+/* [TABLA/ESTRUCTURA] Selector .campo-mapa: indica qué elementos reciben estas reglas. */
 .campo-mapa{grid-column:1/-1}
 
-/* SGAE V20.28 | ACCESIBILIDAD: aplica a los 5 paneles institucionales.
-   No quitar el contorno del foco: permite navegar sin ratón.
-   La preferencia de movimiento reducido es del dispositivo, no identifica al usuario. */
+/* [TABLA/ESTRUCTURA] Selector :focus-visible: indica qué elementos reciben estas reglas. */
 :focus-visible { outline: 3px solid #225ca5; outline-offset: 3px; }
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. */
 @media (prefers-reduced-motion: reduce) {
+  /* [TABLA/ESTRUCTURA] Selector *, *::before, *::after: indica qué elementos reciben estas reglas. */
   *, *::before, *::after { animation-duration: .01ms !important;
     animation-iteration-count: 1 !important; scroll-behavior: auto !important;
     transition-duration: .01ms !important; }
 }
 
-/* UI13.4 | Zoom y desplazamiento solo en Unidad Deportiva; no altera el mapa del plantel. */
+/* [TABLA/ESTRUCTURA] Selector .ud-map-shell: indica qué elementos reciben estas reglas. [BÁSICO] min-width = ancho mínimo (0). [BÁSICO] width = ancho (100%). */
 .ud-map-shell{min-width:0;width:100%}
+/* [TABLA/ESTRUCTURA] Selector .ud-map-zoom: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (center). [BÁSICO] justify-content = distribución (flex-end). [BÁSICO] gap = espacio entre elementos (8px). [BÁSICO] font-size = tamaño de letra (.8rem). [COLOR/FONDO] color = color de la letra (#52616c). [BÁSICO] … */
 .ud-map-zoom{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:.8rem;color:#52616c;margin:0 0 8px}
+/* [TABLA/ESTRUCTURA] Selector .ud-map-zoom select: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (auto). [BÁSICO] padding = espacio interior (5px 8px). [BÁSICO] border = borde (1px solid #cbd5e1). [BÁSICO] border-radius = redondeo de esquinas (6px). [COLOR/FONDO] background = fondo (white). [COLOR/FONDO] color = color de la letra (#1b3868). */
 .ud-map-zoom select{width:auto;padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;background:white;color:#1b3868}
+/* [TABLA/ESTRUCTURA] Selector .ud-map-viewport: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (100%). [BÁSICO] overflow = cómo tratar contenido que sobresale (auto). [BÁSICO] border-radius = redondeo de esquinas (8px). */
 .ud-map-viewport{width:100%;overflow:auto;border-radius:8px;overscroll-behavior:contain}
+/* [TABLA/ESTRUCTURA] Selector .ud-map-viewport.ud-ampliado: indica qué elementos reciben estas reglas. */
 .ud-map-viewport.ud-ampliado{max-height:min(70vh,720px)}
+/* [TABLA/ESTRUCTURA] Selector .ud-map-viewport>.map-canvas,.ud-map-viewport>.sgae-mapa-lienzo: indica qué elementos reciben estas reglas. [BÁSICO] max-width = ancho máximo (none). [BÁSICO] min-width = ancho mínimo (0). */
 .ud-map-viewport>.map-canvas,.ud-map-viewport>.sgae-mapa-lienzo{max-width:none;min-width:0}
 
-/* UI13.9: mapa de selección de Lugares internos. No altera el SVG aprobado. */
+/* [TABLA/ESTRUCTURA] Selector .ud-selector-grid: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (minmax(0,2fr) minmax(0,1fr)). [BÁSICO] gap = espacio entre elementos (12px). [BÁSICO] align-items = alineación (start). */
 .ud-selector-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:start}
+/* [TABLA/ESTRUCTURA] Selector .ud-selector-list: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] gap = espacio entre elementos (4px). [BÁSICO] min-width = ancho mínimo (0). */
 .ud-selector-list{display:grid;gap:4px;min-width:0}
+/* [TABLA/ESTRUCTURA] Selector .ud-selector-item: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff). [COLOR/FONDO] color = color de la letra (#173956). [BÁSICO] border = borde (1px solid #cdd8e2). [BÁSICO] border-radius = redondeo de esquinas (6px). [BÁSICO] padding = espacio interior (7px 8px). [BÁSICO] text-align = alineación de texto (left). [BÁSICO] font-size = t… */
 .ud-selector-item{background:#fff;color:#173956;border:1px solid #cdd8e2;border-radius:6px;padding:7px 8px;text-align:left;font-size:12px;cursor:pointer;overflow-wrap:anywhere}
+/* [TABLA/ESTRUCTURA] Selector .ud-selector-pin: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (absolute). [BÁSICO] z-index = orden de superposición (2). [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] width = ancho (25px). [BÁSICO] height = alto (25px). [BÁSICO] padding = espacio interior (0). [BÁSICO] border = borde (2px solid whit… */
 .ud-selector-pin{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;place-items:center;width:25px;height:25px;padding:0;border:2px solid white;border-radius:50%;background:#194b80;color:#fff;font-size:10px;font-weight:800;cursor:pointer;box-shadow:0 1px 4px #0004}
+/* [TABLA/ESTRUCTURA] Selector .ud-selector-pin[aria-pressed=true]: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#a65318). [BÁSICO] z-index = orden de superposición (3). */
 .ud-selector-pin[aria-pressed=true]{background:#a65318;outline:2px solid #a65318;z-index:3}
+/* [TABLA/ESTRUCTURA] Selector .ud-selector-item[aria-pressed=true]: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#e4eff9). [BÁSICO] font-weight = grosor de letra (700). */
 .ud-selector-item[aria-pressed=true]{background:#e4eff9;border-color:#194b80;font-weight:700}
+/* [TABLA/ESTRUCTURA] Selector .ud-selector-pin:focus-visible,.ud-selector-item:focus-visible: indica qué elementos reciben estas reglas. */
 .ud-selector-pin:focus-visible,.ud-selector-item:focus-visible{outline:3px solid #a65318;outline-offset:2px}
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] max-width = ancho máximo (680px)). [BÁSICO] grid-template-columns = columnas de cuadrícula (1fr). [BÁSICO] grid-template-columns = columnas de cuadrícula (repeat(2,minmax(0,1fr))). */
 @media(max-width:680px){.ud-selector-grid{grid-template-columns:1fr}.ud-selector-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* UI13.12: directorio del campus desplazable sin alargar todo el formulario. */
+/* [TABLA/ESTRUCTURA] Selector .campus-selector .ud-selector-list: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (2px 4px 2px 2px). */
 .campus-selector .ud-selector-list{max-height:clamp(220px,45vh,480px);overflow-y:auto;align-content:start;padding:2px 4px 2px 2px;overscroll-behavior:contain}
+/* [TABLA/ESTRUCTURA] Selector .campus-selector .ud-selector-pin: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (22px). [BÁSICO] height = alto (22px). [BÁSICO] font-size = tamaño de letra (9px). */
 .campus-selector .ud-selector-pin{width:22px;height:22px;font-size:9px}
+/* [TABLA/ESTRUCTURA] Selector .ud-selector-actions: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] justify-content = distribución (flex-end). [BÁSICO] gap = espacio entre elementos (6px). */
 .ud-selector-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-top:8px}
+/* [TABLA/ESTRUCTURA] Selector .ud-selector-extra: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (white). [COLOR/FONDO] color = color de la letra (#173956). [BÁSICO] border = borde (1px solid #cdd8e2). [BÁSICO] border-radius = redondeo de esquinas (6px). [BÁSICO] padding = espacio interior (6px 10px). [BÁSICO] font-size = tamaño de letra (12px). [BÁSICO] cursor = forma … */
 .ud-selector-extra{background:white;color:#173956;border:1px solid #cdd8e2;border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer}
+/* [TABLA/ESTRUCTURA] Selector .ud-selector-extra[aria-pressed=true]: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#e4eff9). */
 .ud-selector-extra[aria-pressed=true]{background:#e4eff9;border-color:#194b80}
+/* [TABLA/ESTRUCTURA] Selector .ud-selector-extra:focus-visible: indica qué elementos reciben estas reglas. */
 .ud-selector-extra:focus-visible{outline:2px solid #a65318;outline-offset:2px}
 
-/* UI13.13 — selector de sede sin iconos; exclusivamente en el formulario de lugares. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-map-type-buttons: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (repeat(2,minmax(0,1fr))). [BÁSICO] gap = espacio entre elementos (8px). */
 .sgae-map-type-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+/* [TABLA/ESTRUCTURA] Selector .sgae-map-type-buttons button: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (10px 8px). [COLOR/FONDO] background = fondo (#fff). [BÁSICO] border = borde (1.5px solid #1c3b6e). [BÁSICO] border-radius = redondeo de esquinas (7px). [COLOR/FONDO] color = color de la letra (#1c3b6e). [BÁSICO] font-size = tamaño de letra (14px). [BÁSICO] fon… */
 .sgae-map-type-buttons button{min-height:44px;padding:10px 8px;background:#fff;border:1.5px solid #1c3b6e;border-radius:7px;color:#1c3b6e;font-size:14px;font-weight:700;cursor:pointer;text-align:center;line-height:1.25;white-space:normal}
+/* [TABLA/ESTRUCTURA] Selector .sgae-map-type-buttons button[aria-pressed="true"]: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#1c3b6e). [COLOR/FONDO] color = color de la letra (#fff). */
 .sgae-map-type-buttons button[aria-pressed="true"]{background:#1c3b6e;color:#fff}
+/* [TABLA/ESTRUCTURA] Selector .sgae-map-type-buttons button:hover:not([aria-pressed="true"]):not(:disabled): indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#edf3fa). */
 .sgae-map-type-buttons button:hover:not([aria-pressed="true"]):not(:disabled){background:#edf3fa}
+/* [TABLA/ESTRUCTURA] Selector .sgae-map-type-buttons button:focus-visible: indica qué elementos reciben estas reglas. */
 .sgae-map-type-buttons button:focus-visible{outline:3px solid #a65318;outline-offset:2px}
+/* [TABLA/ESTRUCTURA] Selector .sgae-map-type-buttons button:disabled: indica qué elementos reciben estas reglas. [BÁSICO] opacity = transparencia (.55). [BÁSICO] cursor = forma del puntero (default). */
 .sgae-map-type-buttons button:disabled{opacity:.55;cursor:default}
-/* Encabezado y acciones visibles mientras se desplaza el formulario de lugares internos. */
+/* [TABLA/ESTRUCTURA] Selector #edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)): indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (min(860px,100%)). */
 #edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)){width:min(860px,100%)}
+/* [TABLA/ESTRUCTURA] Selector #edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)) .editor-head: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (sticky). [COLOR/FONDO] background = fondo (#fff). [BÁSICO] z-index = orden de superposición (5). [BÁSICO] border-radius = redondeo de esquinas (12px 12px 0 0). */
 #edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)) .editor-head{position:sticky;top:0;background:#fff;z-index:5;border-radius:12px 12px 0 0}
+/* [TABLA/ESTRUCTURA] Selector #edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)) .form-actions: indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (sticky). [COLOR/FONDO] background = fondo (#fff). [BÁSICO] z-index = orden de superposición (5). [BÁSICO] border-radius = redondeo de esquinas (0 0 12px 12px). */
 #edit-overlay .editor:has(#edit-map-buttons):not(:has(#edit-map-type:disabled)) .form-actions{position:sticky;bottom:0;background:#fff;z-index:5;border-radius:0 0 12px 12px}
 
-/* UI13.26 | Marco y límites de desplazamiento de los cinco portales.
- * El documento no se desplaza. El contenido central termina en su pie real.
- * Las tablas y formularios con scroll local conservan sus controles.
- * No se aplica a acceso público, recuperación, activación ni impresión. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. */
 @media screen {
+  /* [TABLA/ESTRUCTURA] Selector body.sgae-portal: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0). [BÁSICO] overflow = cómo tratar contenido que sobresale (hidden). */
   body.sgae-portal { margin:0; overflow:hidden; }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-portal #app.layout: indica qué elementos reciben estas reglas. */
   .sgae-portal #app.layout {
+    /* [BÁSICO] height = alto (100vh). [BÁSICO] height = alto (100dvh). */
     height:100vh; height:100dvh; min-height:0;
     grid-template-rows:minmax(0,1fr);
   }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-portal #app > .sidebar: indica qué elementos reciben estas reglas. [BÁSICO] height = alto (100%). */
   .sgae-portal #app > .sidebar { height:100%; min-height:0; }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-portal #app > .sidebar > .navigation: indica qué elementos reciben estas reglas. */
   .sgae-portal #app > .sidebar > .navigation { min-height:0; overscroll-behavior:contain; }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-portal #app > .sidebar > :is(.brand,.sidebar-bottom): indica qué elementos reciben estas reglas. */
   .sgae-portal #app > .sidebar > :is(.brand,.sidebar-bottom) { flex-shrink:0; }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-portal #app > .main: indica qué elementos reciben estas reglas. */
   .sgae-portal #app > .main {
+    /* [BÁSICO] position = ubicación del elemento (relative). [BÁSICO] min-width = ancho mínimo (0). */
     position:relative; min-height:0; min-width:0;
+    /* [BÁSICO] overflow = cómo tratar contenido que sobresale (auto). */
     overflow:auto; overscroll-behavior:contain;
+    /* [BÁSICO] display = forma de organizar o mostrar elementos (flex). */
     display:flex; flex-direction:column;
   }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-portal .main > .topbar: indica qué elementos reciben estas reglas. [BÁSICO] flex = reparto de espacio (0 0 auto). */
   .sgae-portal .main > .topbar { flex:0 0 auto; }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-portal .main > .page-content: indica qué elementos reciben estas reglas. */
   .sgae-portal .main > .page-content {
+    /* [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] flex = reparto de espacio (1 0 auto). */
     display:flex; flex-direction:column; flex:1 0 auto;
+    /* [BÁSICO] width = ancho (100%). [BÁSICO] min-width = ancho mínimo (0). [BÁSICO] margin = espacio exterior (0 auto). */
     width:100%; min-width:0; margin:0 auto; padding-bottom:20px;
   }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-portal #page-body: indica qué elementos reciben estas reglas. [BÁSICO] flex = reparto de espacio (1 0 auto). [BÁSICO] min-width = ancho mínimo (0). */
   .sgae-portal #page-body { flex:1 0 auto; min-width:0; }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-portal .real-footer: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (18px 0 0). */
   .sgae-portal .real-footer { margin:18px 0 0; }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-portal .modal-mask .editor: indica qué elementos reciben estas reglas. */
   .sgae-portal .modal-mask .editor { overscroll-behavior:contain; }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-portal .modal-mask:not(.hidden): indica qué elementos reciben estas reglas. [BÁSICO] overflow = cómo tratar contenido que sobresale (auto). */
   .sgae-portal .modal-mask:not(.hidden) { overflow:auto; overscroll-behavior:contain; }
+  /* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] max-width = ancho máximo (900px)). */
   @media (max-width:900px) {
+    /* [TABLA/ESTRUCTURA] Selector .sgae-portal #app > .sidebar: indica qué elementos reciben estas reglas. [BÁSICO] height = alto (100vh). [BÁSICO] height = alto (100dvh). */
     .sgae-portal #app > .sidebar { height:100vh; height:100dvh; }
   }
 }
 
-/* UI13.36 | Los elementos del menú son enlaces HTML reales. */
+/* [TABLA/ESTRUCTURA] Selector a.nav-link: indica qué elementos reciben estas reglas. */
 a.nav-link{text-decoration:none;box-sizing:border-box}

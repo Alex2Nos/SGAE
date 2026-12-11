@@ -1,42 +1,11 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra reportes personalizados.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L40 | Campo { {sgae_2} } | Elemento select
-  L40 | Plantilla vistas/jefatura/reportes/reportes-personalizados#reporteSelect-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:81 (Usa plantilla)
-  L40 | Texto { {sgae_1} } | Elemento label
-  L42 | Plantilla vistas/jefatura/reportes/reportes-personalizados#abrirConfiguracionReporte-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:91 (Usa plantilla)
-  L42 | Texto ¿Cómo deseas organizar el reporte? (elige una o varias opciones) | Elemento legend
-  L44 | Texto Filtros opcionales (se pueden combinar) | Elemento legend
-  L54 | Campo dimension | Elemento input; campo: dimension; tipo: checkbox | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:98 (Uso en JS)
-  L54 | Plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:91 (Usa plantilla)
-  L54 | Texto { {sgae_2} } | Elemento label; clases: reporte-opcion
-  L56 | Plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:120 (Usa plantilla)
-  L56 | Texto { {sgae_0} } { {sgae_1} } inscripción(es) | Elemento h2
-  L59 | Plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:133 (Usa plantilla)
-  L59 | Texto { {sgae_0} } { {sgae_1} } fila(s) · Promedio: { {sgae_2} } | Elemento h3
-  L64 | Plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:133 (Usa plantilla)
-  L66 | Plantilla vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:136 (Usa plantilla)
-  L71 | Plantilla vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:136 (Usa plantilla)
-  L73 | Plantilla vistas/jefatura/reportes/reportes-personalizados#renderReports-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:161 (Usa plantilla)
-  L73 | Texto Reporte personalizado | Elemento h2
-  L74 | Botón btn-reporte-config | Elegir tipo de reporte | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:162 (Uso en JS)
-  L75 | Botón btn-reporte-actualizar | Actualizar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:163 (Uso en JS)
-  L76 | Botón btn-reporte-xlsx | Excel (.xlsx) | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:138 (Uso en JS); src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:164 (Uso en JS)
-  L77 | Botón btn-reporte-csv | CSV | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:139 (Uso en JS); src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:165 (Uso en JS)
-  L78 | Botón btn-reporte-imprimir | Imprimir | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:140 (Uso en JS); src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:166 (Uso en JS)
-  L79 | Botón btn-reporte-archivar | Archivar corte | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:141 (Uso en JS); src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:167 (Uso en JS)
-  L80 | Control reporte-resultado | Elemento div; clases: reporte-resultado | Buscar también: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:136 (Uso en JS)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/reportes/reportes-personalizados.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de jefatura; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/pestanas/plantillas/reportes/reportes-personalizados.html.md -->
 
+<!-- [BOTÓN/ID] Campo [espacio sgae_2], tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: [espacio sgae_2]. -->
 <!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#reporteSelect-1 --><label for="{{sgae_0}}">{{sgae_1}}</label><select id="{{sgae_2}}"><option value="">Todos</option>{{sgae_3}}</select><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#reporteSelect-1 -->
 
 <!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#abrirConfiguracionReporte-1 --><fieldset><legend>¿Cómo deseas organizar el reporte? (elige una o varias opciones)</legend>
@@ -51,11 +20,21 @@
      {{sgae_7}}
    </div></fieldset><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#abrirConfiguracionReporte-1 -->
 
+<!-- [BOTÓN/ID] Campo dimension, tipo checkbox. Marca o desmarca una condición; JS suele leer checked. value=[dato automático]. Identificador: dimension. -->
 <!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-1 --><label class="reporte-opcion"><input type="checkbox" name="dimension" value="{{sgae_0}}" {{sgae_1}}><span>{{sgae_2}}</span></label><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-1 -->
 
+<!-- [ENCABEZADO] Título «[dato automático] [dato automático] inscripción(es)». -->
 <!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-2 --><section class="reporte-seccion"><h2>{{sgae_0}} <span class="tag">{{sgae_1}} inscripción(es)</span></h2>
    {{sgae_2}}</section><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#fragmento-2 -->
 
+<!-- [ENCABEZADO] Título «[dato automático] [dato automático] fila(s) · Promedio: [dato automático]». -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estudiante». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Calif.». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Faltas». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estatus». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Crédito / folio». -->
 <!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#fragmento-3 --><div class="reporte-subgrupo"><h3>{{sgae_0}} <span class="tag">{{sgae_1}} fila(s) · Promedio: {{sgae_2}}</span></h3>
       <div class="table-scroll"><table class="data-table tabla-compacta"><thead><tr><th>Matrícula</th><th>Estudiante</th>{{sgae_3}}<th class="num">Calif.</th><th class="num">Faltas</th><th>Estatus</th><th>Crédito / folio</th></tr></thead><tbody>
       {{sgae_4}}
@@ -70,6 +49,13 @@
 
 <!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-2 --><div class="empty">No hay inscripciones que coincidan con estos filtros.</div><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#mostrarReporteConfigurado-2 -->
 
+<!-- [ENCABEZADO] Título «Reporte personalizado». -->
+<!-- [BOTÓN/ID] Botón «Elegir tipo de reporte». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: btn-reporte-config. | USO JS: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:129 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Actualizar». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: btn-reporte-actualizar. | USO JS: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:131 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Excel (.xlsx)». type=button: no envía por sí solo el formulario; busca su evento en JS. Comienza deshabilitado. Identificador: btn-reporte-xlsx. | USO JS: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:107 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «CSV». type=button: no envía por sí solo el formulario; busca su evento en JS. Comienza deshabilitado. Identificador: btn-reporte-csv. | USO JS: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:109 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Imprimir». type=button: no envía por sí solo el formulario; busca su evento en JS. Comienza deshabilitado. Identificador: btn-reporte-imprimir. | USO JS: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:111 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Archivar corte». type=button: no envía por sí solo el formulario; busca su evento en JS. Comienza deshabilitado. Identificador: btn-reporte-archivar. | USO JS: src/main/resources/static/vistas/jefatura/js/reportes/reportes-personalizados.js:113 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#renderReports-1 --><section class="panel reporte-panel"><div class="panel-head"><h2>Reporte personalizado</h2><div class="tool-row">
    <button type="button" class="btn btn-primary" id="btn-reporte-config">Elegir tipo de reporte</button>
    <button type="button" class="btn btn-line" id="btn-reporte-actualizar">Actualizar</button>
@@ -78,28 +64,3 @@
    <button type="button" class="btn btn-line" id="btn-reporte-imprimir" disabled>Imprimir</button>
    <button type="button" class="btn btn-line" id="btn-reporte-archivar" disabled>Archivar corte</button>
   </div></div><div id="reporte-resultado" class="reporte-resultado"><p class="hint">Selecciona grupo, actividad, género, estudiante individual o una combinación de ellos.</p></div></section><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#renderReports-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/reportes/reportes-personalizados.js.
-     {{sgae_0}}: escapeH(x)
-     {{sgae_1}}: escapeH(x)
--->
-<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#html-local-1 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: div.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/reportes/reportes-personalizados.js.
-     {{sgae_0}}: escapeH(detalleEstudiante(r))
--->
-<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#html-local-2 --><div class="sub">{{sgae_0}}</div><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/reportes/reportes-personalizados.js.
-     {{sgae_0}}: escapeH(clase(r))
--->
-<!-- SGAE:plantilla vistas/jefatura/reportes/reportes-personalizados#html-local-3 --><td>{{sgae_0}}</td><!-- SGAE:fin vistas/jefatura/reportes/reportes-personalizados#html-local-3 -->
