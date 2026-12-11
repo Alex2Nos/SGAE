@@ -1,33 +1,31 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal administracion. Muestra 06 render account.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L27 | Plantilla vistas/administracion/secciones/06-render-account#renderAccount-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:37 (Usa plantilla)
-  L27 | Texto Datos de acceso | Elemento h2
-  L30 | Texto Cambiar contraseña | Elemento h2
-  L31 | Control pwd-form | Elemento form; clases: form-grid | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:39 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:40 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:41 (Uso en JS)
-  L32 | Campo p-actual | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:44 (Uso en JS)
-  L32 | Texto Contraseña actual * | Elemento label
-  L33 | Campo p-nueva | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:43 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:44 (Uso en JS)
-  L33 | Texto Nueva contraseña * (mín. 10, letras y números) | Elemento label
-  L34 | Campo p-nueva2 | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:43 (Uso en JS)
-  L34 | Texto Confirmar nueva * | Elemento label
-  L35 | Botón Cambiar contraseña | Elemento button; clases: btn btn-primary; tipo: submit
-  L36 | Control admin-correo-seguridad | Elemento div | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:38 (Uso en JS)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/administracion/secciones/06-render-account.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de administracion; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html.md -->
 
-<!-- SGAE:plantilla vistas/administracion/secciones/06-render-account#renderAccount-1 --><div class="panel"><div class="panel-head"><h2>Datos de acceso</h2>{{sgae_0}}</div><dl class="kv">
-            <dt>Usuario</dt><dd>{{sgae_1}}</dd><dt>Rol</dt><dd>{{sgae_2}}</dd>
-            <dt>Cuenta creada</dt><dd>{{sgae_3}}</dd><dt>Último acceso</dt><dd>{{sgae_4}}</dd></dl></div>
-         <div class="panel"><div class="panel-head"><h2>Cambiar contraseña</h2></div>
+<!-- [ENCABEZADO] Título «Cuenta activa · [dato automático]». -->
+<!-- [TABLA/ESTRUCTURA] Formulario que agrupa campos y el botón de envío. El evento submit puede ser controlado por JS. Identificador: admin-profile-form. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:27 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo nombres, tipo text. Recibe texto u otro valor indicado por type. required. maxlength=100. Identificador: nombres. -->
+<!-- [BOTÓN/ID] Campo paterno, tipo text. Recibe texto u otro valor indicado por type. maxlength=80. Identificador: paterno. -->
+<!-- [BOTÓN/ID] Campo materno, tipo text. Recibe texto u otro valor indicado por type. maxlength=80. Identificador: materno. -->
+<!-- [BOTÓN/ID] Campo correo, tipo email. Comprueba el formato básico del correo. maxlength=180. Identificador: correo. -->
+<!-- [BOTÓN/ID] Campo telefono, tipo text. Recibe texto u otro valor indicado por type. maxlength=10. pattern=[0-9]{10}. Identificador: telefono. -->
+<!-- [BOTÓN/ID] Botón «Guardar mis datos». type=submit: envía el formulario al que pertenece. -->
+<!-- [ENCABEZADO] Título «Cambiar mi contraseña». -->
+<!-- [TABLA/ESTRUCTURA] Formulario que agrupa campos y el botón de envío. El evento submit puede ser controlado por JS. Identificador: pwd-form. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:35 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo p-actual, tipo password. Oculta los caracteres visualmente. required. Identificador: p-actual. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:41 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo p-nueva, tipo password. Oculta los caracteres visualmente. required. minlength=10. maxlength=128. Identificador: p-nueva. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:39 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo p-nueva2, tipo password. Oculta los caracteres visualmente. required. minlength=10. maxlength=128. Identificador: p-nueva2. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/06-render-account.js:39 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Cambiar contraseña». type=submit: envía el formulario al que pertenece. -->
+<!-- SGAE:plantilla vistas/administracion/secciones/06-render-account#renderAccount-1 --><div class="panel"><div class="panel-head">{{sgae_0}}<h2>Cuenta activa · {{sgae_1}}</h2></div><div class="detail"><p><strong>Rol:</strong> {{sgae_2}} · <strong>Cuenta creada:</strong> {{sgae_3}} · <strong>Último acceso:</strong> {{sgae_4}}</p><dl class="sgae-profile-summary" id="admin-profile-summary">{{sgae_5}}</dl><form id="admin-profile-form" hidden><div class="form-grid">
+<div class="field"><label>Nombre(s)<input name="nombres" required maxlength="100"></label></div>
+<div class="field"><label>Primer apellido<input name="paterno" maxlength="80"></label></div>
+<div class="field"><label>Segundo apellido<input name="materno" maxlength="80"></label></div>
+<div class="field"><label>Correo institucional<input name="correo" type="email" maxlength="180"></label></div>
+<div class="field"><label>Teléfono<input name="telefono" maxlength="10" inputmode="numeric" pattern="[0-9]{10}"></label></div></div><div class="form-actions"><button class="btn btn-primary" type="submit">Guardar mis datos</button></div></form></div></div>
+         <div class="panel"><div class="panel-head"><h2>Cambiar mi contraseña</h2></div>
            <form id="pwd-form" class="form-grid">
              <div class="field full"><label for="p-actual">Contraseña actual *</label><input id="p-actual" type="password" required autocomplete="current-password"></div>
              <div class="field"><label for="p-nueva">Nueva contraseña * (mín. 10, letras y números)</label><input id="p-nueva" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></div>

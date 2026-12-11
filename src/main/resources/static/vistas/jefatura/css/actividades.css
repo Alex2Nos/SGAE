@@ -1,142 +1,96 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/jefatura/css/actividades.css
- * PARA QUÉ SIRVE: Apariencia de jefatura: actividades. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L51 | Selector .actividades-filtros | display = flex; align-items = center; gap = 9px; flex-wrap = wrap; padding = 16px; border-bottom = 1px solid #edf0f3 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html:25 (HTML)
- * L54 | Selector .actividades-filtros label | font-size = 12px; font-weight = 650; color = #344054 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html:25 (HTML)
- * L57 | Selector .actividades-filtros input,.actividades-filtros select | padding = 9px 11px; border = 1px solid #cbd5e1; border-radius = 7px; background = #fff; min-width = 0 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html:25 (HTML)
- * L60 | Selector .actividades-filtros input | flex = 2; min-width = 190px; max-width = 390px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html:25 (HTML)
- * L63 | Selector .actividades-filtros select | flex = 1; min-width = 140px; max-width = 250px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html:25 (HTML)
- * L66 | Selector .actividades-filtros .search-counter | margin-left = auto | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html:25 (HTML); src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html:32 (HTML); src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:25 (HTML)
- * L69 | Selector .actividades-tipo | padding = 12px 16px; border-bottom = 1px solid #e9edf3 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/categoria.html:16 (HTML)
- * L72 | Selector .actividades-tipo h2 | font-size = 16px; margin = 7px 0 14px; color = #1b396a | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/categoria.html:16 (HTML)
- * L75 | Selector .actividades-tipo[hidden],.actividades-tabla tr[hidden],#actividades-vacio[hidden] | display = none | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/categoria.html:16 (HTML); src/main/resources/static/vistas/jefatura/pestanas/actividades/categoria.html:18 (HTML)
- * L78 | Selector .actividades-tabla | white-space = normal | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/categoria.html:18 (HTML)
- * L81 | Selector .actividades-tabla th:nth-child(1) | width = 35% | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/categoria.html:18 (HTML)
- * L84 | Selector .actividades-tabla td | vertical-align = middle; overflow = visible; text-overflow = clip | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/categoria.html:18 (HTML)
- * L87 | Selector .actividades-tabla td:first-child strong | font-size = 13px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/categoria.html:18 (HTML)
- * L90 | Selector .actividad-subtipo | display = block; color = #667085; font-size = 11px; margin-top = 5px
- * L93 | Selector .actividad-estado | display = inline-block; background = #edf3fc; color = #21466e; border-radius = 99px; padding = 5px 9px; font-size = 11px; font-weight = 600 | Buscar también: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:142 (Uso en JS); src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:160 (Uso en JS); src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html:17 (HTML)
- * L96 | Selector .actividad-estado[data-estado-publicacion="Publicado"] | background = #e7f5eb; color = #20643f | Buscar también: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:142 (Uso en JS); src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:160 (Uso en JS); src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html:17 (HTML)
- * L99 | Selector .actividad-estado[data-estado-publicacion="Inactivo"] | background = #f2f4f7; color = #5b6575 | Buscar también: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:142 (Uso en JS); src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:160 (Uso en JS); src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html:17 (HTML)
- * L102 | Selector .actividad-estado[data-estado-publicacion="Borrador"] | background = #fff4df; color = #87570c | Buscar también: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:142 (Uso en JS); src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:160 (Uso en JS); src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html:17 (HTML)
- * L105 | Selector .actividad-numerico | text-align = center; font-variant-numeric = tabular-nums | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html:18 (HTML)
- * L108 | Selector .actividad-acciones | min-width = 290px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html:19 (HTML)
- * L111 | Selector .actividad-acciones>.btn | margin = 3px 4px 3px 0 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html:19 (HTML); src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html:87 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/ajuste.html:46 (HTML)
- * L114 | Selector .actividad-mas | display = inline-block; margin = 4px; vertical-align = middle; position = relative
- * L117 | Selector .actividad-mas summary | list-style = none; cursor = pointer; border = 1px solid #d0d5dd; border-radius = 7px; padding = 6px 10px; font-size = 11px; font-weight = 650
- * L120 | Selector .actividad-mas summary::-webkit-details-marker | display = none
- * L123 | Selector .actividad-mas[open] | display = block; margin-top = 9px
- * L126 | Selector .actividad-mas dl | margin = 9px 0; padding = 10px; border-radius = 7px; background = #f8fafc; border = 1px solid #edf0f3
- * L129 | Selector .actividad-detalle-item | display = flex; gap = 8px; font-size = 12px; line-height = 1.5; padding = 3px 0
- * L132 | Selector .actividad-detalle-item dt | color = #667085; min-width = 125px
- * L135 | Selector .actividad-detalle-item dd | margin = 0; overflow-wrap = anywhere
- * L138 | Selector .actividad-acciones | Dentro de @media (max-width:750px) | min-width = 245px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html:19 (HTML)
- * L138 | Selector .actividades-filtros | Dentro de @media (max-width:750px) | align-items = stretch | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html:25 (HTML)
- * L138 | Selector .actividades-filtros input,.actividades-filtros select | Dentro de @media (max-width:750px) | max-width = none; width = 100% | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html:25 (HTML)
- * L138 | Selector .actividades-filtros label | Dentro de @media (max-width:750px) | width = 100% | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html:25 (HTML)
- * L138 | Selector .actividades-tabla td | Dentro de @media (max-width:750px) | min-width = 105px | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/categoria.html:18 (HTML)
- * L141 | Selector .actividades-filtros,.actividad-acciones | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html:19 (HTML); src/main/resources/static/vistas/jefatura/pestanas/actividades/listado.html:25 (HTML)
- * L141 | Selector .actividades-tipo | Dentro de @media print | page-break-inside = avoid | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/actividades/categoria.html:16 (HTML)
- */
+/* [BÁSICO] Estilos de jefatura: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/css/actividades.css.md */
 
-/* Catálogo de actividades en listas, agrupadas según dbo.categoria_actividad. */
 
-/* Selector: .actividades-filtros | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-filtros: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (center). [BÁSICO] gap = espacio entre elementos (9px). [BÁSICO] padding = espacio interior (16px). */
 .actividades-filtros{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:16px;border-bottom:1px solid #edf0f3}
 
-/* Selector: .actividades-filtros label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-filtros label: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (12px). [BÁSICO] font-weight = grosor de letra (650). [COLOR/FONDO] color = color de la letra (#344054). */
 .actividades-filtros label{font-size:12px;font-weight:650;color:#344054}
 
-/* Selector: .actividades-filtros input,.actividades-filtros select | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-filtros input,.actividades-filtros select: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (9px 11px). [BÁSICO] border = borde (1px solid #cbd5e1). [BÁSICO] border-radius = redondeo de esquinas (7px). [COLOR/FONDO] background = fondo (#fff). [BÁSICO] min-width = ancho mínimo (0). */
 .actividades-filtros input,.actividades-filtros select{padding:9px 11px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;min-width:0}
 
-/* Selector: .actividades-filtros input | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-filtros input: indica qué elementos reciben estas reglas. [BÁSICO] flex = reparto de espacio (2). [BÁSICO] min-width = ancho mínimo (190px). [BÁSICO] max-width = ancho máximo (390px). */
 .actividades-filtros input{flex:2;min-width:190px;max-width:390px}
 
-/* Selector: .actividades-filtros select | Campos de captura; las reglas finales se validan también en Java. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-filtros select: indica qué elementos reciben estas reglas. [BÁSICO] flex = reparto de espacio (1). [BÁSICO] min-width = ancho mínimo (140px). [BÁSICO] max-width = ancho máximo (250px). */
 .actividades-filtros select{flex:1;min-width:140px;max-width:250px}
 
-/* Selector: .actividades-filtros .search-counter | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-filtros .search-counter: indica qué elementos reciben estas reglas. */
 .actividades-filtros .search-counter{margin-left:auto}
 
-/* Selector: .actividades-tipo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-tipo: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (12px 16px). */
 .actividades-tipo{padding:12px 16px;border-bottom:1px solid #e9edf3}
 
-/* Selector: .actividades-tipo h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-tipo h2: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (16px). [BÁSICO] margin = espacio exterior (7px 0 14px). [COLOR/FONDO] color = color de la letra (#1b396a). */
 .actividades-tipo h2{font-size:16px;margin:7px 0 14px;color:#1b396a}
 
-/* Selector: .actividades-tipo[hidden],.actividades-tabla tr[hidden],#actividades-vacio[hidden] | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-tipo[hidden],.actividades-tabla tr[hidden],#actividades-vacio[hidden]: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (none!important). */
 .actividades-tipo[hidden],.actividades-tabla tr[hidden],#actividades-vacio[hidden]{display:none!important}
 
-/* Selector: .actividades-tabla | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-tabla: indica qué elementos reciben estas reglas. */
 .actividades-tabla{white-space:normal}
 
-/* Selector: .actividades-tabla th:nth-child(1) | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-tabla th:nth-child(1): indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (35%). */
 .actividades-tabla th:nth-child(1){width:35%}
 
-/* Selector: .actividades-tabla td | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-tabla td: indica qué elementos reciben estas reglas. [BÁSICO] overflow = cómo tratar contenido que sobresale (visible). */
 .actividades-tabla td{vertical-align:middle;overflow:visible;text-overflow:clip}
 
-/* Selector: .actividades-tabla td:first-child strong | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividades-tabla td:first-child strong: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (13px). */
 .actividades-tabla td:first-child strong{font-size:13px}
 
-/* Selector: .actividad-subtipo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-subtipo: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] font-size = tamaño de letra (11px). */
 .actividad-subtipo{display:block;color:#667085;font-size:11px;margin-top:5px}
 
-/* Selector: .actividad-estado | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-estado: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (inline-block). [COLOR/FONDO] background = fondo (#edf3fc). [COLOR/FONDO] color = color de la letra (#21466e). [BÁSICO] border-radius = redondeo de esquinas (99px). [BÁSICO] padding = espacio interior (5px 9px). [BÁSICO] font-size = tamaño de letra (1… */
 .actividad-estado{display:inline-block;background:#edf3fc;color:#21466e;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:600}
 
-/* Selector: .actividad-estado[data-estado-publicacion="Publicado"] | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-estado[data-estado-publicacion="Publicado"]: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#e7f5eb). [COLOR/FONDO] color = color de la letra (#20643f). */
 .actividad-estado[data-estado-publicacion="Publicado"]{background:#e7f5eb;color:#20643f}
 
-/* Selector: .actividad-estado[data-estado-publicacion="Inactivo"] | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-estado[data-estado-publicacion="Inactivo"]: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#f2f4f7). [COLOR/FONDO] color = color de la letra (#5b6575). */
 .actividad-estado[data-estado-publicacion="Inactivo"]{background:#f2f4f7;color:#5b6575}
 
-/* Selector: .actividad-estado[data-estado-publicacion="Borrador"] | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-estado[data-estado-publicacion="Borrador"]: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff4df). [COLOR/FONDO] color = color de la letra (#87570c). */
 .actividad-estado[data-estado-publicacion="Borrador"]{background:#fff4df;color:#87570c}
 
-/* Selector: .actividad-numerico | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-numerico: indica qué elementos reciben estas reglas. [BÁSICO] text-align = alineación de texto (center). */
 .actividad-numerico{text-align:center;font-variant-numeric:tabular-nums}
 
-/* Selector: .actividad-acciones | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-acciones: indica qué elementos reciben estas reglas. [BÁSICO] min-width = ancho mínimo (290px). */
 .actividad-acciones{min-width:290px}
 
-/* Selector: .actividad-acciones>.btn | Botón de acción; evento se asigna en JavaScript. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-acciones>.btn: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (3px 4px 3px 0). */
 .actividad-acciones>.btn{margin:3px 4px 3px 0}
 
-/* Selector: .actividad-mas | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-mas: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (inline-block). [BÁSICO] margin = espacio exterior (4px). [BÁSICO] position = ubicación del elemento (relative). */
 .actividad-mas{display:inline-block;margin:4px;vertical-align:middle;position:relative}
 
-/* Selector: .actividad-mas summary | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-mas summary: indica qué elementos reciben estas reglas. [BÁSICO] cursor = forma del puntero (pointer). [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] border-radius = redondeo de esquinas (7px). [BÁSICO] padding = espacio interior (6px 10px). [BÁSICO] font-size = tamaño de letra (11px). [BÁSICO] font-weight = grosor de letra (650). */
 .actividad-mas summary{list-style:none;cursor:pointer;border:1px solid #d0d5dd;border-radius:7px;padding:6px 10px;font-size:11px;font-weight:650}
 
-/* Selector: .actividad-mas summary::-webkit-details-marker | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-mas summary::-webkit-details-marker: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (none). */
 .actividad-mas summary::-webkit-details-marker{display:none}
 
-/* Selector: .actividad-mas[open] | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-mas[open]: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). */
 .actividad-mas[open]{display:block;margin-top:9px}
 
-/* Selector: .actividad-mas dl | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-mas dl: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (9px 0). [BÁSICO] padding = espacio interior (10px). [BÁSICO] border-radius = redondeo de esquinas (7px). [COLOR/FONDO] background = fondo (#f8fafc). [BÁSICO] border = borde (1px solid #edf0f3). */
 .actividad-mas dl{margin:9px 0;padding:10px;border-radius:7px;background:#f8fafc;border:1px solid #edf0f3}
 
-/* Selector: .actividad-detalle-item | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-detalle-item: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (8px). [BÁSICO] font-size = tamaño de letra (12px). [BÁSICO] padding = espacio interior (3px 0). */
 .actividad-detalle-item{display:flex;gap:8px;font-size:12px;line-height:1.5;padding:3px 0}
 
-/* Selector: .actividad-detalle-item dt | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-detalle-item dt: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] min-width = ancho mínimo (125px). */
 .actividad-detalle-item dt{color:#667085;min-width:125px}
 
-/* Selector: .actividad-detalle-item dd | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: jefatura. */
+/* [TABLA/ESTRUCTURA] Selector .actividad-detalle-item dd: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0). */
 .actividad-detalle-item dd{margin:0;overflow-wrap:anywhere}
 
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] max-width = ancho máximo (750px)). [BÁSICO] align-items = alineación (stretch). [BÁSICO] width = ancho (100%). [BÁSICO] max-width = ancho máximo (none). [BÁSICO] width = ancho (100%). [BÁSICO] min-width = ancho mínimo (105px). [BÁSICO] min-width = ancho mínimo (245px). */
 @media(max-width:750px){.actividades-filtros{align-items:stretch}.actividades-filtros label{width:100%}.actividades-filtros input,.actividades-filtros select{max-width:none;width:100%}.actividades-tabla td{min-width:105px}.actividad-acciones{min-width:245px}}
 
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] display = forma de organizar o mostrar elementos (none!important). */
 @media print{.actividades-filtros,.actividad-acciones{display:none!important}.actividades-tipo{page-break-inside:avoid}}
 

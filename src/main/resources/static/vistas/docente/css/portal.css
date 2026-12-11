@@ -1,168 +1,108 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/docente/css/portal.css
- * PARA QUÉ SIRVE: Apariencia de docente: portal. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L70 | Selector .teacher-selector | display = flex; align-items = end; justify-content = space-between; gap = 15px; background = white; border = 1px solid #e5e9f0; padding = 17px 20px; border-radius = 11px; margin-bottom = 23px; flex-wrap = wrap | Buscar también: src/main/resources/static/vistas/docente/alumnos.html:124 (HTML); src/main/resources/static/vistas/docente/calificaciones.html:124 (HTML); src/main/resources/static/vistas/docente/cuenta.html:124 (HTML)
- * L73 | Selector .teacher-selector label | display = block; font-size = 12px; font-weight = 800; color = #345276; margin-bottom = 7px | Buscar también: src/main/resources/static/vistas/docente/alumnos.html:124 (HTML); src/main/resources/static/vistas/docente/calificaciones.html:124 (HTML); src/main/resources/static/vistas/docente/cuenta.html:124 (HTML)
- * L76 | Selector .teacher-selector select | display = block; min-width = 280px; max-width = 100%; background = #fff; border = 1px solid #cbd5e1; padding = 11px 14px; border-radius = 7px | Buscar también: src/main/resources/static/vistas/docente/alumnos.html:124 (HTML); src/main/resources/static/vistas/docente/calificaciones.html:124 (HTML); src/main/resources/static/vistas/docente/cuenta.html:124 (HTML)
- * L79 | Selector .teacher-banner | background = #1c3b6e; color = #fff; border-radius = 11px; padding = 23px 26px; margin-bottom = 20px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:34 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/calificaciones.html:25 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:37 (HTML)
- * L82 | Selector .teacher-banner h1 | font-size = 23px; margin = 0 0 7px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:34 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/calificaciones.html:25 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:37 (HTML)
- * L84 | Selector .teacher-banner p | margin = 0; color = #dce8f8; font-size = 13px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:34 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/calificaciones.html:25 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:37 (HTML)
- * L87 | Selector .pill | display = inline-flex; align-items = center; border-radius = 20px; padding = 4px 10px; background = #eaf3ff; color = #1c3b6e; font-weight = 700; font-size = 11px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:31 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:78 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:108 (HTML)
- * L90 | Selector .pill.good | background = #e7f6ea; color = #287343 | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:31 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:78 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:108 (HTML)
- * L92 | Selector .pill.warn | background = #fff3db; color = #96550c | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:31 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:78 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:108 (HTML)
- * L95 | Selector .capture-tools | display = flex; gap = 10px; flex-wrap = wrap; align-items = end; margin-bottom = 15px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:35 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:36 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:39 (HTML)
- * L98 | Selector .capture-tools label | font-size = 12px; color = #344054; display = block; font-weight = 700; margin-bottom = 6px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:35 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:36 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:39 (HTML)
- * L101 | Selector .capture-tools input,.capture-tools select,.capture-tools textarea | padding = 9px; border = 1px solid #ced6e0; border-radius = 6px; background = #fff | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:35 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:36 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:39 (HTML)
- * L104 | Selector .capture-tools input[type=number] | width = 90px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:35 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:36 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:39 (HTML)
- * L106 | Selector .grade-input | width = 80px; padding = 8px; border-radius = 6px; border = 1px solid #d0d5dd; text-align = center | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:48 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:36 (HTML)
- * L109 | Selector .panel-padded | padding = 18px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:38 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:32 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:30 (HTML)
- * L111 | Selector .flow-end | display = flex; justify-content = flex-end; gap = 8px; flex-wrap = wrap; margin-top = 14px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:46 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:30 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:55 (HTML)
- * L114 | Selector .rubric-summary | font-weight = 750; margin = 12px 0 | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:30 (HTML)
- * L116 | Selector .rubric-summary.good | color = #247447 | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:30 (HTML)
- * L118 | Selector .rubric-summary.bad | color = #a62f34 | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html:30 (HTML)
- * L121 | Selector .form-row | display = grid; grid-template-columns = repeat(3,minmax(140px,1fr)); gap = 12px; align-items = end | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:38 (HTML)
- * L124 | Selector .form-row label | display = block; font-size = 11px; font-weight = 700; color = #344054; margin-bottom = 5px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:38 (HTML)
- * L126 | Selector .form-row select,.form-row input | width = 100% | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:38 (HTML)
- * L129 | Selector .tiny-note | color = #667085; font-size = 12px; margin = 0 0 16px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:39 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/calificaciones.html:27 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:43 (HTML)
- * L131 | Selector .small-heading | margin = 4px 0 10px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:38 (HTML)
- * L134 | Selector #notice:not(.hidden) | position = relative; margin-bottom = 15px | Buscar también: src/main/resources/static/vistas/docente/alumnos.html:123 (Control); src/main/resources/static/vistas/docente/alumnos.html:123 (HTML); src/main/resources/static/vistas/docente/calificaciones.html:123 (Control)
- * L137 | Selector .form-row | Dentro de @media (max-width:720px) | grid-template-columns = 1fr | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:38 (HTML)
- * L137 | Selector .teacher-selector | Dentro de @media (max-width:720px) | display = block | Buscar también: src/main/resources/static/vistas/docente/alumnos.html:124 (HTML); src/main/resources/static/vistas/docente/calificaciones.html:124 (HTML); src/main/resources/static/vistas/docente/cuenta.html:124 (HTML)
- * L137 | Selector .teacher-selector button | Dentro de @media (max-width:720px) | margin-top = 10px | Buscar también: src/main/resources/static/vistas/docente/alumnos.html:124 (HTML); src/main/resources/static/vistas/docente/calificaciones.html:124 (HTML); src/main/resources/static/vistas/docente/cuenta.html:124 (HTML)
- * L137 | Selector .teacher-selector select | Dentro de @media (max-width:720px) | min-width = 0; width = 100% | Buscar también: src/main/resources/static/vistas/docente/alumnos.html:124 (HTML); src/main/resources/static/vistas/docente/calificaciones.html:124 (HTML); src/main/resources/static/vistas/docente/cuenta.html:124 (HTML)
- * L141 | Selector .btn | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:36 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/calificaciones.html:22 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:39 (HTML)
- * L141 | Selector .capture-tools | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:35 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:36 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html:39 (HTML)
- * L141 | Selector .teacher-banner | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/asistencia.html:34 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/calificaciones.html:25 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:37 (HTML)
- * L141 | Selector .teacher-selector | Dentro de @media print | display = none | Buscar también: src/main/resources/static/vistas/docente/alumnos.html:124 (HTML); src/main/resources/static/vistas/docente/calificaciones.html:124 (HTML); src/main/resources/static/vistas/docente/cuenta.html:124 (HTML)
- * L145 | Selector .inv-dialogo | border = 0; border-radius = 12px; padding = 0; width = min(520px,calc(100vw - 32px)); box-shadow = 0 20px 60px #0003 | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:124 (Control); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:124 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:125 (Uso en JS)
- * L148 | Selector .inv-dialogo::backdrop | background = #11182799 | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:124 (Control); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:124 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:125 (Uso en JS)
- * L151 | Selector .inv-dialogo form | display = grid; gap = 8px; padding = 18px 22px 20px | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:124 (Control); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:124 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:125 (Uso en JS)
- * L154 | Selector .inv-dialogo label | font-weight = 700; font-size = 12px; color = #344054; margin-top = 4px | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:124 (Control); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:124 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:125 (Uso en JS)
- * L157 | Selector .inv-dialogo input,.inv-dialogo select,.inv-dialogo textarea | border = 1px solid #d0d5dd; border-radius = 6px; padding = 9px; font = inherit; width = 100% | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:124 (Control); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:124 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:125 (Uso en JS)
- * L160 | Selector .inv-dialogo-head | display = flex; justify-content = space-between; align-items = center; gap = 10px; margin-bottom = 4px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:90 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:117 (HTML)
- * L162 | Selector .inv-dialogo-head h2 | margin = 0; font-size = 18px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:90 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:117 (HTML)
- * L165 | Selector .inv-dialogo-acciones | display = flex; justify-content = flex-end; gap = 8px; margin-top = 8px | Buscar también: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:101 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/inventario.html:124 (HTML)
- * L168 | Selector .inv-dialogo .hint | margin = 0; font-size = 12px; color = #667085 | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/inventario.js:124 (Control); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:124 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/inventario.js:125 (Uso en JS)
- */
-
-
-
-/* SGAE V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/docente/css/portal.css
- * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
- * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
- * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
- * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
- * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
- * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
- */
+/* [BÁSICO] Estilos de docente: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/docente/css/portal.css.md */
 
 
 
 
 
-/* Selector: .teacher-selector | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+
+
+
+/* [TABLA/ESTRUCTURA] Selector .teacher-selector: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (end). [BÁSICO] justify-content = distribución (space-between). [BÁSICO] gap = espacio entre elementos (15px). [COLOR/FONDO] background = fondo (white). [BÁSICO] border = borde (1px solid #e5e9f0). [BÁSICO] pa… */
 .teacher-selector{display:flex;align-items:end;justify-content:space-between;gap:15px;background:white;border:1px solid #e5e9f0;padding:17px 20px;border-radius:11px;margin-bottom:23px;flex-wrap:wrap}
 
-/* Selector: .teacher-selector label | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .teacher-selector label: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] font-size = tamaño de letra (12px). [BÁSICO] font-weight = grosor de letra (800). [COLOR/FONDO] color = color de la letra (#345276). */
 .teacher-selector label{display:block;font-size:12px;font-weight:800;color:#345276;margin-bottom:7px}
 
-/* Selector: .teacher-selector select | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .teacher-selector select: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] min-width = ancho mínimo (280px). [BÁSICO] max-width = ancho máximo (100%). [COLOR/FONDO] background = fondo (#fff). [BÁSICO] border = borde (1px solid #cbd5e1). [BÁSICO] padding = espacio interior (11px 14px). [BÁSICO] border… */
 .teacher-selector select{display:block;min-width:280px;max-width:100%;background:#fff;border:1px solid #cbd5e1;padding:11px 14px;border-radius:7px}
 
-/* Selector: .teacher-banner | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .teacher-banner: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#1c3b6e). [COLOR/FONDO] color = color de la letra (#fff). [BÁSICO] border-radius = redondeo de esquinas (11px). [BÁSICO] padding = espacio interior (23px 26px). */
 .teacher-banner{background:#1c3b6e;color:#fff;border-radius:11px;padding:23px 26px;margin-bottom:20px}
 
-/* Selector: .teacher-banner h1 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .teacher-banner h1: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (23px). [BÁSICO] margin = espacio exterior (0 0 7px). */
 .teacher-banner h1{font-size:23px;margin:0 0 7px}
-/* Selector: .teacher-banner p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .teacher-banner p: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0). [COLOR/FONDO] color = color de la letra (#dce8f8). [BÁSICO] font-size = tamaño de letra (13px). */
 .teacher-banner p{margin:0;color:#dce8f8;font-size:13px}
 
-/* Selector: .pill | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .pill: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (inline-flex). [BÁSICO] align-items = alineación (center). [BÁSICO] border-radius = redondeo de esquinas (20px). [BÁSICO] padding = espacio interior (4px 10px). [COLOR/FONDO] background = fondo (#eaf3ff). [COLOR/FONDO] color = color de la letra (#1c3b6e). [BÁSICO… */
 .pill{display:inline-flex;align-items:center;border-radius:20px;padding:4px 10px;background:#eaf3ff;color:#1c3b6e;font-weight:700;font-size:11px}
 
-/* Selector: .pill.good | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .pill.good: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#e7f6ea). [COLOR/FONDO] color = color de la letra (#287343). */
 .pill.good{background:#e7f6ea;color:#287343}
-/* Selector: .pill.warn | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .pill.warn: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff3db). [COLOR/FONDO] color = color de la letra (#96550c). */
 .pill.warn{background:#fff3db;color:#96550c}
 
-/* Selector: .capture-tools | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .capture-tools: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (10px). [BÁSICO] align-items = alineación (end). */
 .capture-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:15px}
 
-/* Selector: .capture-tools label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .capture-tools label: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (12px). [COLOR/FONDO] color = color de la letra (#344054). [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] font-weight = grosor de letra (700). */
 .capture-tools label{font-size:12px;color:#344054;display:block;font-weight:700;margin-bottom:6px}
 
-/* Selector: .capture-tools input,.capture-tools select,.capture-tools textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .capture-tools input,.capture-tools select,.capture-tools textarea: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (9px). [BÁSICO] border = borde (1px solid #ced6e0). [BÁSICO] border-radius = redondeo de esquinas (6px). [COLOR/FONDO] background = fondo (#fff). */
 .capture-tools input,.capture-tools select,.capture-tools textarea{padding:9px;border:1px solid #ced6e0;border-radius:6px;background:#fff}
 
-/* Selector: .capture-tools input[type=number] | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .capture-tools input[type=number]: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (90px). */
 .capture-tools input[type=number]{width:90px}
-/* Selector: .grade-input | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .grade-input: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (80px). [BÁSICO] padding = espacio interior (8px). [BÁSICO] border-radius = redondeo de esquinas (6px). [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] text-align = alineación de texto (center). */
 .grade-input{width:80px;padding:8px;border-radius:6px;border:1px solid #d0d5dd;text-align:center}
 
-/* Selector: .panel-padded | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .panel-padded: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (18px). */
 .panel-padded{padding:18px}
-/* Selector: .flow-end | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .flow-end: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] justify-content = distribución (flex-end). [BÁSICO] gap = espacio entre elementos (8px). */
 .flow-end{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
 
-/* Selector: .rubric-summary | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .rubric-summary: indica qué elementos reciben estas reglas. [BÁSICO] font-weight = grosor de letra (750). [BÁSICO] margin = espacio exterior (12px 0). */
 .rubric-summary{font-weight:750;margin:12px 0}
-/* Selector: .rubric-summary.good | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .rubric-summary.good: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#247447). */
 .rubric-summary.good{color:#247447}
-/* Selector: .rubric-summary.bad | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .rubric-summary.bad: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#a62f34). */
 .rubric-summary.bad{color:#a62f34}
 
-/* Selector: .form-row | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .form-row: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (repeat(3,minmax(140px,1fr))). [BÁSICO] gap = espacio entre elementos (12px). [BÁSICO] align-items = alineación (end). */
 .form-row{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:12px;align-items:end}
 
-/* Selector: .form-row label | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .form-row label: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] font-size = tamaño de letra (11px). [BÁSICO] font-weight = grosor de letra (700). [COLOR/FONDO] color = color de la letra (#344054). */
 .form-row label{display:block;font-size:11px;font-weight:700;color:#344054;margin-bottom:5px}
-/* Selector: .form-row select,.form-row input | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .form-row select,.form-row input: indica qué elementos reciben estas reglas. [BÁSICO] width = ancho (100%). */
 .form-row select,.form-row input{width:100%}
 
-/* Selector: .tiny-note | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .tiny-note: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] font-size = tamaño de letra (12px). [BÁSICO] margin = espacio exterior (0 0 16px). */
 .tiny-note{color:#667085;font-size:12px;margin:0 0 16px}
-/* Selector: .small-heading | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .small-heading: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (4px 0 10px). */
 .small-heading{margin:4px 0 10px}
 
-/* Selector: #notice:not(.hidden) | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector #notice:not(.hidden): indica qué elementos reciben estas reglas. [BÁSICO] position = ubicación del elemento (relative). */
 #notice:not(.hidden){position:relative;margin-bottom:15px}
 
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] max-width = ancho máximo (720px)). [BÁSICO] grid-template-columns = columnas de cuadrícula (1fr). [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] min-width = ancho mínimo (0). [BÁSICO] width = ancho (100%). */
 @media(max-width:720px){.form-row{grid-template-columns:1fr}.teacher-selector{display:block}.teacher-selector select{min-width:0;width:100%}.teacher-selector button{margin-top:10px}}
 
 
-/* Bloque @media: Adaptación responsive/impresión; probar escritorio y móvil. Respetar cascada y precedencia. */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. [BÁSICO] display = forma de organizar o mostrar elementos (none!important). [BÁSICO] display = forma de organizar o mostrar elementos (none!important). [BÁSICO] display = forma de organizar o mostrar elementos (none!important). [BÁSICO] display = forma de organizar o mostrar elementos (none!important). */
 @media print{.capture-tools{display:none!important}.teacher-selector{display:none!important}.teacher-banner{display:none!important}.btn{display:none!important}}
-/* V20.5 · Ventana emergente de solicitud de préstamo */
 
-/* Selector: .inv-dialogo | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .inv-dialogo: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (0). [BÁSICO] border-radius = redondeo de esquinas (12px). [BÁSICO] padding = espacio interior (0). [BÁSICO] width = ancho (min(520px,calc(100vw - 32px))). */
 .inv-dialogo{border:0;border-radius:12px;padding:0;width:min(520px,calc(100vw - 32px));box-shadow:0 20px 60px #0003}
 
-/* Selector: .inv-dialogo::backdrop | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .inv-dialogo::backdrop: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#11182799). */
 .inv-dialogo::backdrop{background:#11182799}
 
-/* Selector: .inv-dialogo form | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .inv-dialogo form: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] gap = espacio entre elementos (8px). [BÁSICO] padding = espacio interior (18px 22px 20px). */
 .inv-dialogo form{display:grid;gap:8px;padding:18px 22px 20px}
 
-/* Selector: .inv-dialogo label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .inv-dialogo label: indica qué elementos reciben estas reglas. [BÁSICO] font-weight = grosor de letra (700). [BÁSICO] font-size = tamaño de letra (12px). [COLOR/FONDO] color = color de la letra (#344054). */
 .inv-dialogo label{font-weight:700;font-size:12px;color:#344054;margin-top:4px}
 
-/* Selector: .inv-dialogo input,.inv-dialogo select,.inv-dialogo textarea | Campos de captura; las reglas finales se validan también en Java. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .inv-dialogo input,.inv-dialogo select,.inv-dialogo textarea: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] border-radius = redondeo de esquinas (6px). [BÁSICO] padding = espacio interior (9px). [BÁSICO] width = ancho (100%). */
 .inv-dialogo input,.inv-dialogo select,.inv-dialogo textarea{border:1px solid #d0d5dd;border-radius:6px;padding:9px;font:inherit;width:100%}
 
-/* Selector: .inv-dialogo-head | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .inv-dialogo-head: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] justify-content = distribución (space-between). [BÁSICO] align-items = alineación (center). [BÁSICO] gap = espacio entre elementos (10px). */
 .inv-dialogo-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
-/* Selector: .inv-dialogo-head h2 | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .inv-dialogo-head h2: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0). [BÁSICO] font-size = tamaño de letra (18px). */
 .inv-dialogo-head h2{margin:0;font-size:18px}
 
-/* Selector: .inv-dialogo-acciones | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .inv-dialogo-acciones: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] justify-content = distribución (flex-end). [BÁSICO] gap = espacio entre elementos (8px). */
 .inv-dialogo-acciones{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
 
-/* Selector: .inv-dialogo .hint | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: docente. */
+/* [TABLA/ESTRUCTURA] Selector .inv-dialogo .hint: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0). [BÁSICO] font-size = tamaño de letra (12px). [COLOR/FONDO] color = color de la letra (#667085). */
 .inv-dialogo .hint{margin:0;font-size:12px;color:#667085}

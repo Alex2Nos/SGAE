@@ -1,49 +1,27 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra 10 render inscripcion form.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L39 | Plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:63 (Usa plantilla)
-  L40 | Campo edit-estado_inscripcion | Elemento select; campo: estado_inscripcion
-  L40 | Texto Estado de inscripción | Elemento label
-  L41 | Campo edit-estado_admision | Elemento select; campo: estado_admision
-  L41 | Texto Estado de admisión | Elemento label
-  L42 | Campo edit-motivo_baja | Elemento textarea | Buscar también: tests/v20313-ui9-botones.test.cjs:41 (Uso en JS)
-  L42 | Texto Motivo de baja (si cancela) | Elemento label
-  L45 | Campo edit-estado_admision | Elemento input; campo: estado_admision; tipo: hidden
-  L45 | Campo edit-estado_inscripcion | Elemento input; campo: estado_inscripcion; tipo: hidden
-  L45 | Plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:65 (Usa plantilla)
-  L47 | Plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:67 (Usa plantilla)
-  L48 | Texto Número de control o nombre * | Elemento label
-  L50 | Campo ctrl-search | Ej. 22100882 · escribe para buscar… | Elemento input; tipo: text | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:68 (Control); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:68 (Uso en JS); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:69 (Control)
-  L51 | Control ctrl-dropdown | Elemento div; clases: search-dropdown hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:70 (Control); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:70 (Uso en JS); tests/busqueda-inscripciones.test.cjs:33 (Uso en JS)
-  L53 | Campo edit-id_estudiante | Elemento input; campo: id_estudiante; tipo: hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:71 (Control); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:71 (Uso en JS); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:120 (Uso en JS)
-  L54 | Control student-preview | Elemento div; clases: student-preview{ {sgae_1} } | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:72 (Uso en JS); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:72 (Control)
-  L57 | Texto Grupo * | Elemento label
-  L58 | Campo edit-id_grupo | Elemento select; campo: id_grupo; obligatorio
-  L61 | Campo edit-semestre_estudiante | Consultar padrón | Elemento input; tipo: text | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:74 (Uso en JS); src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:94 (Uso en JS); src/main/resources/static/compartido/js/validacion-campos.js:148 (Uso en JS)
-  L61 | Texto Semestre del estudiante | Elemento label
-  L62 | Campo edit-via_inscripcion | Elemento input; tipo: text
-  L62 | Texto Vía de inscripción | Elemento label
-  L65 | Plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:85 (Usa plantilla)
-  L67 | Plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:86 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/formularios-comunes/10-render-inscripcion-form.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de jefatura; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/pestanas/plantillas/formularios-comunes/10-render-inscripcion-form.html.md -->
 
+<!-- [BOTÓN/ID] Campo edit-estado_inscripcion, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: edit-estado_inscripcion. | USO JS: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:49 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo edit-estado_admision, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: edit-estado_admision. | USO JS: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:49 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-1 --><p class="form-section-title">Estado</p>
  <div class="field"><label for="edit-estado_inscripcion">Estado de inscripción</label><select id="edit-estado_inscripcion" name="estado_inscripcion">{{sgae_0}}</select></div>
  <div class="field"><label for="edit-estado_admision">Estado de admisión</label><select id="edit-estado_admision" name="estado_admision">{{sgae_1}}</select></div>
  <div class="field full"><label for="edit-motivo_baja">Motivo de baja (si cancela)</label><textarea id="edit-motivo_baja" maxlength="300">{{sgae_2}}</textarea></div>
  <p class="hint full" style="margin:0">Para cancelar conserva el historial e indica el motivo. La acreditación se realiza en Secretaría.</p><!-- SGAE:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-1 -->
 
+<!-- [BOTÓN/ID] Campo edit-estado_inscripcion, tipo hidden. Recibe texto u otro valor indicado por type. value=Pendiente. Identificador: edit-estado_inscripcion. | USO JS: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:49 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo edit-estado_admision, tipo hidden. Recibe texto u otro valor indicado por type. value=Pendiente. Identificador: edit-estado_admision. | USO JS: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:49 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-2 --><div style="display:none"><input type="hidden" id="edit-estado_inscripcion" name="estado_inscripcion" value="Pendiente"><input type="hidden" id="edit-estado_admision" name="estado_admision" value="Pendiente"></div><!-- SGAE:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-2 -->
 
+<!-- [BOTÓN/ID] Campo ctrl-search, tipo text. Recibe texto u otro valor indicado por type. placeholder=Ej. 22100882 · escribe para buscar…. Identificador: ctrl-search. | USO JS: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:57 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo edit-id_estudiante, tipo hidden. Recibe texto u otro valor indicado por type. value=[dato automático]. Identificador: edit-id_estudiante. | USO JS: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:63 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo edit-id_grupo, tipo select. Lista desplegable; cada option tiene texto y valor interno. required. Identificador: edit-id_grupo. | USO JS: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:334 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo edit-semestre_estudiante, tipo text. Recibe texto u otro valor indicado por type. readonly. value=[dato automático]. placeholder=Consultar padrón. Identificador: edit-semestre_estudiante. | USO JS: src/main/resources/static/vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js:69 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo edit-via_inscripcion, tipo text. Recibe texto u otro valor indicado por type. readonly. value=[dato automático]. Identificador: edit-via_inscripcion. -->
 <!-- SGAE:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#renderInscripcionForm-3 --><p class="form-section-title">Estudiante</p>
  <div class="field full"><label for="ctrl-search">Número de control o nombre *</label>
   <div class="student-search">
@@ -65,41 +43,3 @@
 <!-- SGAE:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#fragmento-1 --><div class="search-dropdown-item" data-id="{{sgae_0}}"><strong>{{sgae_1}}</strong> · {{sgae_2}} {{sgae_3}}</div><!-- SGAE:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#fragmento-1 -->
 
 <!-- SGAE:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#fragmento-2 --><div class="search-dropdown-empty">Sin expedientes inscribibles para "{{sgae_0}}"</div><!-- SGAE:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#fragmento-2 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js.
-     {{sgae_0}}: g.id
-     {{sgae_1}}: String(g.id)===presetGrupo?' selected':''
-     {{sgae_2}}: escapeH(optionLabel(g,grupoMeta))
--->
-<!-- SGAE:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#html-local-1 --><option value="{{sgae_0}}"{{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js.
-     {{sgae_0}}: escapeH(x)
-     {{sgae_1}}: x===curEstado?' selected':''
-     {{sgae_2}}: escapeH(x)
--->
-<!-- SGAE:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#html-local-2 --><option value="{{sgae_0}}"{{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js.
-     {{sgae_0}}: x
-     {{sgae_1}}: x===curAdm?' selected':''
-     {{sgae_2}}: x
--->
-<!-- SGAE:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#html-local-3 --><option value="{{sgae_0}}"{{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: div.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/formularios-comunes/10-render-inscripcion-form.js.
-     {{sgae_0}}: escapeH(error.message||'No se pudo buscar.')
--->
-<!-- SGAE:plantilla vistas/jefatura/formularios-comunes/10-render-inscripcion-form#html-local-4 --><div class="search-dropdown-empty">{{sgae_0}}</div><!-- SGAE:fin vistas/jefatura/formularios-comunes/10-render-inscripcion-form#html-local-4 -->

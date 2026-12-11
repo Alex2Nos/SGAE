@@ -1,117 +1,80 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/alumno/css/estilos-locales.css
- * PARA QUÉ SIRVE: Apariencia de alumno: estilos locales. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L55 | Selector body | visibility = hidden
- * L58 | Selector .activity-grid | display = grid; grid-template-columns = repeat(auto-fill,minmax(300px,1fr)); gap = 14px; margin-top = 4px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:42 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:95 (HTML)
- * L61 | Selector .activity-card | background = #fff; border = 1px solid #e4e7ec; border-radius = 10px; padding = 18px; display = flex; flex-direction = column; gap = 10px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:52 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:74 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/03-show-notice.html:24 (HTML)
- * L64 | Selector .activity-card .act-name | font-size = 14px; font-weight = 700; color = #1d2939; line-height = 1.3 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:52 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:74 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:75 (HTML)
- * L67 | Selector .activity-card .act-meta | font-size = 12px; color = #667085; display = flex; flex-direction = column; gap = 4px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:52 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:74 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:76 (HTML)
- * L70 | Selector .activity-card .act-meta span | display = flex; align-items = center; gap = 5px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:52 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:74 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:76 (HTML)
- * L73 | Selector .activity-card .act-footer | display = flex; align-items = center; justify-content = space-between; margin-top = 4px; flex-wrap = wrap; gap = 8px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html:52 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:74 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:84 (HTML)
- * L76 | Selector .capacity-badge | font-size = 11px; font-weight = 700; padding = 4px 10px; border-radius = 20px; background = #e8f5e9; color = #2e7d32
- * L79 | Selector .capacity-badge.low | background = #fff3e0; color = #e65100
- * L82 | Selector .capacity-badge.full | background = #fde8e8; color = #a62f34 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:49 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:68 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html:70 (HTML)
- * L85 | Selector .status-chip | font-size = 11px; font-weight = 700; padding = 4px 10px; border-radius = 20px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:51 (HTML)
- * L88 | Selector .status-chip.activa | background = #e8f5e9; color = #2e7d32 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:51 (HTML)
- * L91 | Selector .status-chip.cancelada | background = #f5f5f5; color = #667085 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:51 (HTML)
- * L94 | Selector .status-chip.pendiente | background = #fff3e0; color = #e65100 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html:51 (HTML)
- * L97 | Selector .section-toggle | display = flex; gap = 0; margin-bottom = 20px; border = 1px solid #d0d5dd; border-radius = 8px; overflow = hidden; width = fit-content
- * L100 | Selector .section-toggle button | border = none; background = #fff; padding = 10px 22px; font-size = 13px; font-weight = 650; cursor = pointer; color = #667085
- * L103 | Selector .section-toggle button.active | background = #1c3b6e; color = #fff
- * L106 | Selector .insc-table-wrap | overflow = auto
- * L110 | Selector .sgae-datos-grid | display = grid; grid-template-columns = repeat(auto-fit,minmax(190px,1fr)); gap = 10px; margin-top = 12px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:37 (HTML)
- * L111 | Selector .sgae-datos-grid>div | border = 1px solid #e1e8f3; padding = 10px 13px; border-radius = 8px; background = #f8fafd | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:37 (HTML)
- * L112 | Selector .sgae-datos-grid small | display = block; color = #64748b; margin-bottom = 4px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:37 (HTML)
- * L113 | Selector .sgae-datos-grid strong | display = block; overflow-wrap = anywhere | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:37 (HTML)
- * L114 | Selector .sgae-datos-form | display = flex; flex-wrap = wrap; align-items = end; gap = 10px; margin-top = 10px | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:42 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:48 (HTML)
- * L115 | Selector .sgae-datos-form label | display = flex; flex-direction = column; gap = 5px; min-width = 170px; flex = 1 | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:42 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:48 (HTML)
- * L116 | Selector .sgae-datos-form input | padding = 9px; border = 1px solid #c6d2e4; border-radius = 7px; width = 100% | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:42 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:48 (HTML)
- * L117 | Selector .sgae-datos-form button | align-self = end | Buscar también: src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:42 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/mis-datos.html:48 (HTML)
- */
+/* [BÁSICO] Estilos de alumno: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/alumno/css/estilos-locales.css.md */
 
 
 
-/* SGAE V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/alumno/css/estilos-locales.css
- * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
- * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
- * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
- * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
- * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
- * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
- */
 
 
 
-/* SGAE | Estilos que estaban embebidos en la vista alumno; se mantienen separados del HTML. */
 
 
-/* Selector: body | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector body: indica qué elementos reciben estas reglas. [BÁSICO] visibility = visibilidad (hidden). */
 body{visibility:hidden}
 
-/* Selector: .activity-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .activity-grid: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (repeat(auto-fill,minmax(300px,1fr))). [BÁSICO] gap = espacio entre elementos (14px). */
 .activity-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:4px}
 
-/* Selector: .activity-card | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .activity-card: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff). [BÁSICO] border = borde (1px solid #e4e7ec). [BÁSICO] border-radius = redondeo de esquinas (10px). [BÁSICO] padding = espacio interior (18px). [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (10px). */
 .activity-card{background:#fff;border:1px solid #e4e7ec;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
 
-/* Selector: .activity-card .act-name | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .activity-card .act-name: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (14px). [BÁSICO] font-weight = grosor de letra (700). [COLOR/FONDO] color = color de la letra (#1d2939). */
 .activity-card .act-name{font-size:14px;font-weight:700;color:#1d2939;line-height:1.3}
 
-/* Selector: .activity-card .act-meta | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .activity-card .act-meta: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (12px). [COLOR/FONDO] color = color de la letra (#667085). [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (4px). */
 .activity-card .act-meta{font-size:12px;color:#667085;display:flex;flex-direction:column;gap:4px}
 
-/* Selector: .activity-card .act-meta span | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .activity-card .act-meta span: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (center). [BÁSICO] gap = espacio entre elementos (5px). */
 .activity-card .act-meta span{display:flex;align-items:center;gap:5px}
 
-/* Selector: .activity-card .act-footer | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .activity-card .act-footer: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (center). [BÁSICO] justify-content = distribución (space-between). [BÁSICO] gap = espacio entre elementos (8px). */
 .activity-card .act-footer{display:flex;align-items:center;justify-content:space-between;margin-top:4px;flex-wrap:wrap;gap:8px}
 
-/* Selector: .capacity-badge | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .capacity-badge: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (11px). [BÁSICO] font-weight = grosor de letra (700). [BÁSICO] padding = espacio interior (4px 10px). [BÁSICO] border-radius = redondeo de esquinas (20px). [COLOR/FONDO] background = fondo (#e8f5e9). [COLOR/FONDO] color = color de la letra (#2e7d32). */
 .capacity-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;background:#e8f5e9;color:#2e7d32}
 
-/* Selector: .capacity-badge.low | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .capacity-badge.low: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff3e0). [COLOR/FONDO] color = color de la letra (#e65100). */
 .capacity-badge.low{background:#fff3e0;color:#e65100}
 
-/* Selector: .capacity-badge.full | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .capacity-badge.full: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fde8e8). [COLOR/FONDO] color = color de la letra (#a62f34). */
 .capacity-badge.full{background:#fde8e8;color:#a62f34}
 
-/* Selector: .status-chip | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .status-chip: indica qué elementos reciben estas reglas. [BÁSICO] font-size = tamaño de letra (11px). [BÁSICO] font-weight = grosor de letra (700). [BÁSICO] padding = espacio interior (4px 10px). [BÁSICO] border-radius = redondeo de esquinas (20px). */
 .status-chip{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px}
 
-/* Selector: .status-chip.activa | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .status-chip.activa: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#e8f5e9). [COLOR/FONDO] color = color de la letra (#2e7d32). */
 .status-chip.activa{background:#e8f5e9;color:#2e7d32}
 
-/* Selector: .status-chip.cancelada | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .status-chip.cancelada: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#f5f5f5). [COLOR/FONDO] color = color de la letra (#667085). */
 .status-chip.cancelada{background:#f5f5f5;color:#667085}
 
-/* Selector: .status-chip.pendiente | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .status-chip.pendiente: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff3e0). [COLOR/FONDO] color = color de la letra (#e65100). */
 .status-chip.pendiente{background:#fff3e0;color:#e65100}
 
-/* Selector: .section-toggle | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .section-toggle: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (0). [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] border-radius = redondeo de esquinas (8px). [BÁSICO] overflow = cómo tratar contenido que sobresale (hidden). [BÁSICO] width = ancho (fit-content). */
 .section-toggle{display:flex;gap:0;margin-bottom:20px;border:1px solid #d0d5dd;border-radius:8px;overflow:hidden;width:fit-content}
 
-/* Selector: .section-toggle button | Botón de acción; evento se asigna en JavaScript. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .section-toggle button: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (none). [COLOR/FONDO] background = fondo (#fff). [BÁSICO] padding = espacio interior (10px 22px). [BÁSICO] font-size = tamaño de letra (13px). [BÁSICO] font-weight = grosor de letra (650). [BÁSICO] cursor = forma del puntero (pointer). [COLOR/FONDO] color = color de la letra (#66… */
 .section-toggle button{border:none;background:#fff;padding:10px 22px;font-size:13px;font-weight:650;cursor:pointer;color:#667085}
 
-/* Selector: .section-toggle button.active | Botón de acción; evento se asigna en JavaScript. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .section-toggle button.active: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#1c3b6e). [COLOR/FONDO] color = color de la letra (#fff). */
 .section-toggle button.active{background:#1c3b6e;color:#fff}
 
-/* Selector: .insc-table-wrap | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: alumno. */
+/* [TABLA/ESTRUCTURA] Selector .insc-table-wrap: indica qué elementos reciben estas reglas. [BÁSICO] overflow = cómo tratar contenido que sobresale (auto). */
 .insc-table-wrap{overflow:auto}
 
 
-/* V20.28.3 | Mis datos: toda la identidad académica es SOLO LECTURA. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-datos-grid: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (repeat(auto-fit,minmax(190px,1fr))). [BÁSICO] gap = espacio entre elementos (10px). */
 .sgae-datos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+/* [TABLA/ESTRUCTURA] Selector .sgae-datos-grid>div: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (1px solid #e1e8f3). [BÁSICO] padding = espacio interior (10px 13px). [BÁSICO] border-radius = redondeo de esquinas (8px). [COLOR/FONDO] background = fondo (#f8fafd). */
 .sgae-datos-grid>div{border:1px solid #e1e8f3;padding:10px 13px;border-radius:8px;background:#f8fafd}
+/* [TABLA/ESTRUCTURA] Selector .sgae-datos-grid small: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [COLOR/FONDO] color = color de la letra (#64748b). */
 .sgae-datos-grid small{display:block;color:#64748b;margin-bottom:4px}
+/* [TABLA/ESTRUCTURA] Selector .sgae-datos-grid strong: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). */
 .sgae-datos-grid strong{display:block;overflow-wrap:anywhere}
+/* [TABLA/ESTRUCTURA] Selector .sgae-datos-form: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] align-items = alineación (end). [BÁSICO] gap = espacio entre elementos (10px). */
 .sgae-datos-form{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:10px}
+/* [TABLA/ESTRUCTURA] Selector .sgae-datos-form label: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (5px). [BÁSICO] min-width = ancho mínimo (170px). [BÁSICO] flex = reparto de espacio (1). */
 .sgae-datos-form label{display:flex;flex-direction:column;gap:5px;min-width:170px;flex:1}
+/* [TABLA/ESTRUCTURA] Selector .sgae-datos-form input: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (9px). [BÁSICO] border = borde (1px solid #c6d2e4). [BÁSICO] border-radius = redondeo de esquinas (7px). [BÁSICO] width = ancho (100%). */
 .sgae-datos-form input{padding:9px;border:1px solid #c6d2e4;border-radius:7px;width:100%}
+/* [TABLA/ESTRUCTURA] Selector .sgae-datos-form button: indica qué elementos reciben estas reglas. */
 .sgae-datos-form button{align-self:end}

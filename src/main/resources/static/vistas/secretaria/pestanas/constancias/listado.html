@@ -1,28 +1,10 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/secretaria/pestanas/constancias/listado.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal secretaria. Muestra listado.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L28 | Texto Actividad | Elemento label
-  L29 | Campo cert-act | Elemento select | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:72 (Control); src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:72 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:79 (Control)
-  L30 | Campo cert-status | Elemento select | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:72 (Control); src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:72 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:79 (Control)
-  L30 | Texto Estado | Elemento label
-  L31 | Botón Seguimiento de créditos | Elemento button; clases: btn btn-primary; acción: onclick secChange('creditos'); tipo: button
-  L32 | Botón preview-selected | Ver seleccionadas | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:44 (Uso en JS)
-  L33 | Botón print-selected | Imprimir emitidas seleccionadas | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:124 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:48 (Uso en JS)
-  L34 | Botón demo-certificate | Prueba de impresión (DEMO) | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:53 (Uso en JS)
-  L34 | Botón preview-all | Vista de esta página | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:47 (Uso en JS)
-  L35 | Botón cert-next | Siguiente | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:36 (Uso en JS); tests/v20313-ui1317-edicion.test.cjs:44 (Uso en JS)
-  L35 | Botón cert-prev | Anterior | Elemento button; clases: btn btn-line | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:36 (Uso en JS)
-  L35 | Control cert-results | Elemento div | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:111 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:111 (Control)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/secretaria/pestanas/constancias/listado.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/secretaria/pestanas/constancias/listado.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
 
 
-<!-- SGAE UI13.17 | secretaria / constancias / listado. Edita textos y estructura; conserva IDs, data-* y espacios {{...}}. -->
 <div class="sec-kpis"><div class="sec-kpi"><span>Emitidas en esta página</span><strong>{{emitidas}}</strong></div>
       <div class="sec-kpi"><span>No emitidas en esta página</span><strong>{{pendientes}}</strong></div></div>
       <div class="sec-toolbar"><div class="sec-tools"><label for="cert-act">Actividad</label>

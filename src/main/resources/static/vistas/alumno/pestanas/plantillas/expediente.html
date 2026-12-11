@@ -1,39 +1,19 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal alumno. Muestra expediente.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L37 | Plantilla vistas/alumno/expediente#renderHistorial-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:69 (Usa plantilla)
-  L37 | Texto Mi historial y calificaciones | Elemento h1
-  L40 | Plantilla vistas/alumno/expediente#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:69 (Usa plantilla)
-  L42 | Plantilla vistas/alumno/expediente#renderHistorial-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:69 (Usa plantilla)
-  L44 | Plantilla vistas/alumno/expediente#renderConstancias-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:85 (Usa plantilla)
-  L44 | Texto Mi constancia | Elemento h1
-  L45 | Control certificado-contenido | Elemento div | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:98 (Uso en JS); src/main/resources/static/vistas/alumno/js/expediente.js:98 (Control)
-  L47 | Plantilla vistas/alumno/expediente#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:85 (Usa plantilla)
-  L49 | Botón Ver e imprimir | Elemento button; clases: btn btn-primary
-  L49 | Plantilla vistas/alumno/expediente#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:85 (Usa plantilla)
-  L51 | Plantilla vistas/alumno/expediente#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:85 (Usa plantilla)
-  L53 | Plantilla vistas/alumno/expediente#renderConstancias-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:85 (Usa plantilla)
-  L55 | Botón imprimir-constancia | Imprimir / guardar PDF | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:100 (Uso en JS); src/main/resources/static/vistas/alumno/js/expediente.js:100 (Control)
-  L55 | Control hoja-constancia | Elemento div; clases: certificate-sheet
-  L55 | Plantilla vistas/alumno/expediente#mostrarConstancia-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:99 (Usa plantilla)
-  L55 | Texto Constancia de crédito complementario | Elemento h2
-  L55 | Texto { {sgae_0} } | Elemento h2
-  L57 | Plantilla vistas/alumno/expediente#renderEventos-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:132 (Usa plantilla)
-  L57 | Texto Eventos | Elemento h1
-  L61 | Plantilla vistas/alumno/expediente#fragmento-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:132 (Usa plantilla)
-  L61 | Texto { {sgae_0} } | Elemento h3
-  L63 | Plantilla vistas/alumno/expediente#renderEventos-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/expediente.js:132 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/alumno/pestanas/plantillas/expediente.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/alumno/expediente.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de alumno; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/alumno/pestanas/plantillas/expediente.html.md -->
 
+<!-- [ENCABEZADO] Título «Mi historial y calificaciones». -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Actividad». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Grupo». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Periodo». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Horario». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Asistencia». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Calificación». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estatus». -->
 <!-- SGAE:plantilla vistas/alumno/expediente#renderHistorial-1 --><div class="page-head"><div><div class="eyebrow">Mi expediente</div><h1>Mi historial y calificaciones</h1><p>Inscripciones de todos los periodos. Las calificaciones son las registradas por Docente.</p></div></div>
  <div class="panel"><div class="table-scroll"><table class="data-table"><thead><tr><th>Actividad</th><th>Grupo</th><th>Periodo</th><th>Horario</th><th>Asistencia</th><th>Calificación</th><th>Estatus</th></tr></thead><tbody>{{sgae_0}}</tbody></table></div></div><!-- SGAE:fin vistas/alumno/expediente#renderHistorial-1 -->
 
@@ -41,33 +21,30 @@
 
 <!-- SGAE:plantilla vistas/alumno/expediente#renderHistorial-2 --><tr><td colspan="7">No hay inscripciones en el historial.</td></tr><!-- SGAE:fin vistas/alumno/expediente#renderHistorial-2 -->
 
+<!-- [ENCABEZADO] Título «Mi constancia». -->
 <!-- SGAE:plantilla vistas/alumno/expediente#renderConstancias-1 --><div class="page-head"><div><div class="eyebrow">Mi expediente</div><h1>Mi constancia</h1><p>Consulta el estado del folio y, cuando esté autorizada, imprime una copia.</p></div></div>
  {{sgae_0}}<div id="certificado-contenido"></div><!-- SGAE:fin vistas/alumno/expediente#renderConstancias-1 -->
 
 <!-- SGAE:plantilla vistas/alumno/expediente#fragmento-2 --><div class="panel panel-padded" style="padding:20px"><strong>{{sgae_0}}</strong><p>Folio: <code>{{sgae_1}}</code> · Estado: {{sgae_2}} · Registro: {{sgae_3}}</p>{{sgae_4}}</div><!-- SGAE:fin vistas/alumno/expediente#fragmento-2 -->
 
+<!-- [BOTÓN/ID] Botón «Ver e imprimir». type=submit (por defecto en formulario): envía el formulario al que pertenece. -->
 <!-- SGAE:plantilla vistas/alumno/expediente#fragmento-3 --><button class="btn btn-primary" data-constancia="{{sgae_0}}">Ver e imprimir</button><!-- SGAE:fin vistas/alumno/expediente#fragmento-3 -->
 
 <!-- SGAE:plantilla vistas/alumno/expediente#fragmento-4 --><span class="status-chip pendiente">Pendiente de autorización institucional</span><!-- SGAE:fin vistas/alumno/expediente#fragmento-4 -->
 
 <!-- SGAE:plantilla vistas/alumno/expediente#renderConstancias-2 --><div class="empty">Todavía no tienes constancias emitidas.</div><!-- SGAE:fin vistas/alumno/expediente#renderConstancias-2 -->
 
+<!-- [ENCABEZADO] Título «Constancia de crédito complementario». -->
+<!-- [ENCABEZADO] Título «[dato automático]». -->
+<!-- [BOTÓN/ID] Botón «Imprimir / guardar PDF». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: imprimir-constancia. | USO JS: src/main/resources/static/vistas/alumno/js/expediente.js:43 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/alumno/expediente#mostrarConstancia-1 --><div class="certificate-sheet" id="hoja-constancia"><small>TECNM · CAMPUS CHETUMAL</small><h2>Constancia de crédito complementario</h2><p>Se hace constar que</p><h2>{{sgae_0}}</h2><p>Matrícula <strong>{{sgae_1}}</strong></p><p>ha acreditado la actividad <strong>{{sgae_2}}</strong>.</p><p>Créditos otorgados: <strong>{{sgae_3}}</strong></p><p class="cert-folio">Folio {{sgae_4}}</p><p>Fecha de registro: {{sgae_5}}</p><p class="cert-note">Copia de consulta generada a partir de un registro autorizado. El documento oficial requiere las firmas institucionales.</p><div class="cert-signature">Espacio de firma institucional autorizada</div></div><div class="flow-end no-print"><button class="btn btn-primary" id="imprimir-constancia">Imprimir / guardar PDF</button></div><!-- SGAE:fin vistas/alumno/expediente#mostrarConstancia-1 -->
 
+<!-- [ENCABEZADO] Título «Eventos». -->
 <!-- SGAE:plantilla vistas/alumno/expediente#renderEventos-1 --><div class="page-head"><div><div class="eyebrow">Comunidad extraescolar</div><h1>Eventos</h1><p>Eventos públicos publicados por el Departamento.</p></div></div>
  <div class="event-tabs">{{sgae_0}}</div>
  {{sgae_1}}<!-- SGAE:fin vistas/alumno/expediente#renderEventos-1 -->
 
+<!-- [ENCABEZADO] Título «[dato automático]». -->
 <!-- SGAE:plantilla vistas/alumno/expediente#fragmento-5 --><article class="event-card"><div><h3>{{sgae_0}}</h3><p>{{sgae_1}}</p><p>📍 {{sgae_2}}</p></div><div><strong>{{sgae_3}} — {{sgae_4}}</strong><p>{{sgae_5}}</p></div></article><!-- SGAE:fin vistas/alumno/expediente#fragmento-5 -->
 
 <!-- SGAE:plantilla vistas/alumno/expediente#renderEventos-2 --><div class="empty">No hay eventos públicos en esta sección.</div><!-- SGAE:fin vistas/alumno/expediente#renderEventos-2 -->
-
-<!-- BLOQUE html-local-1 | Elementos: button.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/expediente.js.
-     {{sgae_0}}: filtroEventos===k?'active':''
-     {{sgae_1}}: k
-     {{sgae_2}}: n
--->
-<!-- SGAE:plantilla vistas/alumno/expediente#html-local-1 --><button class="{{sgae_0}}" data-event-filter="{{sgae_1}}">{{sgae_2}}</button><!-- SGAE:fin vistas/alumno/expediente#html-local-1 -->

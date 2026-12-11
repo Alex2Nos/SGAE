@@ -1,63 +1,25 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal administracion. Muestra 03 open user form.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L61 | Plantilla vistas/administracion/secciones/03-open-user-form#openUserForm-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:30 (Usa plantilla)
-  L62 | Campo f-usuario | nombre.apellido | Elemento input; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:60 (Uso en JS); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:75 (HTML)
-  L62 | Texto Usuario * | Elemento label
-  L63 | Campo f-rol | Elemento select; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:34 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:50 (Uso en JS)
-  L63 | Texto Rol * | Elemento label
-  L64 | Campo f-correo | usuario@institucion.edu.mx | Elemento input; tipo: email; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:75 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:60 (Uso en JS)
-  L64 | Texto Correo electrónico personal * | Elemento label
-  L65 | Campo f-metodo | Elemento input; tipo: hidden | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:75 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:60 (Uso en JS)
-  L65 | Texto Recuperación de contraseña | Elemento label
-  L66 | Campo f-clave | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:32 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:101 (Uso en JS)
-  L66 | Texto Contraseña inicial * (mín. 10) | Elemento label
-  L67 | Campo f-clave2 | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:32 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:104 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:58 (Uso en JS)
-  L67 | Texto Confirmar contraseña * | Elemento label
-  L68 | Campo f-cambio | Elemento input; tipo: checkbox | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); tests/v20313-ui12-alta.test.cjs:27 (Uso en JS)
-  L68 | Texto ¿Pedir cambio de contraseña al entrar? | Elemento label
-  L70 | Texto Verificación del correo | Elemento label
-  L71 | Campo f-envio-correo | Elemento select | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); tests/v20313-ui12-alta.test.cjs:27 (Uso en JS)
-  L73 | Control f-docente | Elemento div; clases: field full | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:51 (Uso en JS)
-  L75 | Texto Empleado existente sin cuenta | Elemento label
-  L76 | Campo f-empleado | Elemento select | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:35 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:52 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:53 (Uso en JS)
-  L77 | Control f-docente-nuevo | Elemento div; clases: form-grid | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:61 (Uso en JS)
-  L78 | Campo f-nombres | Elemento input | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:36 (Uso en JS)
-  L78 | Texto Nombre(s) * | Elemento label
-  L79 | Campo f-ap1 | Elemento input | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:36 (Uso en JS)
-  L79 | Texto Primer apellido * | Elemento label
-  L80 | Campo f-ap2 | Elemento input | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:36 (Uso en JS)
-  L80 | Texto Segundo apellido | Elemento label
-  L81 | Campo f-titulo | Elemento select | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:36 (Uso en JS)
-  L81 | Texto Título | Elemento label
-  L82 | Campo f-numemp | Elemento input | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:36 (Uso en JS)
-  L82 | Texto Número de empleado | Elemento label
-  L83 | Campo f-tel | 10 dígitos | Elemento input; acción: oninput this.value=this.value.replace(/D/g,'').slice(0,10) | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:36 (Uso en JS)
-  L83 | Texto Teléfono | Elemento label
-  L87 | Plantilla vistas/administracion/secciones/03-open-user-form#openCorreoForm-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:73 (Usa plantilla)
-  L88 | Campo f-correo | Elemento input; tipo: email; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:75 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:60 (Uso en JS)
-  L88 | Texto Correo electrónico * | Elemento label
-  L89 | Campo f-metodo | Elemento select | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:75 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:60 (Uso en JS)
-  L89 | Texto Método de recuperación | Elemento label
-  L93 | Plantilla vistas/administracion/secciones/03-open-user-form#openRoleForm-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:86 (Usa plantilla)
-  L94 | Campo f-rol | Elemento select | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:34 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:50 (Uso en JS)
-  L94 | Texto Rol | Elemento label
-  L97 | Plantilla vistas/administracion/secciones/03-open-user-form#openResetForm-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:99 (Usa plantilla)
-  L99 | Campo f-clave | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:32 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:33 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:101 (Uso en JS)
-  L99 | Texto Contraseña temporal * | Elemento label
-  L100 | Campo f-clave2 | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:32 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:104 (Uso en JS); src/main/resources/static/vistas/administracion/js/secciones/04-open-relevo-form.js:58 (Uso en JS)
-  L100 | Texto Confirmar * | Elemento label
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/administracion/secciones/03-open-user-form.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de administracion; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/03-open-user-form.html.md -->
 
+<!-- [BOTÓN/ID] Campo f-usuario, tipo text. Recibe texto u otro valor indicado por type. required. maxlength=80. placeholder=nombre.apellido. Identificador: f-usuario. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:21 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-rol, tipo select. Lista desplegable; cada option tiene texto y valor interno. required. Identificador: f-rol. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:61 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-correo, tipo email. Comprueba el formato básico del correo. maxlength=254. required. placeholder=usuario@institucion.edu.mx. Identificador: f-correo. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:21 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-metodo, tipo hidden. Recibe texto u otro valor indicado por type. value=CODIGO. Identificador: f-metodo. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:21 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-clave, tipo password. Oculta los caracteres visualmente. required. minlength=10. maxlength=128. Identificador: f-clave. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:19 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-clave2, tipo password. Oculta los caracteres visualmente. required. minlength=10. maxlength=128. Identificador: f-clave2. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:19 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-cambio, tipo checkbox. Marca o desmarca una condición; JS suele leer checked. Identificador: f-cambio. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:21 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-envio-correo, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: f-envio-correo. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:21 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-empleado, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: f-empleado. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:63 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-nombres, tipo text. Recibe texto u otro valor indicado por type. maxlength=100. Identificador: f-nombres. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:26 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-ap1, tipo text. Recibe texto u otro valor indicado por type. maxlength=60. Identificador: f-ap1. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:26 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-ap2, tipo text. Recibe texto u otro valor indicado por type. maxlength=60. Identificador: f-ap2. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:26 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-titulo, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: f-titulo. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:26 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-numemp, tipo text. Recibe texto u otro valor indicado por type. maxlength=20. Identificador: f-numemp. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:26 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-tel, tipo text. Recibe texto u otro valor indicado por type. maxlength=10. pattern=[0-9]{10}. placeholder=10 dígitos. Identificador: f-tel. | USO JS: src/main/resources/static/vistas/administracion/js/admin.js:114 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/03-open-user-form#openUserForm-1 -->
         <div class="field"><label for="f-usuario">Usuario *</label><input id="f-usuario" required maxlength="80" autocomplete="off" placeholder="nombre.apellido"></div>
         <div class="field"><label for="f-rol">Rol *</label><select id="f-rol" required><option value="">— Elegir —</option>{{sgae_0}}</select></div>
@@ -84,38 +46,23 @@
           </div>
         </div><!-- SGAE:fin vistas/administracion/secciones/03-open-user-form#openUserForm-1 -->
 
+<!-- [BOTÓN/ID] Campo f-correo, tipo email. Comprueba el formato básico del correo. maxlength=254. required. value=[dato automático]. Identificador: f-correo. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:21 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-metodo, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: f-metodo. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:21 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/03-open-user-form#openCorreoForm-1 -->
         <div class="field full"><label for="f-correo">Correo electrónico *</label><input id="f-correo" type="email" maxlength="254" required autocomplete="email" value="{{sgae_0}}"></div>
         <div class="field full"><label for="f-metodo">Método de recuperación</label><select id="f-metodo">
         <option value="CODIGO" selected>Código de 6 dígitos por correo (10 minutos)</option></select></div>
         <div class="field full"><p class="hint">Estado: <strong>{{sgae_1}}</strong>. Un correo nuevo deberá confirmarse desde su propia bandeja; el administrador no puede marcarlo verificado.</p></div><!-- SGAE:fin vistas/administracion/secciones/03-open-user-form#openCorreoForm-1 -->
 
+<!-- [BOTÓN/ID] Campo f-rol, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: f-rol. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:61 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/03-open-user-form#openRoleForm-1 -->
         <div class="field full"><label for="f-rol">Rol</label><select id="f-rol">{{sgae_0}}</select>
         <p class="hint">Cambiar el rol cambia el portal y los permisos de la cuenta desde su siguiente inicio de sesión.</p></div><!-- SGAE:fin vistas/administracion/secciones/03-open-user-form#openRoleForm-1 -->
 
+<!-- [BOTÓN/ID] Campo f-clave, tipo password. Oculta los caracteres visualmente. required. minlength=10. maxlength=128. Identificador: f-clave. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:19 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo f-clave2, tipo password. Oculta los caracteres visualmente. required. minlength=10. maxlength=128. Identificador: f-clave2. | USO JS: src/main/resources/static/vistas/administracion/js/secciones/03-open-user-form.js:19 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/administracion/secciones/03-open-user-form#openResetForm-1 -->
         <div class="field full"><p class="hint">Asigna una contraseña <strong>temporal y diferente del usuario/matrícula</strong>. El titular debe cambiarla al iniciar sesión. Entrégala por un canal privado.</p></div>
         <div class="field"><label for="f-clave">Contraseña temporal *</label><input id="f-clave" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></div>
         <div class="field"><label for="f-clave2">Confirmar *</label><input id="f-clave2" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></div>
         <div class="field full"><p class="hint">mínimo 10 caracteres y máximo 72 bytes UTF-8, con letras y números. Nunca usar el nombre de usuario o matrícula como contraseña.</p></div><!-- SGAE:fin vistas/administracion/secciones/03-open-user-form#openResetForm-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/03-open-user-form.js.
-     {{sgae_0}}: a
-     {{sgae_1}}: c
-     {{sgae_2}}: a
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/03-open-user-form#html-local-1 --><option value="{{sgae_0}}">{{sgae_1}} ({{sgae_2}})</option><!-- SGAE:fin vistas/administracion/secciones/03-open-user-form#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/administracion/js/secciones/03-open-user-form.js.
-     {{sgae_0}}: Number(e.id)
-     {{sgae_1}}: esc([e.titulo, e.nombres, e.primerApellido, e.segundoApellido].filter(Boolean).join(' '))
-     {{sgae_2}}: e.numero ? ' · ' + esc(e.numero) : ''
--->
-<!-- SGAE:plantilla vistas/administracion/secciones/03-open-user-form#html-local-2 --><option value="{{sgae_0}}">{{sgae_1}}{{sgae_2}}</option><!-- SGAE:fin vistas/administracion/secciones/03-open-user-form#html-local-2 -->

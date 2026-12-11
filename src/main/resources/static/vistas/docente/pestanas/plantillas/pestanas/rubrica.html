@@ -1,34 +1,31 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal docente. Muestra rubrica.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L26 | Plantilla vistas/docente/pestanas/rubrica#renderRubrica-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js:81 (Usa plantilla)
-  L27 | Texto Rúbrica de evaluación | Elemento h1
-  L28 | Botón agregar-criterio | + Añadir criterio | Elemento button; clases: btn | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js:91 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/rubrica.js:91 (Control)
-  L28 | Texto Criterios del grupo | Elemento h2
-  L30 | Botón descartar-rubrica | Descartar cambios | Elemento button; clases: btn | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js:93 (Control); src/main/resources/static/vistas/docente/js/pestanas/rubrica.js:93 (Uso en JS)
-  L30 | Botón guardar-rubrica | Guardar rúbrica | Elemento button; clases: btn btn-primary | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js:94 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/rubrica.js:94 (Control)
-  L32 | Plantilla vistas/docente/pestanas/rubrica#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js:81 (Usa plantilla)
-  L33 | Campo Criterio { {sgae_3} } | Elemento input; clases: crit-nombre
-  L34 | Campo Descripción { {sgae_5} } | Elemento input; clases: crit-desc
-  L35 | Campo Tipo { {sgae_6} } | Elemento select; clases: crit-tipo
-  L36 | Campo Peso { {sgae_10} } | Elemento input; clases: crit-peso grade-input; tipo: number
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/docente/pestanas/plantillas/pestanas/rubrica.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/docente/pestanas/rubrica.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de docente; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/rubrica.html.md -->
 
+<!-- [ENCABEZADO] Título «Rúbrica de evaluación». -->
+<!-- [ENCABEZADO] Título «Criterios del grupo». -->
+<!-- [BOTÓN/ID] Botón «+ Añadir criterio». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: agregar-criterio. | USO JS: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js:47 (coincidencia de identificador; revisar la función). -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Criterio». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Descripción». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Tipo». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Peso (%)». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Acción». -->
+<!-- [BOTÓN/ID] Botón «Descartar cambios». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: descartar-rubrica. | USO JS: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js:51 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Guardar rúbrica». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: guardar-rubrica. | USO JS: src/main/resources/static/vistas/docente/js/pestanas/rubrica.js:53 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/docente/pestanas/rubrica#renderRubrica-1 -->{{sgae_0}}
  <div class="teacher-banner"><h1>Rúbrica de evaluación</h1><p>La calificación final se calcula con las actividades evaluables y la asistencia registrada para este grupo.</p></div>
  <div class="panel"><div class="panel-head"><h2>Criterios del grupo</h2><button class="btn" id="agregar-criterio">+ Añadir criterio</button></div>
  <div class="table-scroll"><table class="data-table"><thead><tr><th>Criterio</th><th>Descripción</th><th>Tipo</th><th>Peso (%)</th><th>Acción</th></tr></thead><tbody>{{sgae_1}}</tbody></table></div>
  <div class="panel-padded"><p class="rubric-summary {{sgae_2}}">Total: {{sgae_3}}% de 100%</p><div class="flow-end"><button class="btn" id="descartar-rubrica">Descartar cambios</button><button class="btn btn-primary" id="guardar-rubrica">Guardar rúbrica</button></div></div></div><!-- SGAE:fin vistas/docente/pestanas/rubrica#renderRubrica-1 -->
 
+<!-- [BOTÓN/ID] Campo input, tipo text. Recibe texto u otro valor indicado por type. value=[dato automático]. maxlength=150. -->
+<!-- [BOTÓN/ID] Campo input, tipo text. Recibe texto u otro valor indicado por type. value=[dato automático]. maxlength=400. -->
+<!-- [BOTÓN/ID] Campo select, tipo select. Lista desplegable; cada option tiene texto y valor interno. -->
+<!-- [BOTÓN/ID] Campo input, tipo number. Recibe números; min/max limitan el valor válido. min=0. max=100. step=1. value=[dato automático]. -->
 <!-- SGAE:plantilla vistas/docente/pestanas/rubrica#fragmento-1 --><tr class="criterion-row" data-id="{{sgae_0}}" data-i="{{sgae_1}}">
   <td><input class="crit-nombre" value="{{sgae_2}}" maxlength="150" aria-label="Criterio {{sgae_3}}"></td>
   <td><input class="crit-desc" value="{{sgae_4}}" maxlength="400" aria-label="Descripción {{sgae_5}}"></td>

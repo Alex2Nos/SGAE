@@ -1,33 +1,13 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/08-render-teacher-students-table.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal acceso. Muestra 08 render teacher students table.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L29 | Plantilla vistas/acceso/secciones/08-render-teacher-students-table#renderTeacherStudentsTable-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js:121 (Usa plantilla)
-  L31 | Plantilla vistas/acceso/secciones/08-render-teacher-students-table#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js:132 (Usa plantilla)
-  L38–41 | Campo grade-sql-{ {sgae_4} } | — | Elemento input; clases: form-control; tipo: number
-  L45 | Plantilla vistas/acceso/secciones/08-render-teacher-students-table#renderTeacherStudentsTable-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js:141 (Usa plantilla)
-  L47 | Plantilla vistas/acceso/secciones/08-render-teacher-students-table#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js:149 (Usa plantilla)
-  L53–54 | Campo att-{ {sgae_3} } | Elemento input; clases: form-control; tipo: number
-  L59 | Plantilla vistas/acceso/secciones/08-render-teacher-students-table#renderAttendanceRecorder-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js:166 (Usa plantilla)
-  L61 | Texto Registrar asistencia por fecha | Elemento h3
-  L63 | Texto Fecha de clase: | Elemento label
-  L64 | Campo att-date-input | Elemento input; clases: form-control; acción: onchange updateAttendanceTableForDate(); tipo: date | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js:194 (Control); src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js:194 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js:298 (Uso en JS)
-  L65 | Botón Guardar pase de lista | Elemento button; clases: btn btn-primary btn-sm; acción: onclick saveAttendanceToAPI()
-  L72 | Control att-roster-tbody | Elemento tbody | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js:196 (Control); src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js:196 (Uso en JS)
-  L79 | Plantilla vistas/acceso/secciones/08-render-teacher-students-table#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js:182 (Usa plantilla)
-  L84 | Campo att-status-{ {sgae_2} } | Elemento select; clases: form-control
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/08-render-teacher-students-table.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/acceso/pestanas/plantillas/secciones/08-render-teacher-students-table.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/acceso/secciones/08-render-teacher-students-table.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de acceso; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/08-render-teacher-students-table.html.md -->
 
 <!-- SGAE:plantilla vistas/acceso/secciones/08-render-teacher-students-table#renderTeacherStudentsTable-1 --><tr><td colspan="5" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGAE:fin vistas/acceso/secciones/08-render-teacher-students-table#renderTeacherStudentsTable-1 -->
 
+<!-- [BOTÓN/ID] Campo grade-sql-[espacio sgae_4], tipo number. Recibe números; min/max limitan el valor válido. min=0. max=100. value=[dato automático]. placeholder=—. step=1. Identificador: grade-sql-[espacio sgae_4]. [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. -->
 <!-- SGAE:plantilla vistas/acceso/secciones/08-render-teacher-students-table#fragmento-1 -->
                 <tr>
                     <td style="font-family: monospace; font-weight: 700;">{{sgae_0}}</td>
@@ -44,6 +24,7 @@
 
 <!-- SGAE:plantilla vistas/acceso/secciones/08-render-teacher-students-table#renderTeacherStudentsTable-2 --><tr><td colspan="5" class="empty-state">No hay estudiantes inscritos en este grupo.</td></tr><!-- SGAE:fin vistas/acceso/secciones/08-render-teacher-students-table#renderTeacherStudentsTable-2 -->
 
+<!-- [BOTÓN/ID] Campo att-[espacio sgae_3], tipo number. Recibe números; min/max limitan el valor válido. min=0. max=100. value=[dato automático]. step=1. Identificador: att-[espacio sgae_3]. [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. -->
 <!-- SGAE:plantilla vistas/acceso/secciones/08-render-teacher-students-table#fragmento-2 -->
             <tr>
                 <td style="font-family: monospace; font-weight: 700;">{{sgae_0}}</td>
@@ -56,6 +37,13 @@
                 <td class="text-center">{{sgae_6}}{{sgae_7}}</td>
             </tr><!-- SGAE:fin vistas/acceso/secciones/08-render-teacher-students-table#fragmento-2 -->
 
+<!-- [ENCABEZADO] Título «Registrar asistencia por fecha». [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. -->
+<!-- [BOTÓN/ID] Campo att-date-input, tipo date. Permite elegir una fecha. value=[dato automático]. max=[dato automático]. Identificador: att-date-input. [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. | USO JS: src/main/resources/static/vistas/acceso/js/secciones/08-render-teacher-students-table.js:207 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Guardar pase de lista». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: saveAttendanceToAPI(). -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estudiante». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Asistencia». -->
 <!-- SGAE:plantilla vistas/acceso/secciones/08-render-teacher-students-table#renderAttendanceRecorder-1 -->
         <div class="card" style="margin-bottom: 1rem;">
             <h3 style="margin-bottom: 0.75rem; font-size: 1rem;">Registrar asistencia por fecha</h3>
@@ -76,6 +64,7 @@
             </div>
         </div><!-- SGAE:fin vistas/acceso/secciones/08-render-teacher-students-table#renderAttendanceRecorder-1 -->
 
+<!-- [BOTÓN/ID] Campo att-status-[espacio sgae_2], tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: att-status-[espacio sgae_2]. [COLOR/FONDO] Tiene estilo directo; cambia solo propiedades necesarias. -->
 <!-- SGAE:plantilla vistas/acceso/secciones/08-render-teacher-students-table#fragmento-3 -->
         <tr>
             <td style="font-family: monospace; font-weight: 700;">{{sgae_0}}</td>
@@ -87,31 +76,3 @@
                 </select>
             </td>
         </tr><!-- SGAE:fin vistas/acceso/secciones/08-render-teacher-students-table#fragmento-3 -->
-
-<!-- BLOQUE html-local-1 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/08-render-teacher-students-table.js.
-     {{sgae_0}}: pct >= SYSTEM_CONFIG.minAttendancePct ? 'badge-success' : 'badge-danger'
-     {{sgae_1}}: pct
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/08-render-teacher-students-table#html-local-1 --><span class="badge {{sgae_0}}">{{sgae_1}}%</span><!-- SGAE:fin vistas/acceso/secciones/08-render-teacher-students-table#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/08-render-teacher-students-table.js.
-     {{sgae_0}}: o
-     {{sgae_1}}: saved === o ? 'selected' : ''
-     {{sgae_2}}: o
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/08-render-teacher-students-table#html-local-2 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}}</option><!-- SGAE:fin vistas/acceso/secciones/08-render-teacher-students-table#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/08-render-teacher-students-table.js.
-     {{sgae_0}}: cls
-     {{sgae_1}}: value
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/08-render-teacher-students-table#html-local-3 --><span class="badge {{sgae_0}}">{{sgae_1}}</span><!-- SGAE:fin vistas/acceso/secciones/08-render-teacher-students-table#html-local-3 -->

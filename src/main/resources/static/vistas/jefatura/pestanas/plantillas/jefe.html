@@ -1,23 +1,9 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/jefe.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra jefe.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L22 | Plantilla vistas/jefatura/jefe#startup-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:224 (Usa plantilla)
-  L24 | Plantilla vistas/jefatura/jefe#startup-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:226 (Usa plantilla)
-  L24 | Texto Ir a inicio de sesión | Elemento a; clases: btn btn-primary
-  L26 | Plantilla vistas/jefatura/jefe#navigateUna-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:321 (Usa plantilla)
-  L28 | Plantilla vistas/jefatura/jefe#navigateUna-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:341 (Usa plantilla)
-  L30 | Plantilla vistas/jefatura/jefe#renderDiagnostic-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/jefe.js:357 (Usa plantilla)
-  L30 | Texto { {sgae_0} } | Elemento h2
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/jefe.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/plantillas/jefe.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/jefe.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de jefatura; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/pestanas/plantillas/jefe.html.md -->
 
 <!-- SGAE:plantilla vistas/jefatura/jefe#startup-1 --><section class="panel"><div class="empty">No se pudo consultar la API del Departamento.</div></section><!-- SGAE:fin vistas/jefatura/jefe#startup-1 -->
 
@@ -27,43 +13,13 @@
 
 <!-- SGAE:plantilla vistas/jefatura/jefe#navigateUna-2 --><div class="panel"><div class="empty">No hay datos disponibles para este apartado.</div></div><!-- SGAE:fin vistas/jefatura/jefe#navigateUna-2 -->
 
+<!-- [ENCABEZADO] Título «[dato automático]». -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Apartado». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estatus». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Detalle». -->
 <!-- SGAE:plantilla vistas/jefatura/jefe#renderDiagnostic-1 --><div class="panel"><div class="panel-head"><h2>{{sgae_0}}</h2></div>
  <div class="detail"><p>Base: <strong>{{sgae_1}}</strong> · {{sgae_2}} módulos con incidencias y {{sgae_3}} estructuras faltantes.</p>
  {{sgae_4}}
  <p>Ejecuta las migraciones indicadas en el README solo después de respaldar la base de datos. Si la incompatibilidad sigue, copia aquí el nombre del módulo y el error que muestra esta tabla.</p></div>
  <div class="table-scroll"><table class="data-table"><thead><tr><th>Apartado</th><th>Estatus</th><th>Detalle</th></tr></thead><tbody>{{sgae_5}}</tbody></table></div></div><!-- SGAE:fin vistas/jefatura/jefe#renderDiagnostic-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: tr, td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/jefe.js.
-     {{sgae_0}}: escapeH(x.modulo)
-     {{sgae_1}}: x.estado==='OK'?'✔ OK':'⚠ '+escapeH(x.estado)
-     {{sgae_2}}: escapeH(x.detalle||'—')
--->
-<!-- SGAE:plantilla vistas/jefatura/jefe#html-local-1 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td></tr><!-- SGAE:fin vistas/jefatura/jefe#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: h3, ul.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/jefe.js.
-     {{sgae_0}}: d.faltantes.map(x=>`<li><code>${escapeH(x)}</code></li>`).join('')
--->
-<!-- SGAE:plantilla vistas/jefatura/jefe#html-local-2 --><h3>Estructuras faltantes</h3><ul>{{sgae_0}}</ul><!-- SGAE:fin vistas/jefatura/jefe#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: li, code.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/jefe.js.
-     {{sgae_0}}: escapeH(x)
--->
-<!-- SGAE:plantilla vistas/jefatura/jefe#html-local-3 --><li><code>{{sgae_0}}</code></li><!-- SGAE:fin vistas/jefatura/jefe#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: div, span, strong.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/jefe.js.
-     {{sgae_0}}: escapeH(label)
-     {{sgae_1}}: escapeH(value)
--->
-<!-- SGAE:plantilla vistas/jefatura/jefe#html-local-4 --><div class="metric"><span>{{sgae_0}}</span><strong>{{sgae_1}}</strong></div><!-- SGAE:fin vistas/jefatura/jefe#html-local-4 -->

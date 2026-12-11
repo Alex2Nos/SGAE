@@ -1,242 +1,250 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/alumno/js/alumno.js
- * PARA QUÉ SIRVE: Acciones de alumno: alumno. Los nombres, llamadas y controles se obtuvieron del archivo.
- * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L95–104 | Función api | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: path, opts | llamadas: fetch, r.json().catch, r.json | controles/rutas:
- * L111–114 | Función logout | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: fetch('/api/auth/logout', {method: 'POST', credentials: 'same-origin'}).catch, fetch, window.location.replace | controles/rutas: /api/auth/logout
- * L112 | Ruta /api/auth/logout | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/autenticacion/AuthController.java:45 (Ruta Java Post)
- * L121–138 | Función init | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: fetch, iniciarConsultaMatriculaLocal, window.location.replace, r.json, document.getElementById, window.SGAEPaginas?.inicio, showSection, cargarDatos, window.SGAEMiCuenta?.avisar | controles/rutas: /api/auth/me, identity | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:125 (HTML); src/main/resources/static/vistas/alumno/avisos.html:125 (Control); src/main/resources/static/vistas/alumno/constancias.html:125 (Control)
- * L123 | Ruta /api/auth/me | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/autenticacion/AuthController.java:59 (Ruta Java Get)
- * L131 | Control identity | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:125 (HTML); src/main/resources/static/vistas/alumno/avisos.html:125 (Control); src/main/resources/static/vistas/alumno/constancias.html:125 (Control)
- * L143–182 | Función iniciarConsultaMatriculaLocal | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: fetch, r.json, Number.isFinite, Date.now, document.getElementById, document.querySelectorAll('#alumno-nav [data-section]').forEach, document.querySelectorAll, ['oferta','eventos','inscripciones','avisos'].includes, Promise.allSettled, api, Array.isArray, window.SGAEPaginas?.inicio | controles/rutas: /api/acceso-matricula/perfil, identity, #alumno-nav [data-section], /oferta-publica, /periodo-actual, /eventos-publicos, /acceso-matricula/inscripciones, /acceso-matricula/avisos, avisos-count, periodo-label, page-body, pagehide | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:125 (HTML); src/main/resources/static/vistas/alumno/avisos.html:125 (Control); src/main/resources/static/vistas/alumno/avisos.html:132 (Control)
- * L144 | Ruta /api/acceso-matricula/perfil | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/autenticacion/AccesoMatriculaLocalController.java:163 (Ruta Java Get)
- * L155 | Control identity | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:125 (HTML); src/main/resources/static/vistas/alumno/avisos.html:125 (Control); src/main/resources/static/vistas/alumno/constancias.html:125 (Control)
- * L156 | Control #alumno-nav [data-section] | Localiza este elemento en el documento HTML.
- * L161 | Control avisos-count | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/alumno/js/navegacion/menu.js:156 (Uso en JS); src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:195 (Control); src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:195 (Uso en JS)
- * L167 | Control periodo-label | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:132 (HTML); src/main/resources/static/vistas/alumno/avisos.html:132 (Control); src/main/resources/static/vistas/alumno/constancias.html:132 (Control)
- * L173 | Función verificar | Comprueba condiciones; no quite una condición sin revisar los casos rechazados. | Entradas: | llamadas: fetch, terminar | controles/rutas: /api/acceso-matricula/perfil
- * L173 | Ruta /api/acceso-matricula/perfil | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/autenticacion/AccesoMatriculaLocalController.java:163 (Ruta Java Get)
- * L176 | Control identity | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:125 (HTML); src/main/resources/static/vistas/alumno/avisos.html:125 (Control); src/main/resources/static/vistas/alumno/constancias.html:125 (Control)
- * L176 | Control page-body | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:22 (Control); src/main/resources/static/vistas/alumno/js/creditos.js:22 (Uso en JS); src/main/resources/static/vistas/alumno/js/expediente.js:69 (Control)
- * L176 | Función terminar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: document.getElementById, logout | controles/rutas: page-body, identity | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:125 (HTML); src/main/resources/static/vistas/alumno/avisos.html:125 (Control); src/main/resources/static/vistas/alumno/constancias.html:125 (Control)
- * L191–221 | Función cargarDatos | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: | llamadas: Promise.all, api, Array.isArray, Promise.allSettled, errores.push, avisosAlumno.filter, document.getElementById, showNotice, errores.join | controles/rutas: /acceso-matricula/perfil, /acceso-matricula/inscripciones, /oferta-publica, /mis-inscripciones, /periodo-actual, /alumnos/notificaciones, /alumno/expediente, /eventos-publicos, /altas/estado, avisos-count, periodo-label | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:132 (HTML); src/main/resources/static/vistas/alumno/avisos.html:132 (Control); src/main/resources/static/vistas/alumno/constancias.html:132 (Control)
- * L217 | Control avisos-count | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/alumno/js/navegacion/menu.js:156 (Uso en JS); src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:195 (Control); src/main/resources/static/vistas/alumno/js/secciones/02-render-oferta.js:195 (Uso en JS)
- * L219 | Control periodo-label | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/alumno/avisos.html:132 (HTML); src/main/resources/static/vistas/alumno/avisos.html:132 (Control); src/main/resources/static/vistas/alumno/constancias.html:132 (Control)
- * L238–249 | Función renderSection | Prepara o actualiza lo que se muestra en pantalla. | Entradas: sec | llamadas: ['oferta','eventos','inscripciones','avisos'].includes, renderOferta, renderAvisos, renderHistorial, renderCreditos, renderConstancias, nav?.sub, nav.id, mostrarConstancia, renderEventos, renderMisDatos, window.SGAEMiCuenta?.render | controles/rutas: page-body | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:22 (Control); src/main/resources/static/vistas/alumno/js/creditos.js:22 (Uso en JS); src/main/resources/static/vistas/alumno/js/expediente.js:69 (Control)
- * L247 | Control page-body | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:22 (Control); src/main/resources/static/vistas/alumno/js/creditos.js:22 (Uso en JS); src/main/resources/static/vistas/alumno/js/expediente.js:69 (Control)
- * L255–260 | Función tieneInscripcionActiva | Comprueba una condición que otras funciones utilizan. | Entradas: | llamadas: inscripciones.some, (i.estado || '').toLowerCase, esDelPeriodoActual, ['cancelada','rechazada','baja'].includes | controles/rutas:
- * L265–267 | Función esDelPeriodoActual | Comprueba una condición que otras funciones utilizan. | Entradas: i | llamadas: Number | controles/rutas:
- * L272–278 | Función yaInscritoEnGrupo | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: idGrupo | llamadas: inscripciones.some, (i.estado || '').toLowerCase, esDelPeriodoActual, Number, ['cancelada','rechazada','baja'].includes | controles/rutas:
- */
+// [BÁSICO] Código de alumno que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/alumno/js/alumno.js.md
 
 
 
 
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
-/* SGAE V20.17 | Referencia de mantenimiento
- * JavaScript: src/main/resources/static/vistas/alumno/js/alumno.js
- * Vista(s): alumno
- * HTML: src/main/resources/static/vistas/alumno/index.html
- * CSS: /compartido/css/panel.css y /vistas/<rol>/css/ cuando aplica
- * Controllers: AuthController.java, InscripcionController.java, NotificacionController.java, OfertaGestionController.java, PortalAlumnoController.java, RecuperacionController.java
- */
-/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE alumno.js
- * Archivo: src/main/resources/static/vistas/alumno/js/alumno.js
- * HTML: src/main/resources/static/vistas/alumno/index.html
- * Controller: src/main/java/sgae/modulos/alumnos/PortalAlumnoController.java
- * Controller: src/main/java/sgae/modulos/inscripciones/InscripcionController.java
- * Controller: src/main/java/sgae/modulos/notificaciones/NotificacionController.java
- * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
- * CSS: /compartido/css/panel.css
- * CSS: /vistas/alumno/css/estilos-locales.css
- * CSS: /vistas/alumno/css/portal.css
- * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
- */
 
-/**
- * SGAE - alumno.js | Vista alumnos.
- * Depende de: DOM + fetch/API SGAE.
- * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
- */
-/* SGAE V8 | alumno.js
- * Vista(s): alumno.html
- * Relacionado con: InscripcionController / InscripcionService
- * Recorrido y líneas de inicio-fin: comentarios junto al código relacionado
- */
-/* Portal del Estudiante — alumno.js v3 */
 
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let me = null;
-// V20.30.12: consulta no autenticada, aislada del portal con cuenta.
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let consultaMatriculaLocal=false;
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let inscripciones = [];
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let actividades = [];
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let periodo = null;
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let ventanaInscripcion=null,datosInscripcionListos=false;
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let vistaActual = 'oferta';
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let bajaId = null;
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let avisosAlumno=[];
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let expediente=null;
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let eventosPublicos=[];
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let filtroBusqueda='';
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let filtroCategoria='Todas';
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 let filtroEventos='futuros';
 
-// ── API ──────────────────────────────────────────────────────────────────────
 
 
-// GUÍA: Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores.
-// Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
-// Entradas: path, opts = {}.
+// [BÁSICO] Función/método api: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador.
 async function api(path, opts = {}) {
+    // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const r = await fetch('/api' + path, {
         ...opts,
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         credentials: 'same-origin',
+        // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
         headers: {'Content-Type': 'application/json', ...(opts.headers || {})}
     });
+    // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const d = await r.json().catch(() => ({}));
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     if (!r.ok) throw new Error(d.mensaje || `Error ${r.status}`);
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return d;
 }
 
-// ── Init ─────────────────────────────────────────────────────────────────────
 
 
-// GUÍA: Auxiliar de logout: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+// [BÁSICO] Función/método logout: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function logout() {
+    // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     await fetch('/api/auth/logout', {method: 'POST', credentials: 'same-origin'}).catch(() => {});
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     window.location.replace('/');
 }
 
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 window.logout = logout;
 
 
-// GUÍA: Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí.
-// Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+// [BÁSICO] Función/método init: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function init() {
+    // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     try {
+        // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const r = await fetch('/api/auth/me', {credentials: 'same-origin'});
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         if (r.status===401) { if(await iniciarConsultaMatriculaLocal())return; window.location.replace('/'); return; }
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         if (!r.ok) { window.location.replace('/'); return; }
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         me = await r.json();
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         if (me.role !== 'alumno') { window.location.replace('/'); return; }
     } catch (e) { window.location.replace('/'); return; }
 
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     document.body.style.visibility = 'visible';
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('identity').textContent = `${me.nc || me.username} · Estudiante`;
 
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const pagina=window.SGAEPaginas?.inicio('alumno',me.requiereCambioContrasena?'cuenta':null);if(window.SGAEPaginas&&!pagina)return;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(me.requiereCambioContrasena){showSection('cuenta');return;}
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     await cargarDatos();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     showSection(pagina||vistaActual);
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     window.SGAEMiCuenta?.avisar(me,()=>showSection('cuenta'));
 }
 
-// Acceso provisional: el backend entrega únicamente el perfil básico de la sesión local.
-// GUÍA: Auxiliar de iniciar consulta matricula local: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+// [BÁSICO] Función/método iniciarConsultaMatriculaLocal: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function iniciarConsultaMatriculaLocal(){
+    // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const r=await fetch('/api/acceso-matricula/perfil',{credentials:'same-origin',cache:'no-store'});
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(!r.ok)return false;
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const d=await r.json();
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(!d.perfil||!Number.isFinite(d.segundosRestantes)||d.segundosRestantes<1)return false;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     consultaMatriculaLocal=true;
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const caduca=Date.now()+d.segundosRestantes*1000;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     me={nc:d.perfil.matricula,username:d.perfil.matricula};
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     expediente={perfil:d.perfil};
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     datosInscripcionListos=false;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     ventanaInscripcion={abierta:true};
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     document.body.style.visibility='visible';
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('identity').textContent=`${me.nc} · Nuevo ingreso`;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
     document.querySelectorAll('#alumno-nav [data-section]').forEach(el=>{
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
         if(!['oferta','eventos','inscripciones','avisos'].includes(el.dataset.section))el.style.display='none';
     });
-    // UI5: solamente avisos de horario del propio grupo por la ruta provisional; no consultar expedientes privados.
+    // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const [oferta,per,ev,ins,avisos]=await Promise.allSettled([api('/oferta-publica'),api('/periodo-actual'),api('/eventos-publicos'),api('/acceso-matricula/inscripciones'),api('/acceso-matricula/avisos')]);
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Prepara un valor; se reutiliza en las ins…
     avisosAlumno=avisos.status==='fulfilled'&&Array.isArray(avisos.value)?avisos.value:[];const contadorLocal=document.getElementById('avisos-count');if(contadorLocal)contadorLocal.textContent=avisosAlumno.length?'('+avisosAlumno.length+')':'';
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     inscripciones=ins.status==='fulfilled'&&Array.isArray(ins.value)?ins.value:[];
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     datosInscripcionListos=ins.status==='fulfilled'&&Array.isArray(ins.value)&&per.status==='fulfilled'&&!!per.value?.id;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     actividades=oferta.status==='fulfilled'&&Array.isArray(oferta.value)?oferta.value:[];
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     periodo=per.status==='fulfilled'?per.value:null;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     eventosPublicos=ev.status==='fulfilled'&&Array.isArray(ev.value)?ev.value:[];
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('periodo-label').textContent=periodo?.nombre?`Periodo: ${periodo.nombre}`:'Sin periodo activo';
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const pagina=window.SGAEPaginas?.inicio('alumno',null,['oferta','eventos','inscripciones','avisos']);if(window.SGAEPaginas&&!pagina)return true;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     showSection(pagina||'oferta');
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     showNotice('','Bienvenido, Orgullo Mapache. Selecciona tu actividad y verifica que no interfiera con tu horario académico.');
-    // GUÍA: Auxiliar de verificar: revisar la transformación de entradas y el resultado utilizado por el módulo.
-    // Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+    // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos. [BÁSICO] Prepara un valor; se reutiliza en las in…
     const verificar=async()=>{try{const r=await fetch('/api/acceso-matricula/perfil',{credentials:'same-origin',cache:'no-store'});if(!r.ok)terminar();}catch{terminar();}};
-    // GUÍA: Auxiliar de terminar: revisar la transformación de entradas y el resultado utilizado por el módulo.
-    // Busca elementos: page-body, identity.
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const terminar=()=>{expediente=null;me=null;document.getElementById('page-body').textContent='Consulta terminada.';document.getElementById('identity').textContent='Consulta terminada';logout();};
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     setTimeout(terminar,Math.max(0,caduca-Date.now()));
+    // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const vigilar=setInterval(verificar,15000);window.addEventListener('pagehide',()=>clearInterval(vigilar),{once:true});
+    // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     window.addEventListener('pageshow',e=>{if(e.persisted)window.location.reload();});
+    // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=caduca)terminar();});
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return true;
 }
 
-/* SGAE V20.22 | LOCALIZADOR DE FUNCIÓN cargarDatos()
- * EDITAR AQUÍ: vistas/alumno/js/alumno.js :: cargarDatos.
- * DETALLES del cuerpo: IDs/selectores consultados: avisos-count, periodo-label.
- * SI LA CAMBIAS: mantener nombres de IDs, firmas y controles; comprobar vista consumidora.
- */
-// GUÍA: Solicita o prepara los datos de la vista y actualiza el estado que consumen los renderizadores.
-// Es async: puede esperar operaciones mediante await. Busca elementos: avisos-count, periodo-label.
+/* SGAE V20.22 | LOCALIZADOR DE FUNCIÓN cargarDatos() */
+// [BÁSICO] Función/método cargarDatos: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function cargarDatos() {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(consultaMatriculaLocal){
+        // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const [perfil,ins,oferta]=await Promise.all([api('/acceso-matricula/perfil'),api('/acceso-matricula/inscripciones'),api('/oferta-publica')]);
+        // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         expediente={perfil:perfil.perfil};inscripciones=Array.isArray(ins)?ins:[];actividades=Array.isArray(oferta)?oferta:[];datosInscripcionListos=true;return;
     }
-    // Un fallo al consultar inscripciones no debe ocultar el catálogo público.
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const [acts, inscs, per, avisos, exp, ev, ventana] = await Promise.allSettled([
         api('/oferta-publica'), api('/mis-inscripciones'),
         api('/periodo-actual'), api('/alumnos/notificaciones'),
         api('/alumno/expediente'), api('/eventos-publicos'), api('/altas/estado')
     ]);
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const errores=[];
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     ventanaInscripcion=ventana.status==='fulfilled'?ventana.value:null;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     datosInscripcionListos=inscs.status==='fulfilled'&&Array.isArray(inscs.value)&&per.status==='fulfilled'&&!!per.value?.id&&exp.status==='fulfilled'&&!!exp.value?.avanceCreditos&&!exp.value.avanceCreditos.revisionRequerida&&ventana.status==='fulfilled';
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(ventana.status!=='fulfilled')errores.push('Periodo de inscripciones: '+ventana.reason.message);
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(acts.status==='fulfilled')actividades=Array.isArray(acts.value)?acts.value:[];
     else {actividades=[];errores.push('Oferta: '+acts.reason.message);}
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(inscs.status==='fulfilled')inscripciones=Array.isArray(inscs.value)?inscs.value:[];
     else {inscripciones=[];errores.push('Inscripciones: '+inscs.reason.message);}
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(per.status==='fulfilled')periodo=per.value;
     else {periodo=null;errores.push('Periodo: '+per.reason.message);}
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(avisos.status==='fulfilled')avisosAlumno=Array.isArray(avisos.value)?avisos.value:[];
     else {avisosAlumno=[];errores.push('Avisos: '+avisos.reason.message);}
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(exp.status==='fulfilled')expediente=exp.value;else{expediente=null;errores.push('Expediente: '+exp.reason.message);}
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(ev.status==='fulfilled')eventosPublicos=Array.isArray(ev.value)?ev.value:[];else{eventosPublicos=[];errores.push('Eventos: '+ev.reason.message);}
+    // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const pendientes=avisosAlumno.filter(x=>!(x.leida===1||x.leida===true)).length;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const contador=document.getElementById('avisos-count');
+    // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(contador)contador.textContent=pendientes?'('+pendientes+')':'';
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('periodo-label').textContent=periodo&&periodo.nombre?`Periodo: ${periodo.nombre}`:'Sin periodo activo';
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(errores.length)showNotice('error','Consulta parcial: '+errores.join(' | '));
 }
 
-// ── Navegación ───────────────────────────────────────────────────────────────
 
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 window.showSection = function(sec) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(consultaMatriculaLocal&&!(['oferta','eventos','inscripciones','avisos'].includes(sec)))return;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(window.SGAEPaginas?.cambio('alumno',sec))return;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     vistaActual = sec;
-    window.SGAEAlumnoMenu.seleccionar(sec); // Menu: /vistas/alumno/js/navegacion/menu.js
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+    window.SGAEAlumnoMenu.seleccionar(sec);  
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderSection(sec);
 };
 
 
-/* UI13.20 | ESTUDIANTE: esta función selecciona la pantalla que se dibuja dentro de #page-body. Oferta, expediente, créditos, avisos y datos tienen módulos propios; consultar las fichas del alumno. Cambiar la etiqueta del menú no modifica reglas de inscripción. */
-// GUÍA: Prepara la presentación de section. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Busca elementos: page-body.
-// Entradas: sec.
+// [BÁSICO] Función/método renderSection: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function renderSection(sec) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(consultaMatriculaLocal&&!(['oferta','eventos','inscripciones','avisos'].includes(sec)))return;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (sec === 'oferta') renderOferta();
     else if(sec==='avisos')renderAvisos();
     else if(sec==='historial')renderHistorial();
@@ -248,30 +256,34 @@ function renderSection(sec) {
     else renderInscripciones();
 }
 
-// ── Oferta de actividades ────────────────────────────────────────────────────
 
 
-// GUÍA: Comprobación de tiene inscripcion activa. Revisar qué condición permite o impide continuar antes de modificarla.
+// [BÁSICO] Función/método tieneInscripcionActiva: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function tieneInscripcionActiva() {
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return inscripciones.some(i => {
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const e = (i.estado || '').toLowerCase();
+        // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         return esDelPeriodoActual(i) && !['cancelada','rechazada','baja'].includes(e);
     });
 }
 
 
-// GUÍA: Comprobación de es del periodo actual. Revisar qué condición permite o impide continuar antes de modificarla.
-// Entradas: i.
+// [BÁSICO] Función/método esDelPeriodoActual: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function esDelPeriodoActual(i) {
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return periodo && periodo.id != null && Number(i.periodoId) === Number(periodo.id);
 }
 
 
-// GUÍA: Auxiliar de ya inscrito en grupo: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Entradas: idGrupo.
+// [BÁSICO] Función/método yaInscritoEnGrupo: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function yaInscritoEnGrupo(idGrupo) {
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return inscripciones.some(i => {
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const estado = (i.estado || '').toLowerCase();
+        // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         return esDelPeriodoActual(i) && Number(i.idGrupo) === Number(idGrupo) &&
                !['cancelada','rechazada','baja'].includes(estado);
     });

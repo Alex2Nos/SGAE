@@ -1,55 +1,29 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/12-render-maestros-modales.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra 12 render maestros modales.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L53 | Plantilla vistas/jefatura/docentes/12-render-maestros-modales#renderMaestrosModales-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:47 (Usa plantilla)
-  L54 | Control maestro-modal | Elemento div; clases: modal-mask hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:45 (Uso en JS); src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:45 (Control); src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:53 (Control)
-  L56 | Botón Cerrar × | Elemento button; clases: btn btn-line; acción: onclick cerrarModalMaestro(); tipo: button
-  L56 | Control maestro-modal-title | Nuevo Docente | Elemento h2
-  L57 | Control maestro-form | Elemento form; acción: onsubmit submitNuevoMaestro(event) | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:63 (Control); src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:63 (Uso en JS)
-  L60 | Campo usuario_login | Ej: prof.lopez | Elemento input; campo: usuario_login; obligatorio | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:50 (Uso en JS); src/main/resources/static/compartido/js/validacion-campos.js:209 (Uso en JS)
-  L60 | Texto Usuario (login) * | Elemento label
-  L61 | Campo contrasena | Elemento input; campo: contrasena; tipo: password; obligatorio
-  L61 | Texto Contraseña inicial * (mín. 10 caracteres) | Elemento label
-  L63 | Campo numero_empleado | Ej: 10004 | Elemento input; campo: numero_empleado
-  L63 | Texto Número de empleado | Elemento label
-  L64 | Campo titulo | Prof. / Dr. / Mtra. | Elemento input; campo: titulo | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:81 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:137 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/07-cerrar-constancias.js:113 (Uso en JS)
-  L64 | Texto Título | Elemento label
-  L65 | Campo nombres | Elemento input; campo: nombres; obligatorio | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:65 (Uso en JS); src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:120 (Uso en JS); src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:126 (Uso en JS)
-  L65 | Texto Nombre(s) * | Elemento label
-  L66 | Campo primerApellido | Elemento input; campo: primerApellido; obligatorio | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:65 (Uso en JS); src/main/resources/static/compartido/js/validacion-campos.js:206 (Uso en JS)
-  L66 | Texto Primer apellido * | Elemento label
-  L67 | Campo segundoApellido | Elemento input; campo: segundoApellido | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/05-render-resource.js:65 (Uso en JS); src/main/resources/static/compartido/js/validacion-campos.js:206 (Uso en JS)
-  L67 | Texto Segundo apellido | Elemento label
-  L68 | Campo correo | Elemento input; campo: correo; tipo: email | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:56 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:194 (Uso en JS); src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:120 (Uso en JS)
-  L68 | Texto Correo institucional | Elemento label
-  L69 | Campo telefono | 10 dígitos | Elemento input; campo: telefono | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:55 (Uso en JS); src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:120 (Uso en JS); src/main/resources/static/vistas/jefatura/js/exportacion-y-cuenta/11-render-export.js:126 (Uso en JS)
-  L69 | Texto Teléfono | Elemento label
-  L71 | Control maestro-form-msg | Elemento div; clases: error hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:61 (Uso en JS); src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:61 (Control)
-  L73 | Botón Cancelar | Elemento button; clases: btn btn-line; acción: onclick cerrarModalMaestro(); tipo: button | Buscar también: src/main/resources/static/compartido/js/iconos.js:108 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:182 (Uso en JS); src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:56 (Botón)
-  L74 | Botón maestro-submit-btn | Crear docente | Elemento button; clases: btn btn-primary; tipo: submit | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:60 (Control); src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:60 (Uso en JS)
-  L79 | Control grupo-assign-modal | Elemento div; clases: modal-mask hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:96 (Uso en JS); src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:96 (Control); src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:111 (Uso en JS)
-  L81 | Botón Cerrar × | Elemento button; clases: btn btn-line; acción: onclick cerrarModalGrupo(); tipo: button
-  L81 | Texto Asignar grupo a docente | Elemento h2
-  L83 | Control grupo-assign-desc | Elemento p | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:83 (Uso en JS); src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:83 (Control)
-  L84 | Campo grupo-assign-select | Elemento select | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:90 (Control); src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:90 (Uso en JS)
-  L84 | Texto Grupo | Elemento label
-  L86 | Control grupo-assign-msg | Elemento div; clases: error hidden | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:84 (Control); src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:84 (Uso en JS); src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:99 (Control)
-  L88 | Botón Cancelar | Elemento button; clases: btn btn-line; acción: onclick cerrarModalGrupo(); tipo: button | Buscar también: src/main/resources/static/compartido/js/iconos.js:108 (Uso en JS); src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:182 (Uso en JS); src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:56 (Botón)
-  L89 | Botón grupo-assign-btn | Guardar asignación | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:97 (Uso en JS); src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:97 (Control)
-  L94 | Plantilla vistas/jefatura/docentes/12-render-maestros-modales#abrirAsignarGrupo-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:92 (Usa plantilla)
-  L96 | Plantilla vistas/jefatura/docentes/12-render-maestros-modales#renderAccesosDocentes-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:126 (Usa plantilla)
-  L96 | Texto Acceso al portal Docente | Elemento h2
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/12-render-maestros-modales.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/plantillas/docentes/12-render-maestros-modales.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/docentes/12-render-maestros-modales.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de jefatura; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/12-render-maestros-modales.html.md -->
 
+<!-- [ENCABEZADO] Título «Nuevo Docente». Puede ser reemplazado al cargar el módulo. Identificador: maestro-modal-title. -->
+<!-- [BOTÓN/ID] Botón «Cerrar ×». type=button: no envía por sí solo el formulario; busca su evento en JS. [LÓGICA] Tiene acción onclick: cerrarModalMaestro(). -->
+<!-- [TABLA/ESTRUCTURA] Formulario que agrupa campos y el botón de envío. El evento submit puede ser controlado por JS. Identificador: maestro-form. | USO JS: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:26 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo usuario_login, tipo text. Recibe texto u otro valor indicado por type. required. placeholder=Ej: prof.lopez. Identificador: usuario_login. -->
+<!-- [BOTÓN/ID] Campo contrasena, tipo password. Oculta los caracteres visualmente. required. minlength=10. maxlength=128. Identificador: contrasena. -->
+<!-- [BOTÓN/ID] Campo numero_empleado, tipo text. Recibe texto u otro valor indicado por type. placeholder=Ej: 10004. Identificador: numero_empleado. -->
+<!-- [BOTÓN/ID] Campo titulo, tipo text. Recibe texto u otro valor indicado por type. placeholder=Prof. / Dr. / Mtra.. Identificador: titulo. -->
+<!-- [BOTÓN/ID] Campo nombres, tipo text. Recibe texto u otro valor indicado por type. required. Identificador: nombres. -->
+<!-- [BOTÓN/ID] Campo primerApellido, tipo text. Recibe texto u otro valor indicado por type. required. Identificador: primerApellido. -->
+<!-- [BOTÓN/ID] Campo segundoApellido, tipo text. Recibe texto u otro valor indicado por type. Identificador: segundoApellido. -->
+<!-- [BOTÓN/ID] Campo correo, tipo email. Comprueba el formato básico del correo. Identificador: correo. -->
+<!-- [BOTÓN/ID] Campo telefono, tipo text. Recibe texto u otro valor indicado por type. placeholder=10 dígitos. maxlength=10. pattern=[0-9]{10}. Identificador: telefono. -->
+<!-- [BOTÓN/ID] Botón «Cancelar». type=button: no envía por sí solo el formulario; busca su evento en JS. [LÓGICA] Tiene acción onclick: cerrarModalMaestro(). -->
+<!-- [BOTÓN/ID] Botón «Crear docente». type=submit: envía el formulario al que pertenece. Identificador: maestro-submit-btn. | USO JS: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:30 (coincidencia de identificador; revisar la función). -->
+<!-- [ENCABEZADO] Título «Asignar grupo a docente». -->
+<!-- [BOTÓN/ID] Botón «Cerrar ×». type=button: no envía por sí solo el formulario; busca su evento en JS. [LÓGICA] Tiene acción onclick: cerrarModalGrupo(). -->
+<!-- [BOTÓN/ID] Campo grupo-assign-select, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: grupo-assign-select. | USO JS: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:79 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Cancelar». type=button: no envía por sí solo el formulario; busca su evento en JS. [LÓGICA] Tiene acción onclick: cerrarModalGrupo(). -->
+<!-- [BOTÓN/ID] Botón «Guardar asignación». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: grupo-assign-btn. | USO JS: src/main/resources/static/vistas/jefatura/js/docentes/12-render-maestros-modales.js:89 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/docentes/12-render-maestros-modales#renderMaestrosModales-1 -->
  <div class="modal-mask hidden" id="maestro-modal">
   <section class="editor" role="dialog" aria-modal="true" aria-labelledby="maestro-modal-title">
@@ -93,30 +67,13 @@
 
 <!-- SGAE:plantilla vistas/jefatura/docentes/12-render-maestros-modales#abrirAsignarGrupo-1 --><option value="">Sin grupo (quitarlo de sus grupos activos)</option><!-- SGAE:fin vistas/jefatura/docentes/12-render-maestros-modales#abrirAsignarGrupo-1 -->
 
+<!-- [ENCABEZADO] Título «Acceso al portal Docente». -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Empleado». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estatus». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Usuario de acceso». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Acción». -->
 <!-- SGAE:plantilla vistas/jefatura/docentes/12-render-maestros-modales#renderAccesosDocentes-1 --><div class="panel-head"><h2>Acceso al portal Docente</h2></div>
  <p class="hint" style="padding:0 18px">Administración crea y valida las cuentas Docente. Cuando una cuenta queda vinculada, el docente se puede asignar a grupos.</p>
  <div class="table-scroll"><table class="data-table"><thead><tr><th>Empleado</th><th>Estatus</th><th>Usuario de acceso</th><th>Acción</th></tr></thead>
  <tbody>{{sgae_0}}</tbody></table></div><!-- SGAE:fin vistas/jefatura/docentes/12-render-maestros-modales#renderAccesosDocentes-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/docentes/12-render-maestros-modales.js.
-     {{sgae_0}}: g.id
-     {{sgae_1}}: escapeH((actPorId.get(String(g.id_actividad))||'Actividad')+' · Grupo '+(g.nombre_grupo||g.id))
-     {{sgae_2}}: escapeH(actual)
--->
-<!-- SGAE:plantilla vistas/jefatura/docentes/12-render-maestros-modales#html-local-1 --><option value="{{sgae_0}}">{{sgae_1}} ({{sgae_2}})</option><!-- SGAE:fin vistas/jefatura/docentes/12-render-maestros-modales#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: tr, td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/docentes/12-render-maestros-modales.js.
-     {{sgae_0}}: escapeH([x.nombres,x.primerApellido,x.segundoApellido].filter(Boolean).join(' '))
-     {{sgae_1}}: escapeH(x.estado)
-     {{sgae_2}}: escapeH(x.usuario_login||'Sin cuenta')
-     {{sgae_3}}: activo&&!tiene?'Pendiente: la cuenta la crea Administración': (tiene?'Cuenta vinculada':'Activar empleado primero')
--->
-<!-- SGAE:plantilla vistas/jefatura/docentes/12-render-maestros-modales#html-local-2 --><tr><td>{{sgae_0}}</td>
- <td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>
- {{sgae_3}}</td></tr><!-- SGAE:fin vistas/jefatura/docentes/12-render-maestros-modales#html-local-2 -->

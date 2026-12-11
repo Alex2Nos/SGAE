@@ -1,32 +1,20 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/02-sec-render-constancias.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal secretaria. Muestra 02 sec render constancias.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L22 | Campo Seleccionar constancia de { {sgae_2} } | Elemento input; clases: sec-checkbox; tipo: checkbox
-  L22 | Plantilla vistas/secretaria/secciones/02-sec-render-constancias#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:118 (Usa plantilla)
-  L28 | Plantilla vistas/secretaria/secciones/02-sec-render-constancias#secPrintableCerts-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:148 (Usa plantilla)
-  L30 | Texto { {sgae_1} } | Elemento h2
-  L42 | Plantilla vistas/secretaria/secciones/02-sec-render-constancias#secPrintableCerts-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:150 (Usa plantilla)
-  L42 | Texto SGAE · Relación informativa de constancias | Elemento h2
-  L47 | Plantilla vistas/secretaria/secciones/02-sec-render-constancias#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:150 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/02-sec-render-constancias.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/secretaria/pestanas/plantillas/secciones/02-sec-render-constancias.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/secretaria/secciones/02-sec-render-constancias.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de secretaria; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/02-sec-render-constancias.html.md -->
 
+<!-- [BOTÓN/ID] Campo input, tipo checkbox. Marca o desmarca una condición; JS suele leer checked. -->
 <!-- SGAE:plantilla vistas/secretaria/secciones/02-sec-render-constancias#fragmento-1 --><tr><td><input class="sec-checkbox" type="checkbox" data-cert-id="{{sgae_0}}" {{sgae_1}} aria-label="Seleccionar constancia de {{sgae_2}}"></td>
       <td>{{sgae_3}}</td><td>{{sgae_4}}</td><td>{{sgae_5}}</td><td>{{sgae_6}}{{sgae_7}}</td>
       <td>{{sgae_8}}</td><td>{{sgae_9}}</td>
       <td><div class="sec-actions icon-row">{{sgae_10}}
       {{sgae_11}}</div></td></tr><!-- SGAE:fin vistas/secretaria/secciones/02-sec-render-constancias#fragmento-1 -->
 
+<!-- [ENCABEZADO] Título «[dato automático]». -->
 <!-- SGAE:plantilla vistas/secretaria/secciones/02-sec-render-constancias#secPrintableCerts-1 --><article class="sec-print sec-certificate{{sgae_0}}">
-          <div class="sec-cert-overline">SGAE · Sistema de Gestión de Actividades Extraescolares</div>
+          <div class="sec-cert-overline">SGAE · SISTEMA DE GESTIÓN DE ACTIVIDADES EXTRAESCOLARES</div>
           <h2>{{sgae_1}}</h2>
           <p class="sec-cert-state" role="note">{{sgae_2}}</p>
           <p>El sistema presenta el siguiente registro {{sgae_3}}:</p>
@@ -39,51 +27,19 @@
           <div class="sec-cert-footer">{{sgae_11}}</div>
         </article><!-- SGAE:fin vistas/secretaria/secciones/02-sec-render-constancias#secPrintableCerts-1 -->
 
+<!-- [ENCABEZADO] Título «SGAE · Relación informativa de constancias». -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estudiante». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Actividad». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Periodo». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Calificación». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Folio». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Fecha». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estatus». -->
 <!-- SGAE:plantilla vistas/secretaria/secciones/02-sec-render-constancias#secPrintableCerts-2 --><div class="sec-print"><h2>SGAE · Relación informativa de constancias</h2><p>Fecha de consulta: {{sgae_0}}</p>
       <p class="sec-note">Este listado NO es una constancia individual.</p>
       <table><thead><tr><th>Matrícula</th><th>Estudiante</th><th>Actividad</th><th>Periodo</th><th>Calificación</th><th>Folio</th><th>Fecha</th><th>Estatus</th></tr></thead>
       <tbody>{{sgae_1}}</tbody></table></div><!-- SGAE:fin vistas/secretaria/secciones/02-sec-render-constancias#secPrintableCerts-2 -->
 
 <!-- SGAE:plantilla vistas/secretaria/secciones/02-sec-render-constancias#fragmento-2 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td><td>{{sgae_3}}</td><td>{{sgae_4}}</td><td>{{sgae_5}}</td><td>{{sgae_6}}</td><td>{{sgae_7}}</td></tr><!-- SGAE:fin vistas/secretaria/secciones/02-sec-render-constancias#fragmento-2 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/secretaria/js/secciones/02-sec-render-constancias.js.
-     {{sgae_0}}: secEscape(x)
-     {{sgae_1}}: secEscape(x)
--->
-<!-- SGAE:plantilla vistas/secretaria/secciones/02-sec-render-constancias#html-local-1 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/secretaria/secciones/02-sec-render-constancias#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: strong, br, small.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/secretaria/js/secciones/02-sec-render-constancias.js.
-     {{sgae_0}}: secEscape(c.folio)
-     {{sgae_1}}: secStatus(c.estadoConstancia||'Pendiente')
--->
-<!-- SGAE:plantilla vistas/secretaria/secciones/02-sec-render-constancias#html-local-2 --><strong>{{sgae_0}}</strong><br><small>{{sgae_1}}</small><!-- SGAE:fin vistas/secretaria/secciones/02-sec-render-constancias#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: small.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/secretaria/js/secciones/02-sec-render-constancias.js.
-     {{sgae_0}}: secEscape(secEstadoSeguimiento(c))
--->
-<!-- SGAE:plantilla vistas/secretaria/secciones/02-sec-render-constancias#html-local-3 --><small>{{sgae_0}}</small><!-- SGAE:fin vistas/secretaria/secciones/02-sec-render-constancias#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: small.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/secretaria/js/secciones/02-sec-render-constancias.js.
-
--->
-<!-- SGAE:plantilla vistas/secretaria/secciones/02-sec-render-constancias#html-local-4 --><small title="Jefatura debe cotejar la evidencia">Pendiente de Jefatura</small><!-- SGAE:fin vistas/secretaria/secciones/02-sec-render-constancias#html-local-4 -->
-
-<!-- BLOQUE html-local-5 | Elementos: small.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/secretaria/js/secciones/02-sec-render-constancias.js.
-     {{sgae_0}}: secEscape(secEstadoSeguimiento(c))
--->
-<!-- SGAE:plantilla vistas/secretaria/secciones/02-sec-render-constancias#html-local-5 --><small>{{sgae_0}}</small><!-- SGAE:fin vistas/secretaria/secciones/02-sec-render-constancias#html-local-5 -->

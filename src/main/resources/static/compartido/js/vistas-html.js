@@ -1,88 +1,101 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/compartido/js/vistas-html.js
- * PARA QUÉ SIRVE: Acciones de recursos compartidos: vistas html. Los nombres, llamadas y controles se obtuvieron del archivo.
- * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L29–37 | Función registrar | Recibe o prepara una operación de registro; revise las llamadas y el resultado. | Entradas: texto | llamadas: texto.matchAll, bloques.has, Error, bloques.set | controles/rutas:
- * L40–49 | Función render | Prepara o actualiza lo que se muestra en pantalla. | Entradas: id, valores | llamadas: bloques.has, Error, bloques.get(id).replace, bloques.get, Number, usados.add | controles/rutas:
- * L52 | Función alListo | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: callback | llamadas: callback, pendientes.push | controles/rutas:
- * L55–59 | Función cargarScript | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: nodo | llamadas: document.createElement, nodo.hasAttribute, reject, Error, document.head.append | controles/rutas:
- * L62–85 | Función iniciar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: document.getElementById, document.createElement, estado.setAttribute, document.documentElement.append, JSON.parse, Promise.all, rutas.map, /^\/(?:vistas\/[\w-]+|compartido)\/pestanas\/plantillas\/[\w/-]+\.html$/.test, Error, fetch, r.text, respuestas.forEach | controles/rutas: sgae-html-archivos, script[type="application/sgae-script"] | Buscar también: tests/ui1335-plantillas-html.test.cjs:45 (Uso en JS); tests/ui1338-limpieza.test.cjs:49 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:2685 (Control)
- * L64 | Control sgae-html-archivos | Localiza este elemento en el documento HTML. | Buscar también: tests/ui1335-plantillas-html.test.cjs:45 (Uso en JS); tests/ui1338-limpieza.test.cjs:49 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:2685 (Control)
- * L77 | Control script[type= | Localiza este elemento en el documento HTML.
- */
-/* UI13.35 — Cargador de plantillas HTML locales y scripts por vista.
- * El index de cada portal enumera sus plantillas y conserva el orden de sus scripts.
- * No consulta datos de usuarios ni ejecuta expresiones de las plantillas.
- * Los espacios se sustituyen con valores que prepara el módulo de la vista.
- */
+// [BÁSICO] Código de compartido que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/compartido/js/vistas-html.js.md
 'use strict';
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const SGAEVistaHTML=(()=>{
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const bloques=new Map(), pendientes=[];
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  let listo=false, iniciado=false;
- // GUÍA: Registra los bloques delimitados de una plantilla en la colección interna.
- // Entradas: texto.
+ // [BÁSICO] Función/método registrar: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
  function registrar(texto){
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const patron=/<!-- SGAE:plantilla ([\w/\-#]+) -->([\s\S]*?)<!-- SGAE:fin \1 -->/g;
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   let cantidad=0;
+  // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   for(const m of texto.matchAll(patron)){
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
    if(bloques.has(m[1]))throw Error('Plantilla duplicada: '+m[1]);
+   // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
    bloques.set(m[1],m[2]);cantidad++;
   }
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
   if(!cantidad)throw Error('Archivo sin plantillas SGAE');
  }
- // GUÍA: Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML.
- // Entradas: id, valores=[].
+ // [BÁSICO] Función/método render: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
  function render(id,valores=[]){
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
   if(!bloques.has(id))throw Error('Plantilla no cargada: '+id);
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const usados=new Set();
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const html=bloques.get(id).replace(/\{\{sgae_(\d+)\}\}/g,(_,n)=>{
+   // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const i=Number(n);if(i>=valores.length)throw Error('Falta el espacio '+n+' en '+id);
+   // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
    usados.add(i);return valores[i];
   });
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
   if(usados.size!==valores.length)throw Error('Espacios incompatibles en '+id);
+  // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   return html;
  }
- // GUÍA: Auxiliar de al listo: revisar la transformación de entradas y el resultado utilizado por el módulo.
- // Entradas: callback.
+ // [BÁSICO] Función/método alListo: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  function alListo(callback){if(listo)callback();else pendientes.push(callback);}
- // GUÍA: Consulta o preparación de cargar script. Revisar los criterios de selección y el resultado que usa la función llamadora.
- // Entradas: nodo.
+ // [BÁSICO] Función/método cargarScript: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
  function cargarScript(nodo){return new Promise((resolve,reject)=>{
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const s=document.createElement('script');if(nodo.hasAttribute('data-module'))s.type='module';s.src=nodo.dataset.src;s.async=false;
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   s.onload=resolve;s.onerror=()=>reject(Error('No se pudo cargar '+nodo.dataset.src));
+  // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
   document.head.append(s);
  });}
- // GUÍA: Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí.
- // Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+ // [BÁSICO] Función/método iniciar: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
  async function iniciar(){
+  // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
   if(iniciado)return;iniciado=true;
+  // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones sigu…
   const config=document.getElementById('sgae-html-archivos');if(!config)return;
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   document.body.inert=true;
+  // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
   const estado=document.createElement('div');estado.setAttribute('role','status');estado.textContent='Cargando interfaz…';
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   estado.style.cssText='position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#fff;color:#1b396a;font:600 16px system-ui';
+  // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
   document.documentElement.append(estado);
+  // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
   try{
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const rutas=JSON.parse(config.textContent);
+   // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const respuestas=await Promise.all(rutas.map(async ruta=>{
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     if(!/^\/(?:vistas\/[\w-]+|compartido)\/pestanas\/plantillas\/[\w/-]+\.html$/.test(ruta))throw Error('Ruta HTML inválida');
+    // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const r=await fetch(ruta+'?v=ui13.38',{credentials:'same-origin',cache:'no-cache'});
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(!r.ok)throw Error('No se pudo cargar '+ruta+' ('+r.status+')');return r.text();
    }));
+   // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
    respuestas.forEach(registrar);
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const nodos=[...document.querySelectorAll('script[type="application/sgae-script"]')];
-   // Igual que el HTML anterior: scripts normales primero, luego los diferidos, en orden de documento.
+   // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const orden=[...nodos.filter(n=>!n.hasAttribute('data-defer')),...nodos.filter(n=>n.hasAttribute('data-defer'))];
+   // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    for(const n of orden)await cargarScript(n);
+   // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
    listo=true;
+   // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    for(const f of pendientes.splice(0)){try{f();}catch(error){console.error('SGAE: inicialización',error);}}
+   // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
    document.body.inert=false;estado.remove();
   }catch(error){console.error('SGAE: carga de interfaz',error);estado.textContent='No se pudo cargar la interfaz. Recarga la página (Ctrl + F5) y comprueba la instalación.';}
  }
+ // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
  return Object.freeze({registrar,render,alListo,iniciar});
 })();
+// [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
 if(typeof document!=='undefined')void SGAEVistaHTML.iniciar();

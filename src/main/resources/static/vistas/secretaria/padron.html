@@ -1,123 +1,18 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/secretaria/padron.html
-  PARA QUÉ SIRVE: Página de entrada del navegador. Portal secretaria. SGAE · Padrón completo; Apartado padron. Muestra padron.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L126 | Control viewport | Elemento meta; campo: viewport | Buscar también: src/main/resources/static/vistas/secretaria/actividades.html:126 (Control); src/main/resources/static/vistas/secretaria/constancias.html:126 (Control); src/main/resources/static/vistas/secretaria/creditos.html:126 (Control)
-  L127 | Texto SGAE · Padrón completo | Elemento title
-  L128 | Recurso src/main/resources/static/compartido/css/panel.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/panel.css:262 (Archivo cargado)
-  L129 | Recurso src/main/resources/static/vistas/secretaria/css/secretaria.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/secretaria/css/secretaria.css:65 (Archivo cargado)
-  L130 | Recurso src/main/resources/static/vistas/secretaria/css/estilos-locales.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/secretaria/css/estilos-locales.css:12 (Archivo cargado)
-  L134 | Recurso src/main/resources/static/compartido/css/tablas-adaptables.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/tablas-adaptables.css:33 (Archivo cargado)
-  L135 | Recurso src/main/resources/static/vistas/secretaria/css/personalizacion.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/secretaria/css/personalizacion.css:12 (Archivo cargado)
-  L136 | Recurso src/main/resources/static/compartido/js/tablas-adaptables.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/tablas-adaptables.js:14 (Archivo cargado)
-  L137 | Recurso src/main/resources/static/compartido/css/responsivo.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/responsivo.css:93 (Archivo cargado)
-  L138 | Recurso src/main/resources/static/compartido/css/formularios-simples.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/formularios-simples.css:43 (Archivo cargado)
-  L139 | Recurso src/main/resources/static/compartido/js/formularios-simples.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/formularios-simples.js:42 (Archivo cargado)
-  L143 | Control app | Elemento div; clases: layout | Buscar también: src/main/resources/static/vistas/secretaria/actividades.html:143 (Control); src/main/resources/static/vistas/secretaria/actividades.html:143 (HTML); src/main/resources/static/vistas/secretaria/constancias.html:143 (HTML)
-  L145 | Control secretaria-sidebar | Elemento aside; clases: sidebar | Buscar también: src/main/resources/static/vistas/secretaria/actividades.html:145 (HTML); src/main/resources/static/vistas/secretaria/actividades.html:145 (Control); src/main/resources/static/vistas/secretaria/constancias.html:145 (Control)
-  L149 | Control secretaria-nav | Menú de Secretaría | Elemento nav; clases: navigation | Buscar también: src/main/resources/static/vistas/secretaria/js/navegacion/menu.js:210 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:149 (Control); src/main/resources/static/vistas/secretaria/actividades.html:149 (HTML)
-  L150 | Control identity | Elemento small | Buscar también: src/main/resources/static/vistas/secretaria/js/secretaria.js:223 (Control); src/main/resources/static/vistas/secretaria/js/secretaria.js:223 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:150 (HTML)
-  L151 | Botón btn-exit | Cerrar sesión | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:87 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:87 (Control); src/main/resources/static/vistas/secretaria/actividades.html:151 (HTML)
-  L156 | Botón toggle-menu | ☰ Menú | Elemento button; clases: btn btn-line menu-btn; tipo: button | Buscar también: src/main/resources/static/vistas/secretaria/actividades.html:156 (HTML); src/main/resources/static/vistas/secretaria/actividades.html:156 (Botón); src/main/resources/static/vistas/secretaria/constancias.html:156 (Botón)
-  L161 | Control notice | Elemento div; clases: notice hidden | Buscar también: src/main/resources/static/vistas/secretaria/js/secretaria.js:171 (Control); src/main/resources/static/vistas/secretaria/js/secretaria.js:171 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:161 (HTML)
-  L166 | Control page-body | Elemento div | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:84 (Control); src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:84 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:85 (Control)
-  L172 | Control sec-dialog | Elemento dialog; clases: secretaria-dialog | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:175 (Control); src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:175 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:88 (Control)
-  L173 | Control sec-dialog-title | Vista previa | Elemento h2 | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:173 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:173 (Control); src/main/resources/static/vistas/secretaria/actividades.html:173 (HTML)
-  L174 | Botón sec-dialog-close | Cerrar × | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:88 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:174 (Botón); src/main/resources/static/vistas/secretaria/actividades.html:174 (HTML)
-  L176 | Control sec-dialog-body | Elemento div; clases: sd-body | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:174 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:174 (Control); src/main/resources/static/vistas/secretaria/actividades.html:176 (Control)
-  L178 | Botón sec-dialog-cancel | Cerrar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:88 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:178 (HTML); src/main/resources/static/vistas/secretaria/actividades.html:178 (Botón)
-  L179 | Botón sec-dialog-print | Imprimir | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:89 (Control); src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:89 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:179 (HTML)
-  L182 | Control student-dialog | Elemento dialog; clases: secretaria-dialog | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:97 (Control); src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:97 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:114 (Control)
-  L183 | Control student-dialog-title | Registrar estudiante | Elemento h2 | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:83 (Control); src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:83 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:183 (HTML)
-  L184 | Botón student-dialog-close | Cerrar × | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:90 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:184 (HTML); src/main/resources/static/vistas/secretaria/actividades.html:184 (Botón)
-  L186 | Control student-form | Elemento form | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:82 (Control); src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:82 (Uso en JS); src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:91 (Control)
-  L188 | Campo nc | Elemento input; campo: nc; obligatorio | Buscar también: src/main/resources/static/vistas/secretaria/actividades.html:188 (Campo); src/main/resources/static/vistas/secretaria/constancias.html:188 (Campo); src/main/resources/static/vistas/secretaria/creditos.html:188 (Campo)
-  L188 | Texto Número de control (8 dígitos) * | Elemento label
-  L189 | Campo name | Elemento input; campo: name; obligatorio | Buscar también: src/main/resources/static/vistas/secretaria/actividades.html:189 (Campo); src/main/resources/static/vistas/secretaria/constancias.html:189 (Campo); src/main/resources/static/vistas/secretaria/creditos.html:189 (Campo)
-  L189 | Texto Nombre(s) * | Elemento label
-  L190 | Campo paterno | Elemento input; campo: paterno | Buscar también: src/main/resources/static/vistas/secretaria/actividades.html:190 (Campo); src/main/resources/static/vistas/secretaria/constancias.html:190 (Campo); src/main/resources/static/vistas/secretaria/creditos.html:190 (Campo)
-  L190 | Texto Apellido paterno | Elemento label
-  L191 | Campo materno | Elemento input; campo: materno | Buscar también: src/main/resources/static/vistas/secretaria/actividades.html:191 (Campo); src/main/resources/static/vistas/secretaria/constancias.html:191 (Campo); src/main/resources/static/vistas/secretaria/creditos.html:191 (Campo)
-  L191 | Texto Apellido materno | Elemento label
-  L192 | Texto Carrera Seleccione una carrera | Elemento label
-  L193 | Campo sec-carrera | Elemento select; campo: career | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:90 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:193 (Campo); src/main/resources/static/vistas/secretaria/actividades.html:193 (HTML)
-  L194 | Texto Género Seleccione | Elemento label
-  L195 | Campo sec-genero | Elemento select; campo: gender | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:91 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:195 (HTML); src/main/resources/static/vistas/secretaria/actividades.html:195 (Campo)
-  L196 | Texto Turno Sin turno | Elemento label
-  L197 | Campo sec-turno | Elemento select; campo: turnoId | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:92 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:197 (HTML); src/main/resources/static/vistas/secretaria/actividades.html:197 (Campo)
-  L198 | Texto Periodo de ingreso Sin periodo | Elemento label
-  L199 | Campo sec-periodo | Elemento select; campo: periodoId | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:93 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:199 (HTML); src/main/resources/static/vistas/secretaria/actividades.html:199 (Campo)
-  L202 | Botón student-dialog-cancel | Cancelar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:90 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:202 (Botón); src/main/resources/static/vistas/secretaria/actividades.html:202 (HTML)
-  L203 | Botón student-save | Guardar estudiante | Elemento button; clases: btn btn-primary; tipo: submit | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:111 (Control); src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:111 (Uso en JS); src/main/resources/static/vistas/secretaria/actividades.html:203 (HTML)
-  L206 | Recurso src/main/resources/static/compartido/js/plantillas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/plantillas.js:15 (Archivo cargado)
-  L207 | Recurso src/main/resources/static/compartido/js/creditos-gestion.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/creditos-gestion.js:21 (Archivo cargado)
-  L208 | Recurso src/main/resources/static/compartido/js/correo-seguridad.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/correo-seguridad.js:28 (Archivo cargado)
-  L209 | Recurso src/main/resources/static/compartido/js/iconos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/iconos.js:23 (Archivo cargado)
-  L210 | Recurso src/main/resources/static/compartido/js/impresion-listas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/impresion-listas.js:31 (Archivo cargado)
-  L211 | Recurso src/main/resources/static/compartido/js/config.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/config.js:23 (Archivo cargado)
-  L212 | Recurso src/main/resources/static/compartido/js/mi-cuenta.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/mi-cuenta.js:23 (Archivo cargado)
-  L213 | Recurso src/main/resources/static/compartido/js/anexos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/anexos.js:16 (Archivo cargado)
-  L214 | Recurso src/main/resources/static/compartido/js/navegacion.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/navegacion.js:17 (Archivo cargado)
-  L215 | Recurso src/main/resources/static/vistas/secretaria/js/navegacion/menu.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/secretaria/js/navegacion/menu.js:15 (Archivo cargado)
-  L217 | Recurso src/main/resources/static/vistas/secretaria/js/secretaria.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/secretaria/js/secretaria.js:35 (Archivo cargado)
-  L219 | Recurso src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:35 (Archivo cargado)
-  L221 | Recurso src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/03-sec-generate.js:36 (Archivo cargado)
-  L223 | Recurso src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:33 (Archivo cargado)
-  L225 | Recurso src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:23 (Archivo cargado)
-  L226 | Recurso src/main/resources/static/compartido/js/validacion-campos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/validacion-campos.js:33 (Archivo cargado)
-  L227 | Recurso src/main/resources/static/compartido/js/trazabilidad-codigo.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/trazabilidad-codigo.js:29 (Archivo cargado)
-  L228 | Control sgae-html-archivos | Elemento script; tipo: application/json | Buscar también: src/main/resources/static/vistas/secretaria/actividades.html:228 (HTML); src/main/resources/static/vistas/secretaria/actividades.html:228 (Control); src/main/resources/static/vistas/secretaria/constancias.html:228 (Control)
-  L230 | Recurso src/main/resources/static/compartido/pestanas/plantillas/formularios-simples.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/formularios-simples.html:14 (Archivo cargado)
-  L231 | Recurso src/main/resources/static/compartido/pestanas/plantillas/creditos-gestion.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/creditos-gestion.html:41 (Archivo cargado)
-  L232 | Recurso src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/correo-seguridad.html:32 (Archivo cargado)
-  L233 | Recurso src/main/resources/static/compartido/pestanas/plantillas/iconos.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/iconos.html:16 (Archivo cargado)
-  L234 | Recurso src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:38 (Archivo cargado)
-  L235 | Recurso src/main/resources/static/compartido/pestanas/plantillas/config.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/config.html:14 (Archivo cargado)
-  L236 | Recurso src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:28 (Archivo cargado)
-  L237 | Recurso src/main/resources/static/vistas/secretaria/pestanas/plantillas/secretaria.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secretaria.html:15 (Archivo cargado)
-  L238 | Recurso src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/02-sec-render-constancias.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/02-sec-render-constancias.html:18 (Archivo cargado)
-  L239 | Recurso src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/03-sec-generate.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/03-sec-generate.html:31 (Archivo cargado)
-  L240 | Recurso src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/04-sec-fila-estudiante.html | Plantilla declarada para cargar al abrir el portal. | Buscar también: src/main/resources/static/vistas/secretaria/pestanas/plantillas/secciones/04-sec-fila-estudiante.html:19 (Archivo cargado)
-  L243 | Recurso src/main/resources/static/compartido/js/paginas-rutas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/paginas-rutas.js:11 (Archivo cargado)
-  L244 | Recurso src/main/resources/static/compartido/js/subpaginas-rutas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/subpaginas-rutas.js:11 (Archivo cargado)
-  L245 | Recurso src/main/resources/static/compartido/js/paginas.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/paginas.js:31 (Archivo cargado)
-  L246 | Recurso src/main/resources/static/compartido/js/vistas-html.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/vistas-html.js:18 (Archivo cargado)
--->
-<!-- UI13.36 | Página independiente secretaria/padron. Marco común: index.html. Plantillas: pestanas/; lógica: js/. -->
 
 
 
 
 
 <!doctype html>
-
-
-<!--
-  SGAE | Vista secretaria (rutas y dependencias verificadas por el inventario).
-  HTML físico: src/main/resources/static/vistas/secretaria/index.html.
-  Controllers Java (verificar permisos en backend):
-    src/main/java/sgae/modulos/secretaria/SecretariaController.java
-    src/main/java/sgae/modulos/alumnos/EstudianteController.java
-    src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
-  Scripts cargados:
-    /compartido/js/correo-seguridad.js
-    /compartido/js/iconos.js
-    /compartido/js/impresion-listas.js
-    /compartido/js/config.js
-    /compartido/js/mi-cuenta.js
-    /vistas/secretaria/js/secretaria.js
-    /compartido/js/validacion-campos.js
-  CSS cargados:
-    /compartido/css/panel.css
-    /vistas/secretaria/css/secretaria.css
-    /vistas/secretaria/css/estilos-locales.css
-  Mapas y documentación: comentarios junto al código relacionado, comentarios junto al código relacionado
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/secretaria/padron.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/secretaria/padron.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
+
+<!-- [BÁSICO] Pantalla «SGAE · Padrón completo» del portal secretaria. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/secretaria/padron.html.md -->
+
+
 
 
 
@@ -128,9 +23,6 @@
   <link rel="stylesheet" href="/compartido/css/panel.css?v=ui13.38">
   <link rel="stylesheet" href="/vistas/secretaria/css/secretaria.css?v=20261116v18_4">
   <link rel="stylesheet" href="/vistas/secretaria/css/estilos-locales.css">
-<!-- SGAE V20.22 | ID DE LOS CONTROLES DEL HTML «secretaria»: app, secretaria-sidebar, secretaria-nav, identity, btn-exit, toggle-menu, notice, page-body, sec-dialog, sec-dialog-title, sec-dialog-close, sec-dialog-body, sec-dialog-cancel, sec-dialog-print, student-dialog, student-dialog-title, student-dialog-close, student-form, sec-carrera, sec-genero, sec-turno, sec-periodo, student-dialog-cancel, student-save.
-     Si renombras uno, buscar ese literal en los .js y en los .css de esta vista.
-     La navegación se define en /vistas/secretaria/js/navegacion/menu.js y la forma visual en /compartido/css/panel.css. -->
 <link rel="stylesheet" href="/compartido/css/tablas-adaptables.css?v=20.30.13-ui7">
 <link rel="stylesheet" href="/vistas/secretaria/css/personalizacion.css?v=ui13.38">
 <script type="application/sgae-script" data-src="/compartido/js/tablas-adaptables.js?v=20.30.13-ui7" data-defer></script>
@@ -139,67 +31,113 @@
 <script type="application/sgae-script" data-src="/compartido/js/formularios-simples.js?v=ui13.38" data-defer></script>
 </head>
 <body class="sgae-portal" data-sgae-portal="secretaria" data-sgae-pagina="padron">
-<!-- SGAE | Control #app: div de secretaria; JS asociado: vistas/secretaria/js/secretaria.js, vistas/secretaria/js/secciones/04-sec-fila-estudiante.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: app. | USO JS: src/main/resources/static/compartido/js/navegacion.js:100 (coincidencia de identificador; revisar la función). -->
 <div id="app" class="layout">
- <!-- SGAE | Control #secretaria-sidebar: aside de secretaria; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] aside: zona lateral. Identificador: secretaria-sidebar. -->
 <aside class="sidebar" id="secretaria-sidebar">
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [TEXTO VISIBLE] strong: «Actividades Extraescolares». -->
+  <!-- [TEXTO VISIBLE] small: «Secretaría». -->
   <div class="brand"><div class="brand-emblem">SGAE</div><div><strong>Actividades Extraescolares</strong><small>Secretaría</small></div></div>
-  <!-- Opciones configuradas en /vistas/secretaria/js/navegacion/menu.js; comportamiento compartido en /compartido/js/navegacion.js. -->
-  <!-- SGAE | Control #secretaria-nav: nav de secretaria; JS asociado: vistas/secretaria/js/navegacion/menu.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] nav: menú de navegación. Identificador: secretaria-nav. | USO JS: src/main/resources/static/vistas/secretaria/js/navegacion/menu.js:86 (coincidencia de identificador; revisar la función). -->
 <nav class="navigation" id="secretaria-nav" aria-label="Menú de Secretaría"></nav>
-  <div class="sidebar-bottom"><small id="identity">Verificando sesión…</small><!-- SGAE | Control #btn-exit: button de secretaria; JS asociado: vistas/secretaria/js/secciones/05-sec-action.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [TEXTO VISIBLE] small: «Verificando sesión…». Identificador: identity. | USO JS: src/main/resources/static/vistas/secretaria/js/secretaria.js:174 (coincidencia de identificador; revisar la función). -->
+  <div class="sidebar-bottom"><small id="identity">Verificando sesión…</small>
+<!-- [BOTÓN/ID] Botón «Cerrar sesión». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: btn-exit. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:87 (coincidencia de identificador; revisar la función). -->
 <button id="btn-exit" class="btn btn-line" type="button">Cerrar sesión</button></div>
  </aside>
+ <!-- [TABLA/ESTRUCTURA] main: contenido principal. -->
  <main class="main">
+  <!-- [TABLA/ESTRUCTURA] header: cabecera. -->
   <header class="topbar">
-   <!-- SGAE | Control #toggle-menu: button de secretaria; JS asociado: HTML/JS compartido. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [BOTÓN/ID] Botón «☰ Menú». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: toggle-menu. | USO JS: src/main/resources/static/compartido/js/trazabilidad-codigo.js:116 (coincidencia de identificador; revisar la función). -->
 <button class="btn btn-line menu-btn" id="toggle-menu" type="button" aria-controls="secretaria-sidebar" aria-expanded="false">☰ Menú</button>
+   <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+   <!-- [TEXTO VISIBLE] strong: «Secretaría». -->
+   <!-- [TEXTO VISIBLE] span: «SGAE · Actividades Extraescolares». -->
    <div><strong>Secretaría</strong><span>SGAE · Actividades Extraescolares</span></div>
   </header>
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
   <div class="page-content">
-   <!-- SGAE | Control #notice: div de secretaria; JS asociado: vistas/secretaria/js/secretaria.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: notice. | USO JS: src/main/resources/static/vistas/secretaria/js/secretaria.js:52 (coincidencia de identificador; revisar la función). -->
 <div id="notice" role="status" aria-live="polite" class="notice hidden"></div>
-   <!-- SGAE | Control #page-body: div de secretaria; JS asociado: vistas/secretaria/js/secretaria.js, vistas/secretaria/js/secciones/05-sec-action.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<!-- SGAE V20.22 | AQUÍ se dibujan las subpantallas. Para editar su HTML BUSCAR el renderizador
-       señalado arriba por cada opción; este div NO contiene las tablas definitivas. -->
-<!-- SGAE V20.24 | ¡EDITAR LAS PESTAÑAS EN SUS JS! El HTML interior de #page-body se reemplaza al navegar; consulta el mapa al inicio de este archivo. -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: page-body. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:81 (coincidencia de identificador; revisar la función). -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
 <div id="page-body" aria-live="polite"><div class="loading" role="status">Cargando Padrón completo…</div></div>
+   <!-- [TABLA/ESTRUCTURA] footer: pie de página. -->
    <footer class="real-footer">SGAE · Sistema de Gestión de Actividades Extraescolares · Secretaría</footer>
   </div>
  </main>
 </div>
-<!-- SGAE | Control #sec-dialog: dialog de secretaria; JS asociado: vistas/secretaria/js/secciones/02-sec-render-constancias.js, vistas/secretaria/js/secciones/05-sec-action.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] dialog: ventana de diálogo. Identificador: sec-dialog. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:170 (coincidencia de identificador; revisar la función). -->
 <dialog id="sec-dialog" aria-labelledby="sec-dialog-title" class="secretaria-dialog">
-  <div class="sd-head"><h2 id="sec-dialog-title">Vista previa</h2><!-- SGAE | Control #sec-dialog-close: button de secretaria; JS asociado: vistas/secretaria/js/secciones/05-sec-action.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [ENCABEZADO] Título «Vista previa». Puede ser reemplazado al cargar el módulo. Identificador: sec-dialog-title. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:166 (coincidencia de identificador; revisar la función). -->
+  <div class="sd-head"><h2 id="sec-dialog-title">Vista previa</h2>
+<!-- [BOTÓN/ID] Botón «Cerrar ×». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sec-dialog-close. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:89 (coincidencia de identificador; revisar la función). -->
 <button type="button" class="btn btn-line" id="sec-dialog-close" aria-label="Cerrar ventana">Cerrar ×</button></div>
-  <!-- SGAE | Control #sec-dialog-body: div de secretaria; JS asociado: vistas/secretaria/js/secciones/02-sec-render-constancias.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. Identificador: sec-dialog-body. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/02-sec-render-constancias.js:168 (coincidencia de identificador; revisar la función). -->
 <div id="sec-dialog-body" class="sd-body"></div>
-  <div class="sd-foot"><!-- SGAE | Control #sec-dialog-cancel: button de secretaria; JS asociado: vistas/secretaria/js/secciones/05-sec-action.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<button type="button" class="btn btn-line" id="sec-dialog-cancel">Cerrar</button><!-- SGAE | Control #sec-dialog-print: button de secretaria; JS asociado: vistas/secretaria/js/secciones/05-sec-action.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <div class="sd-foot">
+<!-- [BOTÓN/ID] Botón «Cerrar». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sec-dialog-cancel. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:89 (coincidencia de identificador; revisar la función). -->
+<button type="button" class="btn btn-line" id="sec-dialog-cancel">Cerrar</button>
+<!-- [BOTÓN/ID] Botón «Imprimir». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: sec-dialog-print. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:91 (coincidencia de identificador; revisar la función). -->
 <button type="button" class="btn btn-primary" id="sec-dialog-print">Imprimir</button></div>
 </dialog>
-<!-- SGAE | Control #student-dialog: dialog de secretaria; JS asociado: vistas/secretaria/js/secciones/04-sec-fila-estudiante.js, vistas/secretaria/js/secciones/05-sec-action.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] dialog: ventana de diálogo. Identificador: student-dialog. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:86 (coincidencia de identificador; revisar la función). -->
 <dialog id="student-dialog" aria-labelledby="student-dialog-title" class="secretaria-dialog">
-  <div class="sd-head"><h2 id="student-dialog-title">Registrar estudiante</h2><!-- SGAE | Control #student-dialog-close: button de secretaria; JS asociado: vistas/secretaria/js/secciones/05-sec-action.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+  <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+  <!-- [ENCABEZADO] Título «Registrar estudiante». Puede ser reemplazado al cargar el módulo. Identificador: student-dialog-title. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:64 (coincidencia de identificador; revisar la función). -->
+  <div class="sd-head"><h2 id="student-dialog-title">Registrar estudiante</h2>
+<!-- [BOTÓN/ID] Botón «Cerrar ×». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: student-dialog-close. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:93 (coincidencia de identificador; revisar la función). -->
 <button type="button" class="btn btn-line" id="student-dialog-close" aria-label="Cerrar ventana">Cerrar ×</button></div>
-  <!-- SGAE | Control #student-form: form de secretaria; JS asociado: vistas/secretaria/js/secciones/04-sec-fila-estudiante.js, vistas/secretaria/js/secciones/05-sec-action.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] Formulario que agrupa campos y el botón de envío. El evento submit puede ser controlado por JS. Identificador: student-form. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:62 (coincidencia de identificador; revisar la función). -->
 <form id="student-form">
+    <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+    <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
     <div class="sd-body"><div class="sec-grid">
+      <!-- [TEXTO VISIBLE] label: «Número de control (8 dígitos) *». -->
+      <!-- [BOTÓN/ID] Campo nc, tipo text. Recibe texto u otro valor indicado por type. required. pattern=[0-9]{8}. maxlength=8. Identificador: nc. -->
       <label>Número de control (8 dígitos) *<input name="nc" required pattern="[0-9]{8}" maxlength="8" inputmode="numeric" autocomplete="off"></label>
+      <!-- [TEXTO VISIBLE] label: «Nombre(s) *». -->
+      <!-- [BOTÓN/ID] Campo name, tipo text. Recibe texto u otro valor indicado por type. required. maxlength=100. minlength=2. Identificador: name. -->
       <label>Nombre(s) *<input name="name" required maxlength="100" minlength="2" autocomplete="off"></label>
+      <!-- [TEXTO VISIBLE] label: «Apellido paterno». -->
+      <!-- [BOTÓN/ID] Campo paterno, tipo text. Recibe texto u otro valor indicado por type. maxlength=80. Identificador: paterno. -->
       <label>Apellido paterno<input name="paterno" maxlength="80" autocomplete="off"></label>
+      <!-- [TEXTO VISIBLE] label: «Apellido materno». -->
+      <!-- [BOTÓN/ID] Campo materno, tipo text. Recibe texto u otro valor indicado por type. maxlength=80. Identificador: materno. -->
       <label>Apellido materno<input name="materno" maxlength="80" autocomplete="off"></label>
-      <label>Carrera<!-- SGAE | Control #sec-carrera: select de secretaria; JS asociado: vistas/secretaria/js/secciones/04-sec-fila-estudiante.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+      <!-- [TEXTO VISIBLE] label: «Carrera Seleccione una carrera». -->
+      <label>Carrera
+<!-- [BOTÓN/ID] Campo sec-carrera, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: sec-carrera. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:13 (coincidencia de identificador; revisar la función). -->
+<!-- [TEXTO VISIBLE] Opción «Seleccione una carrera»; value=vacío o texto de la opción. El valor es lo que recibe el programa. -->
 <select name="career" id="sec-carrera"><option value="">Seleccione una carrera</option></select></label>
-      <label>Género<!-- SGAE | Control #sec-genero: select de secretaria; JS asociado: vistas/secretaria/js/secciones/04-sec-fila-estudiante.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+      <!-- [TEXTO VISIBLE] label: «Género Seleccione». -->
+      <label>Género
+<!-- [BOTÓN/ID] Campo sec-genero, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: sec-genero. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:13 (coincidencia de identificador; revisar la función). -->
+<!-- [TEXTO VISIBLE] Opción «Seleccione»; value=vacío o texto de la opción. El valor es lo que recibe el programa. -->
 <select name="gender" id="sec-genero"><option value="">Seleccione</option></select></label>
-      <label>Turno<!-- SGAE | Control #sec-turno: select de secretaria; JS asociado: vistas/secretaria/js/secciones/04-sec-fila-estudiante.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+      <!-- [TEXTO VISIBLE] label: «Turno Sin turno». -->
+      <label>Turno
+<!-- [BOTÓN/ID] Campo sec-turno, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: sec-turno. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:76 (coincidencia de identificador; revisar la función). -->
+<!-- [TEXTO VISIBLE] Opción «Sin turno»; value=vacío o texto de la opción. El valor es lo que recibe el programa. -->
 <select name="turnoId" id="sec-turno"><option value="">Sin turno</option></select></label>
-      <label>Periodo de ingreso<!-- SGAE | Control #sec-periodo: select de secretaria; JS asociado: vistas/secretaria/js/secciones/04-sec-fila-estudiante.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+      <!-- [TEXTO VISIBLE] label: «Periodo de ingreso Sin periodo». -->
+      <label>Periodo de ingreso
+<!-- [BOTÓN/ID] Campo sec-periodo, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: sec-periodo. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:78 (coincidencia de identificador; revisar la función). -->
+<!-- [TEXTO VISIBLE] Opción «Sin periodo»; value=vacío o texto de la opción. El valor es lo que recibe el programa. -->
 <select name="periodoId" id="sec-periodo"><option value="">Sin periodo</option></select></label>
     </div><p class="sec-help">Los datos se validan nuevamente en SQL Server. * Campos obligatorios.</p></div>
-    <div class="sd-foot"><!-- SGAE | Control #student-dialog-cancel: button de secretaria; JS asociado: vistas/secretaria/js/secciones/05-sec-action.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<button type="button" class="btn btn-line" id="student-dialog-cancel">Cancelar</button><!-- SGAE | Control #student-save: button de secretaria; JS asociado: vistas/secretaria/js/secciones/04-sec-fila-estudiante.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+    <!-- [TABLA/ESTRUCTURA] div: contenedor que agrupa elementos. -->
+    <div class="sd-foot">
+<!-- [BOTÓN/ID] Botón «Cancelar». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: student-dialog-cancel. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/05-sec-action.js:93 (coincidencia de identificador; revisar la función). -->
+<button type="button" class="btn btn-line" id="student-dialog-cancel">Cancelar</button>
+<!-- [BOTÓN/ID] Botón «Guardar estudiante». type=submit: envía el formulario al que pertenece. Identificador: student-save. | USO JS: src/main/resources/static/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js:106 (coincidencia de identificador; revisar la función). -->
 <button type="submit" class="btn btn-primary" id="student-save">Guardar estudiante</button></div>
   </form>
 </dialog>
@@ -213,17 +151,12 @@
 <script type="application/sgae-script" data-src="/compartido/js/anexos.js?v=ui13.38" data-defer></script>
 <script type="application/sgae-script" data-src="/compartido/js/navegacion.js?v=ui13.38" data-defer></script>
 <script type="application/sgae-script" data-src="/vistas/secretaria/js/navegacion/menu.js?v=ui13.38" data-defer></script>
-<!-- Bloque 1/5 (secretaria.js): función y dependencias documentadas dentro del propio JS. -->
 <script type="application/sgae-script"  data-defer data-src="/vistas/secretaria/js/secretaria.js?v=ui13.38"></script>
-<!-- Bloque 2/5 (secciones/02-sec-render-constancias.js): función y dependencias documentadas dentro del propio JS. -->
 <script type="application/sgae-script"  data-defer data-src="/vistas/secretaria/js/secciones/02-sec-render-constancias.js?v=ui13.38"></script>
-<!-- Bloque 3/5 (secciones/03-sec-generate.js): función y dependencias documentadas dentro del propio JS. -->
 <script type="application/sgae-script"  data-defer data-src="/vistas/secretaria/js/secciones/03-sec-generate.js?v=ui13.38"></script>
-<!-- Bloque 4/5 (secciones/04-sec-fila-estudiante.js): función y dependencias documentadas dentro del propio JS. -->
 <script type="application/sgae-script"  data-defer data-src="/vistas/secretaria/js/secciones/04-sec-fila-estudiante.js?v=ui13.38"></script>
-<!-- Bloque 5/5 (secciones/05-sec-action.js): función y dependencias documentadas dentro del propio JS. -->
 <script type="application/sgae-script"  data-defer data-src="/vistas/secretaria/js/secciones/05-sec-action.js?v=ui13.38"></script>
-<script type="application/sgae-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script><!-- Localizador V20.19: solo añade atributos data-sgae-* para DevTools. No toca SQL ni sesión. -->
+<script type="application/sgae-script" data-src="/compartido/js/validacion-campos.js?v=ui13.38" data-defer></script>
 <script type="application/sgae-script" data-src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" data-defer></script>
 <script type="application/json" id="sgae-html-archivos">
 [

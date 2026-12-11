@@ -1,107 +1,122 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/acceso/js/acceso-matricula-local.js
- * PARA QUÉ SIRVE: Acciones de acceso: acceso matricula local. Los nombres, llamadas y controles se obtuvieron del archivo.
- * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L35–105 | Función iniciar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: document.getElementById, (habilitado?abrir:document.getElementById('login-user')).focus, fetch, r.json, mostrarCuenta, abrir.addEventListener, consultarEstado, document.getElementById('login-user').focus, entrada.focus, volver.addEventListener, form.addEventListener, e.preventDefault | controles/rutas: acceso-matricula-local, acceso-con-cuenta, abrir-matricula-local, volver-acceso-cuenta, acceso-matricula-estado-aviso, form-matricula-local, matricula-local-aviso, matricula-local-entrar, matricula-local, login-user, /api/acceso-matricula/estado, click | Buscar también: src/main/resources/static/vistas/acceso/index.html:683 (Botón); src/main/resources/static/vistas/acceso/index.html:683 (HTML); src/main/resources/static/vistas/acceso/index.html:699 (HTML)
- * L36 | Control acceso-matricula-local | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:699 (Control); src/main/resources/static/vistas/acceso/index.html:699 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:449 (Control)
- * L37 | Control acceso-con-cuenta | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:710 (Control); src/main/resources/static/vistas/acceso/index.html:710 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:460 (Control)
- * L38 | Control abrir-matricula-local | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:683 (HTML); src/main/resources/static/vistas/acceso/index.html:683 (Botón); src/main/resources/static/vistas/acceso/page-guest-catalog.html:433 (Botón)
- * L39 | Control volver-acceso-cuenta | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:700 (HTML); src/main/resources/static/vistas/acceso/index.html:700 (Botón); src/main/resources/static/vistas/acceso/page-guest-catalog.html:450 (Botón)
- * L40 | Control acceso-matricula-estado-aviso | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:712 (HTML); src/main/resources/static/vistas/acceso/index.html:712 (Control); src/main/resources/static/vistas/acceso/page-guest-catalog.html:462 (Control)
- * L41 | Control form-matricula-local | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:703 (Control); src/main/resources/static/vistas/acceso/index.html:703 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:453 (Control)
- * L42 | Control matricula-local-aviso | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:706 (Control); src/main/resources/static/vistas/acceso/index.html:706 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:456 (Control)
- * L43 | Control matricula-local-entrar | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:707 (Botón); src/main/resources/static/vistas/acceso/index.html:707 (HTML); src/main/resources/static/vistas/acceso/page-guest-catalog.html:457 (Botón)
- * L44 | Control matricula-local | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:705 (HTML); src/main/resources/static/vistas/acceso/index.html:705 (Campo); src/main/resources/static/vistas/acceso/page-guest-catalog.html:455 (HTML)
- * L50–54 | Función mostrarCuenta | Prepara o actualiza lo que se muestra en pantalla. | Entradas: enfocar | llamadas: (habilitado?abrir:document.getElementById('login-user')).focus, document.getElementById | controles/rutas: login-user | Buscar también: src/main/resources/static/vistas/acceso/index.html:720 (HTML); src/main/resources/static/vistas/acceso/index.html:720 (Campo); src/main/resources/static/vistas/acceso/js/activacion.js:85 (Uso en JS)
- * L53 | Control login-user | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:720 (HTML); src/main/resources/static/vistas/acceso/index.html:720 (Campo); src/main/resources/static/vistas/acceso/js/activacion.js:85 (Uso en JS)
- * L57–71 | Función consultarEstado | Consulta o prepara información; revise el origen y lo que devuelve. | Entradas: | llamadas: fetch, r.json, mostrarCuenta | controles/rutas: /api/acceso-matricula/estado
- * L61 | Ruta /api/acceso-matricula/estado | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/autenticacion/AccesoMatriculaLocalController.java:102 (Ruta Java Get)
- * L77 | Control login-user | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:720 (HTML); src/main/resources/static/vistas/acceso/index.html:720 (Campo); src/main/resources/static/vistas/acceso/js/activacion.js:85 (Uso en JS)
- * L80 | Control login-password | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:728 (HTML); src/main/resources/static/vistas/acceso/index.html:728 (Campo); src/main/resources/static/vistas/acceso/js/secciones/02-show-screen.js:287 (Control)
- * L93 | Ruta /api/acceso-matricula/entrar | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/autenticacion/AccesoMatriculaLocalController.java:141 (Ruta Java Post)
- * L103 | Control screen-login | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/vistas/acceso/index.html:681 (Control); src/main/resources/static/vistas/acceso/index.html:681 (HTML); src/main/resources/static/vistas/acceso/js/autoregistro.js:38 (Uso en JS)
- */
+// [BÁSICO] Código de acceso que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/acceso/js/acceso-matricula-local.js.md
 
-// V20.30.13 UI1: navegación entre acceso con cuenta y nuevo ingreso.
-// No cambia permisos ni autenticación: el servidor decide si la matrícula puede entrar.
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 (() => {
-    // GUÍA: Prepara el módulo al comenzar: revisar el orden de carga y las dependencias que se inicializan aquí.
-    // Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+    // [BÁSICO] Función/método iniciar: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
     async function iniciar() {
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const panel=document.getElementById('acceso-matricula-local');
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const cuenta=document.getElementById('acceso-con-cuenta');
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const abrir=document.getElementById('abrir-matricula-local');
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const volver=document.getElementById('volver-acceso-cuenta');
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const estadoAviso=document.getElementById('acceso-matricula-estado-aviso');
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const form=document.getElementById('form-matricula-local');
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const aviso=document.getElementById('matricula-local-aviso');
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const boton=document.getElementById('matricula-local-entrar');
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const entrada=document.getElementById('matricula-local');
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         let habilitado=false, consultando=false, ocupado=false;
-        // La pantalla principal siempre comienza con el formulario tradicional.
-        // GUÍA: Prepara la presentación de cuenta. Los cambios visuales deben respetar identificadores y datos recibidos.
-        // Busca elementos: login-user.
-        // Entradas: enfocar=false.
+        // [BÁSICO] Función/método mostrarCuenta: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
         function mostrarCuenta(enfocar=false) {
+            // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
             panel.hidden=true; cuenta.hidden=false; abrir.hidden=!habilitado;
+            // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
             entrada.value=''; aviso.textContent='';
+            // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
             if(enfocar) (habilitado?abrir:document.getElementById('login-user')).focus();
         }
-        // GUÍA: Consulta o preparación de consultar estado. Revisar los criterios de selección y el resultado que usa la función llamadora.
-        // Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
+        // [BÁSICO] Función/método consultarEstado: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
         async function consultarEstado() {
+            // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
             if(consultando||ocupado)return;
+            // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
             consultando=true;
+            // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
             try {
+                // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
                 const r=await fetch('/api/acceso-matricula/estado',{cache:'no-store',credentials:'same-origin'});
+                // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
                 habilitado=r.ok&&(await r.json()).habilitado===true;
             } catch {habilitado=false;}
             finally {consultando=false;}
+            // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
             if(!habilitado&&!panel.hidden){
+                // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
                 mostrarCuenta(true);
+                // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
                 estadoAviso.textContent='El acceso de nuevo ingreso ya no está disponible en esta conexión.';
+                // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
                 estadoAviso.hidden=false;
             }
+            // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
             abrir.hidden=!habilitado||!panel.hidden;
         }
+        // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
         abrir.addEventListener('click',async()=>{
+            // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
             if(consultando||ocupado)return;
+            // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
             abrir.disabled=true;
+            // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
             await consultarEstado();
+            // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
             abrir.disabled=false;
+            // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó…
             if(!habilitado){estadoAviso.textContent='El acceso de nuevo ingreso no está disponible.';estadoAviso.hidden=false;document.getElementById('login-user').focus();return;}
+            // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
             estadoAviso.hidden=true;
-            // No conservar una contraseña escrita al cambiar de modalidad.
+            // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comprobaciones.
             document.getElementById('login-password').value='';
+            // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
             cuenta.hidden=true; panel.hidden=false; abrir.hidden=true;
+            // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
             entrada.focus();
         });
+        // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
         volver.addEventListener('click',()=>{if(!ocupado){mostrarCuenta(true);consultarEstado();}});
+        // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
         form.addEventListener('submit',async e=>{
+            // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
             e.preventDefault();
+            // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
             if(panel.hidden||!habilitado||ocupado||consultando)return;
+            // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
             aviso.textContent='';
+            // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
             const identificador=entrada.value.trim();
+            // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
             if(!/^[A-Za-z0-9][A-Za-z0-9-]{0,29}$/.test(identificador)){aviso.textContent='Escribe una matrícula válida.';return;}
+            // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
             ocupado=true; boton.disabled=true; volver.disabled=true;
+            // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
             try {
+                // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
                 const r=await fetch('/api/acceso-matricula/entrar',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({identificador})});
+                // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
                 const d=await r.json().catch(()=>({}));
+                // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
                 if(!r.ok)throw new Error(d.mensaje||'No se pudo abrir el portal.');
+                // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
                 window.location.assign('/alumno.html');
             } catch(err){aviso.textContent=err.message;ocupado=false;boton.disabled=false;volver.disabled=false;}
         });
-        // Si Jefatura cierra la ventana con la página abierta, se actualiza la disponibilidad.
-        // El backend vuelve a comprobar todas las condiciones en cada inscripción.
+        // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
         window.addEventListener('focus',consultarEstado);
+        // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
         window.addEventListener('pageshow',e=>{if(e.persisted)consultarEstado();});
+        // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         window.setInterval(()=>{if(!document.hidden&&!document.getElementById('screen-login').classList.contains('hidden'))return consultarEstado();},30000);
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         await consultarEstado();
     }
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     SGAEVistaHTML.alListo(iniciar);
 })();

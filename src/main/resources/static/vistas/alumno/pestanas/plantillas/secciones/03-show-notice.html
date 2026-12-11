@@ -1,22 +1,11 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/03-show-notice.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal alumno. Muestra 03 show notice.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L20 | Plantilla vistas/alumno/secciones/03-show-notice#renderAvisos-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/03-show-notice.js:67 (Usa plantilla)
-  L20 | Texto Avisos de actividades y eventos | Elemento h1
-  L24 | Plantilla vistas/alumno/secciones/03-show-notice#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/03-show-notice.js:67 (Usa plantilla)
-  L30 | Botón Marcar como leído | Elemento button; clases: btn btn-small; acción: onclick marcarAviso({ {sgae_0} })
-  L30 | Plantilla vistas/alumno/secciones/03-show-notice#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/secciones/03-show-notice.js:67 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/03-show-notice.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/alumno/pestanas/plantillas/secciones/03-show-notice.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/alumno/secciones/03-show-notice.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de alumno; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/03-show-notice.html.md -->
 
+<!-- [ENCABEZADO] Título «Avisos de actividades y eventos». -->
 <!-- SGAE:plantilla vistas/alumno/secciones/03-show-notice#renderAvisos-1 --><div class="page-head"><div><div class="eyebrow">Mi expediente</div><h1>Avisos de actividades y eventos</h1>
  <p>{{sgae_0}} aviso(s) sin leer. Las bajas no borran tus inscripciones históricas.</p></div></div>
  {{sgae_1}}<!-- SGAE:fin vistas/alumno/secciones/03-show-notice#renderAvisos-1 -->
@@ -27,4 +16,5 @@
  {{sgae_3}}
  </div><!-- SGAE:fin vistas/alumno/secciones/03-show-notice#fragmento-1 -->
 
+<!-- [BOTÓN/ID] Botón «Marcar como leído». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: marcarAviso([espacio sgae_0]). -->
 <!-- SGAE:plantilla vistas/alumno/secciones/03-show-notice#fragmento-2 --><button class="btn btn-small" onclick="marcarAviso({{sgae_0}})">Marcar como leído</button><!-- SGAE:fin vistas/alumno/secciones/03-show-notice#fragmento-2 -->

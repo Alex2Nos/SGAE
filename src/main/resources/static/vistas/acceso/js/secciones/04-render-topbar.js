@@ -1,361 +1,387 @@
-/*
- * SGAE | UI13.42 — HTML y mantenimiento, revisión 1
- * PARA QUÉ SIRVE: Acciones de acceso: 04 render topbar. Los nombres, llamadas y controles se obtuvieron del archivo.
- * ARCHIVO DE DISEÑO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/04-render-topbar.html
- * Para cambiar textos, botones o estructura, abra ese HTML; aquí se preparan datos y acciones.
- * En el HTML busque el nombre que ve en pantalla (Ctrl+F). No cambie id, name, data-* ni eventos.
- * La función render de SGAEVistaHTML busca un bloque HTML y completa sus espacios numerados.
- * El primer dato llena {{sgae_0}}, el segundo {{sgae_1}}, etc. No altere su orden ni quite espacios.
- * Mantenga las funciones de escape, validaciones y permisos. Si falla una acción, contacte al administrador.
- * Guarde un cambio por vez; pruebe en una copia y no use datos reales. Alt+Z activa el ajuste de línea.
- * Para localizar funciones, use Ctrl+F o Ctrl+Shift+O. La referencia técnica vigente está en docs/mantenimiento/vigente/.
- * Funciones del módulo (buscar por nombre):
- *   startSession, logout, renderTopbar, renderSidebar, navigate, renderAll
- *   getEventTemporalStatus, getVisibleEvents, renderEventsBoard, selectEventsTab, buildEventCard, populateDisciplineOptions
- *   renderAdminActivitiesTable
- * Algunos identificadores que vinculan las acciones con el HTML:
- *   toast, login-form, .modal-overlay, topbar-user-name
- *   topbar-user-role, topbar-session-btn, sidebar-nav, .page
- *   .nav-item, teacher-toolbar, public-activities-grid, public-events-board
- *   map-places, discipline-options, inv-discipline, admin-activities-tbody
- *   kpi-total-activities, kpi-open-groups, kpi-total-enrolled
- */
+// [BÁSICO] Código de acceso que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/acceso/js/secciones/04-render-topbar.js.md
 
 
 
 
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
 
 
-/**
- * Inicia la sesión: guarda al usuario, arma el menú de su rol y abre su
- * página de inicio.
- * @param {object|null} user - null para invitado
- */
 
-// GUÍA: Auxiliar de iniciar session: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Busca elementos: toast, login-form.
-// Entradas: user.
+// [BÁSICO] Función/método startSession: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function startSession(user) {
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
     document.getElementById('toast').classList.add('hidden');
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     currentUser = user;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     currentRole = user ? user.role : 'invitado';
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (user) user.lastLogin = new Date().toISOString();
 
-    // Reinicia el estado de las vistas que dependen del usuario
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     selectedStudentCertificateId = null;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(currentRole!=='invitado')initTeacherGroup();
 
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
     document.getElementById('login-form').reset();
+    // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comprobaciones.
     ['login-user', 'login-password'].forEach(id => setFieldError(id, '', false));
 
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderTopbar();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderSidebar();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderAll();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     showScreen('app');
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     navigate(window.SGAEPaginas?.actual('acceso')||getAllowedPages(currentRole)[0]);
 }
 
-/** Cierra la sesión y regresa al inicio de sesión. */
 
-// GUÍA: Auxiliar de logout: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Utiliza fetch para comunicarse por HTTP. Puede cambiar la dirección del navegador.
+// [BÁSICO] Función/método logout: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function logout() {
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const wasGuest = !currentUser;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(wasGuest&&window.SGAEPaginas?.actual('acceso')){location.assign('/');return;}
+    // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     if (!wasGuest) fetch('/api/auth/logout',{method:'POST',credentials:'same-origin'}).catch(()=>{});
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     currentUser = null;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     currentRole = 'invitado';
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     currentPage = null;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
     document.querySelectorAll('.modal-overlay').forEach(m => m.classList.add('hidden'));
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     showScreen('login');
+    // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (!wasGuest) notify('Sesión cerrada correctamente.');
 }
 
-/** Encabezado: nombre, rol y botón de sesión. */
 
-// GUÍA: Prepara la presentación de barra superior. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Busca elementos: topbar-user-name, topbar-user-role, topbar-session-btn.
+// [BÁSICO] Función/método renderTopbar: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function renderTopbar() {
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('topbar-user-name').textContent = currentUser ? currentUser.name : 'Invitado';
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
     document.getElementById('topbar-user-role').textContent = currentUser ? ROLE_LABELS[currentRole] : 'Sin cuenta';
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [PELIGRO - NO TOCAR] Puede intervenir en validación, sesión, permisos o seguridad. No elimines estas comprobaciones.
     document.getElementById('topbar-session-btn').textContent = currentUser ? 'Cerrar sesión' : 'Iniciar sesión';
 }
 
-/** Menú lateral con las páginas permitidas para el rol. */
 
-// GUÍA: Prepara la presentación de barra lateral. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// [BÁSICO] Función/método renderSidebar: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function renderSidebar() {
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const nav = document.getElementById('sidebar-nav');
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(currentRole==='invitado'&&window.SGAEPaginas){
+      // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
       nav.replaceChildren();
+      // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta repre…
       for(const group of ROLE_MENUS.invitado){const title=document.createElement('div');title.className='nav-group-title';title.textContent=group.title;nav.append(title);for(const item of group.items){const a=document.createElement('a');a.className='nav-item';a.dataset.page=item.page;a.href=window.SGAEPaginas.url('acceso',item.page);a.textContent=item.label;nav.append(a);}}return;
     }
-    nav.innerHTML = (ROLE_MENUS[currentRole] || []).map(group=>({...group,items:group.items.filter(item=>getAllowedPages(currentRole).includes(item.page))})).filter(group=>group.items.length).map(group => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#html-local-1", [`${group.title}`, `${group.items.map(item => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-1", [`${item.page}`, `${item.page}`, `${item.label}`])).join('')}`])).join('');
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
+    nav.innerHTML = (ROLE_MENUS[currentRole] || []).map(group=>({...group,items:group.items.filter(item=>getAllowedPages(currentRole).includes(item.page))})).filter(group=>group.items.length).map(group => `
+        <div class="nav-group-title">${group.title}</div>
+        ${group.items.map(item => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-1", [`${item.page}`, `${item.page}`, `${item.label}`])).join('')}
+    `).join('');
 }
 
-/**
- * Abre una página del sistema. Si la página no pertenece al menú del rol,
- * se rechaza (restricción de vistas por rol).
- * @param {string} pageId
- */
 
-// GUÍA: Control de acceso a la interfaz o flujo: navigate. Conservar el contexto y los identificadores utilizados.
-// Busca elementos: .page, .nav-item, teacher-toolbar.
-// Entradas: pageId.
+// [BÁSICO] Función/método navigate: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function navigate(pageId) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (!getAllowedPages(currentRole).includes(pageId)) {
+        // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
         notify('⛔ Esta sección no está disponible para tu tipo de usuario.');
+        // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         return;
     }
 
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(currentRole==='invitado'&&window.SGAEPaginas?.cambio('acceso',pageId))return;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
     document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
     document.getElementById(pageId).classList.remove('hidden');
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
     document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.page === pageId));
 
-    // El selector de grupo solo aparece en las páginas del docente
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
     document.getElementById('teacher-toolbar').classList.toggle('hidden', !pageId.startsWith('page-teacher-'));
 
-    // Preparación propia de algunas páginas
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (pageId === 'page-account-edit') fillAccountEditForm();
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (pageId === 'page-account-cancel') resetCancelForm()
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (pageId === 'page-sec-lists') renderSecretariaLists();
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (pageId === 'page-sec-students') renderSecretariaStudentsTable();
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (pageId === 'page-sec-validation') renderSecretariaValidationTable();
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (pageId === 'page-sec-certificates') renderSecretariaCertificatesTable();
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (pageId === 'page-dept-reports') renderReportTables();
 
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     currentPage = pageId;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     toggleSidebar(false);
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     window.scrollTo(0, 0);
 }
 
-/**
- * Vuelve  dibujar todas las vistas a partir del estado en memoria.
- * Se llama después de cualquier cambio para que todas las vistas queden
- * sincronizadas (por ejemplo, una aprobación del Departamento se refleja
- * en la lista del Docente y en el historial del Estudiante).
- */
 
-// GUÍA: Prepara la presentación de all. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Busca elementos: public-activities-grid, public-events-board, map-places.
+// [BÁSICO] Función/método renderAll: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function renderAll() {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(currentRole==='invitado'&&window.SGAEPaginas?.actual('acceso')){
+      // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
       if(document.getElementById('public-activities-grid'))renderPublicActivitiesGrid();
+      // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
       if(document.getElementById('public-events-board'))renderEventsBoard('public-events-board','invitado');
+      // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
       if(document.getElementById('map-places'))renderMapPage();
+      // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
       applySectionBanners();return;
     }
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     populateDisciplineOptions();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     populateTeacherOptions();
-    // Departamento
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderAdminActivitiesTable();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderAdminRequestsTables();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderInventoryTable();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderAdminEventsTable();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderCalendarForm();
-    if (['departamento','secretaria'].includes(currentRole)) renderReportTables(); // U07: no consultar datos privados como invitado.
-    // Secretaria
-    //renderSecretariaView();
-    // Estudiante
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
+    if (['departamento','secretaria'].includes(currentRole)) renderReportTables();  
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderStudentView();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderEventsBoard('student-events-board', 'alumno');
-    // Docente
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderTeacherView();
-    // Invitado
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderPublicActivitiesGrid();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderEventsBoard('public-events-board', 'invitado');
-    // Administrador y comunes
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderAdminUsersTable();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderAccountInfo();
-    // Estudiante e invitado
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderMapPage();
-    // Roles y permisos (resalta el rol del usuario)
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderPermissionsMatrix('permissions-matrix', currentRole);
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     applySectionBanners();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderSupervision();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderActivityLog();
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderBackupPage();
 }
 
-/* ==========================================================================
-   6. MÓDULO DE EVENTOS (FUTUROS, PRESENTES Y PASADOS)
-   Solución: un solo arreglo de eventos con fecha de inicio y término, y una
-   función que clasifica cada evento en tiempo real. La misma función de
-   dibujo (renderEventsBoard) se reutiliza para Estudiante e Invitado; lo único
-   que cambia es el filtro de audiencia.
-   ========================================================================== */
 
-/** Textos y estilos de cada grupo temporal. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const EVENT_STATUS_META = {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     futuro: { label: 'Eventos futuros', badge: 'badge-info', text: 'Próximo', empty: 'No hay eventos programados próximamente.' },
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     presente: { label: 'Eventos presentes', badge: 'badge-success', text: 'En curso', empty: 'No hay eventos en curso el día de hoy.' },
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     pasado: { label: 'Eventos pasados', badge: 'badge-neutral', text: 'Finalizado', empty: 'Aún no hay eventos finalizados.' }
 };
 
-/** Color del badge según la categoría del evento. */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const EVENT_CATEGORY_BADGES = {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Deportivo': 'badge-info',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Cultural': 'badge-warning',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Cívico': 'badge-neutral',
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
     'Académico': 'badge-success'
 };
 
-/** Pestaña seleccionada en cada tablero: { idContenedor: 'futuro'|'presente'|'pasado' } */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const eventsBoardSelection = {};
-/** Rol que ve cada tablero: { idContenedor: 'alumno'|'invitado' } */
+// [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
 const eventsBoardAudience = {};
 
-/**
- * Clasifica un evento comparando sus fechas con hoy.
- * Las cadenas 'AAAA-MM-DD' se pueden comparar directamente como texto.
- * @param {object} ev
- * @param {string} today - 'AAAA-MM-DD'
- * @returns {'futuro'|'presente'|'pasado'}
- */
 
-// GUÍA: Consulta o preparación de obtener evento temporal estado. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Entradas: ev, today.
+// [BÁSICO] Función/método getEventTemporalStatus: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function getEventTemporalStatus(ev, today) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(['futuro','presente','pasado'].includes(ev.estadoTemporal))return ev.estadoTemporal;
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const inicio=ev.startAt?new Date(ev.startAt).getTime():NaN;
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const fin=ev.endAt?new Date(ev.endAt).getTime():NaN;
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if(Number.isFinite(inicio)&&Number.isFinite(fin)){
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const ahora=Date.now();
+        // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
         return ahora<inicio?'futuro':ahora>=fin?'pasado':'presente';
     }
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (today < ev.start) return 'futuro';
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (today > ev.end) return 'pasado';
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return 'presente';
 }
 
-/**
- * Filtra los eventos que puede ver un rol.
- * El invitado solo ve eventos públicos; el estudiante ve todos.
- */
 
-// GUÍA: Consulta o preparación de obtener visible eventos. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Entradas: viewerRole.
+// [BÁSICO] Función/método getVisibleEvents: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function getVisibleEvents(viewerRole) {
+    // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return eventsState.filter(ev => viewerRole === 'invitado' ? ev.audience === 'Público' : true);
 }
 
-/**
- * Dibuja el tablero de eventos con sus tres pestañas.
- * @param {string} containerId - Contenedor donde se dibuja
- * @param {'alumno'|'invitado'} viewerRole - Rol que consulta
- */
 
-// GUÍA: Prepara la presentación de eventos board. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
-// Entradas: containerId, viewerRole.
+// [BÁSICO] Función/método renderEventsBoard: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function renderEventsBoard(containerId, viewerRole) {
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const container = document.getElementById(containerId);
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!container) return;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     eventsBoardAudience[containerId] = viewerRole;
 
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const today = todayISO();
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const groups = { futuro: [], presente: [], pasado: [] };
+    // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
     getVisibleEvents(viewerRole).forEach(ev => groups[getEventTemporalStatus(ev, today)].push(ev));
 
-    // Orden: próximos del más cercano al más lejano; presentes por el que
-    // termina antes; pasados del más reciente al más antiguo.
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     groups.futuro.sort((a, b) => a.start.localeCompare(b.start));
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     groups.presente.sort((a, b) => a.end.localeCompare(b.end));
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     groups.pasado.sort((a, b) => b.end.localeCompare(a.end));
 
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const p=window.SGAEPaginas?.sub('acceso');
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const active = (viewerRole==='invitado'&&p?.action==='eventos'?p.id:null)||eventsBoardSelection[containerId] || (groups.presente.length?'presente':groups.futuro.length?'futuro':groups.pasado.length?'pasado':'presente');
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const list = groups[active];
 
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const tabsHTML = ['futuro', 'presente', 'pasado'].map(status => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-2", [`${status === active ? 'active' : ''}`, `${containerId}`, `${status}`, `${EVENT_STATUS_META[status].label}`, `${groups[status].length}`])).join('');
 
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const cardsHTML = list.length
         ? list.map(ev => buildEventCard(ev, active, today)).join('')
         : SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#renderEventsBoard-1", [`${EVENT_STATUS_META[active].empty}`]);
 
-    container.innerHTML = SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#html-local-2", [`${tabsHTML}`, `${cardsHTML}`]);
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
+    container.innerHTML = `<nav class="tabs-nav">${tabsHTML}</nav><div class="cards-grid">${cardsHTML}</div>`;
 }
 
-/**
- * Cambia la pestaña de un tablero de eventos.
- * @param {string} containerId
- * @param {'futuro'|'presente'|'pasado'} status
- */
 
-// GUÍA: Consulta o preparación de seleccionar eventos tab. Revisar los criterios de selección y el resultado que usa la función llamadora.
-// Entradas: containerId, status.
+// [BÁSICO] Función/método selectEventsTab: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function selectEventsTab(containerId, status) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if(currentRole==='invitado'&&window.SGAEPaginas?.abrir('acceso','page-guest-events',status))return;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     eventsBoardSelection[containerId] = status;
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     renderEventsBoard(containerId, eventsBoardAudience[containerId]);
 }
 
-/**
- * Genera la tarjeta de un evento con un texto relativo
- * ("Faltan 5 días", "Termina en 2 días", "Finalizó hace 3 días").
- */
 
-// GUÍA: Auxiliar de construir evento card: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados. Llama a: render.
-// Entradas: ev, status, today.
+// [BÁSICO] Función/método buildEventCard: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function buildEventCard(ev, status, today) {
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const meta = EVENT_STATUS_META[status];
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const dateRange = ev.start === ev.end ? formatDate(ev.start) : `${formatDate(ev.start)} al ${formatDate(ev.end)}`;
 
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     let relative = '';
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (status === 'futuro') {
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const n = daysBetween(today, ev.start);
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         relative = n === 1 ? '⏳ Comienza mañana' : `⏳ Faltan ${n} días`;
     } else if (status === 'presente') {
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const n = daysBetween(today, ev.end);
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         relative = n === 0 ? '🔴 Último día del evento' : (n === 1 ? '🔴 Termina mañana' : `🔴 Termina en ${n} días`);
     } else {
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const n = daysBetween(ev.end, today);
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
         relative = n === 1 ? '✔️ Finalizó ayer' : `✔️ Finalizó hace ${n} días`;
     }
 
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#buildEventCard-1", [`${EVENT_CATEGORY_BADGES[ev.category] || 'badge-info'}`, `${escapeHTML(ev.category)}`, `${meta.badge}`, `${meta.text}`, `${escapeHTML(ev.title)}`, `${dateRange}`, `${escapeHTML(ev.time)}`, `${escapeHTML(ev.location)}`, `${escapeHTML(ev.description)}`, `${relative}`, `${status === 'pasado' ? SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#buildEventCard-2", [`${ev.id}`, `${(ev.photos || []).length ? ` · ${ev.photos.length} fotos` : ''}`]) : ''}`]);
 }
 
-/* ==========================================================================
-   7. VISTA JEFE DE DEPARTAMENTO
-   ========================================================================== */
 
-/**
- * Llena la lista de disciplinas del formulario de actividades (datalist) y
- * del formulario de inventario (select) a partir de las actividades.
- */
 
-// GUÍA: Auxiliar de populate discipline opciones: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Actualiza el marcado del navegador. Busca elementos: discipline-options, inv-discipline.
+// [BÁSICO] Función/método populateDisciplineOptions: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function populateDisciplineOptions() {
+    // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const disciplines = [...new Set(activitiesState.map(a => a.discipline))].sort();
 
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const datalist = document.getElementById('discipline-options');
-    if (datalist) datalist.innerHTML = disciplines.map(d => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#html-local-3", [`${escapeHTML(d)}`])).join(''); // legado opcional
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
+    if (datalist) datalist.innerHTML = disciplines.map(d => `<option value="${escapeHTML(d)}">`).join('');  
 
+    // [PRO] Consulta SQL: SELECT pide columnas; FROM indica tabla; JOIN relaciona registros; WHERE filtra. INSERT/UPDATE/DELETE modifican datos. No alteres la autorización o filtros de identificación. [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const select = document.getElementById('inv-discipline');
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
     if (select) {
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
         const current = select.value;
-        select.innerHTML = [...disciplines, 'General'].map(d => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#html-local-4", [`${escapeHTML(d)}`, `${escapeHTML(d)}`])).join('');
+        // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
+        select.innerHTML = [...disciplines, 'General'].map(d => `<option value="${escapeHTML(d)}">${escapeHTML(d)}</option>`).join('');
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
         if (current) select.value = current;
     }
 }
 
-/** Tabla de actividades y grupos del Departamento (UC-01). */
 
-// GUÍA: Prepara la presentación de admin actividades tabla. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
+// [BÁSICO] Función/método renderAdminActivitiesTable: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function renderAdminActivitiesTable() {
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const tbody = document.getElementById('admin-activities-tbody');
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
     tbody.innerHTML = activitiesState.map(act => SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-3", [`${act.id}`, `${buildActivityLogo(act.name, 'sm')}`, `${escapeHTML(act.name)}`, `${CATEGORY_BADGES[act.category] || 'badge-info'}`, `${act.category}`, `${escapeHTML(act.discipline)}`, `${escapeHTML(act.teacher)}`, `${escapeHTML(act.group)}`, `${buildGroupTypeBadge(act)}`, `${escapeHTML(act.schedule)}`, `${escapeHTML(act.location)}`, `${act.taken}`, `${act.capacity}`, `${formatDate(act.closeDate)}`, `${act.status === 'Activo' ? 'badge-success' : 'badge-danger'}`, `${act.status}`, `${act.id}`, `${currentRole === 'departamento' && act.idSql ? SGAEVistaHTML.render("vistas/acceso/secciones/04-render-topbar#fragmento-4", [`${act.idSql}`]) : ''}`, `${act.id}`])).join('');
 
-    // Indicadores del inicio del Departamento (calculados con los datos)
+    // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const active = activitiesState.filter(a => a.status === 'Activo');
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
     document.getElementById('kpi-total-activities').innerText = new Set(active.map(a => a.name)).size;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
     document.getElementById('kpi-open-groups').innerText = active.filter(a => a.taken < a.capacity).length;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
     document.getElementById('kpi-total-enrolled').innerText = activitiesState.reduce((sum, a) => sum + a.taken, 0).toLocaleString('es-MX');
 }

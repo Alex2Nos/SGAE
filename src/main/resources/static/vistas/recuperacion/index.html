@@ -1,58 +1,30 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/recuperacion/index.html
-  PARA QUÉ SIRVE: Página de entrada del navegador. Portal recuperacion. SGAE · Cambiar contraseña; Muestra index.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L51 | Control viewport | Elemento meta; campo: viewport | Buscar también: src/main/resources/static/vistas/acceso/index.html:658 (Control); src/main/resources/static/vistas/acceso/page-guest-catalog.html:408 (Control); src/main/resources/static/vistas/acceso/page-guest-catalog/academicas.html:408 (Control)
-  L51 | Recurso src/main/resources/static/compartido/css/responsivo.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/css/responsivo.css:93 (Archivo cargado)
-  L51 | Recurso src/main/resources/static/vistas/recuperacion/css/estilos-locales.css | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/recuperacion/css/estilos-locales.css:18 (Archivo cargado)
-  L51 | Texto Restablecer contraseña | Elemento h1
-  L51 | Texto SGAE · Cambiar contraseña | Elemento title
-  L53 | Control f | Elemento form | Buscar también: src/main/resources/static/vistas/recuperacion/js/inicializacion.js:32 (Control); src/main/resources/static/vistas/recuperacion/js/inicializacion.js:34 (Control)
-  L53 | Texto Contraseña nueva | Elemento label
-  L54 | Campo clave | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/recuperacion/js/inicializacion.js:32 (Uso en JS); src/main/resources/static/vistas/recuperacion/js/inicializacion.js:32 (Control); src/main/resources/static/vistas/activacion-excepcional/js/activacion.js:31 (Uso en JS)
-  L54 | Texto Confirmar contraseña | Elemento label
-  L55 | Botón Guardar contraseña | Elemento button; tipo: submit
-  L55 | Campo confirmar | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/recuperacion/js/inicializacion.js:32 (Uso en JS); src/main/resources/static/vistas/recuperacion/js/inicializacion.js:32 (Control); src/main/resources/static/vistas/acceso/js/autoregistro.js:52 (Uso en JS)
-  L55 | Control msg | Elemento p | Buscar también: src/main/resources/static/vistas/recuperacion/js/inicializacion.js:33 (Uso en JS); src/main/resources/static/vistas/recuperacion/js/inicializacion.js:33 (Control); src/main/resources/static/vistas/verificacion-correo/js/inicializacion.js:29 (Control)
-  L55 | Texto Volver al inicio | Elemento a
-  L56 | Recurso src/main/resources/static/compartido/js/validacion-campos.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/validacion-campos.js:33 (Archivo cargado)
-  L56 | Recurso src/main/resources/static/vistas/recuperacion/js/inicializacion.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/vistas/recuperacion/js/inicializacion.js:17 (Archivo cargado)
-  L57 | Recurso src/main/resources/static/compartido/js/trazabilidad-codigo.js | Archivo que esta página carga o enlaza. | Buscar también: src/main/resources/static/compartido/js/trazabilidad-codigo.js:29 (Archivo cargado)
--->
 
 
 
-<!-- SGAE V20.22 | ID DE LOS CONTROLES DEL HTML «recuperacion»: f, clave, confirmar, msg.
-     Si renombras uno, buscar ese literal en los .js y en los .css de esta vista.
-     La navegación se define en (sin menú lateral) y la forma visual en /compartido/css/panel.css. -->
 
 <!doctype html>
-
-
-<!--
-  SGAE | Vista recuperacion (rutas y dependencias verificadas por el inventario).
-  HTML físico: src/main/resources/static/vistas/recuperacion/index.html.
-  Controllers Java (verificar permisos en backend):
-    src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
-  Scripts cargados:
-    /compartido/js/validacion-campos.js
-    /vistas/recuperacion/js/inicializacion.js
-  CSS cargados:
-    /vistas/recuperacion/css/estilos-locales.css
-  Mapas y documentación: comentarios junto al código relacionado, comentarios junto al código relacionado
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/recuperacion/index.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/recuperacion/index.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
+
+<!-- [BÁSICO] Pantalla «SGAE · Cambiar contraseña» del portal recuperacion. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/recuperacion/index.html.md -->
+
+
 
 
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SGAE · Cambiar contraseña</title><link rel="stylesheet" href="/vistas/recuperacion/css/estilos-locales.css"><link rel="stylesheet" href="/compartido/css/responsivo.css?v=ui13.38"><body class="sgae-cuenta-simple"><main><h1>Restablecer contraseña</h1><p>Introduce una nueva contraseña (mínimo 10 caracteres, letras y números).</p>
-<!-- SGAE | Control #f: form de recuperacion; JS asociado: vistas/recuperacion/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<form id="f"><label for="clave">Contraseña nueva</label><!-- SGAE | Control #clave: input de recuperacion; JS asociado: vistas/recuperacion/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
-<input id="clave" type="password" minlength="10" required autocomplete="new-password"><label for="confirmar">Confirmar contraseña</label><!-- SGAE | Control #confirmar: input de recuperacion; JS asociado: vistas/recuperacion/js/inicializacion.js. Si cambia id, actualizar selectores, pruebas y etiquetas asociadas. -->
+<!-- [TABLA/ESTRUCTURA] Formulario que agrupa campos y el botón de envío. El evento submit puede ser controlado por JS. Identificador: f. -->
+<!-- [TEXTO VISIBLE] label: «Contraseña nueva». -->
+<form id="f"><label for="clave">Contraseña nueva</label>
+<!-- [BOTÓN/ID] Campo clave, tipo password. Oculta los caracteres visualmente. minlength=10. required. Identificador: clave. | USO JS: src/main/resources/static/vistas/recuperacion/js/inicializacion.js:11 (coincidencia de identificador; revisar la función). -->
+<!-- [TEXTO VISIBLE] label: «Confirmar contraseña». -->
+<input id="clave" type="password" minlength="10" required autocomplete="new-password"><label for="confirmar">Confirmar contraseña</label>
+<!-- [BOTÓN/ID] Campo confirmar, tipo password. Oculta los caracteres visualmente. minlength=10. required. Identificador: confirmar. | USO JS: src/main/resources/static/vistas/recuperacion/js/inicializacion.js:11 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Guardar contraseña». type=submit: envía el formulario al que pertenece. -->
+<!-- [TEXTO VISIBLE] Enlace «Volver al inicio» hacia / -->
 <input id="confirmar" type="password" minlength="10" required autocomplete="new-password"><button type="submit">Guardar contraseña</button></form><p id="msg" role="status"></p><a href="/">Volver al inicio</a></main>
-<script src="/compartido/js/validacion-campos.js?v=ui13.38" defer></script><script src="/vistas/recuperacion/js/inicializacion.js?v=ui13.38"></script><!-- Localizador V20.19: solo añade atributos data-sgae-* para DevTools. No toca SQL ni sesión. -->
+<script src="/compartido/js/validacion-campos.js?v=ui13.38" defer></script><script src="/vistas/recuperacion/js/inicializacion.js?v=ui13.38"></script>
 <script src="/compartido/js/trazabilidad-codigo.js?v=20.30.7" defer></script>
 </body></html>

@@ -1,95 +1,98 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/compartido/css/tablas-adaptables.css
- * PARA QUÉ SIRVE: Apariencia de recursos compartidos: tablas adaptables. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L41 | Selector .sgae-tabla-host | Dentro de @media screen | min-width = 0; max-width = 100%
- * L42 | Selector table.data-table.sgae-tabla-adaptable | Dentro de @media screen | width = 100%; min-width = 0; max-width = 100%; border-collapse = collapse; table-layout = auto; white-space = normal; text-align = left; overflow-wrap = anywhere; color = #344054 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L47 | Selector table.data-table.sgae-tabla-adaptable > thead > tr > th | Dentro de @media screen | background = #f5f7fa; color = #5d6676; font-size = 11px; font-weight = 700; line-height = 1.4; padding = 11px 12px; white-space = normal; overflow-wrap = anywhere; border-bottom = 1px solid #e5e9ef; min-width = 0 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L52 | Selector table.data-table.sgae-tabla-adaptable > tbody > tr > :is(td,th) | Dentro de @media screen | padding = 12px; font-size = 12px; line-height = 1.5; vertical-align = middle; white-space = normal; overflow-wrap = anywhere; min-width = 0; max-width = none; overflow = visible; text-overflow = clip; border-bottom = 1px solid #edf0f4 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L57 | Selector table.data-table.sgae-tabla-adaptable > tbody > tr:hover > td | Dentro de @media screen | background = #fafcff | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L58 | Selector .sgae-tabla-adaptable :is(.icon-row,.actividad-acciones,.ui6-acciones) | Dentro de @media screen | min-width = 0; max-width = 100%; flex-wrap = wrap; gap = 5px | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:62 (HTML); src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/evaluables.html:34 (HTML); src/main/resources/static/vistas/jefatura/pestanas/actividades/fila.html:19 (HTML)
- * L61 | Selector .sgae-tabla-adaptable :is(.btn,button,a,.chip,.tag,.estatus) | Dentro de @media screen | max-width = 100%; white-space = normal; overflow-wrap = anywhere | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:78 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:80 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML)
- * L64 | Selector .sgae-tabla-adaptable :is(input,select,textarea) | Dentro de @media screen | min-width = 0; max-width = 100%; box-sizing = border-box
- * L65 | Selector .sgae-tabla-adaptable :is(.hint,.sub,.muted) | Dentro de @media screen | overflow-wrap = anywhere; white-space = normal | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:79 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:80 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:101 (HTML)
- * L66 | Selector .sgae-tabla-adaptable [hidden] | Dentro de @media screen | display = none
- * L69 | Selector table.data-table.sgae-tabla-adaptable.sgae-tabla-apilada | Dentro de @media screen | display = block; position = relative | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L70 | Selector .sgae-tabla-apilada > thead | Dentro de @media screen | position = absolute; width = 1px; height = 1px; overflow = hidden; clip-path = inset(50%); padding = 0
- * L74 | Selector .sgae-tabla-apilada > tbody | Dentro de @media screen | display = block; width = 100%; min-width = 0
- * L75 | Selector table.data-table.sgae-tabla-adaptable.sgae-tabla-apilada > tbody > tr | Dentro de @media screen | display = grid; grid-template-columns = repeat(var(--sgae-tabla-columnas,1),minmax(0,1fr)); width = 100%; box-sizing = border-box; padding = 8px 12px; border-bottom = 1px solid #dce4ee; align-items = start; background = #fff | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L80 | Selector table.data-table.sgae-tabla-adaptable.sgae-tabla-apilada > tbody > tr > :is(td,th) | Dentro de @media screen | display = block; width = auto; min-width = 0; max-width = none; padding = 7px 8px; border = 0; text-align = left; box-sizing = border-box | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:96 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:99 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:121 (HTML)
- * L84 | Selector .sgae-tabla-apilada > tbody > tr > [data-sgae-columna]::before | Dentro de @media screen | content = attr(data-sgae-columna); display = block; color = #5d6676; font-size = 11px; font-weight = 700; line-height = 1.4; margin-bottom = 4px
- * L88 | Selector .sgae-tabla-apilada > tbody > tr > [data-sgae-ancho-completo] | Dentro de @media screen | grid-column = 1/-1
- * L89 | Selector .sgae-tabla-apilada > tbody > tr > :first-child | Dentro de @media screen | color = #1b396a; font-weight = 650
- * L91 | Selector :is(.panel-head,.page-head,.head-actions,.tool-row,.grupos-lista-filtros,.actividades-filtros,.sec-toolbar,.sec-tools) | Dentro de @media screen | min-width = 0; max-width = 100%; flex-wrap = wrap | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:72 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:83 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML)
- * L92 | Selector :is(.panel-head,.tool-row,.grupos-lista-filtros,.actividades-filtros,.sec-tools) :is(input,select) | Dentro de @media screen | min-width = 0; max-width = 100% | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:72 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:83 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:87 (HTML)
- * L93 | Selector .grupos-lista-filtros input[type=search] | Dentro de @media screen | border = 1px solid #d0d5dd; border-radius = 7px; padding = 10px 12px; background = white; min-width = 0 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:21 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/listado.html:23 (HTML)
- * L94 | Selector .grupos-lista-filtros select | Dentro de @media screen | min-width = 0 | Buscar también: src/main/resources/static/vistas/jefatura/pestanas/grupos/listado.html:21 (HTML); src/main/resources/static/vistas/jefatura/pestanas/horarios-lugares/listado.html:23 (HTML)
- */
+/* [BÁSICO] Estilos de compartido: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/compartido/css/tablas-adaptables.css.md */
 
-/* UI7 | Diseño de tablas del portal basado en Grupos y cupos.
- * Aquí se cambian colores, espaciado y comportamiento de TODOS los listados.
- * El JS tablas-adaptables.js solo etiqueta celdas y decide cuándo apilar;
- * no cambia datos, botones, filtros, permisos, exportaciones ni eventos.
- * Las tablas de impresión conservan su propio formato.
- */
+/* [PRO] Regla por tamaño o tipo de pantalla; aplica estilos únicamente bajo esa condición. */
 @media screen {
+  /* [TABLA/ESTRUCTURA] Selector .sgae-tabla-host: indica qué elementos reciben estas reglas. [BÁSICO] min-width = ancho mínimo (0). [BÁSICO] max-width = ancho máximo (100%). */
   .sgae-tabla-host { min-width:0; max-width:100%; }
+  /* [TABLA/ESTRUCTURA] Selector table.data-table.sgae-tabla-adaptable: indica qué elementos reciben estas reglas. */
   table.data-table.sgae-tabla-adaptable {
+    /* [BÁSICO] width = ancho (100%). [BÁSICO] min-width = ancho mínimo (0). [BÁSICO] max-width = ancho máximo (100%). */
     width:100%; min-width:0; max-width:100%; border-collapse:collapse;
+    /* [BÁSICO] text-align = alineación de texto (left). */
     table-layout:auto; white-space:normal; text-align:left;
+    /* [COLOR/FONDO] color = color de la letra (#344054). */
     overflow-wrap:anywhere; color:#344054;
   }
+  /* [TABLA/ESTRUCTURA] Selector table.data-table.sgae-tabla-adaptable > thead > tr > th: indica qué elementos reciben estas reglas. */
   table.data-table.sgae-tabla-adaptable > thead > tr > th {
+    /* [COLOR/FONDO] background = fondo (#f5f7fa). [COLOR/FONDO] color = color de la letra (#5d6676). [BÁSICO] font-size = tamaño de letra (11px). [BÁSICO] font-weight = grosor de letra (700). */
     background:#f5f7fa; color:#5d6676; font-size:11px; font-weight:700;
+    /* [BÁSICO] padding = espacio interior (11px 12px). */
     line-height:1.4; padding:11px 12px; white-space:normal;
+    /* [BÁSICO] min-width = ancho mínimo (0). */
     overflow-wrap:anywhere; border-bottom:1px solid #e5e9ef; min-width:0;
   }
+  /* [TABLA/ESTRUCTURA] Selector table.data-table.sgae-tabla-adaptable > tbody > tr > :is(td,th): indica qué elementos reciben estas reglas. */
   table.data-table.sgae-tabla-adaptable > tbody > tr > :is(td,th) {
+    /* [BÁSICO] padding = espacio interior (12px). [BÁSICO] font-size = tamaño de letra (12px). */
     padding:12px; font-size:12px; line-height:1.5; vertical-align:middle;
+    /* [BÁSICO] min-width = ancho mínimo (0). [BÁSICO] max-width = ancho máximo (none). */
     white-space:normal; overflow-wrap:anywhere; min-width:0; max-width:none;
+    /* [BÁSICO] overflow = cómo tratar contenido que sobresale (visible). */
     overflow:visible; text-overflow:clip; border-bottom:1px solid #edf0f4;
   }
+  /* [TABLA/ESTRUCTURA] Selector table.data-table.sgae-tabla-adaptable > tbody > tr:hover > td: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fafcff). */
   table.data-table.sgae-tabla-adaptable > tbody > tr:hover > td {background:#fafcff}
+  /* [TABLA/ESTRUCTURA] Selector .sgae-tabla-adaptable :is(.icon-row,.actividad-acciones,.ui6-acciones): indica qué elementos reciben estas reglas. */
   .sgae-tabla-adaptable :is(.icon-row,.actividad-acciones,.ui6-acciones) {
+    /* [BÁSICO] min-width = ancho mínimo (0). [BÁSICO] max-width = ancho máximo (100%). [BÁSICO] gap = espacio entre elementos (5px). */
     min-width:0; max-width:100%; flex-wrap:wrap; gap:5px;
   }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-tabla-adaptable :is(.btn,button,a,.chip,.tag,.estatus): indica qué elementos reciben estas reglas. */
   .sgae-tabla-adaptable :is(.btn,button,a,.chip,.tag,.estatus) {
+    /* [BÁSICO] max-width = ancho máximo (100%). */
     max-width:100%; white-space:normal; overflow-wrap:anywhere;
   }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-tabla-adaptable :is(input,select,textarea): indica qué elementos reciben estas reglas. [BÁSICO] min-width = ancho mínimo (0). [BÁSICO] max-width = ancho máximo (100%). */
   .sgae-tabla-adaptable :is(input,select,textarea) {min-width:0;max-width:100%;box-sizing:border-box}
+  /* [TABLA/ESTRUCTURA] Selector .sgae-tabla-adaptable :is(.hint,.sub,.muted): indica qué elementos reciben estas reglas. */
   .sgae-tabla-adaptable :is(.hint,.sub,.muted) {overflow-wrap:anywhere;white-space:normal}
+  /* [TABLA/ESTRUCTURA] Selector .sgae-tabla-adaptable [hidden]: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (none!important). */
   .sgae-tabla-adaptable [hidden] {display:none!important}
-  /* Modo por registros: mismos nodos TR/TD, mismos controles, encabezados
-     accesibles y etiquetas visibles. No se ocultan columnas ni se clonan botones. */
+  /* [TABLA/ESTRUCTURA] Selector table.data-table.sgae-tabla-adaptable.sgae-tabla-apilada: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] position = ubicación del elemento (relative). */
   table.data-table.sgae-tabla-adaptable.sgae-tabla-apilada {display:block;position:relative}
+  /* [TABLA/ESTRUCTURA] Selector .sgae-tabla-apilada > thead: indica qué elementos reciben estas reglas. */
   .sgae-tabla-apilada > thead {
+    /* [BÁSICO] position = ubicación del elemento (absolute!important). [BÁSICO] width = ancho (1px!important). [BÁSICO] height = alto (1px!important). */
     position:absolute!important; width:1px!important; height:1px!important;
+    /* [BÁSICO] overflow = cómo tratar contenido que sobresale (hidden!important). [BÁSICO] padding = espacio interior (0!important). */
     overflow:hidden!important; clip-path:inset(50%); padding:0!important;
   }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-tabla-apilada > tbody: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] width = ancho (100%). [BÁSICO] min-width = ancho mínimo (0). */
   .sgae-tabla-apilada > tbody {display:block;width:100%;min-width:0}
+  /* [TABLA/ESTRUCTURA] Selector table.data-table.sgae-tabla-adaptable.sgae-tabla-apilada > tbody > tr: indica qué elementos reciben estas reglas. */
   table.data-table.sgae-tabla-adaptable.sgae-tabla-apilada > tbody > tr {
+    /* [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (repeat(var(—sgae-tabla-columnas,1),minmax(0…). */
     display:grid; grid-template-columns:repeat(var(--sgae-tabla-columnas,1),minmax(0,1fr));
+    /* [BÁSICO] width = ancho (100%). [BÁSICO] padding = espacio interior (8px 12px). */
     width:100%; box-sizing:border-box; padding:8px 12px; border-bottom:1px solid #dce4ee;
+    /* [BÁSICO] align-items = alineación (start). [COLOR/FONDO] background = fondo (#fff). */
     align-items:start; background:#fff;
   }
+  /* [TABLA/ESTRUCTURA] Selector table.data-table.sgae-tabla-adaptable.sgae-tabla-apilada > tbody > tr > :is(td,th): indica qué elementos reciben estas reglas. */
   table.data-table.sgae-tabla-adaptable.sgae-tabla-apilada > tbody > tr > :is(td,th) {
+    /* [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] width = ancho (auto!important). [BÁSICO] min-width = ancho mínimo (0!important). [BÁSICO] max-width = ancho máximo (none!important). */
     display:block; width:auto!important; min-width:0!important; max-width:none!important;
+    /* [BÁSICO] padding = espacio interior (7px 8px). [BÁSICO] border = borde (0). [BÁSICO] text-align = alineación de texto (left). */
     padding:7px 8px; border:0; text-align:left; box-sizing:border-box;
   }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-tabla-apilada > tbody > tr > [data-sgae-columna]::before: indica qué elementos reciben estas reglas. */
   .sgae-tabla-apilada > tbody > tr > [data-sgae-columna]::before {
+    /* [BÁSICO] display = forma de organizar o mostrar elementos (block). [COLOR/FONDO] color = color de la letra (#5d6676). */
     content:attr(data-sgae-columna); display:block; color:#5d6676;
+    /* [BÁSICO] font-size = tamaño de letra (11px). [BÁSICO] font-weight = grosor de letra (700). */
     font-size:11px; font-weight:700; line-height:1.4; margin-bottom:4px;
   }
+  /* [TABLA/ESTRUCTURA] Selector .sgae-tabla-apilada > tbody > tr > [data-sgae-ancho-completo]: indica qué elementos reciben estas reglas. */
   .sgae-tabla-apilada > tbody > tr > [data-sgae-ancho-completo] {grid-column:1/-1}
+  /* [TABLA/ESTRUCTURA] Selector .sgae-tabla-apilada > tbody > tr > :first-child: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#1b396a). [BÁSICO] font-weight = grosor de letra (650). */
   .sgae-tabla-apilada > tbody > tr > :first-child {color:#1b396a;font-weight:650}
-  /* Las barras de herramientas también deben poder saltar de línea. */
+  /* [TABLA/ESTRUCTURA] Selector :is(.panel-head,.page-head,.head-actions,.tool-row,.grupos-lista-filtros,.actividades-filtros,.sec-…: indica qué elementos reciben estas reglas. [BÁSICO] min-width = ancho mínimo (0). [BÁSICO] max-width = ancho máximo (100%). */
   :is(.panel-head,.page-head,.head-actions,.tool-row,.grupos-lista-filtros,.actividades-filtros,.sec-toolbar,.sec-tools) {min-width:0;max-width:100%;flex-wrap:wrap}
+  /* [TABLA/ESTRUCTURA] Selector :is(.panel-head,.tool-row,.grupos-lista-filtros,.actividades-filtros,.sec-tools) :is(input,select): indica qué elementos reciben estas reglas. [BÁSICO] min-width = ancho mínimo (0). [BÁSICO] max-width = ancho máximo (100%). */
   :is(.panel-head,.tool-row,.grupos-lista-filtros,.actividades-filtros,.sec-tools) :is(input,select) {min-width:0;max-width:100%}
+  /* [TABLA/ESTRUCTURA] Selector .grupos-lista-filtros input[type=search]: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] border-radius = redondeo de esquinas (7px). [BÁSICO] padding = espacio interior (10px 12px). [COLOR/FONDO] background = fondo (white). [BÁSICO] min-width = ancho mínimo (0). */
   .grupos-lista-filtros input[type=search] {border:1px solid #d0d5dd;border-radius:7px;padding:10px 12px;background:white;min-width:0}
+  /* [TABLA/ESTRUCTURA] Selector .grupos-lista-filtros select: indica qué elementos reciben estas reglas. [BÁSICO] min-width = ancho mínimo (0). */
   .grupos-lista-filtros select {min-width:0}
 }

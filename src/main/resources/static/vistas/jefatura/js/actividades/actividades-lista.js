@@ -1,170 +1,155 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js
- * PARA QUÉ SIRVE: Acciones de jefatura: actividades lista. Los nombres, llamadas y controles se obtuvieron del archivo.
- * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L65–69 | Función categoriaActividad | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: item | llamadas: (state.refCache.categorias||[]).find, String, refLabel, String(catalogo || item.nombre_categoria || item.categoria || 'Sin categoría').trim | controles/rutas:
- * L73–75 | Función estadoActividad | Comprueba una condición que otras funciones utilizan. | Entradas: item | llamadas: String | controles/rutas:
- * L80–95 | Función filaActividad | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: item, meta, columnas, plantilla | llamadas: Number, String, String(item.tipo_actividad || '').trim, estadoActividad, [nombre,tipo,estado,categoriaActividad(item),item.descripcion_actividad||''].join(' ').toLocaleLowerCase, [nombre,tipo,estado,categoriaActividad(item),item.descripcion_actividad||''].join, categoriaActividad, SGAEPlantillas.rellenar, escapeH, SGAEIconos.boton | controles/rutas:
- * L111–170 | Función renderActividades | Prepara o actualiza lo que se muestra en pantalla. | Entradas: | llamadas: findMeta, setHeading, api, columns, Promise.all, preloadReferences, loadReference('categorias').catch, loadReference, [...new Set(rows.map(categoriaActividad))].sort, rows.map, a.localeCompare, tipos.map | controles/rutas: /api/jefe/datos/actividades, #result-table .actividades-tipo, tr[data-actividad-id], [data-contador-tipo]
- * L116 | Ruta /api/jefe/datos/actividades | Solicitud al servidor; mantenga los nombres y datos acordados.
- * L139–159 | Función aplicarFiltros | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: | llamadas: el('actividad-buscar').value.trim().toLocaleLowerCase, el('actividad-buscar').value.trim, el, document.querySelectorAll('#result-table .actividades-tipo').forEach, document.querySelectorAll, section.querySelectorAll('tr[data-actividad-id]').forEach, section.querySelectorAll, (tr.dataset.buscar||'').includes, rows.find, Number, visibles.push, section.querySelector | controles/rutas: #result-table .actividades-tipo, tr[data-actividad-id], [data-contador-tipo]
- * L144 | Control #result-table .actividades-tipo | Localiza este elemento en el documento HTML.
- * L147 | Control tr[data-actividad-id] | Localiza este elemento en el documento HTML.
- * L154 | Control [data-contador-tipo] | Localiza este elemento en el documento HTML.
- */
-
-/* UI13.16 | MANTENIMIENTO DE ESTA PESTAÑA
- * Estructura, filtros, columnas y etiquetas del formulario: pestanas/actividades/*.html.
- * Colores, espaciados y tamaños: css/actividades.css.
- * Este JS consulta /api, prepara los datos y conecta acciones; no cambiar rutas ni permisos.
- * El HTML dinámico se rellena con SGAEPlantillas; los datos se escapan antes de insertarlos.
- */
+// [BÁSICO] Código de jefatura que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js.md
 
 
-/* SGAE V20.17 | Referencia de mantenimiento
- * JavaScript: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js
- * Vista(s): jefatura
- * HTML: src/main/resources/static/vistas/jefatura/index.html
- * CSS: /compartido/css/panel.css y /vistas/<rol>/css/ cuando aplica
- * Controllers: AltaMasivaController.java, ConstanciaHistoricaController.java, InventarioPrestamosController.java, JefeDepartamentoController.java, NoControlController.java, OfertaGestionController.java (y catálogo backend)
- */
-/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE actividades-lista.js
- * Archivo: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js
- * HTML: src/main/resources/static/vistas/jefatura/index.html
- * Controller: src/main/java/sgae/modulos/autenticacion/AltaMasivaController.java
- * Controller: src/main/java/sgae/modulos/constancias/ConstanciaHistoricaController.java
- * Controller: src/main/java/sgae/modulos/inventario/InventarioPrestamosController.java
- * Controller: src/main/java/sgae/modulos/jefatura/JefeDepartamentoController.java
- * Controller: src/main/java/sgae/modulos/matriculas/NoControlController.java
- * Controller: src/main/java/sgae/modulos/reportes/ReporteDepartamentoController.java
- * CSS: /compartido/css/panel.css
- * CSS: /vistas/jefatura/css/vistas.css
- * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
- */
 
-/**
- * SGAE - actividades-lista.js | Vista jefatura.
- * Depende de: DOM + fetch/API SGAE.
- * Backend: endpoints SGAE bajo /api; conexión exclusiva mediante sesión, nunca SQL directo.
- */
-/* SGAE · Jefatura / Actividades: lista por categorías de la base configurada (SGCC_BD por defecto).
- * CRUD delegado a jefe.js (openForm, eliminarRegistro).
- * Horarios y lugares se administran por grupo, no se duplican en actividad.
- * Se mantienen las políticas de permisos y validaciones del servidor.
- */
+
+// [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
 'use strict';
 
 
-// GUÍA: Auxiliar de categoria actividad: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Entradas: item.
+// [BÁSICO] Función/método categoriaActividad: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function categoriaActividad(item) {
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const registro=(state.refCache.categorias||[]).find(c=>String(c.id)===String(item.id_categoria));
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const catalogo=registro?.nombre_categoria || registro?.nombre || refLabel('categorias',item.id_categoria);
+ // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  return String(catalogo || item.nombre_categoria || item.categoria || 'Sin categoría').trim() || 'Sin categoría';
 }
 
-// GUÍA: Comprobación de estado actividad. Revisar qué condición permite o impide continuar antes de modificarla.
-// Entradas: item.
+// [BÁSICO] Función/método estadoActividad: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function estadoActividad(item) {
+ // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  return String(item.estado_publicacion || item.estado_actividad || 'Sin definir');
 }
 
-// GUÍA: Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML.
-// Llama a: rellenar, boton.
-// Entradas: item, meta, columnas, plantilla.
+// [BÁSICO] Función/método filaActividad: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 function filaActividad(item, meta, columnas, plantilla) {
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const id=Number(item.id);
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const nombre=String(item.nombre_actividad || '(Sin nombre)');
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const tipo=String(item.tipo_actividad || '').trim();
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const estado=estadoActividad(item);
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const creditos=item.creditos ?? item.creditos_complementarios;
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const buscar=[nombre,tipo,estado,categoriaActividad(item),item.descripcion_actividad||''].join(' ').toLocaleLowerCase('es');
- // UI13.16: la estructura está en pestanas/actividades/fila.html; datos escapados aquí.
+ // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
  return SGAEPlantillas.rellenar(plantilla,{
   id, buscar:escapeH(buscar),estado:escapeH(estado),nombre:escapeH(nombre),
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   subtipo:tipo?`<span class="actividad-subtipo">${escapeH(tipo)}</span>`:'',
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   creditos:creditos===null||creditos===undefined||creditos===''?'—':escapeH(creditos),
+  // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
   editar:meta?.editable?SGAEIconos.boton('editar','Editar',`data-act="edit" data-id="${id}"`):'',
+  // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
   eliminar:meta?.deletable||meta?.hardDeletable?SGAEIconos.boton('eliminar','Eliminar',`data-act="remove" data-id="${id}"`,'peligro'):''
  });
 }
 
-/** Construye una tabla por categoría existente, conservando todas las acciones CRUD. */
 
-/* SGAE V20.24 | EDITAR PESTAÑA EN ESTE PUNTO: renderActividades()
- * ARCHIVO REAL: src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js
- * MENÚ: jefatura -> «Actividades» (clave actividades). tarjetas, filtros y listado de actividades; formulario reutiliza 08-open-form.js.
- * Textos/títulos: buscar setHeading, head, titulo, h1/h2 o literales de este renderizador.
- * Columnas: buscar <th>, .map, columnas/campos; si son genéricas, consultar el catálogo Java/función de tabla común.
- * Botones y ventanas: buscar addEventListener, onclick, button, modal, openForm y funciones invocadas aquí.
- * NO CAMBIAR para renombrar: IDs DOM, claves del menú, nombres JSON/SQL ni rutas /api/.
- */
 
-/* UI13.20 | JEFATURA > OFERTA > ACTIVIDADES. El título y botón Nueva actividad se ajustan aquí; filtros en pestanas/actividades/listado.html, recuadro de categoría en categoria.html, filas en fila.html, registro en formulario.html. Diseño: css/actividades.css. El horario y lugar pertenecen al grupo, no a esta pantalla. */
-// GUÍA: Prepara la presentación de actividades. Los cambios visuales deben respetar identificadores y datos recibidos.
-// Es async: puede esperar operaciones mediante await. Actualiza el marcado del navegador.
+// [BÁSICO] Función/método renderActividades: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
 async function renderActividades(){
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const m=findMeta('actividades');
- // UI13.14: el catálogo contiene todas las categorías, no únicamente las académicas.
+ // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
  setHeading('Actividades','Catálogo de actividades',
    'Lista por categorías. Eliminar borra la actividad; si tiene grupos o inscripciones, se desactiva y conserva su historial.');
+ // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const rows=await api('/api/jefe/datos/actividades');
+ // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
  state.rows=rows;state.displayRows=rows;
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const cols=columns(rows,m?.fields||[],'actividades');
+ // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
  state.cols=cols;
- // Categorías provienen del catálogo real; no inventamos tipos locales.
+ // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
  await Promise.all([preloadReferences(cols),loadReference('categorias').catch(()=>[])]);
+ // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const tipos=[...new Set(rows.map(categoriaActividad))].sort((a,b)=>a.localeCompare(b,'es'));
+ // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const agrupadas=new Map(tipos.map(cat=>[cat,rows.filter(r=>categoriaActividad(r)===cat)
      .sort((a,b)=>String(a.nombre_actividad||'').localeCompare(String(b.nombre_actividad||''),'es'))]));
- // UI13.16: HTML de filtros, tablas y filas separado del código que consulta y filtra.
+ // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const [listado, categoriaHTML, filaHTML]=await Promise.all(['listado','categoria','fila'].map(n=>SGAEPlantillas.cargar('actividades/'+n)));
+ // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const secciones=rows.length?tipos.map(cat=>SGAEPlantillas.rellenar(categoriaHTML,{
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   categoria:escapeH(cat),cantidad:agrupadas.get(cat).length,
+  // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
   filas:agrupadas.get(cat).map(r=>filaActividad(r,m,cols,filaHTML)).join('')
  })).join(''):'<div class="empty">No hay actividades registradas.</div>';
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
  el('page-body').innerHTML=SGAEPlantillas.rellenar(listado,{
+  // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
   categorias:tipos.map(t=>`<option value="${escapeH(t)}">${escapeH(t)}</option>`).join(''),
+  // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
   estados:[...new Set(rows.map(estadoActividad))].sort((a,b)=>a.localeCompare(b,'es')).map(e=>`<option value="${escapeH(e)}">${escapeH(e)}</option>`).join(''),
+  // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
   contador:rows.length,secciones,leyenda:SGAEIconos.leyenda(['editar','eliminar'])
  });
- // GUÍA: Auxiliar de aplicar filtros: revisar la transformación de entradas y el resultado utilizado por el módulo.
- // Busca elementos: #result-table .actividades-tipo, tr[data-actividad-id], [data-contador-tipo].
+ // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const   
+// [BÁSICO] Instrucción variabledeclaration: realiza el paso que aparece en esta línea dentro del bloque.
 aplicarFiltros=()=>{
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const consulta=el('actividad-buscar').value.trim().toLocaleLowerCase('es');
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const categoria=el('actividad-tipo').value;
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const estado=el('actividad-estado').value;
+   // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const visibles=[];
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
    document.querySelectorAll('#result-table .actividades-tipo').forEach(section=>{
+     // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      const tipo=section.dataset.tipo;
+     // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
      let cantidad=0;
+     // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento.
      section.querySelectorAll('tr[data-actividad-id]').forEach(tr=>{
+       // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
        const visible=(!consulta||(tr.dataset.buscar||'').includes(consulta))&&
              (!categoria||categoria===tipo)&&(!estado||estado===tr.dataset.estado);
+       // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
        tr.hidden=!visible;
+       // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
        if(visible){cantidad++; const item=rows.find(x=>Number(x.id)===Number(tr.dataset.actividadId));if(item)visibles.push(item);}
      });
+     // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
      section.hidden=cantidad===0;
+     // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
      section.querySelector('[data-contador-tipo]').textContent=cantidad+' actividad(es)';
    });
+   // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
    state.displayRows=visibles;
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
    el('actividades-counter').textContent=`${visibles.length} de ${rows.length} actividades`;
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
    const sinResultados=el('actividades-vacio');if(sinResultados)sinResultados.hidden=visibles.length>0;
  };
+ // [LÓGICA] Recorre, transforma o filtra una colección de registros. Cada vuelta representa un elemento. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  for(const id of ['actividad-buscar','actividad-tipo','actividad-estado']){
+   // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
    el(id).addEventListener(id==='actividad-buscar'?'input':'change',id==='actividad-tipo'?()=>window.SGAEPaginas?.filtrar('jefatura','actividades',el(id).value)||aplicarFiltros():aplicarFiltros);
  }
+ // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const aviso=document.createElement('div');aviso.id='actividades-vacio';aviso.className='empty';aviso.textContent='Ninguna actividad coincide con los filtros.';
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
  aviso.hidden=true;el('result-table').append(aviso);
+ // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
  if(m?.editable)button('+ Nueva actividad','primary',()=>openForm('actividades'));
+ // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
  button('Actualizar','line',()=>navigate('actividades'));
+ // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
  button('Exportar Excel','line',()=>downloadXLSX(state.displayRows,state.cols,'sgae_actividades'));
+ // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
  button('Exportar CSV','line',()=>downloadCSV(state.displayRows,state.cols,'sgae_actividades'));
+ // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
  const f=window.SGAEPaginas?.filtro('jefatura','actividades')||{};window.SGAEPaginas?.seleccionar(el('actividad-tipo'),f.cat);aplicarFiltros();
 }

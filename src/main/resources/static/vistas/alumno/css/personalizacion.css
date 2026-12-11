@@ -1,17 +1,4 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/alumno/css/personalizacion.css
- * PARA QUÉ SIRVE: Apariencia de alumno: personalizacion. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L17 | Selector #sgae-anexo | margin-top = 16px; padding = 16px | Buscar también: src/main/resources/static/compartido/js/anexos.js:43 (Uso en JS); src/main/resources/static/compartido/js/anexos.js:43 (Control); src/main/resources/static/compartido/js/anexos.js:53 (Uso en JS)
- */
+/* [BÁSICO] Estilos de alumno: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/alumno/css/personalizacion.css.md */
 
-/* SGAE UI13.17 | Estilos opcionales SOLO del portal alumno.
- * Ejemplo: #sgae-anexo[data-pestana="oferta"] .anexo-titulo { color: #1b396a; }
- * Agrega clases propias aquí. No cambies reglas globales sin revisar otras vistas.
- */
+/* [TABLA/ESTRUCTURA] Selector #sgae-anexo: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (16px). */
 #sgae-anexo { margin-top: 16px; padding: 16px; }

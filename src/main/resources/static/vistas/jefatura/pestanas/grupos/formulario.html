@@ -1,40 +1,10 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra formulario.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L38 | Recurso src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html | Plantilla declarada para cargar al abrir el portal.
-  L39 | Texto Actividad * | Elemento label
-  L42 | Recurso src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html | Plantilla declarada para cargar al abrir el portal.
-  L43 | Texto Periodo * | Elemento label
-  L46 | Recurso src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html | Plantilla declarada para cargar al abrir el portal.
-  L47 | Texto Turno | Elemento label
-  L50 | Recurso src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html | Plantilla declarada para cargar al abrir el portal.
-  L51 | Texto Lugar | Elemento label
-  L54 | Control mapa-lugar-form | Elemento div; clases: field full campo-mapa | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:253 (Uso en JS); src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:261 (Uso en JS); src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:212 (Uso en JS)
-  L55 | Recurso src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html | Plantilla declarada para cargar al abrir el portal.
-  L56 | Texto Docente | Elemento label
-  L59 | Recurso src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html | Plantilla declarada para cargar al abrir el portal.
-  L60 | Texto Tipo | Elemento label
-  L63 | Recurso src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html | Plantilla declarada para cargar al abrir el portal.
-  L64 | Texto Nombre del grupo | Elemento label
-  L67 | Recurso src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html | Plantilla declarada para cargar al abrir el portal.
-  L68 | Texto Capacidad total * | Elemento label
-  L71 | Recurso src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html | Plantilla declarada para cargar al abrir el portal.
-  L72 | Texto Horas por día | Elemento label
-  L75 | Recurso src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html | Plantilla declarada para cargar al abrir el portal.
-  L76 | Texto Estatus | Elemento label
-  L81 | Texto Autorizar sesión deportiva conjunta | Elemento label
-  L87 | Botón crear-periodo-desde-grupo | + Crear un nuevo periodo escolar | Elemento button; clases: btn btn-line; tipo: button | Buscar también: src/main/resources/static/vistas/jefatura/js/catalogos-comunes/08-open-form.js:298 (Uso en JS); tests/v20313-ui1316-mantenimiento.test.cjs:36 (Uso en JS)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/grupos/formulario.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/grupos/formulario.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
 
 
-<!-- UI13.16 | Formulario: cambia etiquetas y orden aquí. Conserva los nombres de campos y espacios {{...}}.
-     Los controles y validaciones se generan desde los metadatos de la API. No quitar campos. -->
 <div class="field" data-sgae-campo="id_actividad" data-sgae-archivo="/vistas/jefatura/pestanas/grupos/formulario.html">
  <label for="edit-id_actividad">Actividad *</label>
  {{id_actividad}}
@@ -76,7 +46,6 @@
  <label for="edit-estado_grupo">Estatus</label>
  {{estado_grupo}}
 </div>
-<!-- UI13.24: autorización explícita, desactivada al crear. Debe guardarse en ambos grupos. -->
 <div class="field full" data-sgae-campo="sesion_conjunta">
  <label for="edit-sesion_conjunta">Autorizar sesión deportiva conjunta</label>
  {{sesion_conjunta}}

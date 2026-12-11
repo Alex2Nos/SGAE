@@ -1,32 +1,20 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/12-render-account-info.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal acceso. Muestra 12 render account info.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L24 | Plantilla vistas/acceso/secciones/12-render-account-info#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/12-render-account-info.js:301 (Usa plantilla)
-  L26 | Botón Cancelar | Elemento button; clases: btn btn-danger btn-sm; acción: onclick cancelUser('{ {sgae_0} }') | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/13-handle-user-form-submit.js:182 (Uso en JS); src/main/resources/static/vistas/acceso/index.html:1851 (Botón); src/main/resources/static/vistas/acceso/index.html:2118 (Botón)
-  L26 | Plantilla vistas/acceso/secciones/12-render-account-info#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/12-render-account-info.js:316 (Usa plantilla)
-  L28 | Botón Reactivar | Elemento button; clases: btn btn-success btn-sm; acción: onclick reactivateUser('{ {sgae_0} }')
-  L28 | Plantilla vistas/acceso/secciones/12-render-account-info#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/12-render-account-info.js:317 (Usa plantilla)
-  L30 | Plantilla vistas/acceso/secciones/12-render-account-info#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/12-render-account-info.js:318 (Usa plantilla)
-  L38 | Botón Ver | Elemento button; clases: btn btn-secondary btn-sm; acción: onclick viewUser('{ {sgae_7} }') | Buscar también: src/main/resources/static/compartido/js/iconos.js:107 (Uso en JS)
-  L39 | Botón Editar | Elemento button; clases: btn btn-secondary btn-sm; acción: onclick openUserForm('{ {sgae_8} }') | Buscar también: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/06-render-secretaria-certificates-table.html:48 (Botón); src/main/resources/static/compartido/js/iconos.js:104 (Uso en JS); src/main/resources/static/vistas/jefatura/js/actividades/actividades-lista.js:92 (Uso en JS)
-  L44 | Plantilla vistas/acceso/secciones/12-render-account-info#renderAdminUsersTable-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/acceso/js/secciones/12-render-account-info.js:319 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/12-render-account-info.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/acceso/pestanas/plantillas/secciones/12-render-account-info.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/acceso/secciones/12-render-account-info.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de acceso; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/acceso/pestanas/plantillas/secciones/12-render-account-info.html.md -->
 
 <!-- SGAE:plantilla vistas/acceso/secciones/12-render-account-info#fragmento-1 --><div class="kpi-card"><div class="kpi-title">{{sgae_0}}</div><div class="kpi-value">{{sgae_1}}</div></div><!-- SGAE:fin vistas/acceso/secciones/12-render-account-info#fragmento-1 -->
 
+<!-- [BOTÓN/ID] Botón «Cancelar». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: cancelUser('[espacio sgae_0]'). -->
 <!-- SGAE:plantilla vistas/acceso/secciones/12-render-account-info#fragmento-2 --><button class="btn btn-danger btn-sm" onclick="cancelUser('{{sgae_0}}')" {{sgae_1}}>Cancelar</button><!-- SGAE:fin vistas/acceso/secciones/12-render-account-info#fragmento-2 -->
 
+<!-- [BOTÓN/ID] Botón «Reactivar». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: reactivateUser('[espacio sgae_0]'). -->
 <!-- SGAE:plantilla vistas/acceso/secciones/12-render-account-info#fragmento-3 --><button class="btn btn-success btn-sm" onclick="reactivateUser('{{sgae_0}}')">Reactivar</button><!-- SGAE:fin vistas/acceso/secciones/12-render-account-info#fragmento-3 -->
 
+<!-- [BOTÓN/ID] Botón «Ver». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: viewUser('[espacio sgae_7]'). -->
+<!-- [BOTÓN/ID] Botón «Editar». type=submit (por defecto en formulario): envía el formulario al que pertenece. [LÓGICA] Tiene acción onclick: openUserForm('[espacio sgae_8]'). -->
 <!-- SGAE:plantilla vistas/acceso/secciones/12-render-account-info#fragmento-4 -->
             <tr>
                 <td><strong>{{sgae_0}}</strong>{{sgae_1}}</td>
@@ -42,55 +30,3 @@
             </tr><!-- SGAE:fin vistas/acceso/secciones/12-render-account-info#fragmento-4 -->
 
 <!-- SGAE:plantilla vistas/acceso/secciones/12-render-account-info#renderAdminUsersTable-1 --><tr><td colspan="6" class="empty-state">No hay usuarios con esos filtros.</td></tr><!-- SGAE:fin vistas/acceso/secciones/12-render-account-info#renderAdminUsersTable-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/12-render-account-info.js.
-     {{sgae_0}}: u.status === 'Activo' ? 'badge-success' : 'badge-danger'
-     {{sgae_1}}: u.status
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/12-render-account-info#html-local-1 --><span class="badge {{sgae_0}}">{{sgae_1}}</span><!-- SGAE:fin vistas/acceso/secciones/12-render-account-info#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: dt, dd.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/12-render-account-info.js.
-     {{sgae_0}}: label
-     {{sgae_1}}: value
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/12-render-account-info#html-local-2 --><dt>{{sgae_0}}</dt><dd>{{sgae_1}}</dd><!-- SGAE:fin vistas/acceso/secciones/12-render-account-info#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: li.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/12-render-account-info.js.
-     {{sgae_0}}: label
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/12-render-account-info#html-local-3 --><li>{{sgae_0}}</li><!-- SGAE:fin vistas/acceso/secciones/12-render-account-info#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: li.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/12-render-account-info.js.
-     {{sgae_0}}: c
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/12-render-account-info#html-local-4 --><li>{{sgae_0}}</li><!-- SGAE:fin vistas/acceso/secciones/12-render-account-info#html-local-4 -->
-
-<!-- BLOQUE html-local-5 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/12-render-account-info.js.
-     {{sgae_0}}: r
-     {{sgae_1}}: ROLE_LABELS[r]
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/12-render-account-info#html-local-5 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/acceso/secciones/12-render-account-info#html-local-5 -->
-
-<!-- BLOQUE html-local-6 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/acceso/js/secciones/12-render-account-info.js.
-     {{sgae_0}}: r
-     {{sgae_1}}: ROLE_LABELS[r]
--->
-<!-- SGAE:plantilla vistas/acceso/secciones/12-render-account-info#html-local-6 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/acceso/secciones/12-render-account-info#html-local-6 -->

@@ -1,97 +1,59 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/administracion/css/estilos-locales.css
- * PARA QUÉ SIRVE: Apariencia de administracion: estilos locales. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L49 | Selector body | visibility = hidden
- * L52 | Selector .status-ok | color = #1d6b40; font-weight = 700 | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:70 (HTML)
- * L54 | Selector .status-bad | color = #a62f34; font-weight = 700 | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:63 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:72 (HTML)
- * L57 | Selector .tag.ok | background = #e8f5e9; color = #2e7d32 | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:99 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:55 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:56 (HTML)
- * L59 | Selector .tag.bad | background = #fde8e8; color = #a62f34 | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:99 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:55 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:56 (HTML)
- * L61 | Selector .tag.tmp | background = #fff7e0; color = #8a5300 | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:99 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:55 (HTML); src/main/resources/static/vistas/alumno/pestanas/plantillas/secciones/02-render-oferta.html:56 (HTML)
- * L64 | Selector .filters | display = flex; flex-wrap = wrap; gap = 10px; align-items = flex-end; padding = 14px 18px; border-bottom = 1px solid #eef0f3 | Buscar también: src/main/resources/static/vistas/administracion/pestanas/bitacora/listado.html:29 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:88 (HTML); src/main/resources/static/vistas/acceso/index.html:918 (HTML)
- * L67 | Selector .filters label | display = block; font-size = 11px; font-weight = 700; color = #344054; margin-bottom = 5px | Buscar también: src/main/resources/static/vistas/administracion/pestanas/bitacora/listado.html:29 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:88 (HTML); src/main/resources/static/vistas/acceso/index.html:918 (HTML)
- * L70 | Selector .filters input,.filters select | border = 1px solid #d0d5dd; border-radius = 6px; padding = 9px; background = #fff; min-width = 150px | Buscar también: src/main/resources/static/vistas/administracion/pestanas/bitacora/listado.html:29 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:88 (HTML); src/main/resources/static/vistas/acceso/index.html:918 (HTML)
- * L73 | Selector .kv | display = grid; grid-template-columns = 200px 1fr; gap = 8px 16px; padding = 16px 20px | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:75 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:79 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html:27 (HTML)
- * L75 | Selector .kv dt | font-weight = 700; color = #344054 | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:75 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:79 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html:27 (HTML)
- * L77 | Selector .kv dd | margin = 0; color = #475467; overflow-wrap = anywhere | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:75 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/05-render-log.html:79 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/06-render-account.html:27 (HTML)
- * L80 | Selector .data-table td.action-cell | max-width = none; overflow = visible | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:55 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:93 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:97 (HTML)
- * L83 | Selector .matrix td:not(:first-child),.matrix th:not(:first-child) | text-align = center | Buscar también: src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:97 (HTML)
- * L86 | Selector .sgae-altas-grid | display = grid; grid-template-columns = repeat(auto-fit,minmax(210px,1fr)); gap = 16px; align-items = end | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:74 (HTML)
- * L88 | Selector .sgae-altas-grid label | display = flex; flex-direction = column; gap = 6px; font-weight = 600 | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:74 (HTML)
- * L90 | Selector .sgae-altas-grid input[type=date] | padding = 10px; border = 1px solid #c9d2e1; border-radius = 8px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:74 (HTML)
- * L92 | Selector .sgae-altas-checkbox | flex-direction = row; align-items = center | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:77 (HTML)
- * L94 | Selector .sgae-altas-resultado | margin-top = 18px | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:93 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:113 (HTML); src/main/resources/static/compartido/pestanas/plantillas/altas-cuentas.html:142 (HTML)
- * L96 | Selector .sgae-altas-resultado .table-scroll | max-height = 390px; overflow = auto | Buscar también: src/main/resources/static/vistas/administracion/pestanas/bitacora/listado.html:36 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/02-render-users.html:41 (HTML); src/main/resources/static/vistas/administracion/pestanas/plantillas/secciones/04-open-relevo-form.html:93 (HTML)
- */
+/* [BÁSICO] Estilos de administracion: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/administracion/css/estilos-locales.css.md */
 
 
 
-/* SGAE V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/administracion/css/estilos-locales.css
- * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
- * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
- * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
- * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
- * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
- * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
- */
 
 
 
-/* SGAE | Estilos que estaban embebidos en la vista administracion; se mantienen separados del HTML. */
 
 
-/* Selector: body | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector body: indica qué elementos reciben estas reglas. [BÁSICO] visibility = visibilidad (hidden). */
 body{visibility:hidden}
 
-/* Selector: .status-ok | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .status-ok: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#1d6b40). [BÁSICO] font-weight = grosor de letra (700). */
 .status-ok{color:#1d6b40;font-weight:700}
-/* Selector: .status-bad | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .status-bad: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#a62f34). [BÁSICO] font-weight = grosor de letra (700). */
 .status-bad{color:#a62f34;font-weight:700}
 
-/* Selector: .tag.ok | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .tag.ok: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#e8f5e9). [COLOR/FONDO] color = color de la letra (#2e7d32). */
 .tag.ok{background:#e8f5e9;color:#2e7d32}
-/* Selector: .tag.bad | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .tag.bad: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fde8e8). [COLOR/FONDO] color = color de la letra (#a62f34). */
 .tag.bad{background:#fde8e8;color:#a62f34}
-/* Selector: .tag.tmp | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .tag.tmp: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff7e0). [COLOR/FONDO] color = color de la letra (#8a5300). */
 .tag.tmp{background:#fff7e0;color:#8a5300}
 
-/* Selector: .filters | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .filters: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (10px). [BÁSICO] align-items = alineación (flex-end). [BÁSICO] padding = espacio interior (14px 18px). */
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:14px 18px;border-bottom:1px solid #eef0f3}
 
-/* Selector: .filters label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .filters label: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] font-size = tamaño de letra (11px). [BÁSICO] font-weight = grosor de letra (700). [COLOR/FONDO] color = color de la letra (#344054). */
 .filters label{display:block;font-size:11px;font-weight:700;color:#344054;margin-bottom:5px}
 
-/* Selector: .filters input,.filters select | Campos de captura; las reglas finales se validan también en Java. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .filters input,.filters select: indica qué elementos reciben estas reglas. [BÁSICO] border = borde (1px solid #d0d5dd). [BÁSICO] border-radius = redondeo de esquinas (6px). [BÁSICO] padding = espacio interior (9px). [COLOR/FONDO] background = fondo (#fff). [BÁSICO] min-width = ancho mínimo (150px). */
 .filters input,.filters select{border:1px solid #d0d5dd;border-radius:6px;padding:9px;background:#fff;min-width:150px}
 
-/* Selector: .kv | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .kv: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (200px 1fr). [BÁSICO] gap = espacio entre elementos (8px 16px). [BÁSICO] padding = espacio interior (16px 20px). */
 .kv{display:grid;grid-template-columns:200px 1fr;gap:8px 16px;padding:16px 20px}
-/* Selector: .kv dt | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .kv dt: indica qué elementos reciben estas reglas. [BÁSICO] font-weight = grosor de letra (700). [COLOR/FONDO] color = color de la letra (#344054). */
 .kv dt{font-weight:700;color:#344054}
-/* Selector: .kv dd | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .kv dd: indica qué elementos reciben estas reglas. [BÁSICO] margin = espacio exterior (0). [COLOR/FONDO] color = color de la letra (#475467). */
 .kv dd{margin:0;color:#475467;overflow-wrap:anywhere}
 
-/* Selector: .data-table td.action-cell | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .data-table td.action-cell: indica qué elementos reciben estas reglas. [BÁSICO] max-width = ancho máximo (none). [BÁSICO] overflow = cómo tratar contenido que sobresale (visible). */
 .data-table td.action-cell{max-width:none;overflow:visible}
 
-/* Selector: .matrix td:not(:first-child),.matrix th:not(:first-child) | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .matrix td:not(:first-child),.matrix th:not(:first-child): indica qué elementos reciben estas reglas. [BÁSICO] text-align = alineación de texto (center). */
 .matrix td:not(:first-child),.matrix th:not(:first-child){text-align:center}
 
-/* Selector: .sgae-altas-grid | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-altas-grid: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (grid). [BÁSICO] grid-template-columns = columnas de cuadrícula (repeat(auto-fit,minmax(210px,1fr))). [BÁSICO] gap = espacio entre elementos (16px). [BÁSICO] align-items = alineación (end). */
 .sgae-altas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;align-items:end}
-/* Selector: .sgae-altas-grid label | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-altas-grid label: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (flex). [BÁSICO] gap = espacio entre elementos (6px). [BÁSICO] font-weight = grosor de letra (600). */
 .sgae-altas-grid label{display:flex;flex-direction:column;gap:6px;font-weight:600}
-/* Selector: .sgae-altas-grid input[type=date] | Campos de captura; las reglas finales se validan también en Java. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-altas-grid input[type=date]: indica qué elementos reciben estas reglas. [BÁSICO] padding = espacio interior (10px). [BÁSICO] border = borde (1px solid #c9d2e1). [BÁSICO] border-radius = redondeo de esquinas (8px). */
 .sgae-altas-grid input[type=date]{padding:10px;border:1px solid #c9d2e1;border-radius:8px}
-/* Selector: .sgae-altas-checkbox | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-altas-checkbox: indica qué elementos reciben estas reglas. [BÁSICO] align-items = alineación (center). */
 .sgae-altas-checkbox{flex-direction:row!important;align-items:center}
-/* Selector: .sgae-altas-resultado | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-altas-resultado: indica qué elementos reciben estas reglas. */
 .sgae-altas-resultado{margin-top:18px}
-/* Selector: .sgae-altas-resultado .table-scroll | Listado o tabla; conservar la legibilidad y estados accesibles. Archivo: administracion. */
+/* [TABLA/ESTRUCTURA] Selector .sgae-altas-resultado .table-scroll: indica qué elementos reciben estas reglas. [BÁSICO] overflow = cómo tratar contenido que sobresale (auto). */
 .sgae-altas-resultado .table-scroll{max-height:390px;overflow:auto}
 

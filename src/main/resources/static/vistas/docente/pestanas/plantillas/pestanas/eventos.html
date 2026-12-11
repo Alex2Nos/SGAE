@@ -1,36 +1,22 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal docente. Muestra eventos.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L32 | Plantilla vistas/docente/pestanas/eventos#renderEventos-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:75 (Usa plantilla)
-  L34 | Plantilla vistas/docente/pestanas/eventos#renderEventos-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:84 (Usa plantilla)
-  L36 | Campo evento-seleccion | Elemento select | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:85 (Control); src/main/resources/static/vistas/docente/js/pestanas/eventos.js:85 (Uso en JS)
-  L36 | Texto Evento | Elemento label
-  L37 | Botón refrescar-eventos | Actualizar | Elemento button; clases: btn | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:86 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/eventos.js:86 (Control)
-  L39 | Botón guardar-lista-evento | Guardar pase de lista (seleccionados) | Elemento button; clases: btn btn-primary; tipo: button | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:87 (Control); src/main/resources/static/vistas/docente/js/pestanas/eventos.js:87 (Uso en JS); src/main/resources/static/vistas/docente/js/pestanas/eventos.js:91 (Uso en JS)
-  L45 | Plantilla vistas/docente/pestanas/eventos#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:84 (Usa plantilla)
-  L49 | Campo Seleccionar { {sgae_1} } | Elemento input; tipo: checkbox
-  L49 | Plantilla vistas/docente/pestanas/eventos#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:84 (Usa plantilla)
-  L51 | Campo Método de { {sgae_1} } | Elemento select
-  L51 | Plantilla vistas/docente/pestanas/eventos#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:84 (Usa plantilla)
-  L53 | Botón Retirar mi registro | Elemento button; clases: btn; tipo: button
-  L53 | Plantilla vistas/docente/pestanas/eventos#fragmento-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:84 (Usa plantilla)
-  L55 | Botón Confirmar asistencia | Elemento button; clases: btn btn-primary; tipo: button
-  L55 | Plantilla vistas/docente/pestanas/eventos#fragmento-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:84 (Usa plantilla)
-  L57 | Plantilla vistas/docente/pestanas/eventos#renderEventos-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:84 (Usa plantilla)
-  L59 | Plantilla vistas/docente/pestanas/eventos#renderEventos-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:108 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/docente/pestanas/plantillas/pestanas/eventos.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/docente/pestanas/eventos.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de docente; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/docente/pestanas/plantillas/pestanas/eventos.html.md -->
 
 <!-- SGAE:plantilla vistas/docente/pestanas/eventos#renderEventos-1 --><div class="panel panel-padded" style="padding:18px">Cargando eventos…</div><!-- SGAE:fin vistas/docente/pestanas/eventos#renderEventos-1 -->
 
+<!-- [BOTÓN/ID] Campo evento-seleccion, tipo select. Lista desplegable; cada option tiene texto y valor interno. Identificador: evento-seleccion. | USO JS: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:44 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Actualizar». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: refrescar-eventos. | USO JS: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:46 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Botón «Guardar pase de lista (seleccionados)». type=button: no envía por sí solo el formulario; busca su evento en JS. Identificador: guardar-lista-evento. | USO JS: src/main/resources/static/vistas/docente/js/pestanas/eventos.js:48 (coincidencia de identificador; revisar la función). -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Lista». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Matrícula». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Estudiante». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Confirmación». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Método». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Acción». -->
 <!-- SGAE:plantilla vistas/docente/pestanas/eventos#renderEventos-2 -->{{sgae_0}}
     <div class="teacher-banner"><p>El conteo corresponde a <strong>alumnos distintos con asistencia confirmada</strong>; no incluye visitantes sin matrícula. Las asistencias a eventos no otorgan créditos.</p></div>
     <div class="capture-tools"><div><label for="evento-seleccion">Evento</label><select id="evento-seleccion">{{sgae_1}}</select></div>
@@ -46,25 +32,18 @@
       <td>{{sgae_3}}</td><td>{{sgae_4}}</td>
       <td>{{sgae_5}}</td></tr><!-- SGAE:fin vistas/docente/pestanas/eventos#fragmento-1 -->
 
+<!-- [BOTÓN/ID] Campo input, tipo checkbox. Marca o desmarca una condición; JS suele leer checked. -->
 <!-- SGAE:plantilla vistas/docente/pestanas/eventos#fragmento-2 --><input type="checkbox" data-lista-evento="{{sgae_0}}" aria-label="Seleccionar {{sgae_1}}"><!-- SGAE:fin vistas/docente/pestanas/eventos#fragmento-2 -->
 
+<!-- [BOTÓN/ID] Campo select, tipo select. Lista desplegable; cada option tiene texto y valor interno. -->
 <!-- SGAE:plantilla vistas/docente/pestanas/eventos#fragmento-3 --><select data-metodo="{{sgae_0}}" aria-label="Método de {{sgae_1}}"><option value="LISTA">Pase de lista</option><option value="OBSERVACION">Observación presencial</option></select><!-- SGAE:fin vistas/docente/pestanas/eventos#fragmento-3 -->
 
+<!-- [BOTÓN/ID] Botón «Retirar mi registro». type=button: no envía por sí solo el formulario; busca su evento en JS. -->
 <!-- SGAE:plantilla vistas/docente/pestanas/eventos#fragmento-4 --><button type="button" class="btn" data-quitar="{{sgae_0}}">Retirar mi registro</button><!-- SGAE:fin vistas/docente/pestanas/eventos#fragmento-4 -->
 
+<!-- [BOTÓN/ID] Botón «Confirmar asistencia». type=button: no envía por sí solo el formulario; busca su evento en JS. -->
 <!-- SGAE:plantilla vistas/docente/pestanas/eventos#fragmento-5 --><button type="button" class="btn btn-primary" data-registrar="{{sgae_0}}">Confirmar asistencia</button><!-- SGAE:fin vistas/docente/pestanas/eventos#fragmento-5 -->
 
 <!-- SGAE:plantilla vistas/docente/pestanas/eventos#renderEventos-3 --><tr><td colspan="6">No tienes estudiantes vinculados a grupos para registrar en este evento.</td></tr><!-- SGAE:fin vistas/docente/pestanas/eventos#renderEventos-3 -->
 
 <!-- SGAE:plantilla vistas/docente/pestanas/eventos#renderEventos-4 --><div class="empty">Verifica la migración SQL V20.2 y la cuenta docente.</div><!-- SGAE:fin vistas/docente/pestanas/eventos#renderEventos-4 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/docente/js/pestanas/eventos.js.
-     {{sgae_0}}: Number(e.id)
-     {{sgae_1}}: Number(e.id)===eventoElegido?'selected':''
-     {{sgae_2}}: esc(e.nombre)
-     {{sgae_3}}: esc(e.estado)
--->
-<!-- SGAE:plantilla vistas/docente/pestanas/eventos#html-local-1 --><option value="{{sgae_0}}" {{sgae_1}}>{{sgae_2}} · {{sgae_3}}</option><!-- SGAE:fin vistas/docente/pestanas/eventos#html-local-1 -->

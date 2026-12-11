@@ -1,39 +1,21 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal alumno. Muestra creditos.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L33 | Plantilla vistas/alumno/creditos#renderCreditos-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:23 (Usa plantilla)
-  L35 | Plantilla vistas/alumno/creditos#renderCreditos-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:24 (Usa plantilla)
-  L37 | Plantilla vistas/alumno/creditos#renderCreditos-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:28 (Usa plantilla)
-  L37 | Texto Mis créditos complementarios | Elemento h1
-  L38 | Texto { {sgae_0} } de 2 créditos validados | Elemento h2
-  L43 | Texto Actividades aprobadas aún no utilizadas | Elemento h2
-  L44 | Control credito-comprobante | Elemento div | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:29 (Uso en JS); src/main/resources/static/vistas/alumno/js/creditos.js:29 (Control)
-  L46 | Plantilla vistas/alumno/creditos#renderCreditos-4 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:28 (Usa plantilla)
-  L48 | Plantilla vistas/alumno/creditos#renderCreditos-5 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:28 (Usa plantilla)
-  L50 | Plantilla vistas/alumno/creditos#renderCreditos-6 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:28 (Usa plantilla)
-  L52 | Plantilla vistas/alumno/creditos#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:28 (Usa plantilla)
-  L52 | Texto Crédito { {sgae_0} } | Elemento h3
-  L54 | Botón Ver comprobante | Elemento button; clases: btn btn-primary; tipo: button
-  L54 | Plantilla vistas/alumno/creditos#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:28 (Usa plantilla)
-  L56 | Botón credito-print | Imprimir / guardar PDF | Elemento button; clases: btn btn-primary no-print | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:29 (Uso en JS); src/main/resources/static/vistas/alumno/js/creditos.js:29 (Control)
-  L56 | Plantilla vistas/alumno/creditos#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/alumno/js/creditos.js:29 (Usa plantilla)
-  L56 | Texto Comprobante de crédito complementario { {sgae_0} } | Elemento h3
-  L56 | Texto TecNM Campus Chetumal | Elemento h2
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/alumno/pestanas/plantillas/creditos.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/alumno/creditos.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de alumno; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/alumno/pestanas/plantillas/creditos.html.md -->
 
 <!-- SGAE:plantilla vistas/alumno/creditos#renderCreditos-1 --><div class="empty">No se pudo consultar el avance. Comprueba que se instaló la migración V20.29.</div><!-- SGAE:fin vistas/alumno/creditos#renderCreditos-1 -->
 
 <!-- SGAE:plantilla vistas/alumno/creditos#renderCreditos-2 --><div class="notice">Tu libro de créditos requiere revisión por Secretaría. Tu historial sigue disponible; no se autorizarán nuevas acreditaciones hasta resolverlo.</div><!-- SGAE:fin vistas/alumno/creditos#renderCreditos-2 -->
 
+<!-- [ENCABEZADO] Título «Mis créditos complementarios». -->
+<!-- [ENCABEZADO] Título «[dato automático] de 2 créditos validados». -->
+<!-- [ENCABEZADO] Título «Actividades aprobadas aún no utilizadas». -->
+<!-- [TABLA/ESTRUCTURA] Comienza la tabla completa. -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Actividad». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Periodo». -->
+<!-- [TABLA/ESTRUCTURA] Encabezado «Calificación». -->
 <!-- SGAE:plantilla vistas/alumno/creditos#renderCreditos-3 --><div class="page-head"><div><div class="eyebrow">Trayectoria académica</div><h1>Mis créditos complementarios</h1><p>Máximo una actividad por semestre. Tu avance no se pierde por interrupciones.</p></div></div>
  <div class="student-welcome"><div><h2>{{sgae_0}} de 2 créditos validados</h2><p>{{sgae_1}} actividades aprobadas registradas · {{sgae_2}} crédito(s) pendiente(s) de validación.</p><p>{{sgae_3}}</p></div></div>
  {{sgae_4}}
@@ -49,38 +31,13 @@
 
 <!-- SGAE:plantilla vistas/alumno/creditos#renderCreditos-6 --><div class="notice">Hay constancias anteriores pendientes de relacionar con sus actividades. Secretaría deberá revisar tu expediente.</div><!-- SGAE:fin vistas/alumno/creditos#renderCreditos-6 -->
 
+<!-- [ENCABEZADO] Título «Crédito [dato automático]». -->
 <!-- SGAE:plantilla vistas/alumno/creditos#fragmento-1 --><article class="activity-card"><h3>Crédito {{sgae_0}}</h3><p>{{sgae_1}}</p>{{sgae_2}}{{sgae_3}}</article><!-- SGAE:fin vistas/alumno/creditos#fragmento-1 -->
 
+<!-- [BOTÓN/ID] Botón «Ver comprobante». type=button: no envía por sí solo el formulario; busca su evento en JS. -->
 <!-- SGAE:plantilla vistas/alumno/creditos#fragmento-2 --><p>Folio: {{sgae_0}}</p><button type="button" class="btn btn-primary" data-credito="{{sgae_1}}">Ver comprobante</button><!-- SGAE:fin vistas/alumno/creditos#fragmento-2 -->
 
+<!-- [ENCABEZADO] Título «TecNM Campus Chetumal». -->
+<!-- [ENCABEZADO] Título «Comprobante de crédito complementario [dato automático]». -->
+<!-- [BOTÓN/ID] Botón «Imprimir / guardar PDF». type=submit (por defecto en formulario): envía el formulario al que pertenece. Identificador: credito-print. | USO JS: src/main/resources/static/vistas/alumno/js/creditos.js:20 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/alumno/creditos#fragmento-3 --><div class="certificate-sheet"><h2>TecNM Campus Chetumal</h2><h3>Comprobante de crédito complementario {{sgae_0}}</h3><p>{{sgae_1}} · {{sgae_2}}</p><p>Folio: {{sgae_3}} · Fecha: {{sgae_4}}</p>{{sgae_5}}<p>Registro académico validado. El documento oficial requiere formato y firmas institucionales autorizados.</p><button class="btn btn-primary no-print" id="credito-print">Imprimir / guardar PDF</button></div><!-- SGAE:fin vistas/alumno/creditos#fragmento-3 -->
-
-<!-- BLOQUE html-local-1 | Elementos: p.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/creditos.js.
-     {{sgae_0}}: e(x.actividad)
-     {{sgae_1}}: e(x.periodo)
-     {{sgae_2}}: e(x.calificacion)
--->
-<!-- SGAE:plantilla vistas/alumno/creditos#html-local-1 --><p>{{sgae_0}} · {{sgae_1}} · {{sgae_2}}</p><!-- SGAE:fin vistas/alumno/creditos#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: tr, td.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/creditos.js.
-     {{sgae_0}}: e(x.actividad)
-     {{sgae_1}}: e(x.periodo)
-     {{sgae_2}}: e(x.calificacion)
--->
-<!-- SGAE:plantilla vistas/alumno/creditos#html-local-2 --><tr><td>{{sgae_0}}</td><td>{{sgae_1}}</td><td>{{sgae_2}}</td></tr><!-- SGAE:fin vistas/alumno/creditos#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: p.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/alumno/js/creditos.js.
-     {{sgae_0}}: e(x.actividad)
-     {{sgae_1}}: e(x.periodo)
-     {{sgae_2}}: e(x.calificacion)
--->
-<!-- SGAE:plantilla vistas/alumno/creditos#html-local-3 --><p>{{sgae_0}} · {{sgae_1}} · {{sgae_2}}</p><!-- SGAE:fin vistas/alumno/creditos#html-local-3 -->

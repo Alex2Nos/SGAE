@@ -1,132 +1,220 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/compartido/js/mi-cuenta.js
- * PARA QUÉ SIRVE: Acciones de recursos compartidos: mi cuenta. Los nombres, llamadas y controles se obtuvieron del archivo.
- * CÓMO EDITAR SIN DAÑARLO: Para cambiar un mensaje, cambie solo el texto entre comillas. Para cambiar una acción, siga las llamadas y el control HTML; no cambie rutas, nombres de campos, permisos ni validaciones sin revisar Java y las pruebas. No use datos personales para probar.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L66 | Función esc | Comprueba una condición que otras funciones utilizan. | Entradas: v | llamadas: String(v ?? '').replace, String | controles/rutas:
- * L72–78 | Función enviar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: datos | llamadas: fetch, JSON.stringify, r.json().catch, r.json | controles/rutas: /api/auth/mi-clave
- * L73 | Ruta /api/auth/mi-clave | Solicitud al servidor; mantenga los nombres y datos acordados. | Buscar también: src/main/java/sgae/modulos/autenticacion/AuthController.java:74 (Ruta Java Post)
- * L85–114 | Función render | Prepara o actualiza lo que se muestra en pantalla. | Entradas: contenedor, me | llamadas: SGAEVistaHTML.render, esc, window.SGAECorreoSeguridad?.render, contenedor.querySelector, window.SGAEFormularios.verClave, window.SGAEFormularios.dialogo, e.preventDefault, Object.fromEntries, mostrar, /[A-Za-z]/.test, /\d/.test, enviar | controles/rutas: compartido/mi-cuenta#render-1, compartido/mi-cuenta#render-2, #mc-correo-seguridad, #mc-form, #mc-msg, notice | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:55 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:32 (Plantilla); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:36 (Control)
- * L88 | Control #mc-correo-seguridad | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:43 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:43 (Control)
- * L89 | Control #mc-form | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:36 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:36 (Control)
- * L90 | Control #mc-msg | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:41 (Control); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:41 (HTML)
- * L96 | Función mostrar | Prepara o actualiza lo que se muestra en pantalla. | Entradas: texto, error | llamadas: | controles/rutas:
- * L110 | Control notice | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:55 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:41 (HTML); src/main/resources/static/vistas/administracion/js/admin.js:101 (Uso en JS)
- * L121–129 | Función avisar | Operación identificada por su declaración; las entradas y llamadas ayudan a entenderla. | Entradas: me, irACuenta | llamadas: document.getElementById, SGAEVistaHTML.render | controles/rutas: notice, compartido/mi-cuenta#avisar-1, mc-ir | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:55 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:41 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:47 (Botón)
- * L123 | Control notice | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:55 (HTML); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:41 (HTML); src/main/resources/static/vistas/administracion/js/admin.js:101 (Uso en JS)
- * L128 | Control mc-ir | Localiza este elemento en el documento HTML. | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:47 (Botón); src/main/resources/static/compartido/pestanas/plantillas/mi-cuenta.html:47 (HTML)
- */
-
-
-/* SGAE V20.24 | GUÍA DE EDICIÓN DE COMPONENTE COMPARTIDO
- * Archivo: /compartido/js/mi-cuenta.js
- * SECCIÓN "MI CUENTA" usada por Alumno, Docente y Secretaría; otras vistas la consumen indirectamente. Renombrar textos aquí repercute en todos esos roles. NO trasladar o duplicar sin actualizar los scripts que la cargan.
- * No renombres funciones, IDs de DOM ni rutas /api/ si sólo quieres cambiar un texto.
- */
-
-
-/* SGAE V20.16 | REFERENCIAS ESPECÍFICAS DE mi-cuenta.js
- * Archivo: src/main/resources/static/compartido/js/mi-cuenta.js
- * HTML: src/main/resources/static/vistas/alumno/index.html
- * HTML: src/main/resources/static/vistas/docente/index.html
- * HTML: src/main/resources/static/vistas/secretaria/index.html
- * Controller: src/main/java/sgae/modulos/alumnos/EstudianteController.java
- * Controller: src/main/java/sgae/modulos/alumnos/PortalAlumnoController.java
- * Controller: src/main/java/sgae/modulos/eventos/EventoAsistenciaController.java
- * Controller: src/main/java/sgae/modulos/inscripciones/InscripcionController.java
- * Controller: src/main/java/sgae/modulos/inventario/SolicitudPrestamoDocenteController.java
- * Controller: src/main/java/sgae/modulos/maestros/MaestroController.java
- * Controller: src/main/java/sgae/modulos/notificaciones/NotificacionController.java
- * Controller: src/main/java/sgae/modulos/recuperacion/RecuperacionController.java
- * Controller: src/main/java/sgae/modulos/secretaria/SecretariaController.java
- * CSS: /compartido/css/panel.css
- * CSS: /vistas/alumno/css/estilos-locales.css
- * CSS: /vistas/alumno/css/portal.css
- * CSS: /vistas/docente/css/estilos-locales.css
- * CSS: /vistas/docente/css/portal.css
- * CSS: /vistas/secretaria/css/estilos-locales.css
- * CSS: /vistas/secretaria/css/secretaria.css
- * La relación controller-vista es funcional; no hay acceso SQL directamente desde JS.
- */
-
-/**
- * SGAE - mi-cuenta.js | Componente compartido "Mi cuenta" (cambio de contraseña propia).
- * Vista(s): maestro.html, alumno.html, secretaria.html.
- * Backend: POST /api/auth/mi-clave (AuthController / AuthService.cambiarMiClave).
- * Docente, Estudiante y Secretaría no tenían dónde cambiar una contraseña temporal;
- * Jefatura y Administración conservan su propio apartado.
- */
+// [BÁSICO] Código de compartido que gestiona acciones y datos en el navegador. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/compartido/js/mi-cuenta.js.md
 (function () {
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   'use strict';
-  const    
-esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-    
-// GUÍA: Auxiliar de comunicación con el servidor; consultar el cuerpo para conocer la ruta, formato y tratamiento de errores.
-// Es async: puede esperar operaciones mediante await. Utiliza fetch para comunicarse por HTTP.
-// Entradas: datos.
-async function enviar(datos) {
-    const r = await fetch('/api/auth/mi-clave', {method: 'POST', credentials: 'same-origin',
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+  const ROLES = {
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
+    alumno: {rol:'Estudiante', cuenta:'Cuenta de Estudiante'},
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
+    docente: {rol:'Docente', cuenta:'Cuenta de Docente'},
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
+    maestro: {rol:'Docente', cuenta:'Cuenta de Docente'},
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
+    secretaria: {rol:'Secretaría', cuenta:'Cuenta de Secretaría'},
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
+    administrador: {rol:'Administrador', cuenta:'Cuenta de Administración'},
+    // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
+    departamento: {rol:'Jefe de Departamento', cuenta:'Cuenta de Jefe de Departamento'}
+  };
+
+  // [BÁSICO] Función/método enviar: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
+  async function enviar(datos) {
+    // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+    const r = await fetch('/api/auth/mi-clave', {method: 'POST', credentials: 'same-origin', cache:'no-store',
+      // [BÁSICO] Instrucción propertyassignment: realiza el paso que aparece en esta línea dentro del bloque.
       headers: {'Content-Type': 'application/json'}, body: JSON.stringify(datos)});
+    // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const d = await r.json().catch(() => ({}));
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
     if (!r.ok) throw new Error(d.mensaje || `Error ${r.status}`);
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     return d;
   }
 
-  /** Dibuja el formulario dentro de `contenedor`. `me` es la respuesta de /api/auth/me. */
-    
-// GUÍA: Prepara el marcado o la presentación de los datos del componente; no guardar datos institucionales en el HTML.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
-// Entradas: contenedor, me.
-function render(contenedor, me) {
-    const temporal = me && me.requiereCambioContrasena;
-    contenedor.innerHTML = SGAEVistaHTML.render("compartido/mi-cuenta#render-1", [`${esc(me?.username || '—')}`, `${esc(({alumno:'Estudiante',docente:'Docente',secretaria:'Secretaría',maestro:'Docente'})[me?.role]||me?.role||'—')}`, `${temporal ? SGAEVistaHTML.render("compartido/mi-cuenta#render-2", []) : ''}`]);
-    if(!temporal)window.SGAECorreoSeguridad?.render(contenedor.querySelector('#mc-correo-seguridad'));
-    const form = contenedor.querySelector('#mc-form');
-    const msg = contenedor.querySelector('#mc-msg');
-    window.SGAEFormularios.verClave(form);
-    if(!temporal)window.SGAEFormularios.dialogo(form,'Cambiar contraseña');
-    // GUÍA: Prepara la presentación de mostrar. Los cambios visuales deben respetar identificadores y datos recibidos.
-    // Entradas: texto, error.
-    const      
-mostrar = (texto, error) => { msg.textContent = texto; msg.className = 'notice' + (error ? ' error' : ''); };
-    form.onsubmit = async e => {
-      e.preventDefault();
-      const f = Object.fromEntries(new FormData(form));
-      if (!f.actual || !f.nueva) return mostrar('Completa la contraseña actual y la nueva.', true);
-      if (f.nueva !== f.confirmar) return mostrar('La confirmación no coincide con la nueva contraseña.', true);
-      if (f.nueva.length < 10 || !/[A-Za-z]/.test(f.nueva) || !/\d/.test(f.nueva))
-        return mostrar('La nueva contraseña debe tener al menos 10 caracteres y combinar letras y números.', true);
-      try {
-        const r = await enviar({actual: f.actual, nueva: f.nueva});
-        form.reset();
-        if (me) me.requiereCambioContrasena = false;
-        if(temporal){location.reload();return;}
-        mostrar(r.mensaje || 'Contraseña actualizada.', false);
-        const aviso = document.getElementById('notice');
-        if (aviso && aviso.dataset.miCuenta === '1') { aviso.className = 'notice hidden'; aviso.textContent = ''; delete aviso.dataset.miCuenta; }
-      } catch (err) { mostrar(err.message, true); }
-    };
+  // [BÁSICO] Función/método consultarPerfil: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
+  async function consultarPerfil() {
+    // [PRO] Solicita datos o envía una acción al servidor. await espera la respuesta. No cambies la ruta ni el método sin comprobar el controlador. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+    const r = await fetch('/api/auth/mi-perfil', {credentials:'same-origin', cache:'no-store'});
+    // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+    const d = await r.json().catch(() => ({}));
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
+    if (!r.ok) throw new Error(d.mensaje || `Error ${r.status}`);
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+    return d;
   }
 
-  /** Si la cuenta tiene contraseña temporal, muestra un aviso con acceso directo a "Mi cuenta". */
-    
-// GUÍA: Auxiliar de avisar: revisar la transformación de entradas y el resultado utilizado por el módulo.
-// Actualiza el marcado del navegador. Rellena bloques HTML de SGAEVistaHTML; no cambiar la cantidad ni el orden de los espacios numerados.
-// Entradas: me, irACuenta.
-function avisar(me, irACuenta) {
+  // [BÁSICO] Función/método fecha: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
+  function fecha(valor) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+    if (!valor) return 'Sin registro';
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
+    if (window.SGAEFormularios?.fecha) {
+      // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+      try { return window.SGAEFormularios.fecha(valor, true); } catch (_) {}
+    }
+    // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
+    try {
+      // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+      const d = new Date(valor);
+      // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+      if (!Number.isNaN(d.getTime())) return d.toLocaleString('es-MX');
+    } catch (_) {}
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+    return String(valor);
+  }
+
+  // [BÁSICO] Función/método resumenPerfil: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
+  function resumenPerfil(perfil) {
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+    return window.SGAECorreoSeguridad.resumenPerfil(perfil);
+  }
+
+  // [BÁSICO] Función/método notaPerfil: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
+  function notaPerfil(perfil, me) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+    if ((perfil?.role || me?.role) !== 'alumno') return '';
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+    return '<p class="hint" style="margin-top:12px">Los datos del expediente del estudiante se muestran solo como consulta. En esta vista únicamente podrá gestionar su correo de recuperación y su contraseña.</p>';
+  }
+
+  // [BÁSICO] Función/método render: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
+  function render(contenedor, me) {
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+    const temporal = me && me.requiereCambioContrasena;
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+    const rolInfo = ROLES[me?.role] || {rol: me?.role || '—', cuenta: 'Mi cuenta'};
+
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+    const pintar = (perfil) => {
+      // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+      const rolLabel = perfil?.rol || rolInfo.rol;
+      // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+      const cuentaLabel = perfil?.cuenta || rolInfo.cuenta;
+      // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+      const usuario = perfil?.usuario || me?.username || '—';
+      // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+      const ultimoAcceso = fecha(perfil?.ultimoAcceso);
+      // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
+      contenedor.innerHTML = SGAEVistaHTML.render("compartido/mi-cuenta#render-1", [
+        esc(cuentaLabel),
+        esc(usuario),
+        esc(rolLabel),
+        esc(ultimoAcceso),
+        resumenPerfil(perfil),
+        notaPerfil(perfil, me),
+        temporal ? SGAEVistaHTML.render("compartido/mi-cuenta#render-2", []) : ''
+      ]);
+      // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
+      if (!temporal) window.SGAECorreoSeguridad?.render(contenedor.querySelector('#mc-correo-seguridad'));
+      // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML.
+      window.SGAECorreoSeguridad.prepararPerfil(contenedor.querySelector('#mc-profile-form'), perfil, contenedor.querySelector('.sgae-profile-summary'));
+      // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+      prepararCambioClave();
+    };
+
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+    const prepararCambioClave = () => {
+      // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+      const form = contenedor.querySelector('#mc-form');
+      // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+      const msg = contenedor.querySelector('#mc-msg');
+      // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+      if (!form || !msg) return;
+      // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+      window.SGAEFormularios?.verClave?.(form);
+      // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
+      if (!temporal) window.SGAEFormularios?.dialogo?.(form, 'Cambiar contraseña');
+      // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+      const mostrar = (texto, error) => {
+        // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
+        msg.textContent = texto;
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+        msg.className = 'notice field full' + (error ? ' error' : '');
+      };
+      // [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
+      form.onsubmit = async e => {
+        // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+        e.preventDefault();
+        // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+        const f = Object.fromEntries(new FormData(form));
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+        if (!f.actual || !f.nueva) return mostrar('Completa la contraseña actual y la nueva.', true);
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+        if (f.nueva !== f.confirmar) return mostrar('La confirmación no coincide con la nueva contraseña.', true);
+        // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
+        if (f.nueva.length < 10 || !/[A-Za-z]/.test(f.nueva) || !/\d/.test(f.nueva)) {
+          // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+          return mostrar('La nueva contraseña debe tener al menos 10 caracteres y combinar letras y números.', true);
+        }
+        // [LÓGICA] Maneja errores o controla la finalización de una operación; conserva el manejo de fallos.
+        try {
+          // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+          const r = await enviar({actual: f.actual, nueva: f.nueva});
+          // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+          form.reset();
+          // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
+          if (me) me.requiereCambioContrasena = false;
+          // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+          if (temporal) { location.reload(); return; }
+          // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+          mostrar(r.mensaje || 'Contraseña actualizada.', false);
+          // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+          const aviso = document.getElementById('notice');
+          // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
+          if (aviso && aviso.dataset.miCuenta === '1') { aviso.className = 'notice hidden'; aviso.textContent = ''; delete aviso.dataset.miCuenta; }
+        } catch (err) {
+          // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+          mostrar(err.message, true);
+        }
+      };
+    };
+
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+    if (temporal) { pintar(null); return; }
+    // [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+    const carga = document.createElement('p');
+    // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control.
+    carga.className = 'loading'; carga.textContent = 'Consultando los datos de tu cuenta…';
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+    contenedor.replaceChildren(carga);
+    // [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+    return consultarPerfil().then(perfil => {
+      // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación.
+      if (carga.parentNode === contenedor && carga.isConnected) pintar(perfil);
+    }).catch(err => {
+      // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
+      if (carga.parentNode !== contenedor || !carga.isConnected) return;
+      // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+      pintar(null);
+      // [TEXTO VISIBLE] Hay un texto o botón generado desde código; cambia solo el texto visible, no la función ni el dato de control. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
+      const aviso = document.createElement('p'); aviso.className = 'warn'; aviso.textContent = 'No se pudieron consultar los datos: '+err.message;
+      // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
+      contenedor.prepend(aviso);
+    });
+  }
+
+  // [BÁSICO] Función/método avisar: conjunto de instrucciones que se ejecutan cuando se llama. Los parámetros son datos de entrada.
+  function avisar(me, irACuenta) {
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!me || !me.requiereCambioContrasena) return;
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [BÁSICO] Prepara un valor; se reutiliza en las instrucciones siguientes.
     const aviso = document.getElementById('notice');
+    // [LÓGICA] Condición: decide qué camino seguir según el valor comprobado. No borres el filtro o la validación. [BÁSICO] Devuelve el resultado al código que llamó al bloque; un return anticipado evita ejecutar lo que sigue.
     if (!aviso) return;
+    // [TABLA/ESTRUCTURA] Construye o rellena la pantalla con HTML. Las plantillas reciben valores en el orden o las claves originales. Mantén la protección de textos y los espacios de plantilla.
     aviso.innerHTML = SGAEVistaHTML.render("compartido/mi-cuenta#avisar-1", []);
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     aviso.className = 'notice error';
+    // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
     aviso.dataset.miCuenta = '1';
+    // [BOTÓN/ID] Busca un elemento HTML por su identificador o selector; el nombre debe coincidir con el archivo HTML. [LÓGICA] Asocia una acción a un evento (clic, envío, cambio o escritura). El código se ejecuta cuando ocurre ese evento.
     document.getElementById('mc-ir').onclick = irACuenta;
   }
 
+  // [BÁSICO] Instrucción expressionstatement: realiza el paso que aparece en esta línea dentro del bloque.
   window.SGAEMiCuenta = {render, avisar};
 })();

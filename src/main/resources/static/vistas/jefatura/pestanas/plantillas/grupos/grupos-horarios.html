@@ -1,26 +1,11 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra grupos horarios.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L24 | Plantilla vistas/jefatura/grupos/grupos-horarios#html-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js:133 (Usa plantilla)
-  L25 | Texto Horario semanal | Elemento label
-  L27 | Campo { {sgae_1} } | Elemento input; campo: horario_texto; tipo: hidden
-  L34 | Plantilla vistas/jefatura/grupos/grupos-horarios#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/grupos/grupos-horarios.js:133 (Usa plantilla)
-  L35 | Texto { {sgae_2} } | Elemento label; clases: horario-check
-  L36 | Campo Hora y minuto de inicio de { {sgae_4} } | Elemento input; tipo: time
-  L36 | Texto Inicio | Elemento label
-  L37 | Campo Hora y minuto de fin de { {sgae_6} } | Elemento input; tipo: time
-  L37 | Texto Fin | Elemento label
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/grupos/grupos-horarios.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de jefatura; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/pestanas/plantillas/grupos/grupos-horarios.html.md -->
 
+<!-- [BOTÓN/ID] Campo [espacio sgae_1], tipo hidden. Recibe texto u otro valor indicado por type. value=[dato automático]. Identificador: [espacio sgae_1]. -->
 <!-- SGAE:plantilla vistas/jefatura/grupos/grupos-horarios#html-1 --><section class="field full horario-semanal" data-horario-editor data-horario-original="{{sgae_0}}">
     <label>Horario semanal</label>
     <p class="hint">Marca uno o varios días y elige la hora de inicio y fin para cada uno (selección de horas y minutos, entre 07:00 y 22:00; selectivos hasta 23:00). La hora final debe ser posterior a la inicial; se admiten minutos (p. ej. 07:30–09:15). Los selectivos pueden tener diferentes horas cada día.</p>
@@ -31,6 +16,9 @@
     <div class="horario-leyenda" aria-live="polite"></div>
    </section><!-- SGAE:fin vistas/jefatura/grupos/grupos-horarios#html-1 -->
 
+<!-- [BOTÓN/ID] Campo input, tipo checkbox. Marca o desmarca una condición; JS suele leer checked. -->
+<!-- [BOTÓN/ID] Campo input, tipo time. Recibe texto u otro valor indicado por type. min=07:00. max=21:59. step=60. disabled. -->
+<!-- [BOTÓN/ID] Campo input, tipo time. Recibe texto u otro valor indicado por type. min=07:01. max=22:00. step=60. disabled. -->
 <!-- SGAE:plantilla vistas/jefatura/grupos/grupos-horarios#fragmento-1 --><div class="horario-dia" data-horario-dia="{{sgae_0}}">
        <label class="horario-check"><input type="checkbox" data-horario-activo="{{sgae_1}}"> {{sgae_2}}</label>
        <label>Inicio <input type="time" data-horario-inicio="{{sgae_3}}" min="07:00" max="21:59" step="60" aria-label="Hora y minuto de inicio de {{sgae_4}}" disabled></label>

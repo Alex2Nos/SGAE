@@ -1,46 +1,21 @@
-/*
- * SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
- * ARCHIVO: src/main/resources/static/vistas/verificacion-correo/css/estilos-locales.css
- * PARA QUÉ SIRVE: Apariencia de verificacion-correo: estilos locales. Los selectores de abajo indican qué elementos se modifican.
- * CÓMO EDITAR SIN DAÑARLO: Cambie un valor a la vez (color = color de letra; background = fondo; padding = espacio interior; font-size = tamaño). No borre selectores ni reglas de ocultamiento. Compruebe computadora y celular, y otras vistas que usan este archivo.
- * 1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
- * 4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
- * Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
- * MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
- * L34 | Selector body | font-family = system-ui,sans-serif; background = #f3f5f8; color = #1a2535; max-width = 650px; margin = 8vh auto; padding = 25px
- * L36 | Selector main | background = #fff; padding = 30px; border-radius = 12px; box-shadow = 0 3px 18px #0001
- * L38 | Selector input,button | font = inherit; display = block; width = 100%; padding = 12px; margin = 8px 0 15px; box-sizing = border-box; border = 1px solid #ccd2dd; border-radius = 7px
- * L40 | Selector button | background = #1655a4; color = #fff; cursor = pointer; border = 0
- * L42 | Selector p | line-height = 1.55
- * L44 | Selector .error | color = #ab233b | Buscar también: src/main/resources/static/compartido/pestanas/plantillas/impresion-listas.html:55 (HTML); src/main/resources/static/vistas/administracion/activacion.html:148 (HTML); src/main/resources/static/vistas/administracion/activacion/padron.html:151 (HTML)
- * L46 | Selector .ok | color = #136c38
- */
-
-
-/* SGAE V20.22 | ESTILOS EDITABLES EN SU ARCHIVO: src/main/resources/static/vistas/verificacion-correo/css/estilos-locales.css
- * Para encontrar el estilo de un elemento: F12 > Styles > selector; buscar literalmente ese selector AQUÍ.
- * NAV: .sidebar, .nav-link, .nav-group, .selected -> menú generado en js/navegacion/menu.js y compartido/js/navegacion.js.
- * TABLAS: .data-table, th, td, .panel, .table-scroll -> HTML dinámico de renderizadores JS.
- * BOTONES: .btn, .btn-primary, .btn-line -> las acciones se conectan desde JS; CSS solo cambia apariencia.
- * ADVERTENCIA: cambiar una regla en compartido/css/panel.css afectará varios roles.
- * Al renombrar una clase CSS, actualizar el HTML estático Y las plantillas JS con esa clase.
- */
+/* [BÁSICO] Estilos de verificacion-correo: cambian la apariencia de los elementos seleccionados. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/verificacion-correo/css/estilos-locales.css.md */
 
 
 
-/* SGAE | Estilos que estaban embebidos en la vista verificacion-correo; se mantienen separados del HTML. */
 
-/* Selector: body | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: verificacion-correo. */
+
+
+/* [TABLA/ESTRUCTURA] Selector body: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#f3f5f8). [COLOR/FONDO] color = color de la letra (#1a2535). [BÁSICO] max-width = ancho máximo (650px). [BÁSICO] margin = espacio exterior (8vh auto). [BÁSICO] padding = espacio interior (25px). */
 body{font-family:system-ui,sans-serif;background:#f3f5f8;color:#1a2535;max-width:650px;margin:8vh auto;padding:25px}
-/* Selector: main | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: verificacion-correo. */
+/* [TABLA/ESTRUCTURA] Selector main: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#fff). [BÁSICO] padding = espacio interior (30px). [BÁSICO] border-radius = redondeo de esquinas (12px). */
 main{background:#fff;padding:30px;border-radius:12px;box-shadow:0 3px 18px #0001}
-/* Selector: input,button | Campos de captura; las reglas finales se validan también en Java. Archivo: verificacion-correo. */
+/* [TABLA/ESTRUCTURA] Selector input,button: indica qué elementos reciben estas reglas. [BÁSICO] display = forma de organizar o mostrar elementos (block). [BÁSICO] width = ancho (100%). [BÁSICO] padding = espacio interior (12px). [BÁSICO] margin = espacio exterior (8px 0 15px). [BÁSICO] border = borde (1px solid #ccd2dd). [BÁSICO] border-radius = redondeo de esquinas (7px). */
 input,button{font:inherit;display:block;width:100%;padding:12px;margin:8px 0 15px;box-sizing:border-box;border:1px solid #ccd2dd;border-radius:7px}
-/* Selector: button | Botón de acción; evento se asigna en JavaScript. Archivo: verificacion-correo. */
+/* [TABLA/ESTRUCTURA] Selector button: indica qué elementos reciben estas reglas. [COLOR/FONDO] background = fondo (#1655a4). [COLOR/FONDO] color = color de la letra (#fff). [BÁSICO] cursor = forma del puntero (pointer). [BÁSICO] border = borde (0). */
 button{background:#1655a4;color:#fff;cursor:pointer;border:0}
-/* Selector: p | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: verificacion-correo. */
+/* [TABLA/ESTRUCTURA] Selector p: indica qué elementos reciben estas reglas. */
 p{line-height:1.55}
-/* Selector: .error | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: verificacion-correo. */
+/* [TABLA/ESTRUCTURA] Selector .error: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#ab233b). */
 .error{color:#ab233b}
-/* Selector: .ok | Presentación de componente de la vista; mantener nombres de clase usados por HTML y JS. Archivo: verificacion-correo. */
+/* [TABLA/ESTRUCTURA] Selector .ok: indica qué elementos reciben estas reglas. [COLOR/FONDO] color = color de la letra (#136c38). */
 .ok{color:#136c38}

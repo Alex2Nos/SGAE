@@ -1,30 +1,16 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra 09 render horarios ylugares.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Los números de línea de otros archivos pueden haber cambiado: busque por identificador o nombre en el índice vigente.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L24 | Plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#mostrar-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:212 (Usa plantilla)
-  L26 | Botón { {sgae_1} } { {sgae_2} } Ver mapa | Elemento button; clases: ui6-mapa; tipo: button
-  L26 | Plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fila-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:305 (Usa plantilla)
-  L28 | Plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:317 (Usa plantilla)
-  L28 | Texto { {sgae_1} } { {sgae_2} } grupo(s) | Elemento h2
-  L30 | Plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-2 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:317 (Usa plantilla)
-  L32 | Plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#pintar-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:319 (Usa plantilla)
-  L34 | Plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-3 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:360 (Usa plantilla)
-  L36 | Plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#studentCardHTMLFor-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js:369 (Usa plantilla)
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/horarios-lugares/09-render-horarios-ylugares.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de jefatura; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/pestanas/plantillas/horarios-lugares/09-render-horarios-ylugares.html.md -->
 
 <!-- SGAE:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#mostrar-1 --><p class="hint">Sede externa: se usará la dirección o el enlace a mapas, no una ruta inventada dentro del campus.</p><!-- SGAE:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#mostrar-1 -->
 
+<!-- [BOTÓN/ID] Botón «[dato automático] [dato automático] Ver mapa». type=button: no envía por sí solo el formulario; busca su evento en JS. -->
 <!-- SGAE:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fila-1 --><button type="button" class="ui6-mapa" data-programa-mapa="{{sgae_0}}" title="Ver ubicación en el mapa">{{sgae_1}}<span>{{sgae_2}}<small>Ver mapa</small></span></button><!-- SGAE:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fila-1 -->
 
+<!-- [ENCABEZADO] Título «[dato automático] [dato automático] grupo(s)». -->
 <!-- SGAE:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-1 --><div class="grupos-tipo-seccion" data-tipo="{{sgae_0}}"><h2>{{sgae_1}} <span class="tag">{{sgae_2}} grupo(s)</span></h2>{{sgae_3}}</div><!-- SGAE:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-1 -->
 
 <!-- SGAE:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-2 --><p class="hint grupos-tipo-vacio">No hay grupos registrados de este tipo en la selección.</p><!-- SGAE:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#fragmento-2 -->
@@ -36,63 +22,3 @@
 <!-- SGAE:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#studentCardHTMLFor-1 --><div class="ctrl-num">{{sgae_0}}</div>
   <div class="full-name">{{sgae_1}} {{sgae_2}} {{sgae_3}}</div>
   <div class="meta-row">{{sgae_4}}{{sgae_5}}</div><!-- SGAE:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#studentCardHTMLFor-1 -->
-
-<!-- BLOQUE html-local-1 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js.
-     {{sgae_0}}: Number(p.id)
-     {{sgae_1}}: escapeH(p.nombre_periodo)
--->
-<!-- SGAE:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-1 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-1 -->
-
-<!-- BLOQUE html-local-2 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js.
-     {{sgae_0}}: escapeH(c)
-     {{sgae_1}}: escapeH(c)
--->
-<!-- SGAE:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-2 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-2 -->
-
-<!-- BLOQUE html-local-3 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js.
-     {{sgae_0}}: escapeH(t)
-     {{sgae_1}}: escapeH(t)
--->
-<!-- SGAE:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-3 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-3 -->
-
-<!-- BLOQUE html-local-4 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js.
-     {{sgae_0}}: escapeH(h.trim())
--->
-<!-- SGAE:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-4 --><span class="ui6-dato">{{sgae_0}}</span><!-- SGAE:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-4 -->
-
-<!-- BLOQUE html-local-5 | Elementos: option.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js.
-     {{sgae_0}}: Number(l.id)
-     {{sgae_1}}: escapeH(l.nombre_lugar)
--->
-<!-- SGAE:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-5 --><option value="{{sgae_0}}">{{sgae_1}}</option><!-- SGAE:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-5 -->
-
-<!-- BLOQUE html-local-6 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js.
-     {{sgae_0}}: escapeH(s.situacion_registro)
--->
-<!-- SGAE:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-6 --><span>{{sgae_0}}</span><!-- SGAE:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-6 -->
-
-<!-- BLOQUE html-local-7 | Elementos: span.
-     Para cambiar palabras visibles, edite el HTML entre las marcas SGAE.
-     No cambie las marcas, los espacios de datos, los id, clases ni eventos.
-     Archivo de acciones: vistas/jefatura/js/horarios-lugares/09-render-horarios-ylugares.js.
-     {{sgae_0}}: escapeH(s.correoEstudiante)
--->
-<!-- SGAE:plantilla vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-7 --><span>{{sgae_0}}</span><!-- SGAE:fin vistas/jefatura/horarios-lugares/09-render-horarios-ylugares#html-local-7 -->

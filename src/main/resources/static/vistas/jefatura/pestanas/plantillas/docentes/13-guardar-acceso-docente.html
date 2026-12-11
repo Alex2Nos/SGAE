@@ -1,24 +1,13 @@
-<!--
-  SGAE | DOCUMENTACIÓN DE MANTENIMIENTO UI13.42 — REVISIÓN INTEGRAL
-  ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/13-guardar-acceso-docente.html
-  PARA QUÉ SIRVE: Plantilla que el navegador completa con datos. Portal jefatura. Muestra 13 guardar acceso docente.
-  CÓMO EDITAR SIN DAÑARLO: Para cambiar un texto, edite solo las palabras visibles. Conserve id, name, class, data y eventos. En plantillas conserve los espacios de datos y los delimitadores. No escriba datos reales de alumnos. Si se genera desde index.html, modifique el marco fuente y regenere las páginas solo en una copia.
-  1. Abra la carpeta sgae en VS Code. 2. Pulse Ctrl+G y escriba la línea indicada. 3. Confirme el nombre antes de editar.
-  4. Guarde una copia. 5. Cambie una cosa. 6. Guarde con Ctrl+S y pruebe localmente. 7. Si falla, deshaga el cambio.
-  Si otro archivo se indica con :línea, pulse Ctrl+P y pegue la ruta completa. Al editar, regenere el localizador.
-  MAPA DE ESTE ARCHIVO (las líneas corresponden a esta entrega; las llamadas listadas no garantizan ejecución):
-  L22 | Campo doc-login | prof.apellido | Elemento input; obligatorio | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:36 (Uso en JS)
-  L22 | Plantilla vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1 | Bloque utilizado por el cargador de plantillas; no cambie su clave. | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:28 (Usa plantilla)
-  L22 | Texto Usuario * | Elemento label
-  L23 | Campo doc-correo | Elemento input; tipo: email; obligatorio | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:36 (Uso en JS)
-  L23 | Texto Correo electrónico * | Elemento label
-  L24 | Campo doc-pass | Elemento input; tipo: password; obligatorio | Buscar también: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:36 (Uso en JS)
-  L24 | Texto Contraseña temporal * | Elemento label
+<!-- SGAE | UBICACIÓN DE LA VISTA
+ARCHIVO: src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/13-guardar-acceso-docente.html
+GUIA: docs/aprende-desde-cero/secciones/vistas/jefatura/pestanas/plantillas/docentes/13-guardar-acceso-docente.html.html
+Inspeccionar: SGAECodigo.donde($0).
 -->
-<!-- SGAE UI13.35 | Plantillas de vistas/jefatura/docentes/13-guardar-acceso-docente.
-     Editar HTML, textos y clases. Conservar los delimitadores, los espacios {{sgae_N}}, id, name, data-* y eventos.
-     Los valores se preparan y escapan en el archivo JS de origen. No introducir datos personales aquí. -->
+<!-- [BÁSICO] Componente HTML de jefatura; construye los elementos enumerados en esta ficha. Ficha completa de estudio: docs/aprende-desde-cero/archivos/src/main/resources/static/vistas/jefatura/pestanas/plantillas/docentes/13-guardar-acceso-docente.html.md -->
 
+<!-- [BOTÓN/ID] Campo doc-login, tipo text. Recibe texto u otro valor indicado por type. required. pattern=[A-Za-z0-9._-]{3,80}. maxlength=80. placeholder=prof.apellido. Identificador: doc-login. | USO JS: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:29 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo doc-correo, tipo email. Comprueba el formato básico del correo. required. maxlength=180. value=[dato automático]. Identificador: doc-correo. | USO JS: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:29 (coincidencia de identificador; revisar la función). -->
+<!-- [BOTÓN/ID] Campo doc-pass, tipo password. Oculta los caracteres visualmente. required. minlength=8. Identificador: doc-pass. | USO JS: src/main/resources/static/vistas/jefatura/js/docentes/13-guardar-acceso-docente.js:29 (coincidencia de identificador; revisar la función). -->
 <!-- SGAE:plantilla vistas/jefatura/docentes/13-guardar-acceso-docente#abrirAccesoDocente-1 --><div class="field"><label for="doc-login">Usuario *</label><input id="doc-login" required pattern="[A-Za-z0-9._-]{3,80}" maxlength="80" autocomplete="off" placeholder="prof.apellido"></div>
  <div class="field"><label for="doc-correo">Correo electrónico *</label><input id="doc-correo" type="email" required maxlength="180" value="{{sgae_0}}"></div>
  <div class="field"><label for="doc-pass">Contraseña temporal *</label><input id="doc-pass" type="password" required minlength="8" autocomplete="new-password"></div>
